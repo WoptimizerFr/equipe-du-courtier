@@ -8,7 +8,8 @@ Points d'accès (API Légifrance « lf-engine-app », portail https://piste.gouv
   - recherche : POST https://api.piste.gouv.fr/dila/legifrance/lf-engine-app/search
     avec fond « JORF » (Journal officiel), facette DATE_PUBLICATION, tri PUBLICATION_DATE_DESC.
 
-Deux lectures, toutes deux par /search sur le fond JORF :
+Deux lectures (la seconde est un PROXY à fort rappel, pas une liste d'articles modifiés : on
+n'a pas trouvé d'API de modifications d'articles entre deux dates), toutes deux par /search sur le fond JORF :
   1. les textes du Journal officiel qui contiennent une expression de la liste MOTS_CLES ;
   2. les textes du Journal officiel qui citent l'un des trois codes suivis (CODES), au sens
      de leur nom exact : lois, ordonnances, décrets et arrêtés qui modifient ou appliquent ces codes.
@@ -177,17 +178,29 @@ def _chercher(requeter: Requeteur, jeton: str, expression: str, du: date, au: da
         reponse = _json(statut, texte, f"Recherche Légifrance « {expression} »")
         total = reponse.get("totalResultNumber")
         liste = reponse.get("results")
-        if liste is None and total == 0:
-            liste = []
-        if not isinstance(liste, list) or not isinstance(total, int):
+        if isinstance(liste, list) and not liste and total is None:
+            total = 0  # semaine calme : « results » vide, compteur absent
+        if not isinstance(liste, list) or not isinstance(total, int) or isinstance(total, bool):
             raise ErreurLegifrance(f"Recherche Légifrance « {expression} » : forme de réponse non reconnue.")
         resultats.extend(liste)
-        if len(resultats) >= total or not liste:
+        if len(resultats) >= total:
             return resultats
+        if not liste:
+            raise ErreurLegifrance(
+                f"Recherche Légifrance « {expression} » : page {page} vide alors que "
+                f"{len(resultats)} textes sur {total} seulement ont été reçus."
+            )
     raise ErreurLegifrance(
         f"Recherche Légifrance « {expression} » : plus de {PAGES_MAX * TAILLE_PAGE} textes sur "
         f"{du.isoformat()} à {au.isoformat()} ; réduire la période."
     )
+
+
+def _variantes(expression: str) -> tuple[str, ...]:
+    """Les textes du JO écrivent l'apostrophe droite ou typographique : on cherche les deux."""
+    if "'" not in expression:
+        return (expression,)
+    return (expression, expression.replace("'", "\u2019"))
 
 
 def _element(resultat, source: str, expression: str) -> Element:
@@ -210,11 +223,14 @@ def nouveautes_legifrance(du: date, au: date, requeter: Requeteur | None = None)
 
     Journal officiel par mots-clés, puis textes citant les trois codes suivis. Un texte n'est
     rendu qu'une fois. Plus récent d'abord.
+
+    Attention : la lecture des codes est un PROXY à fort rappel (textes du JO qui citent le code,
+    visas compris), pas une liste d'articles modifiés ; le tri fin vient ensuite.
     """
     appeler = requeter or requeter_reel
     jeton = _jeton(appeler)
     vus: dict[str, Element] = {}
-    lectures = [(SOURCE_JO, mot, ()) for mot in MOTS_CLES]
+    lectures = [(SOURCE_JO, variante, ()) for mot in MOTS_CLES for variante in _variantes(mot)]
     lectures += [(f"Légifrance : {nom}", nom.lower(), NATURES_CODES) for nom in CODES.values()]
     for source, expression, natures in lectures:
         for resultat in _chercher(appeler, jeton, expression, du, au, natures):

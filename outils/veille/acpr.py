@@ -20,6 +20,7 @@ from .modele import Element, ErreurSource, requeter
 URL_PUBLICATIONS = "https://acpr.banque-france.fr/fr/publications-acpr"
 SOURCE = "ACPR : publications"
 EXTRAIT_MAX = 300
+PAGES_MAX = 5  # la page 1 montre ~12 publications (plusieurs mois) ; au-delà de 5 pages, la fenêtre est suspecte
 
 MOIS = {
     "janvier": 1, "février": 2, "fevrier": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6,
@@ -60,11 +61,11 @@ def _extraire(page: str) -> list[Element]:
     elements = []
     for carte in RE_CARTE.findall(page):
         lien, titre, jour = RE_HREF.search(carte), RE_TITRE.search(carte), RE_DATE.search(carte)
-        if not (lien and titre and jour):
+        titre_texte = _texte(titre.group(1)) if titre else ""
+        if not (lien and titre_texte):
             continue  # un bloc « card » qui n'est pas une publication (bandeau, contact...)
-        titre_texte = _texte(titre.group(1))
-        if not titre_texte:
-            continue
+        if not jour:
+            raise ErreurStructure(f"Page ACPR : publication sans date lisible ({titre_texte[:60]!r}).")
         categories = [_texte(c) for c in RE_CATEGORIE.findall(carte)]
         themes = [_texte(t) for t in RE_THEME.findall(carte)]
         extrait = " ".join(categories)
@@ -80,21 +81,44 @@ def _extraire(page: str) -> list[Element]:
     return elements
 
 
+def _lire_page(numero: int) -> str:
+    url = URL_PUBLICATIONS if numero == 0 else f"{URL_PUBLICATIONS}?page={numero}"
+    statut, page = requeter("GET", url, {"Accept": "text/html", "Accept-Language": "fr"})
+    if not 200 <= statut < 300:
+        raise ErreurSource(f"ACPR : la page des publications répond {statut} ({url}).")
+    return page
+
+
 def publications_acpr(du: date, au: date, html: str | None = None) -> list[Element]:  # noqa: A002
     """Publications de l'ACPR datées de `du` à `au` inclus, de la plus récente à la plus ancienne.
 
-    `html` : page déjà lue (tests, rejeu). Sans lui, une seule requête est faite.
+    `html` : page déjà lue (tests, rejeu) ; seule cette page est analysée. Sans lui, une requête
+    est faite, et la page suivante (`?page=N`) seulement si la fenêtre n'est pas couverte.
+    Si la fenêtre débute avant la plus ancienne publication lue et qu'il n'y a plus de page à lire,
+    ErreurSource : on ne rend jamais une liste qui aurait perdu des publications sans le dire.
     """
-    page = html
-    if page is None:
-        statut, page = requeter("GET", URL_PUBLICATIONS, {"Accept": "text/html", "Accept-Language": "fr"})
-        if not 200 <= statut < 300:
-            raise ErreurSource(f"ACPR : la page des publications répond {statut}.")
-    tous = _extraire(page)
-    if not tous:
-        raise ErreurStructure(
-            "Page ACPR : aucune publication reconnue. Le site a probablement changé ; "
-            "revoir outils/veille/acpr.py."
-        )
-    gardes = [e for e in tous if du <= e.date <= au]
-    return sorted(gardes, key=lambda e: e.date, reverse=True)
+    tous: list[Element] = []
+    numero = 0
+    page = html if html is not None else _lire_page(0)
+    while True:
+        trouves = _extraire(page)
+        if not trouves:
+            if numero == 0:
+                raise ErreurStructure(
+                    "Page ACPR : aucune publication reconnue. Le site a probablement changé ; "
+                    "revoir outils/veille/acpr.py."
+                )
+            break  # fin de la liste
+        tous.extend(trouves)
+        if min(e.date for e in tous) <= du:
+            break  # la fenêtre est couverte
+        numero += 1
+        if html is not None or numero >= PAGES_MAX:
+            raise ErreurSource(
+                f"ACPR : la fenêtre {du.isoformat()} à {au.isoformat()} n'est pas couverte par "
+                f"{'la page fournie' if html is not None else f'les {PAGES_MAX} premières pages'} "
+                f"(plus ancienne publication lue : {min(e.date for e in tous).isoformat()})."
+            )
+        page = _lire_page(numero)
+    gardes = {e.url: e for e in tous if du <= e.date <= au}
+    return sorted(gardes.values(), key=lambda e: e.date, reverse=True)

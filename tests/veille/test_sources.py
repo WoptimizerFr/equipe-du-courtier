@@ -44,16 +44,19 @@ class Faux:
             return self.statut_jeton, lire("legifrance_jeton.json")
         corps_json = json.loads(corps)
         valeur = corps_json["recherche"]["champs"][0]["criteres"][0]["valeur"]
-        # Seule la recherche « code des assurances » trouve des textes ; les autres sont vides.
-        if valeur == "code des assurances":
+        # Un mot-clé (« intermédiaire d'assurance ») et un code (« code des assurances ») ont des
+        # hits ; les codes ne reçoivent que des natures compatibles avec leur filtre NATURE.
+        if valeur == "intermédiaire d'assurance":
             return self.statut_recherche, lire(self.recherche)
+        if valeur == "code des assurances":
+            return self.statut_recherche, lire("legifrance_recherche_code.json")
         return self.statut_recherche, lire("legifrance_recherche_vide.json")
 
 
 # --- ACPR -------------------------------------------------------------------
 
 def test_acpr_extrait_date_titre_url():
-    elements = acpr.publications_acpr(date(2026, 1, 1), date(2026, 12, 31), html=lire("acpr_publications.html"))
+    elements = acpr.publications_acpr(date(2026, 8, 1), date(2026, 12, 31), html=lire("acpr_publications.html"))
     assert len(elements) >= 1
     premier = elements[0]
     assert isinstance(premier, Element)
@@ -74,7 +77,7 @@ def test_page_acpr_sans_publication_reconnue_leve_erreur():
 def test_acpr_date_illisible_leve_erreur():
     page = lire("acpr_publications.html").replace("8 Décembre 2026", "bientôt")
     with pytest.raises(ErreurStructure):
-        acpr.publications_acpr(date(2026, 1, 1), date(2026, 12, 31), html=page)
+        acpr.publications_acpr(date(2026, 8, 1), date(2026, 12, 31), html=page)
 
 
 def test_acpr_filtre_dates_inclusif_aux_deux_bornes():
@@ -183,6 +186,8 @@ def test_legifrance_jeton_sans_access_token_leve_erreur(identifiants):
 def test_legifrance_resultats_urls_absolues_et_source(identifiants):
     elements = legifrance.nouveautes_legifrance(date(2026, 12, 1), date(2026, 12, 8), requeter=Faux())
     assert [e.date for e in elements] == [date(2026, 12, 8), date(2026, 12, 3)]
+    # Le même arrêté vient du mot-clé et du code : un seul élément, étiqueté par la 1re lecture.
+    assert [e.source for e in elements] == ["Légifrance : Journal officiel"] * 2
     assert elements[0].url == "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055201875"
     assert all(e.url.startswith("https://www.legifrance.gouv.fr/") for e in elements)
     assert "<mark>" not in "".join(e.extrait for e in elements)
@@ -195,7 +200,9 @@ def test_filtre_dates(identifiants):
     elements = legifrance.nouveautes_legifrance(date(2026, 12, 3), date(2026, 12, 8), requeter=Faux())
     assert sorted(e.date for e in elements) == [date(2026, 12, 3), date(2026, 12, 8)]
     elements = legifrance.nouveautes_legifrance(date(2026, 11, 26), date(2026, 12, 3), requeter=Faux())
-    assert sorted(e.date for e in elements) == [date(2026, 11, 26), date(2026, 12, 3)]
+    assert sorted(e.date for e in elements) == [date(2026, 11, 26), date(2026, 11, 28), date(2026, 12, 3)]
+    # Le texte venu seulement de la lecture d'un code porte l'étiquette de ce code.
+    assert {e.source for e in elements if e.date == date(2026, 11, 28)} == {"Légifrance : Code des assurances"}
     assert legifrance.nouveautes_legifrance(date(2026, 12, 4), date(2026, 12, 7), requeter=Faux()) == []
 
 
@@ -224,3 +231,146 @@ def test_legifrance_aucun_secret_dans_les_erreurs(identifiants):
     with pytest.raises(ErreurLegifrance) as err:
         legifrance.nouveautes_legifrance(date(2026, 12, 1), date(2026, 12, 8), requeter=Faux(statut_jeton=401))
     assert "secret-de-test" not in str(err.value)
+
+
+# --- Revue : ACPR (couverture de la fenêtre, date manquante) -----------------
+
+def test_acpr_carte_avec_titre_sans_date_leve_erreur():
+    page = lire("acpr_publications.html").replace("<small> 8 Décembre 2026</small>", "")
+    with pytest.raises(ErreurStructure, match="sans date"):
+        acpr.publications_acpr(date(2026, 8, 1), date(2026, 12, 31), html=page)
+
+
+def test_acpr_html_fenetre_non_couverte_leve_erreur():
+    # La plus ancienne publication de la page fournie est du 30/07/2026.
+    with pytest.raises(ErreurSource, match="n'est pas couverte"):
+        acpr.publications_acpr(date(2026, 1, 1), date(2026, 12, 31), html=lire("acpr_publications.html"))
+
+
+def test_acpr_fenetre_couverte_exactement_a_la_plus_ancienne_date():
+    elements = acpr.publications_acpr(date(2026, 7, 30), date(2026, 12, 31), html=lire("acpr_publications.html"))
+    assert len(elements) == 12
+
+
+def test_acpr_suit_la_page_suivante_seulement_si_necessaire(monkeypatch):
+    page1 = lire("acpr_publications.html")
+    page2 = (page1.replace("8 Décembre 2026", "20 Juillet 2026").replace("7 Décembre 2026", "10 Juillet 2026")
+             .replace("2 Décembre 2026", "1 Juillet 2026").replace("-187-", "-170-"))
+    urls = []
+
+    def faux(methode, url, entetes, corps=None):
+        urls.append(url)
+        return 200, page1 if "page=" not in url else page2
+
+    monkeypatch.setattr(acpr, "requeter", faux)
+    # Fenêtre couverte par la page 1 : une seule requête.
+    acpr.publications_acpr(date(2026, 10, 1), date(2026, 12, 8))
+    assert urls == ["https://acpr.banque-france.fr/fr/publications-acpr"]
+    # Fenêtre plus ancienne : page suivante lue, éléments réunis.
+    urls.clear()
+    elements = acpr.publications_acpr(date(2026, 7, 1), date(2026, 12, 8))
+    assert urls == ["https://acpr.banque-france.fr/fr/publications-acpr",
+                    "https://acpr.banque-france.fr/fr/publications-acpr?page=1"]
+    assert date(2026, 7, 1) in {e.date for e in elements}
+
+
+def test_acpr_fenetre_jamais_couverte_leve_erreur_apres_quelques_pages(monkeypatch):
+    page = lire("acpr_publications.html")
+    monkeypatch.setattr(acpr, "requeter", lambda *a, **k: (200, page))
+    with pytest.raises(ErreurSource, match="n'est pas couverte"):
+        acpr.publications_acpr(date(2020, 1, 1), date(2026, 12, 8))
+
+
+# --- Revue : Légifrance (pagination, natures, apostrophes, semaine calme) -----
+
+def _resultat(i: int, jour: str = "2026-12-03") -> dict:
+    return {"titles": [{"id": f"JORFTEXT0000552{i:05d}", "title": f"Arrêté n° {i}", "nature": "ARRETE"}],
+            "nature": "ARRETE", "datePublication": f"{jour}T00:00:00.000+0100"}
+
+
+def requeteur_pagine(total: int, nb_par_page: int = 50):
+    """Les recherches « code des assurances » renvoient `total` textes par pages de `nb_par_page`."""
+    appels = []
+
+    def faux(methode, url, entetes, corps=None):
+        if "oauth" in url:
+            return 200, lire("legifrance_jeton.json")
+        recherche = json.loads(corps)["recherche"]
+        appels.append(recherche)
+        if recherche["champs"][0]["criteres"][0]["valeur"] != "code des assurances":
+            return 200, json.dumps({"totalResultNumber": 0, "results": []})
+        debut = (recherche["pageNumber"] - 1) * nb_par_page
+        lot = [_resultat(i) for i in range(debut, min(debut + nb_par_page, total))]
+        return 200, json.dumps({"totalResultNumber": total, "results": lot})
+
+    faux.appels = appels
+    return faux
+
+
+def test_legifrance_pagination_reunit_les_pages(identifiants):
+    faux = requeteur_pagine(51)
+    elements = legifrance.nouveautes_legifrance(date(2026, 12, 1), date(2026, 12, 8), requeter=faux)
+    assert len(elements) == 51
+    pages = [r["pageNumber"] for r in faux.appels
+             if r["champs"][0]["criteres"][0]["valeur"] == "code des assurances"]
+    assert pages == [1, 2]
+    assert all(r["pageSize"] == 50 for r in faux.appels)
+
+
+def test_legifrance_plus_de_500_textes_leve_erreur(identifiants):
+    with pytest.raises(ErreurLegifrance, match="réduire la période"):
+        legifrance.nouveautes_legifrance(date(2026, 12, 1), date(2026, 12, 8), requeter=requeteur_pagine(501))
+
+
+def test_legifrance_page_vide_avant_la_fin_leve_erreur(identifiants):
+    # Le serveur annonce 60 textes mais n'en sert que 50, puis une page vide.
+    def faux(methode, url, entetes, corps=None):
+        if "oauth" in url:
+            return 200, lire("legifrance_jeton.json")
+        page = json.loads(corps)["recherche"]["pageNumber"]
+        lot = [_resultat(i) for i in range(50)] if page == 1 else []
+        return 200, json.dumps({"totalResultNumber": 60, "results": lot})
+
+    with pytest.raises(ErreurLegifrance, match="page 2 vide"):
+        legifrance.nouveautes_legifrance(date(2026, 12, 1), date(2026, 12, 8), requeter=faux)
+
+
+def test_legifrance_les_lectures_de_codes_filtrent_les_natures(identifiants):
+    faux = Faux()
+    legifrance.nouveautes_legifrance(date(2026, 12, 1), date(2026, 12, 8), requeter=faux)
+    corps = [json.loads(a[3]) for a in faux.appels if "oauth" not in a[1]]
+    codes = [c for c in corps if c["recherche"]["champs"][0]["criteres"][0]["valeur"].startswith("code ")]
+    mots = [c for c in corps if c not in codes]
+    assert len(codes) == 3 and mots
+    for c in codes:
+        assert {"facette": "NATURE", "valeurs": ["LOI", "ORDONNANCE", "DECRET", "ARRETE"]} in c["recherche"]["filtres"]
+    assert all(len(c["recherche"]["filtres"]) == 1 for c in mots)  # mots-clés : toutes natures
+
+
+def test_legifrance_apostrophe_droite_et_typographique_cherchees(identifiants):
+    faux = Faux()
+    legifrance.nouveautes_legifrance(date(2026, 12, 1), date(2026, 12, 8), requeter=faux)
+    valeurs = {json.loads(a[3])["recherche"]["champs"][0]["criteres"][0]["valeur"]
+               for a in faux.appels if "oauth" not in a[1]}
+    for mot in legifrance.MOTS_CLES:
+        if "'" in mot:
+            assert mot in valeurs and mot.replace("'", "\u2019") in valeurs
+        else:
+            assert mot in valeurs
+
+
+def test_legifrance_semaine_calme_et_reponse_sans_results(identifiants):
+    def calme(methode, url, entetes, corps=None):
+        if "oauth" in url:
+            return 200, lire("legifrance_jeton.json")
+        return 200, '{"results": []}'  # liste vide, compteur absent : 0 texte
+
+    assert legifrance.nouveautes_legifrance(date(2026, 12, 1), date(2026, 12, 8), requeter=calme) == []
+
+    def sans_results(methode, url, entetes, corps=None):
+        if "oauth" in url:
+            return 200, lire("legifrance_jeton.json")
+        return 200, '{"totalResultNumber": 0}'
+
+    with pytest.raises(ErreurLegifrance):
+        legifrance.nouveautes_legifrance(date(2026, 12, 1), date(2026, 12, 8), requeter=sans_results)
