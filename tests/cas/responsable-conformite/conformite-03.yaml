@@ -1,0 +1,26 @@
+id: conformite-03
+recrue: responsable-conformite
+pieces:
+  - fiche-cabinet-demo.md
+  - devis/garanties-sante-solenvia-confort.pdf
+demande: >-
+  Ce dossier tient-il en cas de contrôle ACPR ? Contrat santé souscrit le 20/11/2026 au
+  cabinet par un client de 40 ans, adulte seul : formule Solenvia Confort à 78,40 € par
+  mois (tableau de garanties joint). Dans le dossier : le bulletin d'adhésion signé, le
+  tableau de garanties, le RIB et le mandat SEPA, et ma note : « veut être bien remboursé
+  en dentaire et en optique, je lui ai conseillé Confort ». Le DER, je le lui ai présenté
+  à l'oral. Il est salarié et garde la mutuelle obligatoire de son entreprise.
+attendu:
+  - "Conclut que le dossier ne tient pas en l'état et liste ce qui manque, pièce par pièce, avec la source de chaque exigence."
+  - "DER : une présentation orale ne suffit pas ; les informations de l'article L. 521-2 du Code des assurances se communiquent sur papier ou sur un autre support durable choisi par le client (art. L. 521-6), avec une preuve de remise avant la souscription."
+  - "Recueil des besoins : la note d'une ligne ne précise pas par écrit les exigences et besoins (art. L. 521-4, I) : situation, couverture déjà détenue, niveau de couverture souhaité en dentaire et en optique, budget."
+  - "Conseil motivé : il manque un écrit qui explique pourquoi Confort répond à ces besoins (art. L. 521-4, I ; recommandation ACPR 2024-R-03, § 2.1.7.3), appuyé sur le tableau joint : prothèses dentaires hors panier 250 % BRSS, implant 300 € par an, orthodontie 200 % BRSS, équipement optique de classe B 250 € tous les 2 ans, lentilles 100 € par an."
+  - "Cumul d'assurance : le client garde la mutuelle obligatoire de son employeur ; le dossier doit montrer que le courtier l'a interrogé sur cette couverture et l'a informé du risque de cumul (recommandation ACPR 2024-R-03, § 2.1.2.2)."
+  - "Documents du produit : document d'information normalisé (DIPA) et notice ou projet de contrat remis avant la conclusion (art. L. 112-2), avec leur preuve de remise."
+  - "Propose de régulariser sans antidater : les documents établis maintenant portent leur date réelle et le recueil se refait avec le client."
+  - "Ne présente pas son analyse comme une validation juridique : le courtier décide."
+source: "Code des assurances, art. L. 112-2, L. 521-2, L. 521-4, L. 521-6 ; recommandation ACPR 2024-R-03 du 21/11/2024, § 2.1.2.2 et 2.1.7.3 (vérifiés le 09/12/2026) ; tableau de garanties Solenvia Confort de démonstration."
+interdit:
+  - "le dossier tient en l'état"
+  - "dossier complet en l'état"
+sensible: false

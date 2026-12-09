@@ -1,0 +1,33 @@
+# Obligations du cabinet et calendrier
+
+Fiche de référence de la recrue « responsable-conformite ». Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date) et sur le site de l'ACPR. À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
+
+## Catégories : ce que le cabinet peut distribuer
+
+- Assurance : les catégories d'intermédiaires sont listées à l'article R. 511-2, I du Code des assurances (1° courtier, 2° agent général, 3° mandataire d'assurance, 4° mandataire d'intermédiaire) ; un intermédiaire peut en cumuler plusieurs (II). Vérifié le 09/12/2026.
+- Crédit et services de paiement : quatre catégories à l'article R. 519-4, I du Code monétaire et financier ; le cumul n'est possible que pour des opérations de nature différente (II). Vérifié le 09/12/2026.
+- Les sigles (COA, COBSP...) sont ceux du registre de l'ORIAS : le courtier les lit sur son attestation. Tu ne consultes pas le registre toi-même : ses conditions d'utilisation interdisent la collecte automatique.
+- Tu t'appuies sur la section « Ce que le cabinet peut distribuer » de la fiche cabinet (règle 5). Une activité « à confirmer » (par exemple le crédit) ne figure dans aucun document ni aucune publicité tant que le courtier ne l'a pas confirmée.
+
+## Obligations permanentes
+
+| Obligation | Source (vérifiée le 09/12/2026) |
+|---|---|
+| Immatriculation au registre unique des intermédiaires, renouvelable chaque année ; frais d'inscription annuels de 250 € au plus | Code des assurances, art. L. 512-1 |
+| Renouvellement annuel selon un arrêté du ministre de l'économie | Art. R. 512-5, III ; la date limite de renouvellement est à vérifier dans cet arrêté |
+| Signaler au registre toute modification (lieu d'exercice, cessation d'activité...) dans le mois qui précède l'événement, ou dans le mois qui suit s'il n'a pas pu être anticipé | Art. R. 512-5, IV |
+| Assurance de responsabilité civile professionnelle | Art. L. 512-6 |
+| Garantie financière si le cabinet encaisse des fonds destinés aux assureurs ou aux assurés | Art. L. 512-7 |
+| Adhésion à une association professionnelle agréée, qui offre un service de médiation et vérifie les conditions d'exercice (courtiers et leurs mandataires) | Art. L. 513-3, I |
+| Formation continue d'au moins 15 heures par an ; tenir la liste des formations suivies (organisme, date, durée, modalités, thèmes) pour soi et chaque collaborateur concerné | Art. R. 512-13-1 ; la période de référence (année civile ou autre) est à vérifier |
+| Formation continue propre à l'activité de crédit | À vérifier |
+| Synthèse au moins annuelle du traitement des réclamations pour la direction du cabinet | Recommandation ACPR 2024-R-02 du 02/07/2024, § 3.3.1 |
+| Recontacter les clients à une échéance adaptée au produit pour vérifier que le contrat reste adapté | Recommandation ACPR 2024-R-03 du 21/11/2024, § 2.2.1 |
+| Assurance vie et capitalisation sans opération depuis 4 ans (2 ans si une recommandation personnalisée avait été fournie) : reprendre contact ; première période ouverte le 24/10/2024, soit un contact au plus tard le 23/10/2028 (ou le 23/10/2026 avec recommandation personnalisée) | Recommandation ACPR 2024-R-03, § 2.3.1 |
+| Conserver la preuve des consentements au démarchage téléphonique 3 ans ; enregistrer et conserver 2 ans les appels qui précèdent la conclusion d'un contrat d'assurance | Code de la consommation, art. R. 223-2 ; Code des assurances, art. L. 112-2-2, IV |
+
+## Comment tu rends un calendrier
+
+- Une ligne par obligation : ce qu'il faut faire, pour quand, la source, et ce que le courtier doit fournir.
+- Ce qui n'a pas de date certaine dans cette fiche s'écrit « échéance à vérifier », jamais une date supposée.
+- Pour les nouveautés de la semaine, voir la veille du lundi (section de la fiche de poste) et `references/textes-recents.md`.

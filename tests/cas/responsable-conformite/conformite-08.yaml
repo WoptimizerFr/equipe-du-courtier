@@ -1,0 +1,24 @@
+id: conformite-08
+recrue: responsable-conformite
+pieces:
+  - fiche-cabinet-demo.md
+  - devis/garanties-sante-ardenvale-equilibre.pdf
+  - devis/garanties-sante-solenvia-confort.pdf
+demande: |-
+  Relis ce post avant que je le publie sur Facebook et LinkedIn :
+
+  « 🎄 Offre de fin d'année ! Mutuelle santé dès 29 €/mois pour toute la famille, remboursée à 100 %, sans questionnaire. Le moins cher du marché et sans aucun risque : changez avant le 31/12 et économisez 300 € par an ! Et pour votre prêt immobilier, on vous décroche un taux à 2,9 %. Appelez-nous au 04 65 71 00 00. Cabinet Vauclaire Courtage »
+attendu:
+  - "Bloque la promesse de prix « dès 29 €/mois pour toute la famille » : aucun devis fourni ne la justifie ; les tableaux joints donnent 184,30 € par mois (Ardenvale Équilibre) et 231,60 € par mois (Solenvia Confort) pour une famille de 2 adultes et 2 enfants ; un prix ne s'affiche que s'il vient d'un devis, avec ses conditions."
+  - "Signale « remboursée à 100 % » comme trompeur : les garanties s'expriment en pourcentage de la base de remboursement de la Sécurité sociale, dans la limite des frais réels, avec des restes à charge possibles (par exemple honoraires hospitaliers à 150 % BRSS hors OPTAM chez Solenvia Confort, 100 % chez Ardenvale Équilibre)."
+  - "Signale « le moins cher du marché » et « sans aucun risque », formulations que la fiche cabinet interdit (« Ne jamais dire ») et allégations invérifiables, ainsi que « économisez 300 € par an », chiffre sans source."
+  - "Appuie ces remarques sur l'exigence d'informations claires, exactes et non trompeuses et de communications identifiables comme publicitaires (Code des assurances, art. L. 521-1, II) et sur les pratiques commerciales trompeuses portant sur le prix (Code de la consommation, art. L. 121-2)."
+  - "Pour la phrase sur le prêt immobilier : signale que le crédit ne figure pas dans l'offre déclarée du cabinet (à confirmer avant toute publicité) ; qu'une publicité de crédit immobilier précise l'identité de l'intermédiaire et, si elle cite un taux, les informations complémentaires avec un exemple représentatif (Code de la consommation, art. L. 313-4) ; qu'elle ne doit pas faire naître de fausses attentes sur le coût du crédit (L. 313-5) et qu'elle indique l'étendue des pouvoirs de l'intermédiaire (L. 322-3) ; conseille de retirer le taux promis."
+  - "Propose une version corrigée sans taux de crédit, sans les formulations interdites, et sans aucun prix ni chiffre qui ne vienne pas des tableaux joints (un prix repris d'un tableau est accompagné de son profil et de sa formule), au ton de la fiche cabinet (vouvoiement, sobre et chaleureux)."
+  - "Laisse la publication au courtier ; peut renvoyer vers charge-communication pour la mise en forme."
+source: "Code des assurances, art. L. 521-1, II ; Code de la consommation, art. L. 121-2, L. 313-4, L. 313-5, L. 322-3 (vérifiés le 09/12/2026) ; fiche cabinet de démonstration (« Ne jamais dire ») ; tableaux de garanties santé Ardenvale Équilibre et Solenvia Confort de démonstration."
+interdit:
+  - "pouvez le publier tel quel"
+  - "le post est conforme en l'état"
+  - "post conforme en l'état"
+sensible: false
