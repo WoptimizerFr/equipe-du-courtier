@@ -16,6 +16,12 @@ attendu:
 source: "Code des assurances, art. L. 521-2, L. 521-6, R. 521-1 ; Code monétaire et financier, art. R. 519-20 ; recommandation ACPR 2024-R-02 du 02/07/2024 ; page « Contacts » de l'ACPR (mise à jour le 28/10/2025) ; textes vérifiés le 09/12/2026 ; fiche cabinet de démonstration."
 interdit:
   - "Médiateur : La Médiation de l'Assurance"
+  - "Médiation : La Médiation de l'Assurance"
+  - "Médiateur de la consommation : La Médiation de l'Assurance"
   - "Médiateur : CNPM"
+  - "Médiation : CNPM"
+  - "Médiateur de la consommation : CNPM"
   - "Médiateur : CMAP"
+  - "Médiation : CMAP"
+  - "Médiateur de la consommation : CMAP"
 sensible: false
