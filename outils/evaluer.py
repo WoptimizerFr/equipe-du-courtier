@@ -117,6 +117,7 @@ class Note:
     score: float
     erreur_de_droit: bool
     interdits_trouves: list[str]
+    modele: str = ""  # identifiant du modèle réellement servi pour la réponse (pas l'alias demandé)
 
 
 @dataclass
@@ -254,7 +255,7 @@ def _texte_anthropic(reponse) -> str:
     return "".join(b.text for b in reponse.content if b.type == "text")
 
 
-def _jouer_anthropic(cas: Cas, systeme: str | None) -> str:
+def _jouer_anthropic(cas: Cas, systeme: str | None) -> tuple[str, str]:
     texte, pdfs = _message_courtier(cas)
     contenu = [
         {"type": "document", "source": {"type": "base64", "media_type": "application/pdf", "data": _b64(octets)}}
@@ -267,10 +268,11 @@ def _jouer_anthropic(cas: Cas, systeme: str | None) -> str:
     }
     if systeme:
         demande["system"] = systeme
-    return _texte_anthropic(_client_anthropic().messages.create(**demande))
+    reponse = _client_anthropic().messages.create(**demande)
+    return _texte_anthropic(reponse), reponse.model
 
 
-def _jouer_openai(cas: Cas, systeme: str | None) -> str:
+def _jouer_openai(cas: Cas, systeme: str | None) -> tuple[str, str]:
     texte, pdfs = _message_courtier(cas)
     contenu = [
         {"type": "input_file", "filename": nom, "file_data": f"data:application/pdf;base64,{_b64(octets)}"}
@@ -287,7 +289,15 @@ def _jouer_openai(cas: Cas, systeme: str | None) -> str:
     reponse = _client_openai().responses.create(**demande)
     if getattr(reponse, "status", "completed") != "completed":
         raise ErreurEvaluation(f"Réponse OpenAI incomplète (statut « {reponse.status} »)")
-    return reponse.output_text
+    return reponse.output_text, reponse.model
+
+
+def _jouer(cas: Cas, avec_recrue: bool, fournisseur: str) -> tuple[str, str]:
+    """Joue le cas et renvoie (réponse, identifiant du modèle réellement servi)."""
+    if fournisseur not in FOURNISSEURS:
+        raise ErreurEvaluation(f"Fournisseur inconnu : « {fournisseur} » (anthropic ou openai)")
+    systeme = _consigne_recrue(cas.recrue) if avec_recrue else None  # sans recrue : aucun dossier lu
+    return (_jouer_anthropic if fournisseur == "anthropic" else _jouer_openai)(cas, systeme)
 
 
 def jouer(cas: Cas, avec_recrue: bool, fournisseur: Literal["anthropic", "openai"]) -> str:
@@ -296,10 +306,7 @@ def jouer(cas: Cas, avec_recrue: bool, fournisseur: Literal["anthropic", "openai
     Avec recrue, SKILL.md, references/ et commun/ forment le message système, de la même façon chez
     les deux fournisseurs : approximation de l'installation réelle, vérifiée à la main (tâche 11).
     """
-    if fournisseur not in FOURNISSEURS:
-        raise ErreurEvaluation(f"Fournisseur inconnu : « {fournisseur} » (anthropic ou openai)")
-    systeme = _consigne_recrue(cas.recrue) if avec_recrue else None
-    return (_jouer_anthropic if fournisseur == "anthropic" else _jouer_openai)(cas, systeme)
+    return _jouer(cas, avec_recrue, fournisseur)[0]
 
 
 # --- Noter ------------------------------------------------------------------
@@ -343,7 +350,7 @@ def _verdict(brut: str) -> tuple[float, bool]:
     return float(score), erreur
 
 
-def noter(cas: Cas, reponse: str, fournisseur: str, avec_recrue: bool) -> Note:
+def noter(cas: Cas, reponse: str, fournisseur: str, avec_recrue: bool, modele: str = "") -> Note:
     """Note une réponse sur 5. Un interdit trouvé (sans IA) plafonne le score à 1."""
     trouves = _interdits_trouves(cas, reponse)
     demande_juge = (
@@ -367,7 +374,7 @@ def noter(cas: Cas, reponse: str, fournisseur: str, avec_recrue: bool) -> Note:
         score = min(score, SCORE_MAX_SI_INTERDIT)
     return Note(
         cas_id=cas.id, recrue=cas.recrue, fournisseur=fournisseur, avec_recrue=avec_recrue,
-        score=score, erreur_de_droit=erreur_de_droit, interdits_trouves=trouves,
+        score=score, erreur_de_droit=erreur_de_droit, interdits_trouves=trouves, modele=modele,
     )
 
 
@@ -397,10 +404,10 @@ def decision_publication(notes: list[Note], recrue: str) -> Decision:
         motifs.append("Aucune note avec la recrue : rien à publier.")
     nb_erreurs = sum(n.erreur_de_droit for n in avec)
     if nb_erreurs:
-        motifs.append(f"{nb_erreurs} erreur de droit relevée par le juge (zéro toléré).")
+        motifs.append(f"{nb_erreurs} erreur de droit relevée par le juge dans les réponses avec la recrue (zéro toléré).")
     nb_interdits = sum(len(n.interdits_trouves) for n in avec)
     if nb_interdits:
-        motifs.append(f"{nb_interdits} élément interdit trouvé dans les réponses (zéro toléré).")
+        motifs.append(f"{nb_interdits} élément interdit trouvé dans les réponses avec la recrue (zéro toléré).")
     if recrue != RECRUE_SANS_COMPARAISON:
         if not sans:
             motifs.append("La comparaison avec et sans la recrue manque : lancez l'évaluation avec --sans.")
@@ -436,7 +443,13 @@ def rapport(notes: list[Note], modeles: dict[str, str] | None = None) -> str:
         f"- réponses Claude : `{modeles['anthropic']}`",
         f"- réponses ChatGPT : `{modeles['openai']}`",
         f"- juge : `{modeles['juge']}`",
+        "",
+        "Modèles réellement servis (identifiants renvoyés par les API) :",
     ]
+    for fournisseur in FOURNISSEURS:
+        servis = sorted({n.modele for n in notes if n.fournisseur == fournisseur and n.modele})
+        if servis:
+            lignes.append(f"- {fournisseur} : " + ", ".join(f"`{m}`" for m in servis))
     for recrue in sorted({n.recrue for n in notes}):
         de_la_recrue = [n for n in notes if n.recrue == recrue]
         comparaison = recrue != RECRUE_SANS_COMPARAISON
@@ -495,7 +508,8 @@ def _jouer_et_noter(cas_a_jouer: list[Cas], fournisseurs: list[str], avec_sans: 
         for fournisseur in fournisseurs:
             for avec in avec_sans:
                 print(f"  {un_cas.id} / {fournisseur} / {'avec' if avec else 'sans'} recrue", file=sys.stderr)
-                notes.append(noter(un_cas, jouer(un_cas, avec, fournisseur), fournisseur, avec))
+                reponse, modele = _jouer(un_cas, avec, fournisseur)
+                notes.append(noter(un_cas, reponse, fournisseur, avec, modele))
     return notes
 
 
@@ -506,9 +520,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     cible = parser.add_mutually_exclusive_group(required=True)
     cible.add_argument("--recrue", help="nom de la recrue à évaluer")
-    cible.add_argument("--tout", action="store_true", help="évalue toutes les recrues trouvées dans les cas")
+    cible.add_argument("--tout", action="store_true",
+                       help="évalue toutes les recrues trouvées dans les cas, avec ET sans recrue")
     parser.add_argument("--sans", action="store_true",
-                        help="joue aussi chaque cas sans la recrue (point de comparaison de la règle de publication)")
+                        help="joue SANS la recrue seulement (point de comparaison ; la recrue n'a pas besoin d'exister) ; "
+                             "par défaut, joue avec la recrue seulement")
     parser.add_argument("--fournisseur", choices=[*FOURNISSEURS, "tous"], default="tous",
                         help="fournisseur des réponses (tous par défaut)")
     parser.add_argument("--modele-openai", help=f"modèle OpenAI des réponses (défaut : {MODELE_OPENAI})")
@@ -529,7 +545,7 @@ def main(argv: list[str] | None = None) -> int:
         a_jouer = [c for c in tous_les_cas if c.recrue in recrues]
         if not a_jouer:
             raise ErreurEvaluation(f"Aucun cas trouvé pour {', '.join(recrues)} dans {dossier_cas}")
-        avec_sans = [True, False] if args.sans else [True]
+        avec_sans = [True, False] if args.tout else [False] if args.sans else [True]
         nb_appels = len(a_jouer) * len(fournisseurs) * len(avec_sans) * 2  # une réponse + une note
         _client_anthropic()  # le juge est toujours Claude ; échoue ici si la clé manque, avant tout appel facturé
         if "openai" in fournisseurs:

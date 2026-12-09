@@ -63,6 +63,7 @@ class ClientAnthropicFaux:
         self.appels.append(kw)
         texte = self._textes.pop(0) if len(self._textes) > 1 else self._textes[0]
         return SimpleNamespace(
+            model="claude-sonnet-5-5-snapshot-test",
             stop_reason=self._stop,
             content=[SimpleNamespace(type="thinking", thinking=""), SimpleNamespace(type="text", text=texte)],
         )
@@ -76,7 +77,7 @@ class ClientOpenAIFaux:
 
     def _create(self, **kw):
         self.appels.append(kw)
-        return SimpleNamespace(output_text=self._texte, status="completed")
+        return SimpleNamespace(output_text=self._texte, status="completed", model="chat-snapshot-2026-12-01")
 
 
 def verdict_juge(score=4, erreur=False) -> str:
@@ -347,16 +348,77 @@ def test_ecrire_et_relire_resultats(tmp_path):
     assert sorted(e.charger_resultats(tmp_path, "assistant-devis"), key=lambda n: n.score) == sorted(notes, key=lambda n: n.score)
 
 
-def test_cli_recrue_avec_et_sans(depot, monkeypatch, capsys):
+def _espionner(monkeypatch):
+    """Remplace jouer et noter : enregistre (cas, avec, fournisseur) sans aucun client."""
+    appels = []
+
+    def faux_jouer(cas, avec, fournisseur):
+        appels.append((cas.id, avec, fournisseur))
+        return "réponse"
+
+    monkeypatch.setattr(e, "jouer", faux_jouer)
+    monkeypatch.setattr(e, "_jouer", lambda cas, avec, f: (faux_jouer(cas, avec, f), f"serv-{f}"))
+    monkeypatch.setattr(e, "_client_anthropic", lambda: object())
+    monkeypatch.setattr(e, "_client_openai", lambda: object())
+    monkeypatch.setattr(
+        e, "noter",
+        lambda cas, rep, f, avec, modele="": e.Note(cas.id, cas.recrue, f, avec, 3.0, False, [], modele),
+    )
+    return appels
+
+
+def test_cli_defaut_avec_recrue_seulement(depot, monkeypatch):
+    ecrire_cas(depot / "tests" / "cas", "a.yaml")
+    appels = _espionner(monkeypatch)
+    assert e.main(["--recrue", "assistant-devis", "--oui"]) == 0
+    assert sorted(appels) == [("cas-1", True, "anthropic"), ("cas-1", True, "openai")]
+    assert sorted(p.name for p in (depot / "tests" / "resultats").glob("*.json")) == [
+        "assistant-devis-anthropic-avec.json", "assistant-devis-openai-avec.json"]
+
+
+def test_cli_sans_joue_sans_recrue_seulement_et_sans_dossier_skill(depot, monkeypatch):
+    import shutil
+    shutil.rmtree(depot / "skills")  # la recrue n'existe pas encore
     ecrire_cas(depot / "tests" / "cas", "a.yaml")
     client = ClientAnthropicFaux(["réponse", verdict_juge(score=4)])
-    monkeypatch.setattr(e, "_client_anthropic", lambda: client)
-    code = e.main(["--recrue", "assistant-devis", "--sans", "--fournisseur", "anthropic", "--oui"])
-    assert code == 0
-    assert (depot / "tests" / "resultats" / "assistant-devis-anthropic-avec.json").is_file()
-    assert (depot / "tests" / "resultats" / "assistant-devis-anthropic-sans.json").is_file()
-    sortie = capsys.readouterr().out
-    assert "assistant-devis" in sortie and "Publiable" in sortie
+    monkeypatch.setattr(e, "_client_anthropic", lambda: client)  # vraies fonctions jouer/noter
+    assert e.main(["--recrue", "assistant-devis", "--sans", "--fournisseur", "anthropic", "--oui"]) == 0
+    assert "system" not in client.appels[0]
+    noms = sorted(p.name for p in (depot / "tests" / "resultats").glob("*.json"))
+    assert noms == ["assistant-devis-anthropic-sans.json"]
+
+
+def test_cli_tout_joue_avec_et_sans_chaque_recrue(depot, monkeypatch):
+    ecrire_cas(depot / "tests" / "cas", "a.yaml")
+    ecrire_cas(depot / "tests" / "cas", "b.yaml", id="cas-2", recrue="autre")
+    appels = _espionner(monkeypatch)
+    assert e.main(["--tout", "--fournisseur", "openai", "--oui"]) == 0
+    assert sorted(appels) == [
+        ("cas-1", False, "openai"), ("cas-1", True, "openai"),
+        ("cas-2", False, "openai"), ("cas-2", True, "openai")]
+
+
+def test_modele_servi_enregistre_et_liste_dans_le_rapport(depot, monkeypatch):
+    ecrire_cas(depot / "tests" / "cas", "a.yaml")
+    anthropic = ClientAnthropicFaux(["réponse", verdict_juge(score=4)])
+    openai = ClientOpenAIFaux()
+    monkeypatch.setattr(e, "_client_anthropic", lambda: anthropic)
+    monkeypatch.setattr(e, "_client_openai", lambda: openai)
+    texte, modele = e._jouer(cas_objet(), True, "openai")
+    assert (texte, modele) == ("réponse openai", "chat-snapshot-2026-12-01")
+    texte, modele = e._jouer(cas_objet(), True, "anthropic")
+    assert modele == "claude-sonnet-5-5-snapshot-test"
+    n = e.noter(cas_objet(), "ok", "openai", True, modele="chat-snapshot-2026-12-01")
+    assert n.modele == "chat-snapshot-2026-12-01"
+    e.ecrire_resultats([n], depot / "res")
+    assert json.loads(next((depot / "res").glob("*.json")).read_text(encoding="utf-8"))[0]["modele"] == "chat-snapshot-2026-12-01"
+    r = e.rapport([n])
+    assert "chat-snapshot-2026-12-01" in r
+
+
+def test_motif_interdit_precise_les_reponses_avec_recrue():
+    d = e.decision_publication([note(interdits=["x"]), note(avec=False, score=1.0)], "assistant-devis")
+    assert any("avec la recrue" in m for m in d.motifs)
 
 
 def test_cli_recrue_sans_cas(depot, capsys):
