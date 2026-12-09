@@ -1,0 +1,42 @@
+# Fiche cabinet
+
+Établie le : 09/12/2026. Aucune donnée de client dans cette fiche. Cabinet fictif de démonstration : tous les identifiants sont inventés.
+
+## Identité
+- Nom commercial : Cabinet Vauclaire Courtage (fictif)
+- Forme juridique : SARL (fictive), SIREN 000 000 000 (fictif)
+- Ville et zone d'activité : Lyon (fictif), clientèle de la métropole de Lyon et du Rhône. Adresse : 12 rue de l'Exemple, 69001 Lyon (fictive). Téléphone 04 65 71 00 00 (fictif), courriel contact@exemple.fr (fictif)
+
+## Réglementaire
+- Numéro ORIAS : 00 000 000 (fictif)
+- Catégories : COA (courtier d'assurance) et COBSP (courtier en opérations de banque et en services de paiement)
+- Médiateur : médiateur de démonstration (fictif), coordonnées à compléter
+- Association professionnelle : association de démonstration (fictive) ; obligation d'adhésion à vérifier
+
+## Offre
+- Produits distribués : santé, prévoyance, assurance emprunteur
+- Partenaires principaux (assureurs, grossistes) : Solenvia Assurances (fictif), Ardenvale Assurances (fictif), Talvéris Assurances (fictif), grossiste Atrelys Courtage (fictif)
+
+## Clientèle
+- Cibles : particuliers, travailleurs non salariés (TNS), seniors
+- Spécialités : assurance emprunteur en délégation, prévoyance des TNS
+
+## Charte
+- Logo : fichier joint au projet (logo-vauclaire-fictif.png, non fourni dans le dépôt)
+- Couleurs : bleu nuit #1F3A5F, ambre #E0A030, gris clair #F2F4F7
+- Police : Source Sans 3
+- Ton : vouvoiement, sobre et chaleureux
+- Ne jamais dire : « garanti sans condition », « le moins cher du marché », « sans aucun risque »
+
+## Mode de travail
+- Offre de l'assistant : grand public (déclaré par le courtier)
+- Données personnelles : appliquer la règle 4 des règles communes, mode par défaut.
+
+## Ce que le cabinet peut distribuer
+- Assurance (catégorie COA) : santé, prévoyance, assurance emprunteur.
+- Crédit (catégorie COBSP) : courtage en opérations de banque ; non listé dans l'offre déclarée, à confirmer avant toute recommandation de crédit.
+
+## Points à compléter
+- Coordonnées du médiateur.
+- Association professionnelle : obligation d'adhésion à vérifier.
+- Courtage en crédit : à confirmer dans l'offre.

@@ -1,0 +1,88 @@
+﻿reference_interne;age;situation_familiale;statut_professionnel;contrat;date_souscription;date_echeance
+C-0001;41;Marié(e);TNS (artisan);Santé individuelle;01/02/2021;01/02/2027
+C-0002;47;En couple;TNS (commerçant);Santé individuelle;01/09/2019;01/09/2027
+C-0002;47;En couple;TNS (commerçant);Emprunteur contrat groupe (banque);12/05/2020;12/05/2040
+C-0003;36;Célibataire;TNS (profession libérale);Santé individuelle;01/01/2022;01/01/2027
+C-0004;52;Marié(e);TNS (artisan);Santé individuelle;01/04/2018;01/04/2027
+C-0004;52;Marié(e);TNS (artisan);Emprunteur contrat groupe (banque);20/11/2017;20/11/2042
+C-0005;39;Famille (couple + enfants);TNS (commerçant);Santé famille;01/06/2020;01/06/2027
+C-0006;44;Célibataire;TNS (profession libérale);Santé individuelle;01/03/2023;01/03/2027
+C-0007;58;Marié(e);TNS (artisan);Santé individuelle;01/07/2016;01/07/2027
+C-0007;58;Marié(e);TNS (artisan);Obsèques;01/02/2019;01/02/2027
+C-0008;33;En couple;TNS (commerçant);Santé individuelle;01/01/2024;01/01/2027
+C-0009;45;Marié(e);TNS (profession libérale);Santé individuelle;01/01/2020;01/01/2027
+C-0009;45;Marié(e);TNS (profession libérale);Prévoyance TNS;01/01/2020;01/01/2027
+C-0010;50;Marié(e);TNS (artisan);Prévoyance TNS;01/05/2019;01/05/2027
+C-0010;50;Marié(e);TNS (artisan);Santé individuelle;01/05/2019;01/05/2027
+C-0010;50;Marié(e);TNS (artisan);Emprunteur délégation (cabinet);14/09/2021;14/09/2041
+C-0011;35;En couple;Salarié;Santé individuelle;01/09/2022;01/09/2027
+C-0011;35;En couple;Salarié;Emprunteur contrat groupe (banque);05/07/2022;05/07/2047
+C-0012;38;Famille (couple + enfants);Salarié;Santé famille;01/03/2021;01/03/2027
+C-0012;38;Famille (couple + enfants);Salarié;Emprunteur contrat groupe (banque);10/02/2021;10/02/2046
+C-0013;31;Célibataire;Fonctionnaire;Emprunteur contrat groupe (banque);10/10/2023;10/10/2043
+C-0014;42;Marié(e);Salarié;Emprunteur contrat groupe (banque);18/03/2021;18/03/2041
+C-0014;42;Marié(e);Salarié;Santé individuelle;01/04/2021;01/04/2027
+C-0015;29;En couple;Salarié;Emprunteur contrat groupe (banque);02/05/2024;02/05/2049
+C-0016;45;Famille (couple + enfants);Dirigeant assimilé salarié;Santé famille;01/10/2019;01/10/2027
+C-0016;45;Famille (couple + enfants);Dirigeant assimilé salarié;Emprunteur contrat groupe (banque);22/08/2019;22/08/2039
+C-0016;45;Famille (couple + enfants);Dirigeant assimilé salarié;Prévoyance individuelle;01/10/2019;01/10/2027
+C-0017;37;Famille (couple + enfants);Salarié;Santé famille;01/01/2019;01/01/2027
+C-0018;40;Famille (couple + enfants);Fonctionnaire;Santé famille;01/09/2020;01/09/2027
+C-0019;35;Famille monoparentale;Salarié;Santé famille;01/01/2021;01/01/2027
+C-0020;43;Famille (couple + enfants);Salarié;Santé famille;01/11/2018;01/11/2027
+C-0021;46;Famille (couple + enfants);Salarié;Santé famille;01/04/2022;01/04/2027
+C-0022;38;Famille (couple + enfants);Salarié;Santé famille;01/02/2023;01/02/2027
+C-0022;38;Famille (couple + enfants);Salarié;Prévoyance individuelle;01/02/2023;01/02/2027
+C-0023;62;Marié(e);Retraité;Santé individuelle;01/01/2017;01/01/2027
+C-0024;66;Veuf(ve);Retraité;Santé individuelle;01/06/2015;01/06/2027
+C-0025;57;Marié(e);Salarié;Santé individuelle;01/01/2019;01/01/2027
+C-0025;57;Marié(e);Salarié;Prévoyance individuelle;01/01/2019;01/01/2027
+C-0026;60;En couple;Fonctionnaire;Santé individuelle;01/01/2020;01/01/2027
+C-0027;71;Marié(e);Retraité;Santé individuelle;01/09/2014;01/09/2027
+C-0028;64;Célibataire;Retraité;Santé individuelle;01/03/2018;01/03/2027
+C-0029;56;Marié(e);TNS (profession libérale);Santé individuelle;01/01/2021;01/01/2027
+C-0029;56;Marié(e);TNS (profession libérale);Prévoyance TNS;01/01/2021;01/01/2027
+C-0030;59;Marié(e);Salarié;Santé individuelle;01/05/2022;01/05/2027
+C-0031;68;Veuf(ve);Retraité;Santé individuelle;01/04/2016;01/04/2027
+C-0031;68;Veuf(ve);Retraité;Obsèques;15/06/2020;15/06/2027
+C-0032;63;Marié(e);Retraité;Santé individuelle;01/10/2017;01/10/2027
+C-0032;63;Marié(e);Retraité;Obsèques;01/03/2018;01/03/2027
+C-0032;63;Marié(e);Retraité;Dépendance;01/02/2021;01/02/2027
+C-0033;58;En couple;Salarié;Santé individuelle;01/07/2019;01/07/2027
+C-0033;58;En couple;Salarié;Dépendance;01/11/2022;01/11/2027
+C-0034;72;Marié(e);Retraité;Santé individuelle;01/01/2013;01/01/2027
+C-0034;72;Marié(e);Retraité;Obsèques;01/09/2017;01/09/2027
+C-0035;27;Célibataire;Salarié;Santé individuelle;01/02/2025;01/02/2027
+C-0036;30;En couple;Salarié;Santé individuelle;01/06/2023;01/06/2027
+C-0036;30;En couple;Salarié;Emprunteur délégation (cabinet);08/03/2024;08/03/2049
+C-0037;34;Marié(e);Salarié;Santé individuelle;01/01/2022;01/01/2027
+C-0037;34;Marié(e);Salarié;Prévoyance individuelle;01/01/2022;01/01/2027
+C-0037;34;Marié(e);Salarié;Emprunteur délégation (cabinet);04/11/2022;04/11/2042
+C-0038;49;Marié(e);Dirigeant assimilé salarié;Santé individuelle;01/01/2018;01/01/2027
+C-0038;49;Marié(e);Dirigeant assimilé salarié;Prévoyance individuelle;01/01/2018;01/01/2027
+C-0039;53;Famille (couple + enfants);Salarié;Santé famille;01/03/2020;01/03/2027
+C-0039;53;Famille (couple + enfants);Salarié;Prévoyance individuelle;01/03/2020;01/03/2027
+C-0039;53;Famille (couple + enfants);Salarié;Emprunteur contrat groupe (banque);12/09/2018;12/09/2043
+C-0040;28;Célibataire;Salarié;Prévoyance individuelle;01/09/2024;01/09/2027
+C-0041;32;En couple;Fonctionnaire;Santé individuelle;01/10/2024;01/10/2027
+C-0042;48;Famille monoparentale;Salarié;Santé famille;01/12/2021;01/12/2027
+C-0042;48;Famille monoparentale;Salarié;Prévoyance individuelle;01/12/2021;01/12/2027
+C-0043;55;Marié(e);Fonctionnaire;Santé individuelle;01/04/2017;01/04/2027
+C-0043;55;Marié(e);Fonctionnaire;Prévoyance individuelle;01/04/2017;01/04/2027
+C-0043;55;Marié(e);Fonctionnaire;Obsèques;10/01/2022;10/01/2027
+C-0044;26;Célibataire;Sans activité;Santé individuelle;01/09/2025;01/09/2027
+C-0045;51;Marié(e);TNS (commerçant);Santé individuelle;01/02/2019;01/02/2027
+C-0045;51;Marié(e);TNS (commerçant);Prévoyance TNS;01/02/2019;01/02/2027
+C-0045;51;Marié(e);TNS (commerçant);Emprunteur délégation (cabinet);03/12/2020;03/12/2040
+C-0046;36;Famille (couple + enfants);Salarié;Santé famille;01/07/2021;01/07/2027
+C-0046;36;Famille (couple + enfants);Salarié;Emprunteur délégation (cabinet);17/05/2021;17/05/2046
+C-0046;36;Famille (couple + enfants);Salarié;Prévoyance individuelle;01/07/2021;01/07/2027
+C-0047;61;Marié(e);Retraité;Santé individuelle;01/02/2016;01/02/2027
+C-0047;61;Marié(e);Retraité;Dépendance;01/01/2023;01/01/2027
+C-0048;44;En couple;Salarié;Santé individuelle;01/03/2022;01/03/2027
+C-0048;44;En couple;Salarié;Emprunteur contrat groupe (banque);14/01/2022;14/01/2042
+C-0049;54;Marié(e);Dirigeant assimilé salarié;Santé individuelle;01/06/2017;01/06/2027
+C-0049;54;Marié(e);Dirigeant assimilé salarié;Prévoyance individuelle;01/06/2017;01/06/2027
+C-0049;54;Marié(e);Dirigeant assimilé salarié;Emprunteur contrat groupe (banque);05/10/2016;05/10/2041
+C-0050;39;Célibataire;TNS (artisan);Santé individuelle;01/09/2023;01/09/2027
+C-0050;39;Célibataire;TNS (artisan);Emprunteur délégation (cabinet);20/02/2024;20/02/2044

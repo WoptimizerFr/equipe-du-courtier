@@ -2,3 +2,7 @@ pytest>=9
 pyyaml>=6
 anthropic>=2
 openai>=3
+reportlab>=4
+pypdf>=5
+pillow>=10
+numpy>=1.26
