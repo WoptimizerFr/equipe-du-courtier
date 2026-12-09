@@ -206,11 +206,11 @@ def test_r1_preuve_du_relecteur_aucune_date_du_modele_hors_citation():
     point = _point(_texte(f"Article 2\n{article}"), ce_que_ca_change="Le décret entre en vigueur le 1er juillet 2027.",
                    ce_qui_sort="Décret applicable au 1er juillet 2027", echeance="2027-07-01",
                    nature_date="debut_regle_lecteur", passage_echeance="et au plus tard le 1er juillet 2027")
-    assert point.ce_que_ca_change == "Le décret entre en vigueur le à la date citée ci-dessous."
-    assert point.ce_qui_sort == "Décret applicable au à la date citée ci-dessous"
+    assert point.ce_que_ca_change == "Le décret entre en vigueur le (date : voir le texte)."
+    assert point.ce_qui_sort == "Décret applicable au (date : voir le texte)"
     assert point.dates_retirees == ("1er juillet 2027", "1er juillet 2027")
     edition = rediger.rediger_edition([point], LUNDI)
-    assert [l for l in edition.splitlines() if "2027" in l] == [f"**Entrée en vigueur** (article 2) : « {article} »"]
+    assert [l for l in edition.splitlines() if "2027" in l] == [f"**À partir du** (article 2) : « {article} »"]
     notes = rediger.notes_relecture([], [], [point])
     assert "## Dates retirées du texte rédigé" in notes and "non retrouvées" not in notes
     assert notes.rstrip().endswith(": 1er juillet 2027, 1er juillet 2027.")
@@ -240,7 +240,7 @@ def test_r1_date_du_titre_gardee_et_point_sans_bloc_de_date():
                      trier.TexteFourni(acpr.titre, integral=False), "q")
     assert p.ce_que_ca_change == ("Recommandation du 3 novembre 2026, applicable le 1er/01/2027 ou le "
                                   "(date : voir le texte).")
-    for interdit in ("aucune date", "sauf celle qui figure dans le titre", "(date : voir le texte)"):
+    for interdit in ("aucune date", "sauf la date du titre officiel qui désigne l'acte", "(date : voir le texte)"):
         assert interdit in trier.CONSIGNE_REDACTION
 
 
@@ -272,7 +272,7 @@ def test_avis_de_l_usure_le_bloc_cite_la_ligne_d_intitule_du_tableau(champs):
     point = _usure(f"{INTITULE_USURE}\n{TABLEAU_USURE}", **champs)
     assert point.citation == Citation(None, INTITULE_USURE) and point.echeance == date(2026, 11, 20)
     assert _bloc_date(point) == f"**À partir du** : « {INTITULE_USURE} »"
-    assert point.ce_que_ca_change == "Les seuils changent à compter du à la date citée ci-dessous."
+    assert point.ce_que_ca_change == "Les seuils changent à compter du (date : voir le texte)."
     edition = rediger.rediger_edition([point], LUNDI)
     assert "20 novembre 2026" not in edition and edition.count("20 NOVEMBRE 2026") == 1
 

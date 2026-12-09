@@ -12,7 +12,7 @@ from datetime import date, timedelta
 from .citations import Citation
 from .legifrance import URL_TEXTE_JORF
 from .modele import date_fr
-from .trier import A_VERIFIER, AUCUNE_DATE, DATE_CITEE, DATE_VOIR_TEXTE, Ecarte, EnBref, Point, sans_adresse
+from .trier import A_VERIFIER, AUCUNE_DATE, DATE_VOIR_TEXTE, Ecarte, EnBref, Point, sans_adresse
 
 TITRE = "La veille du courtier"
 MENTION = (
@@ -163,9 +163,9 @@ def notes_relecture(ecartes_code: list[Ecarte], ecartes_lecture: list[Ecarte], p
                "l'édition. Ajoute à la main ceux qui comptent.", ""]
     lignes += [f"- {_lien(e)}. Raison : {_modele(e.raison)}" for e in ecartes_lecture] or ["Aucun."]
     lignes += ["", "## Dates retirées du texte rédigé", "",
-               f"Dates écrites par Claude dans le texte rédigé : l'édition les remplace par « {DATE_CITEE} » ou "
-               f"« {DATE_VOIR_TEXTE} », une date n'y paraissant que dans une citation exacte ou dans le titre "
-               "officiel. Vérifie sur la source que rien d'utile ne manque.", ""]
+               f"Dates écrites par Claude dans le texte rédigé : l'édition les remplace par « {DATE_VOIR_TEXTE} », une "
+               "date n'y paraissant que dans une citation exacte ou, dans le titre officiel, comme désignation de "
+               "l'acte. Vérifie sur la source que rien d'utile ne manque.", ""]
     lignes += [f"- {_lien(p)} : {_modele(', '.join(p.dates_retirees))}." for p in points
                if p.dates_retirees] or ["Aucune."]
     return "\n".join(lignes) + "\n"

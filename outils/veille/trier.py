@@ -58,7 +58,6 @@ AUCUNE_DATE = "Pas de date fixe dans le texte."
 DEPARTEMENTS_VOIR_ANNEXE = "voir l'annexe du texte"
 # Une date n'apparaît dans l'édition que dans une citation exacte ou dans le titre officiel : toute autre
 # date écrite par le modèle est remplacée (décision du contrôleur, relecture 10b, tour 5).
-DATE_CITEE = "à la date citée ci-dessous"  # le point a un bloc de date avec citation
 DATE_VOIR_TEXTE = "(date : voir le texte)"
 MOTS_MIN_PASSAGE = 3  # un passage plus court ne peut pas porter une obligation
 # Seule l'adresse de l'Element est un lien : une adresse écrite par le modèle est retirée, avant tout contrôle.
@@ -69,7 +68,7 @@ ADRESSE_RETIREE = "adresse retirée"
 # Gels : articles L. 562-… du code monétaire et financier (les L. 562-… du code de l'environnement sont les
 # plans de prévention des risques naturels, liés aux catastrophes naturelles).
 RE_GEL = re.compile(r"portant application (?:des articles|de l'article) l\. ?562-\d.*? du code monétaire et financier")
-RE_AVIS_USURE = re.compile(r"^avis relatif\b.*\busure\b")  # avis trimestriel des seuils de l'usure
+RE_AVIS_USURE = re.compile(r"^avis\b.*\brelatif\b.*\busure\b")  # avis trimestriel des seuils de l'usure
 RE_CAT_NAT = re.compile(r"portant reconnaissance de l'état de catastrophe naturelle")
 RE_DECISION_ACPR = re.compile(
     r"^décision n[°º] ?\d{4}-(?:c|vp)-\d+\b.*?\bportant (?:approbation du transfert|agrément)")
@@ -149,9 +148,10 @@ dans echeance avec son passage et laisse nature_date null ; le programme renvoie
    Ne calcule jamais de date : un délai sans date écrite (« le lendemain de sa publication », « dans un \
 délai de six mois ») donne echeance null, nature_date null et passage_echeance vide ; reprends alors ce délai \
 tel qu'il est écrit dans ce_que_ca_change. Sans date, nature_date est null.
-   N'écris aucune date dans ce_qui_sort, ce_que_ca_change ni a_faire, quelle que soit sa nature, sauf celle \
-qui figure dans le titre officiel du texte : le programme cite lui-même l'article du texte qui porte la date, \
-et remplace toute autre date par « {DATE_VOIR_TEXTE} ».
+   N'écris aucune date dans ce_qui_sort, ce_que_ca_change ni a_faire, quelle que soit sa nature, sauf la date du \
+titre officiel qui désigne l'acte (« le décret du 17 novembre 2026 », « l'avis du 26 mars 2026 ») : cette date ne \
+sert qu'à désigner l'acte, jamais comme date d'effet, d'application ou d'échéance. Le programme cite \
+lui-même l'article du texte qui porte la date, et remplace toute autre date par « {DATE_VOIR_TEXTE} ».
 5. Écris avec tes mots, au tutoiement, en phrases courtes. Ne recopie pas de longs passages : seuls \
 passage_a_faire et passage_echeance sont recopiés, courts et mot pour mot.
 6. Si le texte fourni est tronqué ou se limite à un titre, dis-le dans ce_que_ca_change au lieu de deviner. \
@@ -237,7 +237,7 @@ class Point:
     etat_date: str | None = None
     citation: Citation | None = None
     impose: bool = False  # « À faire » appuyé sur un passage recopié du texte : le point passe en tête
-    # Dates écrites par le modèle dans ses champs, telles qu'il les a écrites : remplacées par DATE_CITEE ou
+    # Dates écrites par le modèle dans ses champs, telles qu'il les a écrites : remplacées par
     # DATE_VOIR_TEXTE, listées dans les notes de relecture.
     dates_retirees: tuple[str, ...] = ()
 
@@ -527,18 +527,30 @@ def _date_ecrite(trouve: re.Match) -> tuple[str, object] | None:
         return None
 
 
+# Une date désigne un acte quand elle suit « <type d'acte> (n° <numéro>)? du » : « le décret n° 2026-1234 du … ».
+RE_DESIGNATION_ACTE = re.compile(
+    r"(?i)\b(?:décret|arrêté|ordonnance|loi|avis|décision|instruction|recommandation)"
+    r"(?:\s+(?:n[°º]\s*)?[\w./-]*\d[\w./-]*)?\s+du\s+$")
+
+
+def _designe_un_acte(trouve: re.Match) -> bool:
+    return RE_DESIGNATION_ACTE.search(trouve.string[:trouve.start()]) is not None
+
+
 def _dates_du_titre(titre: str) -> set[tuple[str, object]]:
-    """Mentions de date écrites dans le titre officiel (date de signature de l'acte), telles quelles."""
-    return {m for m in map(_date_ecrite, RE_DATE_ECRITE.finditer(_normaliser(titre))) if m is not None}
+    """Mentions de date du titre officiel qui désignent un acte (« décret n° … du 17 novembre 2026 »), telles
+    quelles : une autre date du titre n'est pas gardée."""
+    trouvees = [(t, _date_ecrite(t)) for t in RE_DATE_ECRITE.finditer(_normaliser(titre))]
+    return {lue for t, lue in trouvees if lue is not None and _designe_un_acte(t)}
 
 
 def _sans_dates(champ: str, du_titre: set[tuple[str, object]], remplacement: str) -> tuple[str, list[str]]:
-    """Champ sans adresse web, chaque date remplacée, sauf celles du titre officiel ; renvoie aussi les
-    mentions remplacées."""
+    """Champ sans adresse web, chaque date remplacée, sauf celle du titre officiel qui désigne l'acte dans le
+    champ aussi (« l'avis du 26 mars 2026 ») ; renvoie aussi les mentions remplacées."""
     retirees: list[str] = []
 
     def controler(trouve: re.Match) -> str:
-        if _date_ecrite(trouve) in du_titre:
+        if _date_ecrite(trouve) in du_titre and _designe_un_acte(trouve):
             return trouve.group(0)
         retirees.append(trouve.group(0))
         return remplacement
@@ -550,6 +562,11 @@ def _sans_dates(champ: str, du_titre: set[tuple[str, object]], remplacement: str
 # pas ; « les articles 2 et 3 entrent en vigueur » ne date pas tout le texte).
 RE_EFFET_ECRIT = re.compile(r"\bprend(?:ra)? effet\b|\bprise d'effet\b|\bdate d'effet\b|\bentre(?:ra)? en vigueur\b"
                             r"|\bentrée en vigueur\b")
+
+
+# Formes verbales seulement, pour choisir l'étiquette « Entrée en vigueur » d'après la phrase qui porte la date.
+RE_VIGUEUR_VERBALE = re.compile(r"\b(?:entre|entrera|entrent|entreront) en vigueur\b"
+                                r"|\b(?:prend|prendra|prennent|prendront) effet\b")
 
 
 def _champ_texte(donnees: dict, champ: str, quoi: str) -> str:
@@ -609,9 +626,10 @@ def _point(element: Element, donnees: dict, fourni: TexteFourni, quoi: str) -> P
     elif jour is not None and nature in ("date_limite", "debut_regle_lecteur"):
         etat = nature
         citation = article_du_passage(fourni.texte, champs["passage_echeance"], fourni.tronque, element.titre)
-        # L'étiquette est choisie par le code : un article cité qui parle d'effet ou de vigueur est une
-        # entrée en vigueur, quelle que soit la nature donnée par le modèle.
-        if citation.texte and RE_EFFET_ECRIT.search(_normaliser(citation.texte)):
+        # L'étiquette est choisie par le code : si la phrase qui porte la date dit, par une forme verbale,
+        # qu'un texte entre en vigueur ou prend effet, c'est une entrée en vigueur, quelle que soit la nature
+        # donnée par le modèle. Le nom « entrée en vigueur » (clause de mise en conformité) n'y suffit pas.
+        if citation.texte and RE_VIGUEUR_VERBALE.search(_normaliser(champs["passage_echeance"])):
             etat, jour = "date_d_effet_ou_vigueur", None
     elif proposee is None and nature is None and not champs["passage_echeance"] and not fourni.tronque:
         etat, jour = "aucune", None
@@ -628,12 +646,11 @@ def _point(element: Element, donnees: dict, fourni: TexteFourni, quoi: str) -> P
     # Aucune date écrite par le modèle n'atteint l'édition, sauf celle du titre officiel : une date n'y
     # paraît que dans une citation exacte.
     du_titre = _dates_du_titre(element.titre)
-    remplacement = DATE_CITEE if citation and citation.texte else DATE_VOIR_TEXTE
-    ce_qui_sort, retirees_titre = _sans_dates(champs["ce_qui_sort"], du_titre, remplacement)
-    ce_que_ca_change, retirees_change = _sans_dates(champs["ce_que_ca_change"], du_titre, remplacement)
+    ce_qui_sort, retirees_titre = _sans_dates(champs["ce_qui_sort"], du_titre, DATE_VOIR_TEXTE)
+    ce_que_ca_change, retirees_change = _sans_dates(champs["ce_que_ca_change"], du_titre, DATE_VOIR_TEXTE)
     retirees_faire: list[str] = []
     if impose:
-        a_faire, retirees_faire = _sans_dates(a_faire, du_titre, remplacement)
+        a_faire, retirees_faire = _sans_dates(a_faire, du_titre, DATE_VOIR_TEXTE)
     return Point(
         element=element,
         ce_qui_sort=ce_qui_sort.rstrip(" ."),

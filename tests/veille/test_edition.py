@@ -785,11 +785,11 @@ def test_echeance_gardee_seulement_si_le_passage_ecrit_la_date(identifiants_pist
                       client=FauxClient(redaction=_redaction(echeance, passage)),
                       requeter=FauxLegifrance(articles=[{"num": "1er", "content": f"<p>{TEXTE_DELAIS}</p>"}]),
                       compteur=trier.Compteur(10_000_000)).points
-    # Tour 5 : le texte rendu tient en un article qui parle aussi d'entrée en vigueur ; le bloc cité prend
-    # cette étiquette et la date ne sert plus au classement. Le contrôle de la date se lit dans l'état.
-    assert p.echeance is None
+    # 10c : l'article cité parle aussi d'entrée en vigueur, mais la phrase qui porte la date n'a aucune forme
+    # verbale d'entrée en vigueur : l'étiquette reste celle de la nature, la date sert au classement.
+    assert p.echeance == attendue
     assert (p.etat_date, p.citation and p.citation.article) == (
-        ("date_d_effet_ou_vigueur", "1er") if attendue else ("a_verifier", None))
+        ("date_limite", "1er") if attendue else ("a_verifier", None))
 
 
 def test_consigne_redaction_sans_calcul_de_date_ni_adresse():
@@ -988,7 +988,8 @@ VOIR = "(date : voir le texte)"
 
 @pytest.mark.parametrize("champ, attendu", [
     # Date du titre officiel, sous toute forme complète : gardée. Ce qui n'est pas une date : gardé.
-    ("le 12 novembre 2026", None), ("le 12/11/2026", None), ("le 2026-11-12", None),
+    ("l'arrêté du 12 novembre 2026", None), ("l'arrêté n° 2026-9 du 12 novembre 2026", None),
+    ("le 12 novembre 2026", f"le {VOIR}"), ("le 12/11/2026", f"le {VOIR}"), ("le 2026-11-12", f"le {VOIR}"),
     ("article L. 312-1 du code", None), ("article L. 312-12 juin", None), ("dans les 15 sept jours", None),
     ("l'article L. 312-12-1 du code", None), ("les 2/3 des contrats", None),
     # Sondes du relecteur (dates.py, dates3.py) : toute autre date est remplacée, la ponctuation reste.
@@ -1009,7 +1010,7 @@ def test_formes_de_date_retirees_sauf_celle_du_titre(champ, attendu):
     controle, retirees = trier._sans_dates(champ, trier._dates_du_titre(TITRE_DATES), VOIR)
     assert controle == (attendu or champ)
     assert bool(retirees) == (attendu is not None)
-    assert trier.DATE_VOIR_TEXTE == VOIR and trier.DATE_CITEE == "à la date citée ci-dessous"
+    assert trier.DATE_VOIR_TEXTE == VOIR
 
 
 def test_adresse_retiree_avant_le_controle_des_dates(identifiants_piste):
@@ -1042,7 +1043,7 @@ def test_date_de_publication_plus_exemptee():
     p = _point(DECRET_LENDEMAIN, ce_que_ca_change="La règle s'applique dès le 19 novembre 2026.")
     assert p.ce_que_ca_change == "La règle s'applique dès le (date : voir le texte)."
     assert p.dates_retirees == ("19 novembre 2026",)
-    assert "sauf celle qui figure dans le titre officiel du texte" in trier.CONSIGNE_REDACTION
+    assert "sauf la date du titre officiel qui désigne l'acte" in trier.CONSIGNE_REDACTION
 
 
 @pytest.mark.parametrize("article, passage, cite", [
