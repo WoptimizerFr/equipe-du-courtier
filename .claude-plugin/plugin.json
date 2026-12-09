@@ -1,0 +1,7 @@
+{
+  "name": "equipe-du-courtier",
+  "description": "L'équipe du courtier : des recrues IA open source pour les courtiers en assurance français.",
+  "author": { "name": "Laurent Scornet" },
+  "license": "MIT",
+  "keywords": ["courtage", "assurance", "conformité", "france"]
+}

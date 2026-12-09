@@ -1,0 +1,295 @@
+"""Tests du script de construction. Aucune recrue réelle : des fiches factices
+dans des dossiers temporaires. Les faux secrets sont assemblés à l'exécution
+pour que ni ce fichier ni construire.py ne se signalent eux-mêmes."""
+
+import json
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+import pytest
+
+RACINE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE / "outils"))
+
+import construire as c  # noqa: E402
+
+DESCRIPTION = "Prépare les contrôles de conformité du cabinet. À utiliser avant un rendez-vous."
+
+
+def ecrire_skill(dossier: Path, name: str, description: str = DESCRIPTION, corps: str = "Corps.\n") -> Path:
+    dossier.mkdir(parents=True, exist_ok=True)
+    (dossier / "SKILL.md").write_text(
+        f"---\nname: {name}\ndescription: {description}\n---\n\n{corps}", encoding="utf-8"
+    )
+    return dossier
+
+
+def faire_depot(base: Path, skills=("responsable-conformite", "assistant-devis"), veilles=()) -> Path:
+    source = base / "depot"
+    for nom in skills:
+        skill = ecrire_skill(source / "skills" / nom, nom, f"Recrue {nom}. À utiliser pour {nom}.")
+        (skill / "references").mkdir()
+        (skill / "references" / f"fiche-{nom}.md").write_text(f"Fiche de {nom}.\n", encoding="utf-8")
+    (source / "commun").mkdir()
+    (source / "commun" / "regles-communes.md").write_text("Règles communes.\n", encoding="utf-8")
+    (source / "commun" / "mention-legale.md").write_text("Mention légale.\n", encoding="utf-8")
+    (source / ".claude-plugin").mkdir()
+    (source / ".claude-plugin" / "plugin.json").write_text(
+        json.dumps({"name": "equipe-du-courtier", "description": "Fixture"}), encoding="utf-8"
+    )
+    (source / "LICENSE").write_text("MIT\n", encoding="utf-8")
+    if veilles:
+        (source / "veille").mkdir()
+        for nom in veilles:
+            (source / "veille" / nom).write_text(f"Édition {nom}\n", encoding="utf-8")
+    return source
+
+
+def noms_zip(chemin: Path) -> list[str]:
+    with zipfile.ZipFile(chemin) as z:
+        return z.namelist()
+
+
+# --- verifier_skill ---------------------------------------------------------
+
+def test_skill_valide_sans_erreur(tmp_path):
+    assert c.verifier_skill(ecrire_skill(tmp_path / "responsable-conformite", "responsable-conformite")) == []
+
+
+def test_skill_sans_frontmatter_refusee(tmp_path):
+    dossier = tmp_path / "x"
+    dossier.mkdir()
+    (dossier / "SKILL.md").write_text("# Titre\n\nTexte sans en-tête.\n", encoding="utf-8")
+    erreurs = c.verifier_skill(dossier)
+    assert len(erreurs) == 2
+    assert any("name" in e for e in erreurs)
+    assert any("description" in e for e in erreurs)
+
+
+def test_skill_sans_fichier_skill_md(tmp_path):
+    (tmp_path / "vide").mkdir()
+    assert len(c.verifier_skill(tmp_path / "vide")) == 1
+
+
+def test_nom_de_skill_invalide(tmp_path):
+    erreurs = c.verifier_skill(ecrire_skill(tmp_path / "x", "Responsable Conformité"))
+    assert erreurs and any("name" in e for e in erreurs)
+    assert c.verifier_skill(ecrire_skill(tmp_path / "y", "a" * 65))
+    assert c.verifier_skill(ecrire_skill(tmp_path / "-y-", "-y-"))
+    assert c.verifier_skill(ecrire_skill(tmp_path / "y--z", "y--z"))
+
+
+def test_nom_different_du_dossier(tmp_path):
+    erreurs = c.verifier_skill(ecrire_skill(tmp_path / "dossier", "autre-nom"))
+    assert len(erreurs) == 1 and "dossier" in erreurs[0]
+
+
+def test_description_trop_longue(tmp_path):
+    assert c.verifier_skill(ecrire_skill(tmp_path / "x", "x", "d" * 1024)) == []
+    erreurs = c.verifier_skill(ecrire_skill(tmp_path / "y", "y", "d" * 1025))
+    assert erreurs and any("description" in e for e in erreurs)
+
+
+def test_mot_agent_refuse(tmp_path):
+    erreurs = c.verifier_skill(ecrire_skill(tmp_path / "x", "x", corps="Voici votre agent conformité.\n"))
+    assert erreurs and any("agent" in e for e in erreurs)
+    assert c.verifier_skill(ecrire_skill(tmp_path / "y", "y", corps="L'agent général est une profession.\n")) == []
+    assert c.verifier_skill(ecrire_skill(tmp_path / "z", "z", corps="Les Agents Généraux distribuent.\n")) == []
+    assert c.verifier_skill(ecrire_skill(tmp_path / "w", "w", corps="Des AGENTS aident.\n"))
+
+
+def test_mot_agent_dans_les_references(tmp_path):
+    skill = ecrire_skill(tmp_path / "x", "x")
+    (skill / "references").mkdir()
+    (skill / "references" / "fiche.md").write_text("Ligne 1\nTon agent prépare.\n", encoding="utf-8")
+    erreurs = c.verifier_skill(skill)
+    assert len(erreurs) == 1 and "fiche.md" in erreurs[0] and ":2" in erreurs[0]
+
+
+# --- construire -------------------------------------------------------------
+
+def test_sorties_produites(tmp_path):
+    source = faire_depot(tmp_path)
+    sortie = tmp_path / "dist"
+    ecrits = c.construire(source, sortie, "0.1.0")
+    attendus = {
+        sortie / "claude-ai" / "equipe-du-courtier.zip",
+        sortie / "claude-ai" / "responsable-conformite.zip",
+        sortie / "claude-ai" / "assistant-devis.zip",
+        sortie / "plugin" / "equipe-courtier-0.1.0.zip",
+        sortie / "consignes-a-coller" / "responsable-conformite.md",
+        sortie / "consignes-a-coller" / "assistant-devis.md",
+    }
+    assert set(ecrits) == attendus
+    assert all(p.exists() for p in attendus)
+
+
+def test_regles_communes_copiees(tmp_path):
+    source = faire_depot(tmp_path)
+    sortie = tmp_path / "dist"
+    c.construire(source, sortie, "0.1.0")
+    for zip_skill in ("responsable-conformite", "assistant-devis"):
+        noms = noms_zip(sortie / "claude-ai" / f"{zip_skill}.zip")
+        assert f"{zip_skill}/SKILL.md" in noms
+        assert f"{zip_skill}/references/regles-communes.md" in noms
+        assert f"{zip_skill}/references/mention-legale.md" in noms
+    noms = noms_zip(sortie / "claude-ai" / "equipe-du-courtier.zip")
+    assert "equipe-du-courtier/references/regles-communes.md" in noms
+    assert "equipe-du-courtier/references/mention-legale.md" in noms
+    noms = noms_zip(sortie / "plugin" / "equipe-courtier-0.1.0.zip")
+    for skill in ("responsable-conformite", "assistant-devis"):
+        assert f"skills/{skill}/references/regles-communes.md" in noms
+        assert f"skills/{skill}/references/mention-legale.md" in noms
+
+
+def test_copies_uniquement_dans_les_paquets(tmp_path):
+    source = faire_depot(tmp_path, veilles=("2026-01-05.md",))
+    avant = sorted(str(p.relative_to(source)) for p in source.rglob("*"))
+    c.construire(source, tmp_path / "dist", "0.1.0")
+    assert sorted(str(p.relative_to(source)) for p in source.rglob("*")) == avant
+
+
+def test_zip_unique(tmp_path):
+    source = faire_depot(tmp_path)
+    sortie = tmp_path / "dist"
+    c.construire(source, sortie, "0.1.0")
+    chemin = sortie / "claude-ai" / "equipe-du-courtier.zip"
+    noms = noms_zip(chemin)
+    assert {n.split("/")[0] for n in noms} == {"equipe-du-courtier"}
+    assert [n for n in noms if n.count("/") == 1 and n.endswith("/SKILL.md")] == ["equipe-du-courtier/SKILL.md"]
+    for skill in ("responsable-conformite", "assistant-devis"):
+        assert f"equipe-du-courtier/references/{skill}/SKILL.md" in noms
+        assert f"equipe-du-courtier/references/{skill}/references/fiche-{skill}.md" in noms
+    # la skill unique est elle-même conforme et renvoie vers chaque recrue
+    with zipfile.ZipFile(chemin) as z:
+        z.extractall(tmp_path / "ex")
+    assert c.verifier_skill(tmp_path / "ex" / "equipe-du-courtier") == []
+    texte = (tmp_path / "ex" / "equipe-du-courtier" / "SKILL.md").read_text(encoding="utf-8")
+    for skill in ("responsable-conformite", "assistant-devis"):
+        assert f"references/{skill}/SKILL.md" in texte
+        assert f"Recrue {skill}. À utiliser pour {skill}." in texte
+
+
+def test_veille_embarquee_quatre_dernieres(tmp_path):
+    editions = [f"2026-0{m}-01.md" for m in range(1, 7)]
+    source = faire_depot(tmp_path, veilles=editions + ["brouillon.md", "2026-13.md", "notes-2026-01-01.md"])
+    sortie = tmp_path / "dist"
+    c.construire(source, sortie, "0.1.0")
+    prefixe = "responsable-conformite/references/veille/"
+    noms = [n for n in noms_zip(sortie / "claude-ai" / "responsable-conformite.zip") if n.startswith(prefixe)]
+    assert sorted(n[len(prefixe):] for n in noms) == editions[2:]
+    # pas de veille chez les autres recrues
+    assert not [n for n in noms_zip(sortie / "claude-ai" / "assistant-devis.zip") if "veille" in n]
+    plugin = noms_zip(sortie / "plugin" / "equipe-courtier-0.1.0.zip")
+    assert "skills/responsable-conformite/references/veille/2026-06-01.md" in plugin
+    assert "skills/responsable-conformite/references/veille/2026-02-01.md" not in plugin
+
+
+def test_veille_ignoree_sans_responsable_conformite(tmp_path):
+    source = faire_depot(tmp_path, skills=("assistant-devis",), veilles=("2026-01-05.md",))
+    ecrits = c.construire(source, tmp_path / "dist", "0.1.0")
+    assert len(ecrits) == 4
+    for chemin in ecrits:
+        if chemin.suffix == ".zip":
+            assert not [n for n in noms_zip(chemin) if "veille" in n]
+
+
+def test_plugin_porte_la_version(tmp_path):
+    source = faire_depot(tmp_path)
+    c.construire(source, tmp_path / "dist", "1.2.3")
+    with zipfile.ZipFile(tmp_path / "dist" / "plugin" / "equipe-courtier-1.2.3.zip") as z:
+        manifeste = json.loads(z.read(".claude-plugin/plugin.json"))
+        assert "LICENSE" in z.namelist()
+    assert manifeste["version"] == "1.2.3" and manifeste["name"] == "equipe-du-courtier"
+    # le manifeste source n'est pas modifié
+    assert "version" not in json.loads((source / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+
+
+def test_consigne_a_coller(tmp_path):
+    source = faire_depot(tmp_path)
+    sortie = tmp_path / "dist"
+    c.construire(source, sortie, "0.1.0")
+    texte = (sortie / "consignes-a-coller" / "assistant-devis.md").read_text(encoding="utf-8")
+    assert not texte.startswith("---")
+    assert "name: assistant-devis" not in texte
+    assert "Corps." in texte
+    for morceau in ("Fiche de assistant-devis.", "Règles communes.", "Mention légale."):
+        assert morceau in texte
+
+
+def test_construction_refuse_une_skill_non_conforme(tmp_path):
+    source = faire_depot(tmp_path)
+    (source / "skills" / "assistant-devis" / "SKILL.md").write_text("pas d'en-tête", encoding="utf-8")
+    with pytest.raises(c.ErreurConstruction):
+        c.construire(source, tmp_path / "dist", "0.1.0")
+    assert not (tmp_path / "dist").exists()
+
+
+def test_ligne_de_commande(tmp_path):
+    source = faire_depot(tmp_path)
+    sortie = tmp_path / "dist"
+    res = subprocess.run(
+        [sys.executable, str(RACINE / "outils" / "construire.py"), "--source", str(source),
+         "--version", "0.0.1", "--sortie", str(sortie)],
+        capture_output=True, text=True,
+    )
+    assert res.returncode == 0, res.stderr
+    assert (sortie / "plugin" / "equipe-courtier-0.0.1.zip").exists()
+
+
+# --- secrets ----------------------------------------------------------------
+
+PREFIXES = ["sk-ant-", "sk-proj-", "xkeysib-", "ghp_", "github_pat_"]
+
+
+@pytest.mark.parametrize("prefixe", PREFIXES)
+def test_aucun_secret(tmp_path, prefixe):
+    source = faire_depot(tmp_path)
+    fuite = source / "skills" / "assistant-devis" / "references" / "fuite.md"
+    fuite.write_text("clé : " + prefixe + "A1b2" * 8 + "\n", encoding="utf-8")
+    with pytest.raises(c.ErreurConstruction) as e:
+        c.construire(source, tmp_path / "dist", "0.1.0")
+    assert "fuite.md" in str(e.value)
+    assert not (tmp_path / "dist").exists()
+
+
+def test_secret_piste_avec_valeur(tmp_path):
+    source = faire_depot(tmp_path)
+    (source / "commun" / "note.md").write_text("PISTE_CLIENT" + "_SECRET=" + "abcdef\n", encoding="utf-8")
+    with pytest.raises(c.ErreurConstruction):
+        c.construire(source, tmp_path / "dist", "0.1.0")
+
+
+def test_piste_sans_valeur_tolere(tmp_path):
+    (tmp_path / "doc.md").write_text(
+        "Renseigne PISTE_CLIENT" + "_SECRET= dans les secrets GitHub.\nPISTE_CLIENT" + "_SECRET=\n", encoding="utf-8"
+    )
+    assert c.chercher_secrets(tmp_path) == []
+
+
+def test_prefixe_court_tolere(tmp_path):
+    (tmp_path / "doc.md").write_text("Les clés commencent par " + "sk-ant-" + " puis une valeur.\n", encoding="utf-8")
+    assert c.chercher_secrets(tmp_path) == []
+
+
+def test_chercher_secrets_signale_fichier_et_ligne(tmp_path):
+    (tmp_path / "a.md").write_text("ok\nghp_" + "Z9" * 15 + "\n", encoding="utf-8")
+    trouves = c.chercher_secrets(tmp_path)
+    assert len(trouves) == 1 and "a.md" in trouves[0] and ":2" in trouves[0]
+    assert "Z9" * 15 not in trouves[0]  # le secret lui-même n'est jamais réimprimé
+
+
+def test_chercher_secrets_dossiers_exclus(tmp_path):
+    for dossier in (".git", ".venv", "dist", ".superpowers", "__pycache__"):
+        (tmp_path / dossier).mkdir()
+        (tmp_path / dossier / "x.txt").write_text("ghp_" + "Z9" * 15, encoding="utf-8")
+    assert c.chercher_secrets(tmp_path) == []
+
+
+def test_chercher_secrets_dans_une_archive(tmp_path):
+    with zipfile.ZipFile(tmp_path / "paquet.zip", "w") as z:
+        z.writestr("skill/references/x.md", "xkeysib-" + "Q7" * 15)
+    trouves = c.chercher_secrets(tmp_path)
+    assert len(trouves) == 1 and "paquet.zip" in trouves[0] and "x.md" in trouves[0]

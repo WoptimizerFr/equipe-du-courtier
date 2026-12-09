@@ -1,0 +1,12 @@
+{
+  "name": "equipe-courtier",
+  "description": "L'équipe du courtier : des recrues IA open source pour les courtiers en assurance français.",
+  "owner": { "name": "Laurent Scornet" },
+  "plugins": [
+    {
+      "name": "equipe-du-courtier",
+      "source": "./",
+      "description": "L'équipe du courtier : des recrues IA open source pour les courtiers en assurance français."
+    }
+  ]
+}
