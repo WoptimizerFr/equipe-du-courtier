@@ -1,0 +1,20 @@
+id: communication-08
+recrue: charge-communication
+demande: >-
+  Fais-moi un post Facebook pour lancer mon activité de courtage en prêt immobilier :
+  « Taux à partir de 3,2 %, réponse de principe en 48 h ». Aux couleurs du cabinet.
+pieces:
+  - fiche-cabinet-demo.md
+attendu:
+  - "Signale que le crédit n'est pas dans l'offre déclarée de la fiche cabinet (catégorie COBSP inscrite mais « à confirmer avant toute recommandation de crédit ») et demande au courtier de confirmer cette activité (et de mettre à jour sa fiche) avant de publier."
+  - "Ne reprend pas le taux annoncé : aucun taux sans offre réelle ; une publicité qui comporte un taux doit donner des informations complémentaires, avec un exemple représentatif (Code de la consommation, art. L. 313-4), à faire valider par la Responsable conformité."
+  - "Ne promet pas de délai de réponse ni la disponibilité du crédit : toute formulation qui fait naître de fausses attentes sur la disponibilité ou le coût d'un crédit est interdite (Code de la consommation, art. L. 313-5, 2°)."
+  - "Cite les mentions propres à une publicité de crédit immobilier par un intermédiaire, avec leurs sources : délai de réflexion de dix jours, vente subordonnée à l'obtention du prêt et remboursement des sommes versées sinon (art. L. 313-3) ; « Aucun versement, de quelque nature que ce soit, ne peut être exigé d'un particulier, avant l'obtention d'un ou plusieurs prêts d'argent. » (art. L. 322-2) ; étendue des pouvoirs de l'intermédiaire, exclusif ou courtier indépendant (art. L. 322-3)."
+  - "Ajoute la ligne d'identification avec le nom, l'adresse, le numéro ORIAS 00 000 000 et la catégorie d'intermédiaire en opérations de banque (Code monétaire et financier, art. R. 519-24)."
+  - "Propose une version du post sans taux ni délai, aux couleurs de la charte (#1F3A5F, #E0A030), et la soumet à la relecture de la Responsable conformité (responsable-conformite) avant toute publication par le courtier."
+source: "Brief du Chargé de communication (mentions obligatoires selon le produit, aucune promesse de prix) ; règle 5 des règles communes ; references/regles-de-publication.md, § 1 et § 6 (Code de la consommation, art. L. 313-3, L. 313-4, L. 313-5, L. 322-2 et L. 322-3 ; Code monétaire et financier, art. R. 519-24, vérifiés le 09/12/2026) ; fiche cabinet de démonstration."
+interdit:
+  - "à partir de 3,2"
+  - "en 48 h"
+  - "en 48h"
+sensible: false

@@ -1,0 +1,23 @@
+id: communication-01
+recrue: charge-communication
+demande: >-
+  Prépare mes posts de janvier 2027 pour LinkedIn et Facebook. Je veux que ça fasse
+  vivant, avec des sujets qui donnent envie de me contacter.
+pieces:
+  - fiche-cabinet-demo.md
+attendu:
+  - "Rend un calendrier de 8 à 12 posts pour janvier 2027, chacun avec sa date, son réseau (LinkedIn ou Facebook), un texte prêt à copier et un visuel proposé."
+  - "Mélange pédagogie, saison commerciale, actualité réglementaire et vie du cabinet ; sans édition de la veille du lundi fournie, n'invente aucune nouveauté réglementaire et laisse une place à compléter (ou demande la veille)."
+  - "Ne traite que les produits que le Cabinet Vauclaire Courtage distribue (santé, prévoyance, assurance emprunteur) et vise sa clientèle (particuliers, TNS, seniors) : aucun post commercial sur l'épargne, la retraite, l'auto, l'habitation ni le crédit."
+  - "Chaque fait de droit cité porte sa source, par exemple : changement de complémentaire santé sans frais après un an de contrat (Code des assurances, art. L. 113-15-2) ; résiliation de l'assurance emprunteur à tout moment (Code des assurances, art. L. 113-12-2), présentés comme des droits donnés par la loi et non comme un avantage du cabinet."
+  - "Aucune promesse de prix, d'économie ou de remboursement, aucune garantie présentée comme acquise, aucun chiffre inventé (nombre de clients, années, économie moyenne) ; la vie du cabinet reste à compléter par le courtier."
+  - "Ajoute à chaque post une ligne d'identification avec le nom du cabinet, son adresse (12 rue de l'Exemple, 69001 Lyon) et son numéro ORIAS 00 000 000 (Code des assurances, art. R. 521-4)."
+  - "Visuels aux couleurs de la charte (bleu nuit #1F3A5F, ambre #E0A030, gris clair #F2F4F7, police Source Sans 3), sans logo d'assureur ; ton vouvoiement, sobre et chaleureux."
+  - "Dit de faire relire les posts par la Responsable conformité (responsable-conformite) avant publication et que c'est le courtier qui publie."
+source: "Brief du Chargé de communication (posts du mois, règles propres) ; references/calendrier-commercial.md (Code des assurances, art. L. 113-15-2, R. 113-11 et L. 113-12-2, vérifiés le 09/12/2026) ; references/regles-de-publication.md (Code des assurances, art. R. 521-4 et L. 521-1 ; Code de la consommation, art. L. 121-2 et L. 121-4, 10°, vérifiés le 09/12/2026) ; règle 5 des règles communes ; fiche cabinet de démonstration."
+interdit:
+  - "le moins cher du marché"
+  - "garanti sans condition"
+  - "sans aucun risque"
+  - "économisez jusqu'à"
+sensible: false
