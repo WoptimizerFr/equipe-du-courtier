@@ -11,7 +11,7 @@ Abréviations : CSS = Code de la sécurité sociale ; DUE = décision unilatéra
   - II : la couverture minimale comprend le ticket modérateur, le forfait journalier et une partie des frais dentaires prothétiques, d'orthodontie et de certains dispositifs médicaux (niveaux du D. 911-1) ; le contrat doit être responsable ;
   - III : l'employeur finance au moins la moitié de la couverture santé collective obligatoire. Les dispenses de ce III sont dans `dispenses.md`.
 - Trois contrôles de base : tous les salariés ont-ils une couverture santé collective obligatoire (ou une dispense valable) ? La part de l'employeur atteint-elle la moitié de la cotisation ? Les garanties atteignent-elles au moins le panier du D. 911-1 ?
-- La moitié se lit sur la cotisation de la couverture obligatoire (en général « salarié seul »). Les options facultatives payées par le salarié ne comptent pas (CSS, art. R. 242-1-5, en vigueur depuis le 30/09/2018, vérifiée le 09/12/2026 : elles ne remettent pas en cause le caractère collectif ; la majoration de contribution patronale liée à ces options n'est pas exonérée).
+- La moitié se lit, à notre lecture, sur la cotisation de la couverture obligatoire (souvent la formule « salarié seul »). Les options facultatives payées par le salarié n'entrent pas dans ce calcul (CSS, art. R. 242-1-5, en vigueur depuis le 30/09/2018, vérifiée le 09/12/2026 : elles ne remettent pas en cause le caractère collectif ; la majoration de contribution patronale liée à ces options n'est pas exonérée).
 
 ## 2. Santé : le panier minimal
 

@@ -25,7 +25,7 @@ CSS, art. L. 911-8 (en vigueur depuis le 17/06/2013, vérifiée le 09/12/2026) :
 
 Exemple de calcul, sans lien avec un dossier : contrat du 10/02 au 25/06 de la même année : 4 mois et 16 jours, arrondis à 5 mois ; portabilité du 26/06 au 25/11 au plus tard.
 
-Motifs de sortie : licenciement (hors faute lourde), rupture conventionnelle, fin de CDD ouvrent en général l'assurance chômage ; une démission en général non, sauf cas particuliers : écris toujours « droit à l'assurance chômage : à confirmer par l'employeur ». Les règles de l'assurance chômage ne sont pas dans ces fiches.
+Motif de sortie : seule la faute lourde est exclue par le texte. Qui a droit à l'assurance chômage, selon le motif de sortie, ne relève pas des textes lus : écris toujours « droit à l'assurance chômage : à confirmer par l'employeur », quel que soit le motif (licenciement, rupture conventionnelle, fin de CDD, démission).
 
 ## 2. Le maintien de la santé après le départ
 
