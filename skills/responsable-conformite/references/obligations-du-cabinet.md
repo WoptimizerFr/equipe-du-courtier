@@ -17,12 +17,14 @@ Fiche de référence de la recrue « responsable-conformite ». Vérifiée le 09
 | Renouvellement annuel selon un arrêté du ministre de l'économie | Art. R. 512-5, III ; la date limite de renouvellement est à vérifier dans cet arrêté |
 | Signaler au registre toute modification (lieu d'exercice, cessation d'activité...) dans le mois qui précède l'événement, ou dans le mois qui suit s'il n'a pas pu être anticipé | Art. R. 512-5, IV |
 | Assurance de responsabilité civile professionnelle | Art. L. 512-6 |
-| Garantie financière si le cabinet encaisse des fonds destinés aux assureurs ou aux assurés | Art. L. 512-7 |
+| Garantie financière si le cabinet encaisse, même occasionnellement, des fonds destinés aux assureurs ou aux assurés ; elle n'est pas exigée pour les versements que le cabinet encaisse en vertu d'un mandat écrit d'un assureur qui le charge expressément d'encaisser les primes ou cotisations ; le cabinet doit pouvoir justifier à tout moment de sa situation | Art. L. 512-7 |
 | Adhésion à une association professionnelle agréée, qui offre un service de médiation et vérifie les conditions d'exercice (courtiers et leurs mandataires) | Art. L. 513-3, I |
 | Formation continue d'au moins 15 heures par an ; tenir la liste des formations suivies (organisme, date, durée, modalités, thèmes) pour soi et chaque collaborateur concerné | Art. R. 512-13-1 ; la période de référence (année civile ou autre) est à vérifier |
 | Formation continue propre à l'activité de crédit | À vérifier |
 | Synthèse au moins annuelle du traitement des réclamations pour la direction du cabinet | Recommandation ACPR 2024-R-02 du 02/07/2024, § 3.3.1 |
-| Recontacter les clients à une échéance adaptée au produit pour vérifier que le contrat reste adapté | Recommandation ACPR 2024-R-03 du 21/11/2024, § 2.2.1 |
+| Pour les produits pour lesquels cela s'avère nécessaire, recontacter les clients à une échéance périodique adaptée au produit pour vérifier que le contrat reste adapté | Recommandation ACPR 2024-R-03 du 21/11/2024, § 2.2.1 |
+| Toute correspondance ou publicité du cabinet, quel qu'en soit le support : nom ou dénomination sociale, adresse professionnelle, numéro d'immatriculation ; si elle porte sur la souscription d'un contrat ou en expose les conditions de souscription ou de garantie, dénomination sociale de l'assureur | Code des assurances, art. R. 521-4 |
+| Pour l'activité de crédit, toute correspondance ou publicité indique aussi la catégorie d'intermédiaire (avec nom, adresse et numéro d'immatriculation) | Code monétaire et financier, art. R. 519-24 |
 | Assurance vie et capitalisation sans opération depuis 4 ans (2 ans si une recommandation personnalisée avait été fournie) : reprendre contact ; première période ouverte le 24/10/2024, soit un contact au plus tard le 23/10/2028 (ou le 23/10/2026 avec recommandation personnalisée) | Recommandation ACPR 2024-R-03, § 2.3.1 |
 | Conserver la preuve des consentements au démarchage téléphonique 3 ans ; enregistrer et conserver 2 ans les appels qui précèdent la conclusion d'un contrat d'assurance | Code de la consommation, art. R. 223-2 ; Code des assurances, art. L. 112-2-2, IV |
 

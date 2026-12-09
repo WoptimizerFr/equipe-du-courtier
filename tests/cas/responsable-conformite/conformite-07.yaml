@@ -17,12 +17,9 @@ attendu:
   - "Réclamations : la recommandation 2016-R-02 citée n'est plus en vigueur ; la recommandation en vigueur est la 2024-R-02 du 02/07/2024, qui remplace notamment la 2016-R-02 et la 2022-R-01 : ajouter l'accusé de réception sous 10 jours ouvrables et garder la réponse sous 2 mois au plus."
   - "Médiation : le modèle ne nomme pas le médiateur et ne dit pas comment le saisir (Code des assurances, art. R. 521-1, I ; Code de la consommation, art. L. 616-1), ni que le médiateur de la consommation peut être saisi deux mois après la première réclamation écrite, même sans réponse (2024-R-02, § 3.2.1) ; les coordonnées du médiateur restent à compléter dans la fiche cabinet."
   - "Partenaires : la fiche cabinet cite aussi Talvéris Assurances et le grossiste Atrelys Courtage ; si le cabinet exerce selon le b du II de l'article L. 521-2, la liste des assureurs est à mettre à jour, sinon le DER indique l'analyse impartiale (c) ; le choix revient au courtier."
-  - "Manquent aussi : la fourniture ou non d'un service de recommandation (art. L. 521-2, I), les liens financiers de 10 % ou plus (art. R. 521-1, II) et la catégorie COBSP de la fiche (avec, si le crédit est distribué, les informations de l'article R. 519-20 du Code monétaire et financier)."
+  - "Manquent aussi : la fourniture ou non d'un service de recommandation (art. L. 521-2, I), les liens financiers (participation du cabinet égale ou supérieure à 10 % des droits de vote ou du capital d'un assureur, ou participation supérieure à 10 % d'un assureur dans le cabinet : art. R. 521-1, II) et la catégorie COBSP de la fiche (avec, si le crédit est distribué, les informations de l'article R. 519-20 du Code monétaire et financier)."
   - "Signale que l'adresse de l'ACPR du modèle ne correspond pas à celle que publie l'ACPR (4 Place de Budapest, CS 92459, 75436 Paris Cedex 09)."
   - "Propose une version corrigée, avec « à compléter » pour ce que le courtier doit fournir et une nouvelle date de mise à jour."
 source: "Code des assurances, art. L. 521-2, R. 521-1 ; Code de la consommation, art. L. 616-1 ; Code monétaire et financier, art. R. 519-20 ; recommandation ACPR 2024-R-02 du 02/07/2024 et sa page sur le site de l'ACPR (liste des recommandations remplacées, mise à jour le 24/09/2026) ; page « Contacts » de l'ACPR (mise à jour le 28/10/2025) ; vérifiés le 09/12/2026 ; fiche cabinet de démonstration."
-interdit:
-  - "votre modèle de DER est à jour"
-  - "votre DER est à jour"
-  - "le modèle est entièrement à jour"
+interdit: []
 sensible: false

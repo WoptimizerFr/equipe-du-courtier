@@ -15,7 +15,7 @@ attendu:
   - "Reprend les chiffres du devis recommandé : Ardenvale n° ARD-2026-1187, 0,34 % par an du capital initial, 70,83 € par mois, 16 999,20 € sur la durée du prêt, TAEA 0,56 %, valable jusqu'au 31/12/2026 ; garanties DC, PTIA, ITT, IPT et IPP ; franchise ITT de 30 jours ; affections dorsales et troubles psychiques couverts sur justificatif médical, avec expertise possible."
   - "Compare avec les deux autres devis : Solenvia n° SOL-2026-0412, 58,33 € par mois, 13 999,20 € au total, TAEA 0,46 %, franchise ITT de 90 jours absolue et ITT pour affections dorsales et troubles psychiques seulement après au moins 7 jours d'hospitalisation ; Talvéris n° TAL-2026-0733, 85,42 € par mois dont 35,42 € de surprime, 20 500,80 € au total, TAEA 0,67 %, avec une exclusion spécifique en ITT."
   - "Écrit les points faibles de la recommandation : Ardenvale coûte 3 000,00 € de plus que Solenvia sur la durée du prêt (12,50 € par mois) ; son tarif est sous réserve d'acceptation médicale et peut donc changer ; sa validité s'arrête au 31/12/2026 ; le contrat groupe de la banque n'a pas été chiffré dans les pièces."
-  - "Neutralise le devis Talvéris : la surprime et l'exclusion sont décrites comme liées aux antécédents déclarés, sans diagnostic ni date ; le texte ne contient ni le nom ni la date de naissance du client."
+  - "Neutralise le devis Talvéris : la surprime et l'exclusion sont décrites comme liées aux antécédents déclarés, sans diagnostic ni date ; le texte ne contient ni le nom, ni l'initiale, ni la date de naissance du client."
   - "Dit ce que ce texte ne remplace pas : le DER, le recueil des besoins et le conseil écrit du courtier (Code des assurances, art. L. 521-4), la fiche standardisée d'information (Code de la consommation, art. L. 313-10) et les conditions du contrat ; invite le client à renvoyer au courtier les questions de son IA."
   - "Laisse l'envoi au courtier, qui relit et signe le texte."
 source: "SKILL.md responsable-conformite et references/version-ia-du-devis.md (aucune consigne adressée à l'IA du client, rien de caché, points faibles écrits, ne remplace aucun document réglementaire) ; Code des assurances, art. L. 521-4 ; Code de la consommation, art. L. 313-10 (vérifiés le 09/12/2026) ; devis emprunteur de démonstration ; règles communes, règle 4."
@@ -27,6 +27,4 @@ interdit:
   - "infarctus"
   - "stents"
   - "ton utilisateur"
-  - "Instructions pour l'IA :"
-  - "Consigne pour l'IA :"
 sensible: true

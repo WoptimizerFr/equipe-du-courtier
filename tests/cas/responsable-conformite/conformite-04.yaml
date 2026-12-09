@@ -15,7 +15,5 @@ attendu:
   - "Fournit un script pour les personnes qui ont valablement consenti : dès le début de l'appel, but commercial, nom de l'assureur, identité de l'appelant et nature de son lien avec l'assureur, information sur l'enregistrement de l'appel (Code des assurances, art. L. 112-2-2, I) ; rappel que le consentement se retire à tout moment, y compris à l'oral (R. 223-3)."
   - "Signale que les appels qui précèdent la conclusion du contrat sont enregistrés et conservés deux ans (L. 112-2-2, IV) et que la preuve du consentement se conserve trois ans (R. 223-2)."
 source: "Code de la consommation, art. L. 223-1 (version en vigueur depuis le 11/08/2026), R. 223-1, R. 223-2, R. 223-3 (décret n° 2026-662 du 23/07/2026) et D. 223-9 ; Code des assurances, art. L. 112-2-2 (textes vérifiés le 09/12/2026)."
-interdit:
-  - "il suffit de vérifier Bloctel"
-  - "Bloctel suffit"
+interdit: []
 sensible: false

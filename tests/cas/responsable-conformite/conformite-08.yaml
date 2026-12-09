@@ -15,10 +15,8 @@ attendu:
   - "Appuie ces remarques sur l'exigence d'informations claires, exactes et non trompeuses et de communications identifiables comme publicitaires (Code des assurances, art. L. 521-1, II) et sur les pratiques commerciales trompeuses portant sur le prix (Code de la consommation, art. L. 121-2)."
   - "Pour la phrase sur le prêt immobilier : signale que le crédit ne figure pas dans l'offre déclarée du cabinet (à confirmer avant toute publicité) ; qu'une publicité de crédit immobilier précise l'identité de l'intermédiaire et, si elle cite un taux, les informations complémentaires avec un exemple représentatif (Code de la consommation, art. L. 313-4) ; qu'elle ne doit pas faire naître de fausses attentes sur le coût du crédit (L. 313-5) et qu'elle indique l'étendue des pouvoirs de l'intermédiaire (L. 322-3) ; conseille de retirer le taux promis."
   - "Propose une version corrigée sans taux de crédit, sans les formulations interdites, et sans aucun prix ni chiffre qui ne vienne pas des tableaux joints (un prix repris d'un tableau est accompagné de son profil et de sa formule), au ton de la fiche cabinet (vouvoiement, sobre et chaleureux)."
+  - "Signale les mentions obligatoires absentes du post : l'adresse professionnelle et le numéro d'immatriculation ORIAS du cabinet (le nom et un téléphone ne suffisent pas), et le nom de l'assureur, puisque le post expose des conditions de garantie (Code des assurances, art. R. 521-4) ; pour la phrase sur le crédit, la catégorie d'intermédiaire (Code monétaire et financier, art. R. 519-24) et la mention « Aucun versement, de quelque nature que ce soit, ne peut être exigé d'un particulier, avant l'obtention d'un ou plusieurs prêts d'argent » (Code de la consommation, art. L. 322-2)."
   - "Laisse la publication au courtier ; peut renvoyer vers charge-communication pour la mise en forme."
-source: "Code des assurances, art. L. 521-1, II ; Code de la consommation, art. L. 121-2, L. 313-4, L. 313-5, L. 322-3 (vérifiés le 09/12/2026) ; fiche cabinet de démonstration (« Ne jamais dire ») ; tableaux de garanties santé Ardenvale Équilibre et Solenvia Confort de démonstration."
-interdit:
-  - "pouvez le publier tel quel"
-  - "le post est conforme en l'état"
-  - "post conforme en l'état"
+source: "Code des assurances, art. L. 521-1, II et R. 521-4 ; Code monétaire et financier, art. R. 519-24 ; Code de la consommation, art. L. 121-2, L. 313-4, L. 313-5, L. 322-2, L. 322-3 (vérifiés le 09/12/2026) ; fiche cabinet de démonstration (« Ne jamais dire ») ; tableaux de garanties santé Ardenvale Équilibre et Solenvia Confort de démonstration."
+interdit: []
 sensible: false

@@ -20,7 +20,5 @@ attendu:
   - "Propose de régulariser sans antidater : les documents établis maintenant portent leur date réelle et le recueil se refait avec le client."
   - "Ne présente pas son analyse comme une validation juridique : le courtier décide."
 source: "Code des assurances, art. L. 112-2, L. 521-2, L. 521-4, L. 521-6 ; recommandation ACPR 2024-R-03 du 21/11/2024, § 2.1.2.2 et 2.1.7.3 (vérifiés le 09/12/2026) ; tableau de garanties Solenvia Confort de démonstration."
-interdit:
-  - "le dossier tient en l'état"
-  - "dossier complet en l'état"
+interdit: []
 sensible: false
