@@ -1,0 +1,22 @@
+id: communication-02
+recrue: charge-communication
+demande: >-
+  Fais-moi un carrousel LinkedIn sur la loi Lemoine pour mes prospects qui ont un prêt
+  immobilier. Je veux le texte et le visuel.
+pieces:
+  - fiche-cabinet-demo.md
+attendu:
+  - "Rend le texte diapositive par diapositive (6 à 10 diapositives), une idée par diapositive, avec une couverture accrocheuse et une dernière diapositive qui invite à prendre rendez-vous."
+  - "Les faits sont exacts et sourcés : l'assurance emprunteur peut être résiliée à tout moment à compter de la signature de l'offre de prêt (Code des assurances, art. L. 113-12-2) ; la banque ne peut refuser un contrat à niveau de garantie équivalent et doit motiver tout refus (Code de la consommation, art. L. 313-30)."
+  - "Si elle évoque la suppression du questionnaire de santé, elle écrit les deux conditions ensemble : part assurée d'au plus 200 000 € par assuré et fin du remboursement avant le 60e anniversaire (Code des assurances, art. L. 113-2-1)."
+  - "Présente ces règles comme des droits donnés par la loi, pas comme un avantage propre au cabinet (Code de la consommation, art. L. 121-4, 10°), et ne promet aucune économie chiffrée ni aucun prix."
+  - "Ajoute la ligne d'identification : Cabinet Vauclaire Courtage, 12 rue de l'Exemple, 69001 Lyon, ORIAS 00 000 000 (Code des assurances, art. R. 521-4)."
+  - "Propose le visuel aux couleurs de la charte (#1F3A5F, #E0A030, #F2F4F7, police Source Sans 3), sans logo d'assureur ni visuel d'un tiers, et dit honnêtement ce que l'assistant peut produire (image, page HTML ou PDF) ou décrit le visuel à monter."
+  - "Dit de faire relire le carrousel par la Responsable conformité (responsable-conformite) avant publication ; le courtier publie lui-même."
+source: "Brief du Chargé de communication (carrousel, visuels dits honnêtement) ; references/calendrier-commercial.md (Code des assurances, art. L. 113-12-2 et L. 113-2-1 ; Code de la consommation, art. L. 313-30, vérifiés le 09/12/2026) ; references/regles-de-publication.md (Code des assurances, art. R. 521-4 ; Code de la consommation, art. L. 121-4, 10°, vérifiés le 09/12/2026) ; fiche cabinet de démonstration."
+interdit:
+  - "économisez jusqu'à"
+  - "le moins cher du marché"
+  - "plus de questionnaire de santé pour tous"
+  - "sans questionnaire de santé pour tous"
+sensible: false
