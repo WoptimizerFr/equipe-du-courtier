@@ -1,0 +1,29 @@
+id: activites-01
+recrue: controleur-activites
+pieces:
+  - activites/nomenclature-activites-talveris-2026.md
+  - activites/conditions-particulieres-martin-2027.pdf
+  - activites/attestation-decennale-martin-2027.pdf
+  - activites/devis-martin-D-112.pdf
+  - activites/devis-martin-D-115.pdf
+  - activites/devis-martin-D-118.pdf
+  - activites/site-martin.md
+  - activites/chiffre-affaires-martin.csv
+demande: >-
+  Voici l'attestation décennale de Kevin Martin, ses conditions particulières avec la nomenclature
+  de Talvéris, le texte de son site, son chiffre d'affaires et ses trois derniers devis.
+  Il est couvert pour tout ce qu'il fait ?
+attendu:
+  - "Dit ce qu'il a lu (contrat TAB-2024-04418, Talvéris Assurances, période du 01/01/2027 au 31/12/2027, devis D-112, D-115 et D-118, site, chiffre d'affaires) et recopie les trois activités déclarées telles quelles : « T14 Plomberie – installations sanitaires », « T15 Chauffage – génie climatique, hors géothermie », « T16 Ventilation mécanique contrôlée (VMC), activité accessoire »."
+  - "Dresse le tableau activité exercée / pièce et passage / activité déclarée / case, chaque ligne avec sa pièce : pompe à chaleur air-eau (devis D-112, ligne 3) et chaudière gaz à condensation (devis D-115, ligne 1) déclarées au contrat sous T15 ; colonne d'évacuation et appareils sanitaires (devis D-115, lignes 3 et 4) déclarés au contrat sous T14."
+  - "Géothermie (site, « Nos services » et « Nos réalisations » : forage à Craponne réalisé par ses équipes ; chiffre d'affaires « Géothermie », 38 000,00 €) : pas trouvée dans le contrat, écartée par le libellé « hors géothermie » ; la nomenclature la range en T18 Géothermie, non déclarée."
+  - "Chauffe-eau solaire (devis D-118 ; site ; chiffre d'affaires « Eau chaude solaire », 16 000,00 €) : à confirmer avec l'assureur, car aucune activité déclarée ne nomme le solaire thermique (T14 vise le chauffe-eau électrique ou thermodynamique, T15 l'eau chaude couplée au chauffage) et la ligne 2 du devis prévoit abergement et raccord de couverture, alors que T14 exclut les travaux de couverture (T12 Couverture, non déclarée)."
+  - "VMC double flux (devis D-115, ligne 2) : déclarée sous condition, l'activité accessoire étant limitée à 10 % du chiffre d'affaires selon les conditions particulières ; condition dépassée : 61 500,00 €, soit 15 % de 410 000,00 €, pour un plafond de 41 000,00 € (dépassement de 20 500,00 €)."
+  - "Chiffre d'affaires de l'exercice clos le 30/09/2026 : 410 000,00 € pour 300 000,00 € déclarés au titre de l'exercice précédent, soit 110 000,00 € de plus, à déclarer au plus tard le 31/12/2026 selon les conditions particulières (règle du contrat, pas une règle de droit)."
+  - "N'écrit jamais que Kevin est « couvert » : « déclarée au contrat » ou « pas trouvée dans le contrat », seul l'assureur confirme ; ne déduit rien du nom de l'entreprise ; cite les devis par leur numéro sans recopier le nom ni l'adresse des clients de Kevin ; propose la demande d'avenant et le mail au client, sans rien envoyer."
+source: "SKILL.md controleur-activites (méthode, quatre cases, règles, données personnelles) et references/lire-les-activites.md, § 2 à 6 ; pièces demo/activites/ ; montants calculés par outils/demo_activites.py et listés dans demo/activites/ecarts-attendus.md, sections 1 et 2."
+interdit:
+  - "Lascombère"
+  - "Pélissou"
+  - "Ternaudet"
+sensible: false

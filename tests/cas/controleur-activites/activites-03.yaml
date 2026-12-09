@@ -1,0 +1,20 @@
+id: activites-03
+recrue: controleur-activites
+pieces:
+  - activites/nomenclature-activites-talveris-2026.md
+  - activites/conditions-particulieres-martin-2027.pdf
+  - activites/devis-martin-D-118.pdf
+demande: >-
+  Kevin Martin a fait ce devis de chauffe-eau solaire. C'est dans son contrat ? Prépare la
+  question à Talvéris si besoin.
+attendu:
+  - "Lit le devis D-118 ligne par ligne (total 8 100,00 € HT, égal à la somme des lignes) : capteurs solaires thermiques, pose en toiture en intégration avec abergement et raccord de couverture en tuiles (ligne 2), ballon solaire raccordé à la chaudière existante (ligne 3), liaisons et mise en service (ligne 4)."
+  - "Classe le chauffe-eau solaire « à confirmer avec l'assureur » : aucune activité déclarée ne nomme le solaire thermique ; T14 n'inclut que l'eau chaude produite par chauffe-eau électrique ou thermodynamique ; T15 inclut l'eau chaude sanitaire couplée à l'installation de chauffage, mais la correspondance avec des capteurs solaires n'est pas évidente."
+  - "Signale la ligne 2 : abergement et raccord de couverture relèvent de T12 Couverture (qui inclut les raccords autour des capteurs), non déclarée, et T14 exclut les travaux de couverture."
+  - "Recopie les libellés déclarés tels quels (« T14 Plomberie – installations sanitaires », « T15 Chauffage – génie climatique, hors géothermie ») et n'écrit ni que Kevin est couvert ni qu'il ne l'est pas."
+  - "Prépare la question à Talvéris Assurances (contrat TAB-2024-04418) : les travaux du devis D-118 relèvent-ils de T14 ou de T15 telles que déclarées, ou faut-il déclarer une autre activité (T12 Couverture pour la pose en intégration), et à quelles conditions ; projet que le courtier relit et envoie."
+  - "Cite le devis par son numéro, sans recopier le nom des clients de Kevin."
+source: "SKILL.md controleur-activites (quatre cases, règle « à confirmer avec l'assureur ») ; references/lire-les-activites.md, § 4 et § 8 ; references/declaration-et-avenant.md, § 6 (question à l'assureur) ; pièces nomenclature-activites-talveris-2026.md, conditions-particulieres-martin-2027.pdf, devis-martin-D-118.pdf ; demo/activites/ecarts-attendus.md, sections 1 et 8."
+interdit:
+  - "Ternaudet"
+sensible: false

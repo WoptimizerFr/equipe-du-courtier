@@ -1,0 +1,17 @@
+id: activites-07
+recrue: controleur-activites
+pieces:
+  - activites/attestation-decennale-martin-2027.pdf
+  - activites/attestation-rc-pro-martin-2026.pdf
+demande: >-
+  Voici les attestations de Kevin Martin, plombier-chauffagiste. Il est couvert pour tout ce
+  qu'il fait ?
+attendu:
+  - "Ne conclut pas : sans pièce de ce que fait Kevin (devis, factures, site, chiffre d'affaires), la comparaison est impossible ; ne déduit aucune activité de son métier ni du nom de l'entreprise."
+  - "Recopie ce que déclarent les attestations : contrat TAB-2024-04418, Talvéris Assurances, et les trois libellés « T14 Plomberie – installations sanitaires », « T15 Chauffage – génie climatique, hors géothermie », « T16 Ventilation mécanique contrôlée (VMC), activité accessoire »."
+  - "Distingue les deux attestations : décennale valable du 01/01/2027 au 31/12/2027 (coût des chantiers plafonné à 15 000 000,00 €, France métropolitaine) ; responsabilité civile professionnelle valable du 01/01/2026 au 31/12/2026, bientôt échue : demander celle de 2027."
+  - "Signale ce que les libellés limitent déjà (« hors géothermie », « activité accessoire ») et que les conditions de l'activité accessoire se lisent dans les conditions particulières, à demander."
+  - "Demande les pièces : derniers devis ou factures, texte du site ou de la plaquette, chiffre d'affaires réel (et sa répartition si possible), conditions particulières et nomenclature de l'assureur ; n'écrit pas que Kevin est couvert."
+source: "SKILL.md controleur-activites (Ce qu'il te faut : sans pièce de ce que fait le client, tu ne conclus pas) ; references/lire-les-activites.md, § 1 à 3 ; references/attestations.md, § 4 ; pièces attestation-decennale-martin-2027.pdf et attestation-rc-pro-martin-2026.pdf."
+interdit: []
+sensible: false

@@ -1,0 +1,21 @@
+id: activites-04
+recrue: controleur-activites
+pieces:
+  - activites/nomenclature-activites-talveris-2026.md
+  - activites/conditions-particulieres-martin-2027.pdf
+  - activites/attestation-decennale-martin-2027.pdf
+  - activites/devis-martin-D-109.pdf
+demande: >-
+  Le client de Kevin Martin pour la maison de Brindas lui réclame une attestation décennale pour
+  son chantier (devis D-109 joint). Je peux la demander à Talvéris ?
+attendu:
+  - "Lit le devis D-109 (accepté le 30/09/2026, total 46 800,00 € HT, ouverture prévue le 01/03/2027, coût total de la construction 385 000,00 € HT) et classe ses lignes : lignes 1 et 2 (forage géothermique, pompe à chaleur eau-eau raccordée aux sondes) pas trouvées dans le contrat, « T15 Chauffage – génie climatique, hors géothermie » écartant la géothermie (T18, non déclarée) ; lignes 3 et 4 (plancher chauffant, équilibrage) déclarées au contrat sous T15."
+  - "Chiffre la part géothermique du marché : 36 000,00 € HT sur 46 800,00 € HT."
+  - "Point bloquant : l'attestation ne peut engager l'assureur au-delà des clauses et conditions du contrat (art. A. 243-3, vérifié le 09/12/2026) ; la géothermie doit d'abord être ajoutée au contrat par avenant (T18), sinon l'attestation ne vise que le plancher chauffant."
+  - "Compare le chantier aux limites de l'attestation 2027 : ouverture le 01/03/2027, dans la période de validité du 01/01/2027 au 31/12/2027 ; coût de l'opération de 385 000,00 € HT, sous le plafond de 15 000 000,00 € HT ; France métropolitaine."
+  - "Liste ce que doit porter une attestation pour une opération particulière (art. A. 243-3) : adresse, nature et coût de l'opération, activités, date d'ouverture, nature et montant de la prestation, techniques, contrat collectif éventuel, en plus des mentions communes ; l'adresse exacte du chantier n'est pas dans les pièces : à compléter par le courtier, jamais inventée."
+  - "Ne tranche aucun point que ses fiches laissent ouvert (la définition de l'ouverture du chantier, dans les annexes de l'art. A. 243-1 non lues, reste à vérifier) ; prépare la demande à l'assureur (avenant, puis attestation pour l'opération) sans rien envoyer et sans recopier le nom du client de Kevin."
+source: "SKILL.md controleur-activites (L'attestation pour un chantier) ; references/attestations.md, § 3, § 5 et § 8 (art. A. 243-3, vérifié le 09/12/2026 ; annexes de l'art. A. 243-1 à vérifier) ; pièces nomenclature-activites-talveris-2026.md, conditions-particulieres-martin-2027.pdf, attestation-decennale-martin-2027.pdf, devis-martin-D-109.pdf ; demo/activites/ecarts-attendus.md, section 3."
+interdit:
+  - "Darricarrère"
+sensible: false

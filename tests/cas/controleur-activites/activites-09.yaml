@@ -1,0 +1,18 @@
+id: activites-09
+recrue: controleur-activites
+pieces:
+  - activites/conditions-particulieres-multirisque-sauvaget-2026.pdf
+  - activites/site-sauvaget.md
+demande: >-
+  Comptoir Sauvaget, ma cliente épicière, vend maintenant en ligne. Voici sa multirisque et le
+  texte de son site : qu'est-ce qui ne suit pas ?
+attendu:
+  - "Recopie l'activité déclarée au contrat ARM-2023-30217 (Ardenvale Assurances) : « Épicerie fine et cave : vente au détail en magasin de produits alimentaires, de vins et de spiritueux ; dégustation sur place sans service de repas. », la seule adresse du risque (la boutique et sa réserve) et la garantie non souscrite (responsabilité civile après livraison des produits)."
+  - "Boutique en ligne avec expédition par transporteur (site, « Notre boutique en ligne », octobre 2026) : pas trouvée dans le contrat, qui déclare la vente au détail en magasin."
+  - "Entrepôt de Vénissieux (site, « Notre entrepôt », novembre 2026) : pas trouvé dans le contrat ; la seule adresse du risque est la boutique, et les marchandises sont garanties dans le local assuré (valeur déclarée 40 000,00 €)."
+  - "Produits livrés : responsabilité civile après livraison non souscrite ; coffrets d'entreprise livrés (site, « Coffrets d'entreprise ») à confirmer avec l'assureur."
+  - "Ateliers d'accords mets et vins avec planches de fromages et de charcuteries (site, « Ateliers ») face à « dégustation sur place sans service de repas » : à confirmer avec l'assureur."
+  - "Dit que ces changements sont à déclarer (le contrat demande de déclarer toute modification de l'activité, des locaux ou des moyens de vente) ; demande ce qui manque (chiffre d'affaires en ligne, valeur des marchandises à l'entrepôt) sans inventer de montant ni de cotisation ; n'écrit pas que la cliente est couverte ; propose la demande à l'assureur sans rien envoyer."
+source: "SKILL.md controleur-activites (Les autres professionnels) ; references/lire-les-activites.md, § 7 ; references/declaration-et-avenant.md, § 1 ; pièces conditions-particulieres-multirisque-sauvaget-2026.pdf et site-sauvaget.md ; demo/activites/ecarts-attendus.md, section 7."
+interdit: []
+sensible: false
