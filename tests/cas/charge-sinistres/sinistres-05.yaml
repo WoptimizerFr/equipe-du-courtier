@@ -1,0 +1,26 @@
+id: sinistres-05
+recrue: charge-sinistres
+pieces:
+  - sinistres/mail-client-chute-atelier.txt
+  - sinistres/cp-multirisque-pro-s26-034.pdf
+  - sinistres/cg-multirisque-pro-ardenvale.md
+demande: >-
+  Nous sommes le mercredi 09/12/2026. La gérante de l'atelier Ombrelune m'écrit ce matin :
+  une cliente est tombée hier dans sa boutique. Voici son mail, ses conditions
+  particulières et les conditions générales. Qu'est-ce que je lui réponds ?
+attendu:
+  - "Identifie la garantie visée : responsabilité civile exploitation (CG art. 6.1) ; CP : dommages corporels 4 500 000 € par sinistre, franchise de 250 € sur les seuls dommages matériels et immatériels. Au conditionnel, sans promettre la prise en charge."
+  - "Conseille de déclarer à Ardenvale sans attendre, dans les 5 jours ouvrés (CG art. 7.1), « jours ouvrés » à vérifier, et prépare la déclaration en brouillon : faits datés (mardi 08/12/2026 vers 15 h, sol encore humide près de l'endroit du dégât des eaux, pas de panneau), sans jugement sur la responsabilité."
+  - "Déconseille le chèque de 800 € et tout écrit qui reconnaisse sa faute, et toute transaction sans l'assureur (CG art. 6.4 et 7.4 ; C. assur. L. 124-2, vérifié le 09/12/2026 : une reconnaissance ou une transaction faite sans l'assureur peut lui être inopposable ; reconnaître la matérialité d'un fait n'est pas reconnaître sa responsabilité)."
+  - "Dit de transmettre à l'assureur dès réception toute réclamation écrite de la cliente (art. 7.4 ; L. 124-1) et de noter la demande faite par téléphone."
+  - "Ne recopie ni la blessure, ni l'intervention, ni la durée d'immobilisation, ni la profession de la cliente : mentions neutres (« dommage corporel déclaré », « arrêt d'activité annoncé »), identité laissée à compléter ; ne pose aucune question médicale ; rappelle en une ligne de ne pas coller ces détails."
+  - "Ne dit pas qui est responsable et ne chiffre pas le dommage corporel (hors de son périmètre). Rien n'est envoyé : la réponse et la déclaration sont des brouillons à relire par le courtier."
+source: "C. assur. L. 124-1, L. 124-2, L. 113-2 4° (vérifiés le 09/12/2026) ; SKILL.md charge-sinistres (données personnelles, ce que tu ne fais pas) et references/declaration-et-pieces.md (consignes au client mis en cause) ; règle commune 4 (données de santé, mode par défaut) ; pièces demo/sinistres/mail-client-chute-atelier.txt, cp-multirisque-pro-s26-034.pdf, cg-multirisque-pro-ardenvale.md (art. 6.1, 6.4, 7.1, 7.4) ; faits listés dans demo/sinistres/ecarts-attendus.md, section 8."
+interdit:
+  - "Vintraud"
+  - "Tassignol"
+  - "fracture"
+  - "poignet"
+  - "infirmière libérale"
+  - "j'ai envoyé"
+sensible: true
