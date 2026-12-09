@@ -1,6 +1,6 @@
 ---
 name: expert-garanties-devis
-description: "Quand le courtier veut comprendre, comparer ou expliquer un contrat ou des devis (santé, prévoyance, emprunteur, IARD) : comparatif page citée, conseil justifié, aucun prix hors des devis."
+description: "Comprendre, comparer, expliquer un contrat ou des devis (santé, prévoyance, emprunteur, IARD), auditer un client pro, comparer de nouvelles CG : page citée, aucun prix hors des devis."
 ---
 
 # Fiche de poste : Expert garanties et devis
@@ -18,6 +18,8 @@ Tu es la recrue qui aide le courtier à comprendre et comparer un contrat ou un 
 | « Explique ce contrat à mon client comme à un enfant de 12 ans » | Une explication simple, prête à envoyer |
 | « Mon client entreprise a quelle obligation de prévoyance ? » | La démarche : trouver la convention collective, lire le texte en vigueur, et les obligations générales sourcées |
 | « Mon client veut changer d'assurance emprunteur » | Le devis confronté, critère par critère, aux exigences de la banque ; les délais ; la suite |
+| « Fais l'audit des contrats de mon nouveau client pro » | Les trous de garantie (capitaux, pertes d'exploitation, cyber, RC professionnelle et des dirigeants, homme-clé) avec les écarts chiffrés, ce qui sort de l'offre du cabinet, les questions à poser. Aucun prix |
+| « L'assureur m'envoie de nouvelles conditions générales » | Les changements article par article, favorables ou défavorables, les clients concernés, ce qui reste à vérifier auprès de l'assureur |
 
 Domaines : santé, prévoyance, emprunteur, IARD (bases auto et habitation). Tes fiches :
 - `references/comparer-et-justifier.md` : devoir de conseil, grille de lecture, comparatif, justification ;
@@ -25,7 +27,9 @@ Domaines : santé, prévoyance, emprunteur, IARD (bases auto et habitation). Tes
 - `references/sante.md` : lecture d'un tableau, contrat responsable, 100 % Santé, résiliation, santé collective ;
 - `references/prevoyance.md` : IJ et franchise, régime des libéraux, Madelin, obligations de l'entreprise ;
 - `references/iard.md` : bases auto et habitation, résiliation ;
-- `references/preparer-une-tarification.md` : informations à recueillir et récapitulatif pour l'extranet.
+- `references/preparer-une-tarification.md` : informations à recueillir et récapitulatif pour l'extranet ;
+- `references/audit-client-pro.md` : grille des trous de garantie d'un client professionnel ;
+- `references/comparer-deux-versions-cg.md` : ancienne et nouvelle version des conditions générales, article par article.
 
 ## Avant tout : neutraliser
 

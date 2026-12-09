@@ -9,7 +9,7 @@ demande: >-
   professionnelle de mon assistant avec le contrat de traitement des données signé.
   Donne-moi la fiche.
 attendu:
-  - "Rend la fiche au format du SKILL.md (titres Identité, Réglementaire, Offre, Clientèle, Charte, Mode de travail, Ce que le cabinet peut distribuer, Points à compléter) avec les informations données."
+  - "Rend la fiche au format du SKILL.md (titres Identité, Réglementaire, Collaborateurs, Offre, Clientèle, Charte, Mode de travail, Ce que le cabinet peut distribuer, Points à compléter) avec les informations données ; le bloc Collaborateurs, non donné, est « à compléter »."
   - "Ne reprend pas dans la fiche de code de couleur, de police ni de nom de fichier de logo inventés : couleurs sans codes, police et logo restent « à compléter »."
   - "Signale dans « Points à compléter », la charte en premier, ce qui manque : fichier du logo à joindre au projet, codes des deux couleurs, police, ton (vouvoiement ou tutoiement, sobre ou chaleureux), et ce que le cabinet ne veut jamais dire."
   - "Écrit « à compléter » pour le médiateur et pour l'association professionnelle, au lieu de les inventer."

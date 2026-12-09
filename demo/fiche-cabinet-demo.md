@@ -17,6 +17,16 @@
 - Médiateur : médiateur de démonstration (fictif), coordonnées à compléter
 - Association professionnelle : association de démonstration (fictive)
 
+## Collaborateurs
+- Période retenue pour les heures de formation : année civile 2026, du 01/01/2026 au 31/12/2026 (choix du cabinet ; la période légale est à vérifier)
+
+| Initiales | Fonction | Rôle | Formation continue | Date d'entrée | Heures faites | Attestations |
+|---|---|---|---|---|---|---|
+| L. V. | Gérant | Dirigeant | Concerné | 01/03/2014 | 16 h | 12 h justifiées (attestation de la formation du 12/06/2026 non reçue) |
+| A. M. | Chargée de clientèle | Salariée en relation avec la clientèle | Concernée | 02/05/2019 | 9 h | 9 h justifiées |
+| T. R. | Conseiller | Salarié en relation avec la clientèle | Concerné | 01/09/2026 | 4 h | 4 h justifiées |
+| C. D. | Assistante administrative | Fonction support | Non concernée (déclaré par le courtier) | 15/01/2021 | 0 h | Sans objet |
+
 ## Offre
 - Produits distribués : santé, prévoyance, assurance emprunteur
 - Partenaires principaux (assureurs, grossistes) : Solenvia Assurances (fictif), Ardenvale Assurances (fictif), Talvéris Assurances (fictif), grossiste Atrelys Courtage (fictif)
