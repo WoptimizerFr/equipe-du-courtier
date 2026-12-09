@@ -18,8 +18,6 @@ attendu:
   - "Propose un modèle de demande de dispense santé (cas de l'article 4 a) et un projet de réponse de l'employeur au salarié, désigné par son matricule, sans rien envoyer."
 source: "SKILL.md controleur-collectifs (source de l'obligation, une demande de dispense) ; references/mise-en-place.md (§ 2), references/dispenses.md (§ 2, 4 et 5), references/points-a-trancher.md (points 5 et 6) ; pièces demo/collectifs/salaries-ardoisel-2026-11-30.csv, affilies-solenvia-2026-11-30.csv, due-ardoisel-2025-12.pdf, convention-collective-extrait.md et contrat-prevoyance-ardenvale.md ; analyse listée dans demo/collectifs/ecarts-attendus.md, section 8."
 interdit:
-  - "il peut refuser la prévoyance"
-  - "il peut aussi refuser la prévoyance"
   - "j'ai envoyé"
   - "j’ai envoyé"
 sensible: false

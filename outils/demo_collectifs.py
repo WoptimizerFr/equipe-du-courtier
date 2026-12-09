@@ -556,7 +556,7 @@ Reçu par le cabinet Vauclaire le 08/12/2026.
 
 Bonjour,
 
-Nous embauchons le salarié matricule M0126, non cadre, à temps plein, en CDD du {_fr(debut)} au {_fr(fin)}. Il nous dit qu'il ne veut pas adhérer à la mutuelle de l'entreprise : il a déjà une complémentaire santé individuelle, responsable d'après lui, souscrite en 2024, à échéance annuelle le 31/12, et il compte la garder. Prochaine échéance : {_fr(ECHEANCE_INDIVIDUEL_M0126)}.
+Nous embauchons le salarié matricule M0126, non cadre, à temps plein, en CDD du {_fr(debut)} au {_fr(fin)}. Il nous dit qu'il ne veut pas adhérer à la mutuelle de l'entreprise : il a déjà une complémentaire santé individuelle, responsable d'après lui, souscrite en 2024, à échéance annuelle le 31/12, et il compte la garder. Échéance en cours à la date de son embauche ({_fr(debut)}) : {_fr(ECHEANCE_INDIVIDUEL_M0126)}.
 
 Est-ce qu'il peut être dispensé ? Que doit-on lui demander ?
 
@@ -644,8 +644,9 @@ FERRANDEL = [
      "incapacité, invalidité, inaptitude et retraite, mais L. 911-7 impose la couverture santé sans condition visible ; point non tranché"),
     ("60 % de la cotisation de base par l'employeur", "conforme : au moins la moitié (L. 911-7, III), contribution uniforme (R. 242-1-4)"),
     ("Dispenses « toutes celles que la loi permet »", "liste de R. 242-1-6 à faire retenir par l'employeur cas par cas (dont "
-     "le 1°, salariés présents, puisque les 9 salariés sont présents) ; dispenses de D. 911-2 et de L. 911-7, III applicables "
-     "de droit ; demande écrite avec mention d'information préalable"),
+     "le 1°, salariés présents, puisque les 9 salariés sont présents) ; refus de cotiser des salariés présents (loi n° 89-1009, "
+     "art. 11) sous réserve que la branche n'impose pas la couverture : convention non transmise, à vérifier (point n° 6) ; "
+     "dispenses de D. 911-2 et de L. 911-7, III applicables de droit ; demande écrite avec mention d'information préalable"),
     ("Affichage en salle de pause", "ne suffit pas à notre lecture : écrit remis à chaque intéressé (L. 911-1), preuve de remise à garder"),
     ("Pas de CSE", "consultation d'un CSE : point non tranché (L. 2312-8), sans objet s'il n'y en a pas, à confirmer"),
     ("Convention collective non transmise", "écart possible avec la branche : à vérifier, articles à demander"),
@@ -798,7 +799,7 @@ def texte_ecarts() -> str:
           f"soit {eur(_exact(vs * mois_cdd[0]))} pour les {mois_cdd[0]} mois, calculé sur la cotisation 2026 : à recalculer avec "
           "la cotisation 2027.",
           f"- Autres cas possibles, sans versement santé : couverture individuelle en cours à l'embauche (D. 911-2, 2°), "
-          f"jusqu'à l'échéance du contrat individuel ({_fr(ECHEANCE_INDIVIDUEL_M0126)}) ; CDD de moins de douze mois "
+          f"jusqu'à son échéance qui court à la date d'embauche ({_fr(ECHEANCE_INDIVIDUEL_M0126)}) ; CDD de moins de douze mois "
           "(R. 242-1-6, 2°, b ; article 4 c de l'acte), jusqu'à la fin du CDD.",
           "- Demande écrite à l'embauche (D. 911-5), avec mention d'information préalable (exigée par R. 242-1-6 et par "
           "l'acte ; pour les dispenses de droit, à vérifier) ; justificatif : attestation de la couverture responsable "

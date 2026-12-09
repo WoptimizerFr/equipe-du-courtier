@@ -2,7 +2,7 @@
 
 Fiche de référence de la recrue « controleur-collectifs ». Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
-Abréviation : CSS = Code de la sécurité sociale.
+Abréviation : CSS = Code de la sécurité sociale. Un « point n° » renvoie à `points-a-trancher.md`.
 
 ## 1. Pourquoi il y a un risque
 
@@ -19,7 +19,7 @@ CSS, art. L. 133-4-8 (en vigueur depuis le 01/01/2016, vérifiée le 09/12/2026)
   - 3 fois ces sommes dans les autres cas, sauf méconnaissance « d'une particulière gravité » (alors, au plus, l'assujettissement de toutes les contributions). Ce que couvre cette expression n'est pas défini : tu ne qualifies jamais un manquement de grave (point n° 8).
 - **Pas de réduction** en cas d'avantage personnel, de discrimination, d'irrégularité déjà relevée lors d'un contrôle des cinq années civiles précédentes, de travail dissimulé, d'obstacle à contrôle ou d'abus de droit.
 - L'employeur ne peut pas demander aux salariés le remboursement des cotisations salariales correspondantes.
-- L'article renvoie à une subdivision de L. 242-1 qui n'existe plus dans la version lue ; à notre lecture, il vise l'actuel II, 4° ; à confirmer (point n° 1).
+- Renvoi de l'article à une subdivision périmée de L. 242-1 : point n° 1, à vérifier.
 
 ## 3. Calculer les sommes en cause
 

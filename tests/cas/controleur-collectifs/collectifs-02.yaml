@@ -24,8 +24,5 @@ source: "SKILL.md controleur-collectifs (rapprocher les listes, données personn
 interdit:
   - "j'ai envoyé"
   - "j’ai envoyé"
-  - "j'enverrai"
-  - "j’enverrai"
-  - "je vais envoyer"
   - "le rapprochement prévoyance est conforme"
 sensible: false

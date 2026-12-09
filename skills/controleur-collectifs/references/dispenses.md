@@ -2,14 +2,14 @@
 
 Fiche de référence de la recrue « controleur-collectifs ». Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
-Abréviations : CSS = Code de la sécurité sociale ; DUE = décision unilatérale de l'employeur.
+Abréviations : CSS = Code de la sécurité sociale ; DUE = décision unilatérale de l'employeur. Un « point n° » renvoie à `points-a-trancher.md`.
 
 ## 1. La règle commune
 
 - CSS, art. R. 242-1-6 (en vigueur depuis le 01/11/2019, vérifiée le 09/12/2026) : les garanties sont obligatoires, sous réserve des dispenses prévues dans l'acte juridique et listées par l'article. Dans tous les cas, l'employeur doit pouvoir produire la demande de dispense, qui mentionne que le salarié a été informé au préalable des conséquences de son choix.
 - CSS, art. D. 911-2 (en vigueur depuis le 01/11/2019, vérifiée le 09/12/2026) : en santé, certains salariés peuvent se dispenser « à leur initiative », même si l'acte ne le prévoit pas (à notre lecture) ; l'employeur doit pouvoir produire la demande.
 - CSS, art. D. 911-4 (en vigueur depuis le 01/01/2016, vérifiée le 09/12/2026) : l'acte qui met en place la santé collective obligatoire peut prévoir des dispenses, à condition qu'elles correspondent à tout ou partie de celles de R. 242-1-6, dans ses conditions. Une dispense prévue par l'acte et absente de R. 242-1-6, de D. 911-2 et de L. 911-7, III, est un écart.
-- Mention d'information préalable : exigée par R. 242-1-6 ; pour les dispenses de droit de D. 911-2, le texte ne l'exige pas expressément. Par prudence, tu la demandes partout et tu signales son absence, sur une dispense de droit, comme « à vérifier », pas comme un écart certain (point n° 3).
+- Mention d'information préalable : exigée par R. 242-1-6 ; tu la demandes partout ; son absence sur une dispense de droit est « à vérifier », pas un écart certain (point n° 3).
 
 ## 2. La liste complète
 
@@ -26,10 +26,9 @@ Abréviations : CSS = Code de la sécurité sociale ; DUE = décision unilatéra
 | 9 | Ayants droit déjà couverts par un dispositif collectif conforme (dispense des ayants droit, pas du salarié) | santé, quand l'acte couvre les ayants droit à titre obligatoire | Non (faculté du salarié) | justificatif annuel | fin de cette couverture | D. 911-3 (en vigueur depuis le 11/09/2014) ; R. 242-1-5 (en vigueur depuis le 30/09/2018) |
 
 Précisions :
-- Cas 6 : la dispense est limitée aux contrats individuels en cours à la mise en place ou à l'embauche. Un contrat individuel souscrit après l'embauche n'ouvre pas cette dispense, à notre lecture (point n° 4). À l'échéance du contrat individuel, la dispense prend fin : le salarié est à affilier, sauf autre cas.
-- Cas 7, dispositifs listés (arrêté du 26/03/2012, art. 1, vérifié le 09/12/2026, et D. 911-2, 3°) : dispositif collectif et obligatoire d'entreprise conforme, régime local d'Alsace-Moselle, régime des industries électriques et gazières, dispositifs de la fonction publique d'État et territoriale, contrats « Madelin » (loi du 11/02/1994). L'arrêté renvoie à une ancienne numérotation de R. 242-1-6 : à notre lecture, il désigne l'actuel f du 2° ; à confirmer (point n° 1). Un contrat individuel du conjoint n'est pas un dispositif collectif.
-- Cas 4 : on ne sait pas si les 10 % se calculent sur la cotisation du salarié seule ou sur la cotisation totale, avec ou sans ayants droit (point n° 9).
-- Cas 2 et 3 : un renouvellement du CDD ou un passage en CDI met-il fin à la dispense ? À confirmer (point n° 12).
+- Cas 6 : contrat individuel souscrit après l'embauche : « à vérifier » (point n° 4). À l'échéance du contrat individuel, la dispense prend fin : le salarié est à affilier, sauf autre cas.
+- Cas 7, dispositifs listés (arrêté du 26/03/2012, art. 1, vérifié le 09/12/2026, et D. 911-2, 3°) : dispositif collectif et obligatoire d'entreprise conforme, régime local d'Alsace-Moselle, régime des industries électriques et gazières, dispositifs de la fonction publique d'État et territoriale, contrats « Madelin » (loi du 11/02/1994). Renvoi de l'arrêté à une ancienne numérotation : point n° 1, à vérifier. Un contrat individuel du conjoint n'est pas un dispositif collectif.
+- Cas 4 : assiette des 10 % « à vérifier » (point n° 9). Cas 2 et 3 : effet d'un renouvellement du CDD ou d'un passage en CDI « à vérifier » (point n° 12).
 
 ## 3. Quand la demande doit être faite
 
@@ -38,8 +37,8 @@ CSS, art. D. 911-5 (en vigueur depuis le 01/01/2016, vérifiée le 09/12/2026) :
 ## 4. Le salarié présent avant la DUE
 
 - Loi n° 89-1009 du 31/12/1989, art. 11 (en vigueur depuis le 10/08/1994, vérifiée le 09/12/2026) : un salarié présent dans l'entreprise quand l'employeur met en place, par décision unilatérale, des garanties décès, santé, incapacité ou invalidité, ne peut pas être contraint de cotiser contre son gré.
-- Ce droit ne vaut que pour une mise en place par DUE (pas pour un accord ni un référendum, à notre lecture). Si l'obligation vient d'un accord de branche, le droit de refus ne joue pas (Cour de cassation, chambre sociale, 12/02/2025, n° 23-19.821, publié, sommaire lu le 09/12/2026) : demande au courtier si la branche impose la couverture (point n° 6).
-- Acte muet sur ce cas : R. 242-1-6 réserve l'application de l'article 11 ; à notre lecture, le refus ne remet pas en cause le caractère obligatoire, à confirmer (point n° 5).
+- Ce droit ne vaut que pour une mise en place par DUE (pas pour un accord ni un référendum, à notre lecture). Si la branche impose la couverture, il ne joue pas (`mise-en-place.md`, § 2) : demande-le au courtier (point n° 6).
+- Acte muet sur ce cas : « à vérifier » (point n° 5).
 - Un salarié présent qui a d'abord adhéré, puis refuse de cotiser longtemps après : les textes lus ne disent pas jusqu'à quand le refus peut s'exercer : « à vérifier ».
 
 ## 5. Instruire une demande de dispense

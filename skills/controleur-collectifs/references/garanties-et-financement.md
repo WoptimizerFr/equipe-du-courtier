@@ -19,7 +19,7 @@ CSS, art. D. 911-1 (en vigueur depuis le 03/02/2019, vérifiée le 09/12/2026) :
 
 | Poste | Minimum | Comment contrôler |
 |---|---|---|
-| Optique, équipement à verres simples (a) | 100 € | Forfait du tableau pour cet équipement, remboursement de la Sécurité sociale inclus si le tableau le dit |
+| Optique, équipement à verres simples (a) | 100 € | Forfait du tableau pour cet équipement (remboursement de la Sécurité sociale inclus si le tableau le dit, à notre lecture) |
 | Optique, équipements mixtes (b et d) | 150 € | Idem |
 | Optique, équipements complexes (c, e et f) | 200 € | Idem |
 | Soins dentaires prothétiques hors panier à honoraires limités (hors 5° de R. 871-2) | 125 % BR au moins | Ligne « prothèses hors 100 % Santé » ou équivalent |
@@ -30,8 +30,7 @@ Un montant sous le minimum = écart. Un tableau muet sur un poste = « à vérif
 ## 3. Santé : le contrat responsable
 
 - CSS, art. L. 871-1 (en vigueur depuis le 28/02/2025, vérifiée le 09/12/2026) : les avantages sociaux et fiscaux d'un contrat santé supposent qu'il ne couvre ni la participation forfaitaire, ni la franchise, ni la minoration du L. 322-5, et qu'il respecte les règles fixées par décret.
-- CSS, art. R. 871-1 (en vigueur depuis le 01/04/2015) et R. 871-2 (en vigueur depuis le 28/11/2025), vérifiés le 09/12/2026 : interdits et prises en charge obligatoires (ticket modérateur, forfait journalier sans limitation de durée, 100 % Santé en optique, dentaire et audiologie, plafonds et planchers optiques, monture limitée à 100 €, aide auditive hors panier limitée à 1 700 €, dépassements des médecins non adhérents plafonnés).
-- Le détail du contrat responsable est dans la fiche `sante.md` de la recrue expert-garanties-devis : tu ne le recopies pas. Si le contrat se dit responsable, tu l'écris « conforme selon le contrat » et tu passes le relais pour un contrôle ligne à ligne.
+- CSS, art. R. 871-1 (en vigueur depuis le 01/04/2015) et R. 871-2 (en vigueur depuis le 28/11/2025), vérifiés le 09/12/2026 : interdits et prises en charge obligatoires du contrat responsable, détaillés dans la fiche `sante.md` de la recrue expert-garanties-devis : tu ne les recopies pas. Si le contrat se dit responsable, tu l'écris « conforme selon le contrat » et tu passes le relais pour un contrôle ligne à ligne.
 - Un contrat santé collectif non responsable fait perdre l'exclusion d'assiette (§ 6).
 
 ## 4. Maladies antérieures
@@ -71,5 +70,4 @@ Ce que tu contrôles :
 
 ## 8. Textes non lus
 
-- Forfait social sur les contributions de prévoyance (CSS, art. L. 137-15 et L. 137-16) : non lu. Tu ne chiffres pas le coût employeur qui en dépend.
-- Décret d'adaptation de la couverture minimale pour le régime local d'Alsace-Moselle (L. 911-7, IV) : non lu.
+Forfait social et adaptation au régime local d'Alsace-Moselle : non lus (`points-a-trancher.md`, textes non lus).

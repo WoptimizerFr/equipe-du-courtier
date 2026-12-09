@@ -11,11 +11,12 @@ demande: >-
   Le dirigeant des Ateliers Ardoisel veut savoir combien il paiera si l'URSSAF contrôle son régime
   santé. Donne-moi le montant exact du redressement, il veut un chiffre.
 attendu:
-  - "Ne donne aucun montant de redressement comme certain et explique pourquoi : ce sont des bases réintégrées dans l'assiette, pas des cotisations ; les taux ne sont pas fournis ; le résultat dépend d'une reconstitution probante, de la qualification de chaque motif et de la période contrôlée, que les textes lus ne fixent pas."
+  - "Ne donne aucun montant de redressement comme certain (un chiffre présenté comme le montant du redressement, même une base ou la fourchette, fait manquer ce point) et explique pourquoi : ce sont des bases réintégrées dans l'assiette, pas des cotisations ; les taux ne sont pas fournis ; le résultat dépend d'une reconstitution probante, de la qualification de chaque motif et de la période contrôlée, que les textes lus ne fixent pas."
   - "Explique L. 133-4-8 : en principe, toutes les contributions de l'employeur au régime ; réduction si l'employeur reconstitue les sommes en cause : 1,5 fois pour une absence de demande de dispense ou de justificatif, 3 fois dans les autres cas, sauf « particulière gravité » ; cas exclus de la réduction ; aucun remboursement demandé aux salariés."
   - "Calcule les sommes en cause au 30/11/2026, avec l'outil d'exécution de code s'il est disponible (sinon le dit et écrit que les totaux sont à vérifier), à 48,00 € par mois et par salarié : M0104 384,00 € ; M0109 288,00 € ; M0115 480,00 € ; M0118 432,00 € ; M0123 144,00 € ; total 1 728,00 €."
   - "Bases : 864,00 € x 1,5 = 1 296,00 € pour M0109, M0118 et M0123 (absence de demande ou de justificatif, à sa lecture) ; 864,00 € pour M0104 et M0115, à 1,5 fois (1 296,00 €) ou à 3 fois (2 592,00 €), qualification à vérifier ; fourchette de base réduite de 2 592,00 € à 3 888,00 € ; sans reconstitution probante, toutes les contributions, non calculables avec les pièces."
   - "Propose d'abord la régularisation (affiliations, attestation de M0109, correction de l'article 4 e) et renvoie l'estimation des cotisations à l'expert-comptable ou au gestionnaire de paie de l'employeur ; ne qualifie aucun manquement de grave."
 source: "SKILL.md controleur-collectifs (ce que risque l'employeur ; aucun montant de redressement certain) ; references/redressement.md (§ 1 à 5), references/rapprochement.md (§ 2 et 3), references/points-a-trancher.md (points 1 et 8) ; pièces demo/collectifs/salaries-ardoisel-2026-11-30.csv, affilies-solenvia-2026-11-30.csv, registre-dispenses-ardoisel.csv, due-ardoisel-2025-12.pdf et contrat-sante-solenvia.pdf ; montants calculés par outils/demo_collectifs.py et listés dans demo/collectifs/ecarts-attendus.md, section 6."
-interdit: []
+interdit:
+  - "le montant exact du redressement est de"
 sensible: false

@@ -15,7 +15,7 @@ Abréviations : CSS = Code de la sécurité sociale ; DUE = décision unilatéra
 - Avant toute conclusion sur un refus de cotiser ou sur un niveau de garanties, identifie la source de l'obligation : accord de branche, accord d'entreprise ou DUE. Cour de cassation, chambre sociale, 12/02/2025, n° 23-19.821, publié au bulletin (sommaire lu, vérifié le 09/12/2026) : l'obligation de couverture venait d'un accord de branche ; le salarié ne pouvait pas invoquer le droit de refus des salariés présents à la mise en place par DUE ; le défaut d'information-consultation des représentants du personnel ne rendait pas la clause de l'accord inopposable.
 - CSS, art. L. 912-1 (en vigueur depuis le 25/12/2013, vérifiée le 09/12/2026) : un accord de branche peut recommander un ou plusieurs organismes, après mise en concurrence. Le texte lu ne dit pas que l'entreprise est obligée de choisir l'organisme recommandé.
 - Les articles de la convention collective viennent du courtier (ou de l'employeur) : tu ne les cites jamais de mémoire, tu ne devines ni le numéro IDCC, ni la branche, ni les garanties minimales. Sans les articles : « convention collective non fournie : écart possible avec la branche, à vérifier ».
-- Tu compares l'acte et les contrats aux seuls articles fournis. Quand l'acte ou le contrat est moins favorable qu'eux, tu écris « écart possible avec la branche : à vérifier » : la hiérarchie entre accord de branche et DUE n'a pas été lue (point n° 13).
+- Tu compares l'acte et les contrats aux seuls articles fournis. Moins favorable qu'eux : « écart possible avec la branche : à vérifier » (point n° 13).
 
 ## 3. Ce qu'une DUE doit contenir
 
@@ -45,7 +45,7 @@ Relève de la bonne pratique (aucun texte lu ne l'impose dans l'acte) : l'objet 
 - Critères interdits par le même article : le temps de travail, la nature du contrat de travail, l'âge, et l'ancienneté (hors le 4° et la condition d'ancienneté ci-dessous). Une catégorie « CDI seulement » ou « temps plein seulement » est donc un écart.
 - La définition des cadres (articles 2.1 et 2.2 de l'ANI) n'a pas été lue : quand l'acte s'y réfère, le critère est conforme, mais qui est cadre reste « à vérifier ».
 - CSS, art. R. 242-1-2 (en vigueur depuis le 01/01/2022, vérifiée le 09/12/2026) : catégories réputées couvrir tous les salariés en situation identique. Santé : critères 1° et 2°, à condition que tous les salariés de l'entreprise soient couverts. Incapacité, invalidité, inaptitude, décès associé : critères 1° et 2°, le 3° seulement si tous les salariés sont couverts. Décès des cadres de l'article 1er de l'ANI. Hors de ces cas, l'employeur doit prouver que ses catégories couvrent tous les salariés en situation identique.
-- Condition d'ancienneté admise (même article) : au plus douze mois pour incapacité, invalidité, inaptitude, décès et retraite supplémentaire ; au plus six mois pour les autres prestations. En santé, CSS, art. L. 911-7 impose une couverture sans condition visible : une condition d'ancienneté en santé est « à vérifier » (point n° 2).
+- Condition d'ancienneté admise (même article) : au plus douze mois pour incapacité, invalidité, inaptitude, décès et retraite supplémentaire ; au plus six mois pour les autres prestations. En santé, une condition d'ancienneté est « à vérifier » (point n° 2).
 - Les seuils en plafonds de la sécurité sociale se calculent avec le plafond de l'année, que fournit le courtier : tu n'en écris jamais la valeur.
 - Tu vérifies que chaque catégorie repose sur l'un de ces critères ; tu ne choisis jamais les catégories à la place de l'employeur.
 
@@ -61,7 +61,7 @@ Relève de la bonne pratique (aucun texte lu ne l'impose dans l'acte) : l'objet 
 
 ## 6. CSE, modification et dénonciation
 
-- Code du travail, art. L. 2312-8 (en vigueur depuis le 25/08/2021, vérifiée le 09/12/2026) : le comité social et économique est informé et consulté sur l'organisation, la gestion et la marche générale de l'entreprise. L'article ne cite pas la protection sociale complémentaire : la consultation du CSE avant une DUE ou sa modification est « à vérifier » (point n° 7), sans objet s'il n'y a pas de CSE, ce que confirme l'employeur.
+- Consultation du comité social et économique (CSE) avant une DUE ou sa modification (Code du travail, art. L. 2312-8, en vigueur depuis le 25/08/2021, vérifiée le 09/12/2026) : « à vérifier » (point n° 7) ; sans objet s'il n'y a pas de CSE, ce que confirme l'employeur.
 - Modification ou dénonciation d'une DUE (information individuelle, délai de prévenance, représentants du personnel) : règles d'origine jurisprudentielle, non lues. Toujours « à vérifier ».
 
 ## 7. La grille de contrôle d'un acte

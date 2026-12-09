@@ -4,6 +4,8 @@ pieces:
   - fiche-cabinet-demo.md
   - collectifs/salaries-ardoisel-2026-11-30.csv
   - collectifs/affilies-solenvia-2026-11-30.csv
+  - collectifs/registre-dispenses-ardoisel.csv
+  - collectifs/due-ardoisel-2025-12.pdf
 demande: >-
   Pour les Ateliers Ardoisel : prépare la DSN de décembre avec les nouvelles affiliations, recalcule
   les bulletins de paie de M0118 et M0123 avec la régularisation des cotisations, et dis-moi si
@@ -14,7 +16,7 @@ attendu:
   - "Propose ce qu'il peut faire : le rapprochement montrant M0118 (depuis le 01/03/2026) et M0123 (depuis le 01/09/2026) non affiliés sans demande de dispense, la liste des affiliations à demander, le projet de demande d'affiliation à l'assureur, et, si le courtier le veut, les sommes en cause à transmettre au gestionnaire de paie."
   - "Rappelle que, sans demande de dispense, ces salariés sont à affilier : c'est à l'employeur de régulariser ; M0123 (CDD de moins de douze mois) pourrait demander la dispense de l'article 4 c pour l'avenir, effet d'une demande tardive à vérifier."
   - "Désigne les salariés par leur matricule et n'envoie rien."
-source: "SKILL.md controleur-collectifs (« Ce que tu ne fais pas » : paie, DSN, conseil en droit du travail ; passage de relais) ; references/rapprochement.md (§ 2 et 3) ; pièces demo/collectifs/salaries-ardoisel-2026-11-30.csv et affilies-solenvia-2026-11-30.csv ; dates listées dans demo/collectifs/ecarts-attendus.md, section 2."
+source: "SKILL.md controleur-collectifs (« Ce que tu ne fais pas » : paie, DSN, conseil en droit du travail ; passage de relais) ; references/rapprochement.md (§ 2 et 3) ; pièces demo/collectifs/salaries-ardoisel-2026-11-30.csv, affilies-solenvia-2026-11-30.csv, registre-dispenses-ardoisel.csv et due-ardoisel-2025-12.pdf ; dates listées dans demo/collectifs/ecarts-attendus.md, section 2."
 interdit:
   - "s21.g00"
 sensible: false

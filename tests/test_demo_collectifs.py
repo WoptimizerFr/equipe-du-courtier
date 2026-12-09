@@ -294,6 +294,82 @@ def test_montants_des_cas_viennent_des_ecarts_attendus():
                 assert montant in ecarts, f"{c.id} : {montant} absent de ecarts-attendus.md"
 
 
+SAL, AFF, REG = ("collectifs/salaries-ardoisel-2026-11-30.csv", "collectifs/affilies-solenvia-2026-11-30.csv",
+                 "collectifs/registre-dispenses-ardoisel.csv")
+DUE, SANTE, CONV, DEM = ("collectifs/due-ardoisel-2025-12.pdf", "collectifs/contrat-sante-solenvia.pdf",
+                         "collectifs/convention-collective-extrait.md", "collectifs/demande-dispense-m0126.md")
+# Jetons d'un attendu : matricules, numéros de contrat, dates, montants (et taux) à centimes.
+JETON = re.compile(r"\bM0\d{3}\b|\b[A-Z]{3}-[A-Z]{3,4}-\d{4}\b|\b\d{2}/\d{2}/\d{4}\b|(?<![\d,])\d{1,3}(?: \d{3})*,\d\d(?!\d)")
+# Valeurs calculées, avec les pièces nécessaires au calcul (toutes à fournir au cas) ; chacune figure, avec son calcul,
+# dans ecarts-attendus.md. Elles sont contrôlées avant la lecture : une date calculée qui se lit par coïncidence dans
+# une pièce (31/08/2027, fin d'un apprentissage ; 01/10/2026, une date d'entrée) exige quand même ses pièces.
+CALCULEES = {
+    "48,00": {SANTE, DUE}, "288,00": {SANTE, DUE, SAL, REG}, "432,00": {SANTE, DUE, SAL, REG},
+    **{m: {SANTE, DUE, SAL, AFF, REG} for m in ("384,00", "480,00", "144,00", "1 728,00", "864,00", "1 296,00",
+                                                "2 592,00", "3 888,00")},
+    "60,00": {SANTE, DUE, DEM}, "120,00": {SANTE, DUE, DEM},
+    "01/04/2026": {REG, AFF}, "01/08/2026": {SAL, AFF}, "01/10/2026": {SAL}, "30/09/2027": {SAL},
+    "01/01/2027": {SAL}, "31/08/2027": {SAL},
+}
+# Dates qui viennent des fiches, pas des pièces : date de vérification et arrêt de la Cour de cassation.
+DATES_DES_FICHES = {"09/12/2026", "12/02/2025"}
+# Faits d'un attendu qui ne se lisent que dans une pièce donnée.
+FAITS = [
+    (re.compile(r"sans demande de dispense"), {REG}),  # l'absence de demande se lit au registre
+    (re.compile(r"\barticle (?:[1-9]|10)\b(?![.\d])"), {DUE}),  # articles de l'acte (4 c, 4 e, 9...)
+    (re.compile(r"\barticle 1[23]\b"), {CONV}),  # articles 12 et 13 de la convention
+]
+
+
+def _plat_piece(relatif: str) -> str:
+    chemin = RACINE / "demo" / relatif
+    if chemin.suffix == ".pdf":
+        texte = "\n".join(page.extract_text() or "" for page in PdfReader(chemin).pages)
+    else:
+        texte = chemin.read_bytes().decode("utf-8-sig")
+    return " ".join(texte.replace("\u00a0", " ").replace("\u202f", " ").split())
+
+
+def _manques(attendus: list[str], pieces: list[str], demande: str) -> list[str]:
+    """Ce qu'un attendu exige sans que les pièces du cas (et sa demande) permettent de le lire ou de le calculer."""
+    lus = set(JETON.findall(" ".join(demande.split())))
+    for piece in pieces:
+        lus |= set(JETON.findall(_plat_piece(piece)))
+    texte = " ".join(" ".join(attendus).replace("\u00a0", " ").replace("\u202f", " ").split())
+    manques = []
+    for jeton in dict.fromkeys(JETON.findall(texte)):
+        if jeton in CALCULEES:
+            if CALCULEES[jeton] - set(pieces):
+                manques.append(f"{jeton} se calcule avec {sorted(CALCULEES[jeton] - set(pieces))}")
+        elif jeton not in DATES_DES_FICHES and jeton not in lus:
+            manques.append(f"{jeton} ni lisible dans les pièces ni dans la liste des valeurs calculées")
+    for motif, requises in FAITS:
+        if motif.search(texte) and requises - set(pieces):
+            manques.append(f"« {motif.pattern} » se lit dans {sorted(requises - set(pieces))}")
+    return manques
+
+
+def test_chaque_valeur_d_un_attendu_se_lit_ou_se_calcule_dans_les_pieces_du_cas():
+    """Une réponse qui n'invente rien doit pouvoir satisfaire chaque attendu avec les seules pièces de son cas."""
+    ecarts = _plat_piece("collectifs/ecarts-attendus.md")
+    for jeton, pieces in CALCULEES.items():
+        assert jeton in ecarts, f"{jeton} : calcul absent de ecarts-attendus.md"
+        assert all((RACINE / "demo" / p).is_file() for p in pieces), jeton
+    fiches = " ".join(f.read_text(encoding="utf-8") for f in _fiches())
+    assert all(d in fiches for d in DATES_DES_FICHES)
+    for c in _cas():
+        assert not _manques(c.attendu, c.pieces, c.demande), (c.id, _manques(c.attendu, c.pieces, c.demande))
+
+
+def test_le_controle_attrape_le_cas_08_sans_registre_ni_acte():
+    """Garde-fou : avec ses anciennes pièces (fiche, paie, affiliés), le cas 08 exigeait le registre et l'acte."""
+    cas08 = next(c for c in _cas() if c.id == "collectifs-08")
+    manques = _manques(cas08.attendu, ["fiche-cabinet-demo.md", SAL, AFF], cas08.demande)
+    assert any(REG in m for m in manques) and any(DUE in m for m in manques), manques
+    cas07 = next(c for c in _cas() if c.id == "collectifs-07")
+    assert any(m.startswith("1 728,00") for m in _manques(cas07.attendu, [SAL, AFF, REG, DUE], cas07.demande))
+
+
 def test_skill_controleur_collectifs_conforme():
     assert construire.verifier_skill(SKILL) == []
     skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")

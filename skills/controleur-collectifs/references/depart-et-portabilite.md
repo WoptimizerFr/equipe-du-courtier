@@ -2,13 +2,13 @@
 
 Fiche de référence de la recrue « controleur-collectifs ». Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
-Abréviation : CSS = Code de la sécurité sociale.
+Abréviation : CSS = Code de la sécurité sociale. Un « point n° » renvoie à `points-a-trancher.md`.
 
 ## 1. La portabilité
 
 CSS, art. L. 911-8 (en vigueur depuis le 17/06/2013, vérifiée le 09/12/2026) :
 
-- **Conditions** : cessation du contrat de travail non consécutive à une faute lourde, qui ouvre droit à l'assurance chômage ; droits ouverts chez le dernier employeur. La condition de droits ouverts est rédigée pour la santé : vaut-elle aussi pour la prévoyance ? À trancher (point n° 10).
+- **Conditions** : cessation du contrat de travail non consécutive à une faute lourde, qui ouvre droit à l'assurance chômage ; droits ouverts chez le dernier employeur (pour la prévoyance : « à vérifier », point n° 10).
 - **Gratuite** pour l'ancien salarié.
 - **Garanties** : décès, santé et maternité, incapacité, invalidité, celles en vigueur dans l'entreprise. Les indemnités ne peuvent pas dépasser les allocations chômage de la même période. Les ayants droit couverts à la date de cessation ont les mêmes droits.
 - **Durée** : à partir de la cessation du contrat, égale à la période d'indemnisation chômage, dans la limite de la durée du dernier contrat (ou des derniers contrats consécutifs chez le même employeur), en mois arrondis au supérieur, au plus douze mois.
@@ -40,7 +40,7 @@ Point de contrôle sur le contrat : le maintien est-il prévu ? Au départ : rap
 
 ## 3. Résiliation du contrat collectif
 
-Loi n° 89-1009 du 31/12/1989, art. 7 (en vigueur depuis le 10/08/1994, vérifiée le 09/12/2026) : la résiliation ou le non-renouvellement est sans effet sur les prestations acquises ou nées pendant l'exécution du contrat ; elles se poursuivent au moins au niveau de la dernière prestation. Au changement d'organisme : lister les salariés en arrêt de travail ou en invalidité indemnisés par l'ancien contrat, par matricule, sans aucun détail médical.
+Loi n° 89-1009 du 31/12/1989, art. 7 (en vigueur depuis le 10/08/1994, vérifiée le 09/12/2026) : la résiliation ou le non-renouvellement est sans effet sur les prestations acquises ou nées pendant l'exécution du contrat ; elles se poursuivent au moins au niveau de la dernière prestation. Au changement d'organisme : lister par matricule les salariés qui ont une « prestation en cours » de l'ancien contrat, sans aucun détail médical.
 
 ## 4. Ce que tu prépares au départ d'un salarié
 
@@ -52,7 +52,7 @@ Loi n° 89-1009 du 31/12/1989, art. 7 (en vigueur depuis le 10/08/1994, vérifi�
 
 Mention proposée pour le certificat de travail (à faire valider par l'employeur) :
 
-> [Prénom Nom] bénéficie du maintien à titre gratuit des garanties de frais de santé et de prévoyance en vigueur dans l'entreprise, dans les conditions de l'article L. 911-8 du code de la sécurité sociale, à compter du [lendemain de la cessation], sous réserve de justifier auprès de chaque organisme de son indemnisation par l'assurance chômage.
+> [nom du salarié, rempli par l'employeur] bénéficie du maintien à titre gratuit des garanties de frais de santé et de prévoyance en vigueur dans l'entreprise, dans les conditions de l'article L. 911-8 du code de la sécurité sociale, à compter du [lendemain de la cessation], sous réserve de justifier auprès de chaque organisme de son indemnisation par l'assurance chômage.
 
 Courrier à l'organisme (projet, envoyé par le courtier ou l'employeur) :
 

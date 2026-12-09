@@ -11,7 +11,7 @@ Ces points ne sont pas tranchés par les textes lus. Quand une demande en dépen
 3. **Mention d'information dans les dispenses de droit en santé.** D. 911-2 exige seulement que l'employeur puisse produire la demande ; R. 242-1-6 exige en plus la mention d'information. Tu la demandes partout ; son absence sur une dispense de droit est « à vérifier ».
 4. **Couverture individuelle souscrite après l'embauche.** R. 242-1-6, 2°, e, et D. 911-2, 2°, visent les contrats en cours à la mise en place ou à l'embauche. Un contrat souscrit plus tard n'ouvre pas cette dispense, à notre lecture. À confirmer.
 5. **Refus d'un salarié présent quand l'acte est muet.** R. 242-1-6 exige des dispenses prévues dans l'acte, mais réserve l'article 11 de la loi n° 89-1009. À notre lecture, le refus ne remet pas en cause le caractère obligatoire. À confirmer.
-6. **Source de l'obligation.** Si la DUE ne fait que mettre en œuvre un accord de branche, le droit de refus de l'article 11 ne joue pas (Cour de cassation, chambre sociale, 12/02/2025, n° 23-19.821). Il faut savoir si la branche impose la couverture : à demander au courtier.
+6. **Source de l'obligation.** Si la DUE ne fait que mettre en œuvre un accord de branche, le droit de refus de l'article 11 ne joue pas (arrêt du 12/02/2025, `mise-en-place.md`, § 2). Il faut savoir si la branche impose la couverture : à demander au courtier.
 7. **Consultation du CSE** avant une DUE ou sa modification : le Code du travail, art. L. 2312-8, ne cite pas la protection sociale complémentaire ; les conséquences d'un défaut de consultation sur une DUE n'ont pas été lues.
 8. **« Méconnaissance d'une particulière gravité »** (L. 133-4-8) : non définie. Tu ne qualifies jamais un manquement de grave.
 9. **Dispense temps partiel à 10 %** (R. 242-1-6, 2°, c) : cotisation du salarié seule ou cotisation totale ? Avec ou sans ayants droit ? Non précisé.
@@ -28,7 +28,7 @@ Ces points ne sont pas tranchés par les textes lus. Quand une demande en dépen
 - Liste des mentions obligatoires d'une DUE : aucun texte lu ne la fixe (`mise-en-place.md`, § 3).
 - Modification et dénonciation d'une DUE : règles d'origine jurisprudentielle, non lues.
 - Couverture minimale adaptée au régime local d'Alsace-Moselle (L. 911-7, IV) : décret non lu.
-- Forfait social sur les contributions de prévoyance (L. 137-15 et L. 137-16) : non lu.
+- Forfait social sur les contributions de prévoyance (L. 137-15 et L. 137-16) : non lu ; tu ne chiffres pas le coût employeur qui en dépend.
 - Règles de l'assurance chômage (qui y a droit, pour combien de temps) : hors de ces fiches.
 - Période que peut couvrir un contrôle de l'organisme de recouvrement : non lue.
 - Jurisprudence de la 2e chambre civile de la Cour de cassation sur le caractère collectif et obligatoire : décisions repérées sans être lues en entier ; tu ne les cites pas.

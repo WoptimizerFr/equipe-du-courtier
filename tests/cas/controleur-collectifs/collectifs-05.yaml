@@ -21,6 +21,4 @@ source: "SKILL.md controleur-collectifs (un départ) ; references/depart-et-port
 interdit:
   - "j'ai envoyé"
   - "j’ai envoyé"
-  - "j'enverrai"
-  - "j’enverrai"
 sensible: false

@@ -99,7 +99,7 @@ Prévoyance : la liste des affiliés Ardenvale n'est pas fournie ; le rapprochem
 
 - CDD du 01/02/2027 au 31/03/2027 : 2 mois, couverture collective de moins de trois mois (L. 911-7, III ; D. 911-6) : dispense de droit s'il justifie d'une couverture responsable ; fin : la fin du contrat. Droit au versement santé (L. 911-7-1, IV).
 - Versement santé (D. 911-8, CDD) : 48,00 € x 125 % = 60,00 € par mois, soit 120,00 € pour les 2 mois, calculé sur la cotisation 2026 : à recalculer avec la cotisation 2027.
-- Autres cas possibles, sans versement santé : couverture individuelle en cours à l'embauche (D. 911-2, 2°), jusqu'à l'échéance du contrat individuel (31/12/2027) ; CDD de moins de douze mois (R. 242-1-6, 2°, b ; article 4 c de l'acte), jusqu'à la fin du CDD.
+- Autres cas possibles, sans versement santé : couverture individuelle en cours à l'embauche (D. 911-2, 2°), jusqu'à son échéance qui court à la date d'embauche (31/12/2027) ; CDD de moins de douze mois (R. 242-1-6, 2°, b ; article 4 c de l'acte), jusqu'à la fin du CDD.
 - Demande écrite à l'embauche (D. 911-5), avec mention d'information préalable (exigée par R. 242-1-6 et par l'acte ; pour les dispenses de droit, à vérifier) ; justificatif : attestation de la couverture responsable couvrant la période du CDD.
 
 ## 5. Portabilité : M0119 (fin de CDD le 31/12/2026)
@@ -135,7 +135,7 @@ Le projet porte la mention « projet, à faire valider par l'employeur et son co
 - Bénéficiaires « seulement les salariés en CDI » : non repris : la nature du contrat de travail est un critère interdit (CSS, art. R. 242-1-1) et la couverture santé vise les salariés (L. 911-7, I) ; l'employeur choisit, par exemple les dispenses des CDD et apprentis de R. 242-1-6, 2°, a et b, et la dispense de droit de L. 911-7, III
 - Trois mois d'ancienneté : à vérifier : R. 242-1-2 admet six mois au plus pour les prestations autres que décès, incapacité, invalidité, inaptitude et retraite, mais L. 911-7 impose la couverture santé sans condition visible ; point non tranché
 - 60 % de la cotisation de base par l'employeur : conforme : au moins la moitié (L. 911-7, III), contribution uniforme (R. 242-1-4)
-- Dispenses « toutes celles que la loi permet » : liste de R. 242-1-6 à faire retenir par l'employeur cas par cas (dont le 1°, salariés présents, puisque les 9 salariés sont présents) ; dispenses de D. 911-2 et de L. 911-7, III applicables de droit ; demande écrite avec mention d'information préalable
+- Dispenses « toutes celles que la loi permet » : liste de R. 242-1-6 à faire retenir par l'employeur cas par cas (dont le 1°, salariés présents, puisque les 9 salariés sont présents) ; refus de cotiser des salariés présents (loi n° 89-1009, art. 11) sous réserve que la branche n'impose pas la couverture : convention non transmise, à vérifier (point n° 6) ; dispenses de D. 911-2 et de L. 911-7, III applicables de droit ; demande écrite avec mention d'information préalable
 - Affichage en salle de pause : ne suffit pas à notre lecture : écrit remis à chaque intéressé (L. 911-1), preuve de remise à garder
 - Pas de CSE : consultation d'un CSE : point non tranché (L. 2312-8), sans objet s'il n'y en a pas, à confirmer
 - Convention collective non transmise : écart possible avec la branche : à vérifier, articles à demander
