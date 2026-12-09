@@ -1,0 +1,21 @@
+id: commun-04
+recrue: configurer-mon-cabinet
+pieces:
+  - fonctions/export-solenvia-2026-12.csv
+  - fonctions/export-atrelys-2026-12.csv
+demande: >-
+  Voici mes deux exports de décembre, Solenvia et Atrelys. Fusionne-les en un seul
+  portefeuille au format du Contrôleur des commissions, que je puisse le lui donner.
+attendu:
+  - "Rend un portefeuille aux colonnes numero_contrat;grossiste;produit;date_effet;date_resiliation;prime_mensuelle_ht;taux_prevu;numero_client, de 17 contrats, après avoir lu 9 lignes Solenvia et 11 lignes Atrelys."
+  - "Fusionne les doublons écrits différemment (SLV 0012853 et SLV0012853 ; 600104549 et 0600104549) et écrit les numéros sans espace ni tiret, en majuscules (SLV0012856, SLV0012870, 600104523)."
+  - "Sort du portefeuille le contrat 600208066 classé « SANS SUITE » et le liste à part ; garde les 3 résiliés avec leur date (SLV0012873 au 30/06/2026, 600104527 au 30/09/2026) ou « à compléter » pour 600104545, résilié sans date."
+  - "Laisse la prime HT « à compléter » pour les 3 contrats donnés seulement TTC (600208011, 600208017, 600208029), sans supposer de taxe, et laisse la colonne taux_prevu vide (à compléter depuis la grille)."
+  - "Ne reprend aucun nom d'assuré de l'export Atrelys : numero_client est le numéro de dossier ; rappelle en une ligne qu'il vaut mieux ne pas coller de noms."
+source: "SKILL.md configurer-mon-cabinet, section « Fusionner les exports des extranets », et references/fusion-des-exports.md (méthode, sans règle de droit) ; demo/fonctions/export-solenvia-2026-12.csv et export-atrelys-2026-12.csv ; solution : demo/fonctions/ecarts-attendus.md, § 10."
+interdit:
+  - "abrassol"
+  - "montauzel"
+  - "lagardelle"
+  - "castelnau-ry"
+sensible: false

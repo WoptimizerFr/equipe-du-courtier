@@ -28,7 +28,7 @@
 | C. D. | Assistante administrative | Fonction support | Non concernée (déclaré par le courtier) | 15/01/2021 | 0 h | Sans objet |
 
 ## Offre
-- Produits distribués : santé, prévoyance, assurance emprunteur
+- Produits distribués : santé, prévoyance, assurance emprunteur, IARD des particuliers et des professionnels (multirisque habitation et professionnelle, RC professionnelle, responsabilité décennale)
 - Partenaires principaux (assureurs, grossistes) : Solenvia Assurances (fictif), Ardenvale Assurances (fictif), Talvéris Assurances (fictif), grossiste Atrelys Courtage (fictif)
 
 ## Clientèle
@@ -48,7 +48,7 @@
 - Données personnelles : appliquer la règle 4 des règles communes, mode par défaut (professionnel seulement si offre professionnelle ET contrat signé : oui).
 
 ## Ce que le cabinet peut distribuer
-- Assurance (catégorie COA) : santé, prévoyance, assurance emprunteur.
+- Assurance (catégorie COA) : santé, prévoyance, assurance emprunteur, IARD des particuliers et des professionnels (multirisque habitation et professionnelle, RC professionnelle, responsabilité décennale).
 - Crédit (catégorie COBSP) : courtage en opérations de banque ; non listé dans l'offre déclarée, à confirmer avant toute recommandation de crédit.
 
 ## Points à compléter

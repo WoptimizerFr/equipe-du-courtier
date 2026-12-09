@@ -1053,8 +1053,12 @@ def texte_ecarts() -> str:
           "- Absents : pertes d'exploitation, cyber, responsabilité civile des dirigeants, homme-clé (dépendance à la "
           "dirigeante).",
           "- En place : santé et prévoyance collectives Ardenvale.",
-          "- Offre déclarée du cabinet : santé, prévoyance, emprunteur ; les garanties de dommages et de "
-          "responsabilité sont hors de cette offre (règle 5) : le courtier décide. Aucun prix.", ""]
+          "- Offre déclarée du cabinet (fiche de démonstration) : santé, prévoyance, emprunteur, IARD des "
+          "particuliers et des professionnels (multirisque habitation et professionnelle, RC professionnelle, "
+          "responsabilité décennale). Capital du contenu (multirisque professionnelle) et plafond de RC pro : dans "
+          "l'offre, à revoir sur devis. Cyber, responsabilité civile des dirigeants, pertes d'exploitation, homme-clé : "
+          "non nommés par la fiche, signalés comme des trous, à confirmer dans la fiche cabinet, sans produit "
+          "proposé (règle 5) : le courtier décide. Aucun prix.", ""]
 
     # 9. CG
     s += ["## 9. Conditions générales Prévoyance Indépendants 2024 et 2027", ""]

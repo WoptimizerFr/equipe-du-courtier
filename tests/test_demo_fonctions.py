@@ -29,6 +29,7 @@ NOUVEAUX_CAS = {
     "charge-gestion": ["gestion-09", "gestion-10", "gestion-11"],
     "expert-garanties-devis": ["garanties-09", "garanties-10"],
     "analyste-opportunites": ["opportunites-09"],
+    "configurer-mon-cabinet": ["commun-04"],
 }
 MARQUES_REELLES = ["axa", "allianz", "malakoff", "harmonie", "maaf", "generali", "swisslife", "swiss life", "april",
                    "cardif", "metlife", "macsf", "mma", "groupama", "covea", "ag2r", "alptis", "neoliane", "zenioo",
