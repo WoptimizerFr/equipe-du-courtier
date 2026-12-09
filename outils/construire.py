@@ -31,13 +31,14 @@ SKILL_VEILLE = "responsable-conformite"
 NB_EDITIONS_VEILLE = 4
 
 NOM_MAX = 64
-DESCRIPTION_MAX = 1024  # spécification Agent Skills (agentskills.io)
+DESCRIPTION_MAX = 200  # limite claude.ai (la spécification Agent Skills admet 1024)
 
 DOSSIERS_IGNORES = {".git", ".venv", "dist", ".superpowers", "__pycache__"}
 FICHIERS_IGNORES = {".DS_Store"}
 
 RE_NOM = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 RE_AGENT = re.compile(r"\bagents?\b(?!\s+(?:général|généraux))", re.IGNORECASE)
+RE_LIEN_REF = re.compile(r"(?<![\w/.\-])references/([^\s)\]\"'`>]+)")
 RE_EDITION = re.compile(r"^\d{4}-\d{2}-\d{2}\.md$")
 RE_SECRET_CLE = re.compile(r"(?:sk-ant-|sk-proj-|xkeysib-|ghp_|github_pat_)[A-Za-z0-9_\-]{20,}")
 RE_SECRET_PISTE = re.compile(r"PISTE_CLIENT_SECRET[ \t]*=[\"']?[^\s\"']")
@@ -198,6 +199,13 @@ def _meta_skill(dossier: Path) -> tuple[str, str]:
     return meta["name"], " ".join(str(meta["description"]).split())
 
 
+def _reecrire_liens(texte: str, skill: str, commun: dict[str, bytes]) -> str:
+    """references/<f> devient references/<skill>/<f>, sauf pour les fichiers communs."""
+    def remplacer(m: re.Match) -> str:
+        return m.group(0) if m.group(1) in commun else f"references/{skill}/{m.group(1)}"
+    return RE_LIEN_REF.sub(remplacer, texte)
+
+
 def _skill_unique(skills: list[Path], commun: dict[str, bytes], contenus: dict[str, dict[str, bytes]]) -> dict[str, bytes]:
     """Une seule skill qui renvoie vers la fiche de chaque recrue."""
     lignes = [
@@ -206,7 +214,7 @@ def _skill_unique(skills: list[Path], commun: dict[str, bytes], contenus: dict[s
     ]
     for dossier in skills:
         nom, description = _meta_skill(dossier)
-        lignes.append(f"| `{nom}` | {description.replace('|', '/')} | `references/{nom}/SKILL.md` |")
+        lignes.append(f"| `{nom}` | {description.replace('|', '/')} | `references/{nom}/fiche-de-poste.md` |")
     meta = {
         "name": NOM_SKILL_UNIQUE,
         "description": (
@@ -222,7 +230,7 @@ def _skill_unique(skills: list[Path], commun: dict[str, bytes], contenus: dict[s
         "Lis `references/regles-communes.md` et `references/mention-legale.md` : elles s'appliquent à "
         "toutes les recrues.\n\n"
         "## Choisir la recrue\n\n"
-        "Repère dans le tableau la recrue qui correspond à la demande, ouvre sa fiche, puis suis-la. "
+        "Repère dans le tableau la recrue qui correspond à la demande, ouvre sa fiche de poste, puis suis-la. "
         "Si aucune recrue ne correspond, dis-le au courtier au lieu d'improviser.\n\n"
         + "\n".join(lignes)
         + "\n"
@@ -233,10 +241,18 @@ def _skill_unique(skills: list[Path], commun: dict[str, bytes], contenus: dict[s
         fichiers[f"references/{nom}"] = contenu
     for dossier in skills:
         for rel, contenu in contenus[dossier.name].items():
-            # le contenu de la recrue ; les fichiers communs ne sont posés qu'une fois, à la racine
             if rel.startswith("references/") and rel[len("references/"):] in commun:
-                continue
-            fichiers[f"references/{dossier.name}/{rel}"] = contenu
+                continue  # fichiers communs : posés une seule fois, à la racine
+            if rel == "SKILL.md":
+                _, corps = _separer_frontmatter(contenu.decode("utf-8"))
+                cible, contenu = "fiche-de-poste.md", corps.lstrip().encode("utf-8")
+            elif rel.startswith("references/"):
+                cible = rel[len("references/"):]
+            else:
+                cible = rel
+            if cible.endswith(".md"):
+                contenu = _reecrire_liens(contenu.decode("utf-8"), dossier.name, commun).encode("utf-8")
+            fichiers[f"references/{dossier.name}/{cible}"] = contenu
     return fichiers
 
 

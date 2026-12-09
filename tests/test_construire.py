@@ -87,8 +87,8 @@ def test_nom_different_du_dossier(tmp_path):
 
 
 def test_description_trop_longue(tmp_path):
-    assert c.verifier_skill(ecrire_skill(tmp_path / "x", "x", "d" * 1024)) == []
-    erreurs = c.verifier_skill(ecrire_skill(tmp_path / "y", "y", "d" * 1025))
+    assert c.verifier_skill(ecrire_skill(tmp_path / "x", "x", "d" * 200)) == []
+    erreurs = c.verifier_skill(ecrire_skill(tmp_path / "y", "y", "d" * 201))
     assert erreurs and any("description" in e for e in erreurs)
 
 
@@ -158,18 +158,43 @@ def test_zip_unique(tmp_path):
     chemin = sortie / "claude-ai" / "equipe-du-courtier.zip"
     noms = noms_zip(chemin)
     assert {n.split("/")[0] for n in noms} == {"equipe-du-courtier"}
-    assert [n for n in noms if n.count("/") == 1 and n.endswith("/SKILL.md")] == ["equipe-du-courtier/SKILL.md"]
+    # un seul fichier nommé SKILL.md dans toute l'archive, à la racine du dossier
+    assert [n for n in noms if n.rsplit("/", 1)[-1] == "SKILL.md"] == ["equipe-du-courtier/SKILL.md"]
     for skill in ("responsable-conformite", "assistant-devis"):
-        assert f"equipe-du-courtier/references/{skill}/SKILL.md" in noms
-        assert f"equipe-du-courtier/references/{skill}/references/fiche-{skill}.md" in noms
+        assert f"equipe-du-courtier/references/{skill}/fiche-de-poste.md" in noms
+        assert f"equipe-du-courtier/references/{skill}/fiche-{skill}.md" in noms
     # la skill unique est elle-même conforme et renvoie vers chaque recrue
     with zipfile.ZipFile(chemin) as z:
         z.extractall(tmp_path / "ex")
-    assert c.verifier_skill(tmp_path / "ex" / "equipe-du-courtier") == []
-    texte = (tmp_path / "ex" / "equipe-du-courtier" / "SKILL.md").read_text(encoding="utf-8")
+    racine = tmp_path / "ex" / "equipe-du-courtier"
+    assert c.verifier_skill(racine) == []
+    texte = (racine / "SKILL.md").read_text(encoding="utf-8")
     for skill in ("responsable-conformite", "assistant-devis"):
-        assert f"references/{skill}/SKILL.md" in texte
+        assert f"references/{skill}/fiche-de-poste.md" in texte
         assert f"Recrue {skill}. À utiliser pour {skill}." in texte
+        fiche = (racine / "references" / skill / "fiche-de-poste.md").read_text(encoding="utf-8")
+        assert not fiche.startswith("---") and "Corps." in fiche
+
+
+def test_zip_unique_liens_reecrits(tmp_path):
+    source = faire_depot(tmp_path, skills=("assistant-devis",))
+    skill = source / "skills" / "assistant-devis"
+    (skill / "references" / "fiche-a.md").write_text("Fiche A.\n", encoding="utf-8")
+    ecrire_skill(
+        skill, "assistant-devis", "Recrue devis. À utiliser pour les devis.",
+        "Lis [la fiche](references/fiche-a.md) puis [les règles](references/regles-communes.md).\n",
+    )
+    c.construire(source, tmp_path / "dist", "0.1.0")
+    with zipfile.ZipFile(tmp_path / "dist" / "claude-ai" / "equipe-du-courtier.zip") as z:
+        noms = z.namelist()
+        fiche = z.read("equipe-du-courtier/references/assistant-devis/fiche-de-poste.md").decode("utf-8")
+    assert "(references/assistant-devis/fiche-a.md)" in fiche
+    assert "(references/regles-communes.md)" in fiche
+    assert "equipe-du-courtier/references/assistant-devis/fiche-a.md" in noms
+    assert "equipe-du-courtier/references/regles-communes.md" in noms
+    # les ZIP par skill gardent la structure d'origine (liens inchangés)
+    with zipfile.ZipFile(tmp_path / "dist" / "claude-ai" / "assistant-devis.zip") as z:
+        assert "(references/fiche-a.md)" in z.read("assistant-devis/SKILL.md").decode("utf-8")
 
 
 def test_veille_embarquee_quatre_dernieres(tmp_path):
