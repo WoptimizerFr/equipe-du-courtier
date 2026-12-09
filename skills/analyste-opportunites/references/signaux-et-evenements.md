@@ -13,11 +13,11 @@ Fiche de méthode de la recrue « analyste-opportunites ». C'est du savoir mét
 
 | Signal dans le fichier | Piste, si le cabinet la distribue | Raison à dire au courtier | Accroche (exemple) | Question à poser |
 |---|---|---|---|---|
-| Travailleur indépendant sans prévoyance au cabinet | Prévoyance (arrêt de travail, invalidité, décès) | Aucune protection de ses revenus connue du cabinet. Pour un indépendant en BIC ou BNC, les primes d'un contrat de groupe sont déductibles dans une limite (cadre juridique, § 5) : montant à calculer avec ses chiffres | « Si vous deviez arrêter de travailler trois mois, savez-vous ce que vous toucheriez ? » | « Qu'est-ce qui continue d'être payé si vous ne travaillez plus : vos charges, votre prêt, votre famille ? » |
+| Travailleur indépendant sans prévoyance au cabinet | Prévoyance (arrêt de travail, invalidité, décès) | Aucune protection de ses revenus connue du cabinet. Pour un indépendant en BIC ou BNC au régime réel, les primes d'un contrat de groupe sont déductibles dans une limite (cadre juridique, § 5) : montant à calculer avec ses chiffres ; en micro-entreprise, à vérifier | « Si vous deviez arrêter de travailler trois mois, savez-vous ce que vous toucheriez ? » | « Qu'est-ce qui continue d'être payé si vous ne travaillez plus : vos charges, votre prêt, votre famille ? » |
 | Prêt immobilier assuré par le contrat groupe de la banque | Assurance emprunteur en substitution | Résiliation à tout moment, et la banque ne peut refuser un contrat à garanties équivalentes (cadre juridique, § 5). Économie à chiffrer sur un devis | « Votre assurance de prêt peut se changer à tout moment. Voulez-vous qu'on vérifie, à garanties équivalentes, ce qu'une autre offre vous coûterait ? » | « Quel capital reste-t-il à rembourser, jusqu'à quand, et à quelle quotité êtes-vous assuré ? » |
 | Prêt assuré (banque ou cabinet), pas de prévoyance | Prévoyance | L'assurance du prêt rembourse la banque ; elle ne remplace pas les revenus du foyer | « Votre prêt est couvert. Et le reste du budget de la famille ? » | « Si vos revenus baissaient pendant un an, qu'est-ce qui deviendrait difficile ? » |
 | Famille avec enfants, mutuelle seule | Prévoyance famille (décès, invalidité, rente éducation) : le « bilan famille » | Les soins sont couverts, pas les revenus ni l'avenir des enfants | « On fait le point sur ce qui protège vos enfants si l'un de vous deux ne pouvait plus travailler ? » | « Qui dépend de vos revenus aujourd'hui, et jusqu'à quel âge ? » |
-| 55 ans et plus, sans obsèques ou sans dépendance | Obsèques, dépendance | Âge à partir duquel ces produits se proposent (règle de l'équipe) | « Avez-vous pensé à ce que vous voulez laisser organisé pour vos proches ? » | « Avez-vous déjà quelque chose de prévu, ailleurs ou par votre banque ? » |
+| 55 ans et plus, sans obsèques ou sans dépendance | Celui des deux qu'il n'a pas au cabinet, ou les deux | Âge à partir duquel ces produits se proposent (règle de l'équipe) | « Avez-vous pensé à ce que vous voulez laisser organisé pour vos proches ? » | « Avez-vous déjà quelque chose de prévu, ailleurs ou par votre banque ? » |
 | Salarié avec une santé individuelle | Aucune vente d'office : une question | Un salarié a en principe une santé collective de son employeur (cadre juridique, § 6) : la santé individuelle peut venir d'une dispense | — | « Votre employeur propose-t-il une mutuelle d'entreprise ? Êtes-vous dispensé ? » |
 | Dirigeant assimilé salarié | Son entreprise : santé et prévoyance collectives, si le cabinet fait du collectif | Une entreprise qui emploie des salariés leur doit une santé collective minimale (cadre juridique, § 6) ; la prévoyance dépend de la convention collective | « Comment sont couverts vos salariés aujourd'hui ? » | « Combien de salariés, quel contrat collectif, quelle convention collective ? » |
 | Client avec un seul contrat | Bilan d'équipement, après les signaux plus forts | Il ne connaît le cabinet que pour un produit | « On ne s'est parlé que de votre [contrat] : vous avez dix minutes pour faire le tour du reste ? » | « Comment êtes-vous couvert pour [le produit qui manque] ? » |
@@ -26,7 +26,7 @@ Ce que la table ne dit pas : un contrat que le client détient ailleurs n'est pa
 
 ## Priorité
 
-1. Les clients qui cumulent plusieurs raisons passent devant : une ligne par client, avec tous ses produits et toutes ses raisons.
+1. Compte les raisons de chaque client : une par ligne de la table qui s'applique à lui. Les lignes « client avec un seul contrat » et « salarié avec une santé individuelle » ne comptent pas (un bilan ou une question, pas une raison de vente). Les clients qui ont le plus de raisons passent devant : une ligne par client, avec tous ses produits et toutes ses raisons.
 2. Puis, à nombre de raisons égal : protection des revenus absente (indépendant ou famille sans prévoyance), puis économie à chiffrer (prêt assuré par la banque), puis obsèques et dépendance, puis bilan d'équipement.
 3. À égalité, l'échéance la plus proche passe devant : le rendez-vous de renouvellement est un bon moment.
 4. Vingt clients au plus. S'il y en a moins qui passent les règles, rends-en moins : ne remplis pas la liste.
@@ -44,7 +44,7 @@ En résumé
 - <n> travailleurs indépendants sans prévoyance → priorité 1, accroche prête
 - <n> prêts assurés par le contrat de la banque → substitution possible à tout moment, économie à chiffrer sur un devis
 - <n> familles avec enfants en mutuelle seule → bilan famille
-- <n> clients de 55 ans et plus sans obsèques ou dépendance → à proposer
+- <n> clients de 55 ans et plus à qui il manque l'assurance obsèques ou l'assurance dépendance, dont <n> qui n'ont aucune des deux → à proposer
 
 Écartés : <ce que tu n'as pas proposé et pourquoi, en une ligne par motif : déjà détenu, moins de 55 ans, hors offre, proposé il y a moins de 6 mois>.
 
@@ -67,7 +67,7 @@ Pour chaque événement : ce qui change, ce qu'on peut proposer (si le cabinet l
 
 - Statut social : indépendant ou assimilé salarié, selon la forme de la société et le mandat ; à confirmer avec l'expert-comptable du client. Ne le déduis pas.
 - S'il quitte un emploi salarié : sa santé et sa prévoyance d'entreprise s'arrêtent ; le maintien gratuit dépend de ses droits au chômage (cadre juridique, § 6). Prévois la suite avant la fin de ce maintien.
-- S'il devient indépendant : prévoyance (arrêt de travail, invalidité, décès) et santé individuelle ; déduction possible dans une limite (cadre juridique, § 5), à chiffrer avec ses chiffres.
+- S'il devient indépendant : prévoyance (arrêt de travail, invalidité, décès) et santé individuelle ; déduction possible au régime réel, dans une limite (cadre juridique, § 5), à chiffrer avec ses chiffres ; en micro-entreprise, à vérifier.
 - S'il embauche : santé collective obligatoire pour ses salariés et prévoyance selon la convention collective (cadre juridique, § 6 ; expert-garanties-devis).
 - S'il emprunte pour l'entreprise : piste à confirmer selon l'offre du cabinet ; ne lui applique pas les règles du crédit immobilier sans vérification.
 

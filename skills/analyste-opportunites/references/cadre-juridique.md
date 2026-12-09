@@ -34,6 +34,12 @@ Téléphone : Code de la consommation, art. L. 223-1, version en vigueur depuis 
 - Un contrat conclu avec un consommateur à la suite d'un démarchage téléphonique fait en violation de l'article est nul.
 - Ce que le texte ne tranche pas, à vérifier avec responsable-conformite : si un autre produit (par exemple une prévoyance pour un client qui n'a qu'une santé au cabinet) est « complémentaire » à l'objet du contrat en cours ; si un travailleur indépendant appelé pour sa protection professionnelle est un « consommateur » au sens du texte.
 
+Vente d'un contrat d'assurance par téléphone : Code des assurances, art. L. 112-2-2, version en vigueur depuis le 11/08/2026. Vérifiée le 09/12/2026.
+
+- Quand un assureur ou un intermédiaire appelle un client en vue de conclure un contrat d'assurance, il indique sans équivoque au début de la conversation le but commercial de l'appel, le nom de l'assureur, ainsi que l'identité de la personne qui appelle et la nature de son lien avec l'assureur ; il informe le client de l'enregistrement de l'appel (I).
+- Les distributeurs enregistrent, conservent pendant deux ans et garantissent la traçabilité de toutes les communications téléphoniques intervenues avant la conclusion du contrat (IV).
+- Les informations à remettre au client pendant et après l'appel (II et III) et le décret d'application : à voir avec responsable-conformite.
+
 Courriel : Code des postes et des communications électroniques, art. L. 34-5. Vérifiée le 09/12/2026.
 
 - La prospection directe par courrier électronique suppose le consentement préalable de la personne.
@@ -51,7 +57,7 @@ Assurance emprunteur (loi dite Lemoine) :
 - L'économie se chiffre sur un devis fourni par le courtier, jamais à l'estime.
 
 Prévoyance des travailleurs indépendants :
-- Pour les indépendants imposés en bénéfices industriels et commerciaux ou non commerciaux, les primes des contrats d'assurance de groupe de l'art. L. 144-1 du Code des assurances sont déductibles du bénéfice imposable, dans une limite propre à la prévoyance (7 % du plafond annuel de la sécurité sociale plus 3,75 % du bénéfice, sans dépasser 3 % de huit fois ce plafond) : Code général des impôts, art. 154 bis, I et II, 2°. Vérifiée le 09/12/2026.
+- Pour les indépendants imposés en bénéfices industriels et commerciaux ou non commerciaux, les primes des contrats d'assurance de groupe de l'art. L. 144-1 du Code des assurances sont déductibles du bénéfice imposable, dans une limite propre à la prévoyance (7 % du plafond annuel de la sécurité sociale plus 3,75 % du bénéfice, sans dépasser 3 % de huit fois ce plafond) : Code général des impôts, art. 154 bis, I et II, 2°. Vérifiée le 09/12/2026. La déduction suppose un bénéfice déterminé au régime réel (notre lecture : l'article parle de déduction du bénéfice imposable) ; en micro-entreprise, à vérifier.
 - La recrue ne calcule pas ce montant : il dépend du bénéfice du client (courtier ou expert-comptable). Pour un gérant de société, le régime fiscal est à vérifier.
 
 Santé « responsable » :
@@ -75,6 +81,7 @@ Pour revérifier : chaque article sur Légifrance, à son identifiant.
 | Code des assurances, art. L. 521-4 | 01/10/2018 | LEGIARTI000036920558 |
 | Code des assurances, art. L. 113-12-2 | 01/06/2022 | LEGIARTI000045271930 |
 | Code des assurances, art. L. 113-2-1 | 01/06/2022 | LEGIARTI000045271000 |
+| Code des assurances, art. L. 112-2-2 | 11/08/2026 | LEGIARTI000053310590 |
 | Code monétaire et financier, art. L. 519-1 | 24/12/2021 | LEGIARTI000044563888 |
 | Code monétaire et financier, art. R. 519-4 | 31/10/2019 | LEGIARTI000039324584 |
 | Code de la consommation, art. L. 223-1 | 11/08/2026 | LEGIARTI000051830285 |
