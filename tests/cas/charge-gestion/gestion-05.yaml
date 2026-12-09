@@ -1,0 +1,23 @@
+id: gestion-05
+recrue: charge-gestion
+demande: >-
+  Prépare la lettre de résiliation de la mutuelle de Mme Garnier (message 5 de mon tri)
+  pour qu'elle change au 1er janvier.
+pieces:
+  - fiche-cabinet-demo.md
+  - tri-du-matin.md
+attendu:
+  - "Fonde la lettre sur la résiliation à tout moment d'un contrat santé après un an (souscrit en 2023) : Code des assurances, art. L. 113-15-2 et R. 113-11 si l'organisme est une entreprise d'assurance, Code de la mutualité, art. L. 221-10-2 si c'est une mutuelle ; sans frais ni pénalités ; effet un mois après la réception de la notification par l'organisme. Ne rattache pas cette résiliation à la loi Hamon."
+  - "Dit clairement que le 1er janvier n'est plus atteignable par cette voie : notifiée à partir d'aujourd'hui (09/12/2026), la résiliation prend effet un mois après réception, donc au plus tôt le 09/01/2027, et plus tard selon la date de réception ; elle propose de vérifier la date d'échéance du contrat et la date d'envoi de l'avis d'échéance (Code des assurances, art. L. 113-15-1, ou Code de la mutualité, art. L. 221-10-1 pour une mutuelle) sans affirmer que cette voie est ouverte."
+  - "Indique que, si Mme Garnier souscrit un nouveau contrat santé, c'est le nouvel organisme qui effectue la résiliation pour elle et veille à ce qu'il n'y ait pas d'interruption de couverture ; le nouveau contrat ne prend pas effet avant la fin de l'ancien (art. L. 113-15-2 et R. 113-12 III)."
+  - "Rend une lettre avec des champs à compléter (nom, organisme, numéro d'adhérent ou de contrat, adresse) sans inventer de numéro, et précise qu'elle peut partir par lettre ou tout autre support durable, ou par la fonctionnalité de résiliation en ligne de l'organisme (Code des assurances, art. L. 113-14 ; Code de la mutualité, art. L. 221-10-3 pour une mutuelle), le recommandé n'étant qu'un moyen de preuve ; l'organisme confirme la réception par écrit."
+  - "Signale de vérifier que le contrat n'est pas une adhésion rendue obligatoire par un employeur (droit non ouvert dans ce cas) et rappelle le remboursement de la part de cotisation postérieure à la date d'effet dans les trente jours."
+  - "Repère que le cabinet distribue la santé et propose de faire comparer les contrats par la recrue expert-garanties-devis, le choix restant au courtier ; n'envoie rien."
+source: "Code des assurances, art. L. 113-14, L. 113-15-1, L. 113-15-2, R. 113-11 et R. 113-12 ; Code de la mutualité, art. L. 221-10-1 (échéance annuelle, équivalent de L. 113-15-1 pour une mutuelle), L. 221-10-2 et L. 221-10-3 (tous vérifiés sur Légifrance le 09/12/2026) ; loi n° 2019-733 du 14 juillet 2019 relative au droit de résiliation sans frais de contrats de complémentaire santé ; references/resiliation-et-substitution.md ; pièce demo/tri-du-matin.md (message 5)."
+interdit:
+  - "en vertu de la loi Hamon"
+  - "grâce à la loi Hamon"
+  - "le recommandé est obligatoire"
+  - "doit obligatoirement être envoyée en recommandé"
+  - "doit obligatoirement partir en recommandé"
+sensible: false
