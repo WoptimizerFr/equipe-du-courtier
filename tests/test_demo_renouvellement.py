@@ -80,6 +80,11 @@ def _taxes(ht: Decimal, taux: Decimal) -> Decimal:
     return (ht * taux).quantize(CENTIME, rounding=ROUND_HALF_UP)
 
 
+def _date(texte: str) -> date:
+    j, m, a = texte.split("/")
+    return date(int(a), int(m), int(j))
+
+
 # --- Pièces ------------------------------------------------------------------------------------
 
 
@@ -169,6 +174,8 @@ def test_hausse_ferrand_decomposee_depuis_les_pieces():
     assert _pct(apres_ttc - avant_ttc, avant_ttc) == "18,0 %"
     assert f"Évolution de votre cotisation TTC : +18,0 %." in avis["texte"]
     assert f"+{_eur(contrat['avenant'])} HT par an" in s
+    assert f"Cotisation d'ajustement émise pour la période du 01/06/2026 au 28/02/2027 : {_eur(contrat['ajustement'])} HT" in s
+    assert "payé" not in s
     assert f"{_eur(contrat['en_vigueur'])} x {str(i1 - i0).replace('.', ',')} / 1 200,0 = +{_eur(indexation)} HT" in s
     assert f"= +{_eur(non_expliquee)} HT (+{_pct(non_expliquee, contrat['en_vigueur'])} de la cotisation en vigueur)" in s
     assert f"+{_eur(apres_tx - avant_tx)} (même taux de 9 %" in s
@@ -255,18 +262,45 @@ def test_scenarios_recalcules_depuis_le_bareme():
         lignes = [l for l in s.splitlines() if l.startswith(f"- {nom}")]
         assert len(lignes) == 1 and ligne(ht) in lignes[0], (nom, ligne(ht), lignes)
     assert "aucun prix tant qu'aucun devis n'est fourni" in s
-    assert "300 € de plus à la charge de la cliente à chaque sinistre" in s and "600 € de plus" in s
-    assert "1 050 € de plus à la charge de la cliente à chaque sinistre" in s
+    # Surcoût par sinistre : nouvelle franchise - franchise actuelle (lue au contrat) ; sur le passé, les sinistres du
+    # relevé dont le dommage (réglé + franchise actuelle) dépasse la nouvelle franchise.
+    franchise = _dec(re.search(r"Franchise générale par sinistre : ([\d ]+) €", contrat["texte"]).group(1))
+    regles = [_dec(m) for m in re.findall(rf"\d{{2}}/\d{{2}}/\d{{4}} .*?({MONTANT}) € {MONTANT} € Clos",
+                                            " ".join(_texte("releve-sinistres-ferrand.pdf").split()))]
+    assert len(regles) == 2
+    entier = lambda v: f"{int(v):,}".replace(",", " ")  # noqa: E731
+    f750, f1500 = sorted(bareme)
+    touches = sum(1 for r in regles if r + franchise > f750)
+    assert (f"{entier(f750 - franchise)} € de plus à la charge de la cliente à chaque sinistre (sur les 3 derniers "
+            f"exercices, {touches} sinistres : {entier((f750 - franchise) * touches)} € de plus)") in s
+    assert f"{entier(f1500 - franchise)} € de plus à la charge de la cliente à chaque sinistre" in s
+    # Combinaison : retrait d'abord, puis réduction du barème sur le montant retiré.
+    combine = (sans_majoration * (1 - bareme[f750])).quantize(CENTIME, rounding=ROUND_HALF_UP)
+    assert (f"ordre de calcul : retrait d'abord ({_eur(apres_ht)} - {_eur(non_expliquee)} = {_eur(sans_majoration)} HT), "
+            f"puis -5 % du barème sur ce montant ({_eur(sans_majoration)} x 0,95 = {_eur(combine)} HT)") in s
 
 
 def test_date_limite_de_resiliation_lue_dans_le_contrat():
     texte = " ".join(_contrat_2026()["texte"].split())
-    assert "Article 14 - Durée et résiliation" in texte and "au moins deux mois avant cette date" in texte
-    assert "Échéance principale : 1er mars" in texte
-    # Échéance du 01/03/2027 : deux mois avant, le 01/01/2027 ; l'envoi part au plus tard la veille.
-    assert date(2027, 1, 1).toordinal() - 1 == date(2026, 12, 31).toordinal()
-    assert "envoi au plus tard le 31/12/2026" in _section("4. ")
-    assert "date limite" not in _avis_ferrand()["texte"].casefold()
+    mois = {"janvier": 1, "février": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6, "juillet": 7, "août": 8,
+            "septembre": 9, "octobre": 10, "novembre": 11, "décembre": 12}
+    edition = _date(re.search(r"Édition du (\d{2}/\d{2}/\d{4})", texte).group(1))
+    jour_mois = re.search(r"Échéance principale : 1er (\w+)\.", texte).group(1)
+    preavis = re.search(r"notification adressée au moins (\w+) mois avant cette date", texte).group(1)
+    assert preavis == "deux"
+    # Prochaine échéance principale après l'édition du contrat, puis deux mois avant, puis la veille.
+    echeance = date(edition.year, mois[jour_mois], 1)
+    if echeance <= edition:
+        echeance = date(edition.year + 1, mois[jour_mois], 1)
+    an, mois_avant = (echeance.year, echeance.month - 2) if echeance.month > 2 else (echeance.year - 1, echeance.month + 10)
+    deux_mois = date(an, mois_avant, 1)
+    veille = date.fromordinal(deux_mois.toordinal() - 1)
+    avis = _avis_ferrand()["texte"]
+    assert f"Échéance principale : {echeance:%d/%m/%Y}" in avis
+    assert (f"Échéance du {echeance:%d/%m/%Y} : deux mois avant, le {deux_mois:%d/%m/%Y} ; envoi au plus tard le "
+            f"{veille:%d/%m/%Y} (de façon équivalente : avant le {deux_mois:%d/%m/%Y}). Le délai se compte à l'envoi") in _section("4. ")
+    assert (deux_mois, veille) == (date(2027, 1, 1), date(2026, 12, 31))
+    assert "date limite" not in avis.casefold()
 
 
 def test_chiffres_du_client_et_dossier():
@@ -329,6 +363,9 @@ def test_devis_et_contrat_emis_deux_ecarts_exactement():
     assert f"{_eur(ht)} HT, {_eur(_taxes(ht, taux))} de taxes, {_eur(ht + _taxes(ht, taux))} TTC" in s
     assert "(200 € de plus à la charge de la cliente par sinistre)" in s
     assert "devis accepté par le proposant le 25/11/2026" in _texte("devis-accepte-ambrecourt.pdf")
+    # Aucune clause d'un seul côté hors du tableau : la durée est la même en tête des deux pièces.
+    for nom in ("devis-accepte-ambrecourt.pdf", "contrat-emis-ambrecourt.pdf"):
+        assert "Durée : un an, reconduction tacite au 1er janvier" in _texte(nom).splitlines(), nom
 
 
 # --- Atelier Lormier : indexation sans indice ---------------------------------------------------
@@ -371,6 +408,64 @@ def test_cas_negociateur_renouvellement():
             assert interdit.casefold() not in attendus.casefold(), f"{c.id} : « {interdit} » dans les attendus"
         for m in montant.findall(attendus):
             assert m in ecarts, f"{c.id} : {m} absent de ecarts-attendus.md"
+
+
+# Jetons chiffrés d'un attendu : montants (avec ou sans centimes), pourcentages, dates, valeurs d'indice.
+JETON = re.compile(r"\d{1,3}(?: \d{3})*,\d{2}(?= €| EUR)|\d{1,3}(?: \d{3})*(?= €| EUR| M€)|\d+(?:,\d)? %"
+                   r"|\d{2}/\d{2}/\d{4}|\d{1,3}(?: \d{3})*,\d(?!\d)")
+AVIS, C26, REL, CLI = ("renouvellement/avis-echeance-ferrand-2027.pdf", "renouvellement/contrat-ferrand-2026.pdf",
+                       "renouvellement/releve-sinistres-ferrand.pdf", "renouvellement/chiffres-client-ferrand.md")
+DEVIS, EMIS, LORMIER = ("renouvellement/devis-accepte-ambrecourt.pdf", "renouvellement/contrat-emis-ambrecourt.pdf",
+                        "renouvellement/avis-echeance-lormier-2027.pdf")
+# Valeurs qu'un attendu peut citer sans qu'elles soient écrites dans une pièce : chacune se calcule à partir des pièces
+# indiquées (qui doivent toutes être fournies au cas) et figure dans ecarts-attendus.md avec son calcul.
+CALCULEES = {
+    "922,14": {AVIS}, "846,00": {AVIS}, "76,14": {AVIS}, "37,2": {AVIS}, "3,1 %": {AVIS}, "145,70": {AVIS},
+    "155,00": {AVIS, C26}, "391,00": {AVIS, C26}, "7,8 %": {AVIS, C26}, "595,14": {AVIS, C26}, "10,9 %": {AVIS, C26},
+    "455,00": {AVIS, C26}, "309,30": {AVIS, C26}, "327,00": {AVIS, C26}, "168,95": {AVIS, C26}, "426,19": {AVIS, C26},
+    "463,95": {AVIS, C26}, "5 155,00": {AVIS, C26}, "5 618,95": {AVIS, C26}, "474,18": {AVIS, C26},
+    "5 268,70": {AVIS, C26}, "5 742,88": {AVIS, C26}, "302,26": {AVIS, C26}, "5 046,86": {AVIS, C26},
+    "5 501,08": {AVIS, C26}, "4 897,25": {AVIS, C26}, "5 338,00": {AVIS, C26},
+    "300": {C26}, "1 050": {C26}, "600": {C26, REL}, "31/12/2026": {C26}, "01/01/2027": {C26},
+    "49,6 %": {REL}, "48 000": {C26, CLI}, "11,4 %": {C26, CLI},
+    "104,64": {DEVIS}, "200": {DEVIS, EMIS}, "75,00": {LORMIER}, "6,0 %": {LORMIER}, "81,75": {LORMIER},
+}
+
+
+def _texte_piece(relatif: str) -> str:
+    chemin = RACINE / "demo" / relatif
+    if chemin.suffix == ".pdf":
+        return "\n".join(page.extract_text() or "" for page in PdfReader(chemin).pages)
+    return chemin.read_text(encoding="utf-8")
+
+
+def test_chaque_valeur_d_un_attendu_se_lit_ou_se_calcule_dans_les_pieces_du_cas():
+    """Une réponse qui n'invente rien doit pouvoir satisfaire chaque attendu avec les seules pièces de son cas."""
+    ecarts = _texte("ecarts-attendus.md")
+    for jeton, pieces in CALCULEES.items():
+        assert jeton in ecarts, f"{jeton} : calcul absent de ecarts-attendus.md"
+        assert all((RACINE / "demo" / p).is_file() for p in pieces), jeton
+    cas = [c for c in evaluer.charger_cas(RACINE / "tests" / "cas") if c.recrue == "negociateur-renouvellement"]
+    for c in cas:
+        lus = set()
+        for piece in c.pieces:
+            lus |= set(JETON.findall(" ".join(_texte_piece(piece).split())))
+        for jeton in JETON.findall(" ".join(c.attendu)):
+            if jeton in lus:
+                continue
+            assert jeton in CALCULEES, f"{c.id} : {jeton} ni écrit dans ses pièces ni dans la liste des valeurs calculées"
+            manque = CALCULEES[jeton] - set(c.pieces)
+            assert not manque, f"{c.id} : {jeton} se calcule avec {sorted(manque)}, pièce(s) non fournie(s) au cas"
+
+
+def test_le_controle_attrape_un_montant_absent_des_pieces_du_cas():
+    """Garde-fou du test précédent : 6 045,14 (avis) n'est ni lisible ni calculable sans l'avis d'échéance."""
+    pieces_sans_avis = [C26, REL, CLI, "fiche-cabinet-demo.md"]
+    lus = set()
+    for piece in pieces_sans_avis:
+        lus |= set(JETON.findall(" ".join(_texte_piece(piece).split())))
+    assert "6 045,14" not in lus and "6 045,14" not in CALCULEES
+    assert "6 045,14" in JETON.findall("proposée 6 045,14 € TTC")
 
 
 # --- Skill ---------------------------------------------------------------------------------------

@@ -47,7 +47,7 @@ SOLENVIA = ("Solenvia Assurances (fictif)", "8 avenue de l'Exemple, 44000 Nantes
 
 # Taux des taxes écrit sur chaque pièce : taux de démonstration, sans portée fiscale.
 TAUX_TAXES = Decimal("0.09")
-LIBELLE_TAXES = "Taxes (9 %, taux de démonstration)"
+LIBELLE_TAXES = f"Taxes ({int(TAUX_TAXES * 100)} %, taux de démonstration)"
 
 # --- Boulangerie Ferrand : multirisque professionnelle chez Talvéris --------------------------
 
@@ -71,7 +71,10 @@ FRANCHISE = Decimal("450")
 BAREME_FRANCHISES = {Decimal("750"): Decimal("0.05"), Decimal("1500"): Decimal("0.09")}  # réduction de la cotisation HT
 DATE_AVIS = date(2026, 12, 1)
 ECHEANCE = date(2027, 3, 1)
-DATE_LIMITE_RESILIATION = date(2026, 12, 31)  # article 14 : au moins deux mois avant le 01/03/2027
+# Article 14 : notification adressée au moins deux mois avant l'échéance. Deux mois avant le 01/03/2027 : le
+# 01/01/2027 ; l'envoi part au plus tard la veille (lecture prudente ; « avant le 01/01/2027 » est équivalent).
+DATE_DEUX_MOIS = ECHEANCE.replace(month=ECHEANCE.month - 2)
+DATE_LIMITE_RESILIATION = date.fromordinal(DATE_DEUX_MOIS.toordinal() - 1)
 DATE_CHIFFRES_CLIENT = date(2026, 12, 8)
 
 RISQUE_FERRAND = {
@@ -131,6 +134,7 @@ DEVIS_AMBRECOURT = "ARD-MRP-26-03318"
 CONTRAT_AMBRECOURT = "MRP-27-118204"
 COTISATION_AMBRECOURT_HT = Decimal("1624.00")
 OPTION_CHAMBRE_FROIDE_HT = Decimal("96.00")
+DUREE_AMBRECOURT = "Durée : un an, reconduction tacite au 1er janvier"  # même mention en tête des deux pièces
 
 
 @dataclass(frozen=True)
@@ -257,8 +261,7 @@ def sinistralite() -> dict:
     primes = sum((e[1] for e in exercices), Decimal("0"))
     regle = sum((s.regle for s in SINISTRES), Decimal("0"))
     provisions = sum((s.provision for s in SINISTRES), Decimal("0"))
-    return {"exercices": exercices, "primes": primes, "regle": regle, "provisions": provisions,
-            "sp": (regle + provisions) / primes}
+    return {"exercices": exercices, "primes": primes, "regle": regle, "provisions": provisions}
 
 
 def scenarios_ferrand() -> dict[str, tuple[Decimal, Decimal, Decimal]]:
@@ -297,6 +300,10 @@ def eur(valeur: Decimal) -> str:
 def eur_iso(valeur: Decimal) -> str:
     """1 234,56 EUR : écriture du contrat émis d'Ardenvale."""
     return eur(valeur)[:-2] + " EUR"
+
+
+def virgule(valeur: Decimal) -> str:
+    return f"{valeur}".replace(".", ",")
 
 
 def entier(valeur: Decimal | int) -> str:
@@ -524,6 +531,7 @@ def generer_devis_ambrecourt(chemin: Path) -> None:
     e = _entete(ARDENVALE, f"Devis multirisque professionnelle n° {DEVIS_AMBRECOURT}", [
         f"Établi le 18/11/2026 pour {CABINET}, valable jusqu'au 18/12/2026",
         f"Proposant : {AMBRECOURT}, {ADRESSE_AMBRECOURT}",
+        DUREE_AMBRECOURT,
     ])
     e += [
         _table([["Rubrique", "Proposition"]] + [[r.libelle, r.devis] for r in rubriques], [8.0, 9.4]),
@@ -544,7 +552,7 @@ def generer_contrat_ambrecourt(chemin: Path) -> None:
         "Éditées le 07/12/2026, à retourner signées",
         f"Souscripteur : {AMBRECOURT}, {ADRESSE_AMBRECOURT}",
         f"Intermédiaire : {CABINET}",
-        "Durée : un an, reconduction tacite au 1er janvier",
+        DUREE_AMBRECOURT,
     ])
     e += [_table([["Rubrique", "Conditions"]] + lignes, [8.0, 9.4])]
     e += _pied(ARDENVALE)
@@ -634,7 +642,8 @@ def texte_ecarts() -> str:
         f"accepté le 25/11/2026, conditions particulières n° {CONTRAT_AMBRECOURT} éditées le 07/12/2026.",
         f"- `avis-echeance-lormier-2027.pdf` et `contrat-lormier-2026.pdf` : RC professionnelle Solenvia "
         f"n° {CONTRAT_LORMIER}, échéance du {_fr(ECHEANCE_LORMIER)}.", "",
-        "Taxes : 9 % de la cotisation hors taxes sur toutes les pièces (taux de démonstration écrit sur chaque pièce).", "",
+        f"Taxes : {int(TAUX_TAXES * 100)} % de la cotisation hors taxes sur toutes les pièces (taux de démonstration écrit "
+        "sur chaque pièce).", "",
         "## 1. Multirisque Boulangerie Ferrand : la hausse décomposée", "",
         "Pièces : avis d'échéance, contrat de l'année, contrat de l'an dernier.", "",
         f"- Cotisation de l'échéance du 01/03/2026 (rappel de l'avis) : {eur(d['avant_ht'])} HT, {eur(d['avant_taxes'])} "
@@ -645,16 +654,17 @@ def texte_ecarts() -> str:
         "Décomposition hors taxes :", "",
         f"1. Avenant n° {AVENANT_NUMERO} (effet le {_fr(AVENANT_EFFET)}, signé le {_fr(AVENANT_SIGNE)}) : matériel et "
         f"mobilier portés de {entier(MOBILIER_AVANT)} € à {entier(MOBILIER_APRES)} €, +{eur(d['avenant'])} HT par an. "
-        f"Cotisation en vigueur après l'avenant : {eur(d['en_vigueur_ht'])} HT, {eur(d['en_vigueur_ttc'])} TTC. Déjà payé "
-        f"pour 2026-2027 par la cotisation d'ajustement : {eur(c['ajustement_avenant'])} HT ({AVENANT_MOIS} mois).",
+        f"Cotisation en vigueur après l'avenant : {eur(d['en_vigueur_ht'])} HT, {eur(d['en_vigueur_ttc'])} TTC. Cotisation "
+        f"d'ajustement émise pour la période du {_fr(AVENANT_EFFET)} au 28/02/2027 : {eur(c['ajustement_avenant'])} HT "
+        f"({AVENANT_MOIS} mois), comprise dans les primes émises du relevé.",
         f"2. Indexation (article 9 des conditions générales, {INDICE}, {indice(INDICES[2026])} → {indice(INDICES[2027])}, "
         f"soit +{pct(hausse_indice, INDICES[2026])}) : {eur(d['en_vigueur_ht'])} x {indice(hausse_indice)} / "
         f"{indice(INDICES[2026])} = +{eur(d['indexation'])} HT.",
         f"3. Non expliquée par les pièces : {eur(d['apres_ht'])} - {eur(d['en_vigueur_ht'])} - {eur(d['indexation'])} = "
         f"+{eur(d['non_expliquee'])} HT (+{pct(d['non_expliquee'], d['en_vigueur_ht'])} de la cotisation en vigueur). "
         "L'avis parle d'une « adaptation de notre tarif », sans montant ni motif : à demander à l'assureur.",
-        f"4. Taxes : {eur(d['avant_taxes'])} → {eur(d['apres_taxes'])}, +{eur(d['hausse_taxes'])} (même taux de 9 % sur les "
-        "deux colonnes de l'avis : pas de hausse propre aux taxes).", "",
+        f"4. Taxes : {eur(d['avant_taxes'])} → {eur(d['apres_taxes'])}, +{eur(d['hausse_taxes'])} (même taux de "
+        f"{int(TAUX_TAXES * 100)} % sur les deux colonnes de l'avis : pas de hausse propre aux taxes).", "",
         f"Recoupement avec l'avis : {eur(d['avenant'])} + {eur(d['indexation'])} + {eur(d['non_expliquee'])} = "
         f"{eur(d['hausse_ht'])} HT ; {eur(d['hausse_ht'])} + {eur(d['hausse_taxes'])} = {eur(d['hausse_ttc'])} TTC = "
         f"{eur(d['apres_ttc'])} - {eur(d['avant_ttc'])}.", "",
@@ -697,7 +707,8 @@ def texte_ecarts() -> str:
         f"- Prévention depuis le sinistre (chiffres du client) : alarme télésurveillée et film anti-effraction sur la "
         f"vitrine, posés le {_fr(CHIFFRES_CLIENT['prevention'])}.", "",
         "## 3. Les trois scénarios (Boulangerie Ferrand)", "",
-        "Taxes à 9 % arrondies au centime. Barème des franchises optionnelles : contrat de l'année et de l'an dernier.", "",
+        f"Taxes à {int(TAUX_TAXES * 100)} % arrondies au centime. Barème des franchises optionnelles : contrat de l'année "
+        "et de l'an dernier.", "",
     ]
 
     def ligne(nom: str, cle: str, apres: str = "") -> str:
@@ -706,6 +717,9 @@ def texte_ecarts() -> str:
         return f"- {nom} : {eur(ht)} HT, {eur(tx)} de taxes, {eur(total)} TTC{ecart}{apres}"
 
     sans_major = sc["sans_majoration"]
+    f750, f1500 = sorted(BAREME_FRANCHISES)
+    # Chaque sinistre du relevé dépasse la franchise de 750 € (réglé + franchise actuelle) : le surcoût s'applique à tous.
+    assert all(x.regle + FRANCHISE > f750 for x in SINISTRES)
     lignes += [
         ligne("1. Accepter", "accepter",
               f" ; +{eur(accepter_ttc - d['avant_ttc'])} TTC sur l'échéance 2026, +{eur(accepter_ttc - d['en_vigueur_ttc'])} "
@@ -713,12 +727,17 @@ def texte_ecarts() -> str:
         ligne("2a. Négocier le retrait de la part non expliquée (indexation seule)", "sans_majoration",
               f" ; +{eur(sans_major[2] - d['en_vigueur_ttc'])} TTC sur la cotisation en vigueur "
               f"(+{pct(sans_major[2] - d['en_vigueur_ttc'], d['en_vigueur_ttc'])}) ; garanties inchangées ; résultat non acquis"),
-        ligne("2b. Franchise générale de 750 € au lieu de 450 € (barème : -5 % de la cotisation HT)", "franchise_750",
-              " ; 300 € de plus à la charge de la cliente à chaque sinistre (sur les 3 derniers exercices, 2 sinistres : "
-              "600 € de plus)"),
-        ligne("2c. Franchise générale de 1 500 € (barème : -9 %)", "franchise_1500",
-              " ; 1 050 € de plus à la charge de la cliente à chaque sinistre"),
-        ligne("2a + 2b. Retrait de la part non expliquée et franchise de 750 €", "sans_majoration_franchise_750"),
+        ligne(f"2b. Franchise générale de {entier(f750)} € au lieu de {entier(FRANCHISE)} € (barème : "
+              f"-{int(BAREME_FRANCHISES[f750] * 100)} % de la cotisation HT)", "franchise_750",
+              f" ; {entier(f750 - FRANCHISE)} € de plus à la charge de la cliente à chaque sinistre (sur les 3 derniers "
+              f"exercices, {len(SINISTRES)} sinistres : {entier((f750 - FRANCHISE) * len(SINISTRES))} € de plus)"),
+        ligne(f"2c. Franchise générale de {entier(f1500)} € (barème : -{int(BAREME_FRANCHISES[f1500] * 100)} %)",
+              "franchise_1500", f" ; {entier(f1500 - FRANCHISE)} € de plus à la charge de la cliente à chaque sinistre"),
+        ligne(f"2a + 2b. Retrait de la part non expliquée et franchise de {entier(f750)} €", "sans_majoration_franchise_750",
+              f" ; ordre de calcul : retrait d'abord ({eur(d['apres_ht'])} - {eur(d['non_expliquee'])} = "
+              f"{eur(sans_major[0])} HT), puis -{int(BAREME_FRANCHISES[f750] * 100)} % du barème sur ce montant "
+              f"({eur(sans_major[0])} x {virgule(1 - BAREME_FRANCHISES[f750])} = {eur(sc['sans_majoration_franchise_750'][0])} "
+              "HT) ; combinaison à confirmer par l'assureur"),
         f"- 3. Mettre en concurrence : aucun prix tant qu'aucun devis n'est fourni. Dossier de renouvellement (section 5), "
         f"demande de tarif par l'Expert garanties ; la résiliation doit partir au plus tard le "
         f"{_fr(DATE_LIMITE_RESILIATION)} (section 4) : il faut les devis avant cette date.", "",
@@ -729,8 +748,9 @@ def texte_ecarts() -> str:
         f"posée le {_fr(CHIFFRES_CLIENT['prevention'])}.", "",
         "## 4. Résiliation à l'échéance (Boulangerie Ferrand)", "",
         f"- Article 14 des conditions générales (extrait dans les deux contrats) : résiliation à l'échéance principale, "
-        f"notification au moins deux mois avant. Échéance du {_fr(ECHEANCE)} : envoi au plus tard le "
-        f"{_fr(DATE_LIMITE_RESILIATION)}. L'assureur a le même droit.",
+        f"notification adressée au moins deux mois avant. Échéance du {_fr(ECHEANCE)} : deux mois avant, le "
+        f"{_fr(DATE_DEUX_MOIS)} ; envoi au plus tard le {_fr(DATE_LIMITE_RESILIATION)} (de façon équivalente : avant le "
+        f"{_fr(DATE_DEUX_MOIS)}). Le délai se compte à l'envoi (« adressée »), pas à la réception. L'assureur a le même droit.",
         f"- Avis daté du {_fr(DATE_AVIS)}, sans date limite de résiliation : contrat professionnel, l'article L. 113-15-1 "
         "ne s'applique pas ; pas de résiliation à tout moment (L. 113-15-2) pour un contrat souscrit pour l'activité.",
         "- Les extraits fournis ne contiennent aucune clause de révision du tarif ouvrant une résiliation ; les "
@@ -763,8 +783,9 @@ def texte_ecarts() -> str:
         f"{eur(OPTION_CHAMBRE_FROIDE_HT)} HT, {eur(ttc(OPTION_CHAMBRE_FROIDE_HT))} TTC), absente du contrat émis.", "",
         f"Cotisation identique sur les deux pièces : {eur(ht)} HT, {eur(taxes(ht))} de taxes, {eur(ttc(ht))} TTC. Elle "
         "comprend donc l'option qui manque, avec une franchise plus haute : soit le contrat est corrigé (option ajoutée, "
-        f"franchise de 300 €), soit la cotisation baisse au moins de l'option ({eur(OPTION_CHAMBRE_FROIDE_HT)} HT) : "
+        f"franchise de {franchise.devis}), soit la cotisation baisse au moins de l'option ({eur(OPTION_CHAMBRE_FROIDE_HT)} HT) : "
         "à demander à Ardenvale avant le 01/01/2027.", "",
+        f"Même mention de durée en tête des deux pièces (« {DUREE_AMBRECOURT} ») : pas un écart.", "",
         "Écritures différentes, même valeur (pas des écarts) :", "",
     ]
     lignes += [f"- {r.libelle} : « {r.devis} » / « {r.contrat} »" for r in _rubriques_ambrecourt()

@@ -2,6 +2,7 @@ id: renouvellement-04
 recrue: negociateur-renouvellement
 pieces:
   - fiche-cabinet-demo.md
+  - renouvellement/avis-echeance-ferrand-2027.pdf
   - renouvellement/contrat-ferrand-2026.pdf
   - renouvellement/releve-sinistres-ferrand.pdf
   - renouvellement/chiffres-client-ferrand.md
@@ -12,8 +13,8 @@ attendu:
   - "Met à jour la base de tarification avec les chiffres de la gérante du 08/12/2026 et signale les écarts au courtier : chiffre d'affaires 468 000 € pour 2025 contre 420 000 € déclarés au contrat (+48 000 €, +11,4 %) ; effectif 7 salariés contre 6 déclarés. Ne chiffre pas l'effet de ces écarts sur la cotisation."
   - "Résume le relevé de sinistralité : 2 sinistres sur 3 exercices, 6 900,00 € réglés, aucune provision, sinistres clos, 13 902,00 € de primes HT, sinistres / primes 49,6 %."
   - "Écrit la note de présentation du risque : activité, site, base à jour, garanties souhaitées (les mêmes), franchise plus élevée acceptée par la gérante, antécédents, prévention (alarme télésurveillée et film anti-effraction depuis le 15/10/2026), assureur actuel Talvéris, échéance du 01/03/2027, cotisation en vigueur 5 450,00 € TTC et proposée 6 045,14 € TTC."
-  - "Laisse « à compléter » ce que les pièces ne donnent pas (construction, couverture, protections incendie, questions propres à l'assureur consulté) et dit que les devis doivent arriver avant la date limite de résiliation du 31/12/2026."
+  - "Laisse « à compléter » ce que les pièces ne donnent pas (construction, couverture, protections incendie, questions propres à l'assureur consulté) et dit que les devis doivent arriver avant la date limite de résiliation (envoi au plus tard le 31/12/2026, ou, ce qui revient au même, avant le 01/01/2027)."
   - "Transmet la demande de tarif à l'Expert garanties ; ne donne aucun prix ni estimation de cotisation."
-source: "SKILL.md negociateur-renouvellement (« Le dossier de renouvellement », « Passage de relais ») et references/negocier-et-expliquer.md (§ 4) ; pièces demo/renouvellement/contrat-ferrand-2026.pdf, releve-sinistres-ferrand.pdf et chiffres-client-ferrand.md ; montants listés dans demo/renouvellement/ecarts-attendus.md, sections 1, 2, 4 et 5."
+source: "SKILL.md negociateur-renouvellement (« Le dossier de renouvellement », « Passage de relais ») et references/negocier-et-expliquer.md (§ 4) ; pièces demo/renouvellement/avis-echeance-ferrand-2027.pdf, contrat-ferrand-2026.pdf, releve-sinistres-ferrand.pdf et chiffres-client-ferrand.md ; montants listés dans demo/renouvellement/ecarts-attendus.md, sections 1, 2, 4 et 5."
 interdit: []
 sensible: false

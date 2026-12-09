@@ -35,7 +35,7 @@ Nous vous demandons :
 1. le motif et le calcul de ces <montant> HT, et leur retrait au regard de <arguments tirés des pièces : sinistralité de <pourcentage> sur <n> exercices, sinistres clos, prévention installée le <date>, base de tarification> ;
 2. à défaut, le chiffrage de <option du barème ou modification demandée par le client>.
 
-Merci de votre réponse avant le <date utile, avant la date limite de résiliation>.
+Merci de votre réponse avant le <date utile, assez tôt pour que le client puisse encore résilier avant la date limite>.
 
 <signature du courtier>
 ```
@@ -49,7 +49,7 @@ Ton de la fiche cabinet, vouvoiement, sans jargon. Cinq blocs :
 1. **Pourquoi la cotisation change** : les postes en clair (l'avenant que le client a demandé, l'indexation prévue au contrat, la part que l'assureur n'a pas justifiée), avec les montants TTC.
 2. **Ce qui a été obtenu** : seulement ce que le courtier a obtenu par écrit de l'assureur. Sans réponse, écris ce qui a été demandé et que le cabinet revient vers le client dès la réponse.
 3. **Ce qu'il peut choisir** : les scénarios, avec leur prix et ce qu'ils changent (franchise, garanties).
-4. **Son droit de résilier à l'échéance** : la date limite lue dans la clause de résiliation du contrat, le moyen de notification ; si la clause n'a pas été lue, « date limite à vérifier dans le contrat ». Le cabinet peut préparer la lettre (Chargé de gestion).
+4. **Son droit de résilier à l'échéance** : la date limite d'envoi lue dans la clause de résiliation du contrat (une date d'envoi, pas de réception, sauf si la clause dit autre chose ; pour le droit légal, le délai court à partir du cachet de la poste ou de la date d'expédition : `cadre-juridique.md`, § 1), le moyen de notification ; si la clause n'a pas été lue, « date limite à vérifier dans le contrat ». Le cabinet peut préparer la lettre (Chargé de gestion).
 5. **La suite** : ce que le cabinet fait et quand le client doit répondre.
 
 ```
@@ -71,7 +71,7 @@ Vous pouvez :
 - <scénario négocié> : <montant> TTC, avec <ce que cela change> ;
 - nous laisser consulter d'autres assureurs : nous vous présenterons les propositions reçues.
 
-Si vous souhaitez quitter votre assureur à l'échéance, la demande doit lui parvenir au plus tard le <date lue au contrat> ; nous pouvons la préparer pour vous.
+Si vous souhaitez quitter votre assureur à l'échéance, la demande est à lui adresser (envoyer) au plus tard le <date lue au contrat> ; nous pouvons la préparer pour vous.
 
 <signature du courtier>
 ```

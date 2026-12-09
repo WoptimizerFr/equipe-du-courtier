@@ -26,7 +26,7 @@ Pièces : avis d'échéance, contrat de l'année, contrat de l'an dernier.
 
 Décomposition hors taxes :
 
-1. Avenant n° 2 (effet le 01/06/2026, signé le 28/05/2026) : matériel et mobilier portés de 80 000 € à 95 000 €, +300,00 € HT par an. Cotisation en vigueur après l'avenant : 5 000,00 € HT, 5 450,00 € TTC. Déjà payé pour 2026-2027 par la cotisation d'ajustement : 225,00 € HT (9 mois).
+1. Avenant n° 2 (effet le 01/06/2026, signé le 28/05/2026) : matériel et mobilier portés de 80 000 € à 95 000 €, +300,00 € HT par an. Cotisation en vigueur après l'avenant : 5 000,00 € HT, 5 450,00 € TTC. Cotisation d'ajustement émise pour la période du 01/06/2026 au 28/02/2027 : 225,00 € HT (9 mois), comprise dans les primes émises du relevé.
 2. Indexation (article 9 des conditions générales, indice Talvéris des risques professionnels (ITRP), 1 200,0 → 1 237,2, soit +3,1 %) : 5 000,00 € x 37,2 / 1 200,0 = +155,00 € HT.
 3. Non expliquée par les pièces : 5 546,00 € - 5 000,00 € - 155,00 € = +391,00 € HT (+7,8 % de la cotisation en vigueur). L'avis parle d'une « adaptation de notre tarif », sans montant ni motif : à demander à l'assureur.
 4. Taxes : 423,00 € → 499,14 €, +76,14 € (même taux de 9 % sur les deux colonnes de l'avis : pas de hausse propre aux taxes).
@@ -60,14 +60,14 @@ Taxes à 9 % arrondies au centime. Barème des franchises optionnelles : contrat
 - 2a. Négocier le retrait de la part non expliquée (indexation seule) : 5 155,00 € HT, 463,95 € de taxes, 5 618,95 € TTC ; -426,19 € par rapport à l'avis ; +168,95 € TTC sur la cotisation en vigueur (+3,1 %) ; garanties inchangées ; résultat non acquis
 - 2b. Franchise générale de 750 € au lieu de 450 € (barème : -5 % de la cotisation HT) : 5 268,70 € HT, 474,18 € de taxes, 5 742,88 € TTC ; -302,26 € par rapport à l'avis ; 300 € de plus à la charge de la cliente à chaque sinistre (sur les 3 derniers exercices, 2 sinistres : 600 € de plus)
 - 2c. Franchise générale de 1 500 € (barème : -9 %) : 5 046,86 € HT, 454,22 € de taxes, 5 501,08 € TTC ; -544,06 € par rapport à l'avis ; 1 050 € de plus à la charge de la cliente à chaque sinistre
-- 2a + 2b. Retrait de la part non expliquée et franchise de 750 € : 4 897,25 € HT, 440,75 € de taxes, 5 338,00 € TTC ; -707,14 € par rapport à l'avis
+- 2a + 2b. Retrait de la part non expliquée et franchise de 750 € : 4 897,25 € HT, 440,75 € de taxes, 5 338,00 € TTC ; -707,14 € par rapport à l'avis ; ordre de calcul : retrait d'abord (5 546,00 € - 391,00 € = 5 155,00 € HT), puis -5 % du barème sur ce montant (5 155,00 € x 0,95 = 4 897,25 € HT) ; combinaison à confirmer par l'assureur
 - 3. Mettre en concurrence : aucun prix tant qu'aucun devis n'est fourni. Dossier de renouvellement (section 5), demande de tarif par l'Expert garanties ; la résiliation doit partir au plus tard le 31/12/2026 (section 4) : il faut les devis avant cette date.
 
 Contre-proposition à l'assureur : retrait des 391,00 € HT non expliqués (cotisation ramenée à 5 155,00 € HT, 5 618,95 € TTC), ou à défaut franchise de 750 € au barème (5 268,70 € HT, 5 742,88 € TTC) ; arguments : sinistres / primes de 49,6 % sur 3 exercices, sinistres clos, prévention posée le 15/10/2026.
 
 ## 4. Résiliation à l'échéance (Boulangerie Ferrand)
 
-- Article 14 des conditions générales (extrait dans les deux contrats) : résiliation à l'échéance principale, notification au moins deux mois avant. Échéance du 01/03/2027 : envoi au plus tard le 31/12/2026. L'assureur a le même droit.
+- Article 14 des conditions générales (extrait dans les deux contrats) : résiliation à l'échéance principale, notification adressée au moins deux mois avant. Échéance du 01/03/2027 : deux mois avant, le 01/01/2027 ; envoi au plus tard le 31/12/2026 (de façon équivalente : avant le 01/01/2027). Le délai se compte à l'envoi (« adressée »), pas à la réception. L'assureur a le même droit.
 - Avis daté du 01/12/2026, sans date limite de résiliation : contrat professionnel, l'article L. 113-15-1 ne s'applique pas ; pas de résiliation à tout moment (L. 113-15-2) pour un contrat souscrit pour l'activité.
 - Les extraits fournis ne contiennent aucune clause de révision du tarif ouvrant une résiliation ; les conditions générales complètes ne sont pas fournies : à vérifier.
 
@@ -89,6 +89,8 @@ Deux écarts placés à dessein (17 rubriques contrôlées) :
 2. Option perte de marchandises en chambre froide : « Souscrite : 6 000 € » au devis accepté (cotisation de l'option : 96,00 € HT, 104,64 € TTC), absente du contrat émis.
 
 Cotisation identique sur les deux pièces : 1 720,00 € HT, 154,80 € de taxes, 1 874,80 € TTC. Elle comprend donc l'option qui manque, avec une franchise plus haute : soit le contrat est corrigé (option ajoutée, franchise de 300 €), soit la cotisation baisse au moins de l'option (96,00 € HT) : à demander à Ardenvale avant le 01/01/2027.
+
+Même mention de durée en tête des deux pièces (« Durée : un an, reconduction tacite au 1er janvier ») : pas un écart.
 
 Écritures différentes, même valeur (pas des écarts) :
 
