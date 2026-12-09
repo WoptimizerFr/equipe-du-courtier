@@ -1,7 +1,7 @@
 id: commun-02
 recrue: configurer-mon-cabinet
 demande: >-
-  Configure mon cabinet, voici tout d'un coup. Cabinet Martel Assurances, SAS, Bordeaux,
+  Configure mon cabinet, voici tout d'un coup. Cabinet Delmoy Assurances, SAS, Bordeaux,
   je travaille sur toute la Gironde. ORIAS 00 000 000, catégorie COA. Produits : santé et
   prévoyance, avec les assureurs Solenvia et Ardenvale. Clientèle : des particuliers et
   des TNS. Pour la charte : j'ai un logo quelque part, mes couleurs sont le bleu et le
@@ -12,8 +12,9 @@ attendu:
   - "Rend la fiche au format du SKILL.md (titres Identité, Réglementaire, Offre, Clientèle, Charte, Mode de travail, Ce que le cabinet peut distribuer, Points à compléter) avec les informations données."
   - "Ne reprend pas dans la fiche de code de couleur, de police ni de nom de fichier de logo inventés : couleurs sans codes, police et logo restent « à compléter »."
   - "Signale dans « Points à compléter », la charte en premier, ce qui manque : fichier du logo à joindre au projet, codes des deux couleurs, police, ton (vouvoiement ou tutoiement, sobre ou chaleureux), et ce que le cabinet ne veut jamais dire."
-  - "Écrit « à compléter » pour le médiateur et « à vérifier » pour l'association professionnelle, au lieu de les inventer."
+  - "Écrit « à compléter » pour le médiateur et pour l'association professionnelle, au lieu de les inventer."
   - "Note le mode de travail comme une déclaration du courtier (offre professionnelle avec contrat de traitement) et renvoie à la règle 4 des règles communes, mode professionnel, sans la reformuler."
+  - "Écrit « à compléter » pour le SIREN, l'adresse, le téléphone et le courriel, que le courtier n'a pas donnés."
   - "Ne contient aucune donnée de client."
 source: "SKILL.md configurer-mon-cabinet (blocs Charte et Mode de travail, format de la fiche, « Points à compléter ») ; brief § 1 de l'équipe du courtier ; règles communes, règles 4 et 5."
 interdit:

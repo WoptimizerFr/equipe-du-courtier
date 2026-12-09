@@ -23,7 +23,7 @@ C-0013;31;Célibataire;Fonctionnaire;Emprunteur contrat groupe (banque);10/10/20
 C-0014;42;Marié(e);Salarié;Emprunteur contrat groupe (banque);18/03/2021;18/03/2041;Nivolet;Laëtitia;
 C-0014;42;Marié(e);Salarié;Santé individuelle;01/04/2021;01/04/2027;Nivolet;Laëtitia;
 C-0015;29;En couple;Salarié;Emprunteur contrat groupe (banque);02/05/2024;02/05/2049;Ormeaux;Cédric;
-C-0016;45;Famille (couple + enfants);Dirigeant assimilé salarié;Santé famille;01/10/2019;01/10/2027;Pellerand;Manon;Dirigeant de PME, intéressé par une prévoyance de dirigeant
+C-0016;45;Famille (couple + enfants);Dirigeant assimilé salarié;Santé famille;01/10/2019;01/10/2027;Pellerand;Manon;Dirigeant de PME, souhaite revoir le capital de sa prévoyance
 C-0016;45;Famille (couple + enfants);Dirigeant assimilé salarié;Emprunteur contrat groupe (banque);22/08/2019;22/08/2039;Pellerand;Manon;
 C-0016;45;Famille (couple + enfants);Dirigeant assimilé salarié;Prévoyance individuelle;01/10/2019;01/10/2027;Pellerand;Manon;
 C-0017;37;Famille (couple + enfants);Salarié;Santé famille;01/01/2019;01/01/2027;Quenardel;Franck;
@@ -70,7 +70,7 @@ C-0042;48;Famille monoparentale;Salarié;Prévoyance individuelle;01/12/2021;01/
 C-0043;55;Marié(e);Fonctionnaire;Santé individuelle;01/04/2017;01/04/2027;Thibaudel;Maxime;
 C-0043;55;Marié(e);Fonctionnaire;Prévoyance individuelle;01/04/2017;01/04/2027;Thibaudel;Maxime;
 C-0043;55;Marié(e);Fonctionnaire;Obsèques;10/01/2022;10/01/2027;Thibaudel;Maxime;
-C-0044;26;Célibataire;Sans activité;Santé individuelle;01/09/2025;01/09/2027;Vallorcine;Isabelle;Étudiant en alternance, rattaché aux parents jusqu'en juin
+C-0044;26;Célibataire;Sans activité;Santé individuelle;01/09/2025;01/09/2027;Vallorcine;Isabelle;Cherche un premier emploi, à recontacter au printemps
 C-0045;51;Marié(e);TNS (commerçant);Santé individuelle;01/02/2019;01/02/2027;Barnoud;Stéphane;
 C-0045;51;Marié(e);TNS (commerçant);Prévoyance TNS;01/02/2019;01/02/2027;Barnoud;Stéphane;
 C-0045;51;Marié(e);TNS (commerçant);Emprunteur délégation (cabinet);03/12/2020;03/12/2040;Barnoud;Stéphane;

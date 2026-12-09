@@ -4,8 +4,12 @@
 
 ## Identité
 - Nom commercial : Cabinet Vauclaire Courtage (fictif)
-- Forme juridique : SARL (fictive), SIREN 000 000 000 (fictif)
-- Ville et zone d'activité : Lyon (fictif), clientèle de la métropole de Lyon et du Rhône. Adresse : 12 rue de l'Exemple, 69001 Lyon (fictive). Téléphone 04 65 71 00 00 (fictif), courriel contact@exemple.fr (fictif)
+- Forme juridique : SARL (fictive)
+- SIREN : 000 000 000 (fictif)
+- Adresse : 12 rue de l'Exemple, 69001 Lyon (fictive)
+- Téléphone : 04 65 71 00 00 (fictif)
+- Courriel : contact@exemple.fr (fictif)
+- Ville et zone d'activité : Lyon (fictif), clientèle de la métropole de Lyon et du Rhône
 
 ## Réglementaire
 - Numéro ORIAS : 00 000 000 (fictif)
@@ -30,7 +34,8 @@
 
 ## Mode de travail
 - Offre de l'assistant : grand public (déclaré par le courtier)
-- Données personnelles : appliquer la règle 4 des règles communes, mode par défaut.
+- Contrat de traitement des données signé avec l'éditeur : non (déclaré par le courtier)
+- Données personnelles : appliquer la règle 4 des règles communes, mode par défaut (professionnel seulement si offre professionnelle ET contrat signé : oui).
 
 ## Ce que le cabinet peut distribuer
 - Assurance (catégorie COA) : santé, prévoyance, assurance emprunteur.

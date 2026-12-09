@@ -15,7 +15,7 @@ Rendez-vous au cabinet, 1 h, projet d'achat de la résidence principale.
 - Il craint que son état fasse monter fortement le tarif et refuser certaines garanties. Il demande s'il doit « cacher » l'infarctus. Je lui ai dit que non : le questionnaire de santé se remplit sincèrement.
 
 ## À faire
-- Comparer trois devis emprunteur (Solenvia, Ardenvale, Talvéris) et les remettre avant le 15/12.
+- Comparer trois devis emprunteur (Solenvia, Ardenvale, Talvéris), sur la base du prêt de 250 000 € sur 20 ans à 3,6 %, et les remettre avant le 15/12.
 - Lui expliquer le droit à l'oubli et la grille de référence AERAS, en termes généraux.
 - Envoyer la liste des pièces : offre de prêt, tableau d'amortissement, pièce d'identité.
-- Rappeler jeudi pour le questionnaire de santé.
+- Lui envoyer le lien du questionnaire de santé : il le remplit en ligne d'ici vendredi 04/12. Les devis sont établis le 08/12, une fois le questionnaire reçu.

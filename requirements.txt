@@ -4,5 +4,5 @@ anthropic>=2
 openai>=3
 reportlab>=4
 pypdf>=5
-pillow>=10
+pillow>=10.1
 numpy>=1.26

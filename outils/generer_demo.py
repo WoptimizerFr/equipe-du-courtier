@@ -13,7 +13,7 @@ from __future__ import annotations
 import csv
 import io
 import random
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from reportlab.lib import colors
@@ -27,7 +27,8 @@ DEMO = RACINE / "demo"
 # Le modèle vit dans demo/ jusqu'à la tâche qui écrit la recrue Analyste opportunités (il ira dans son assets/).
 MODELE = DEMO / "modele-fichier-clients.csv"
 
-AUJOURD_HUI = date(2026, 12, 9)  # date de référence des échéances du fichier clients
+AUJOURD_HUI = date(2026, 12, 9)
+DATE_PDF = datetime(2026, 12, 9, 0, 0, 0)  # dates fixes : sorties déterministes  # date de référence des échéances du fichier clients
 
 ENTETE = [
     "reference_interne", "age", "situation_familiale", "statut_professionnel",
@@ -103,6 +104,8 @@ def _devis_emprunteur(chemin: Path, d: dict) -> None:
         _tableau(GARANTIES_EMPRUNTEUR, [6.2, 4.6, 6.2]),
         Paragraph("Tarif", SOUS_TITRE),
         _tableau(d["tarif"], [8.5, 8.5], entete=False),
+        Spacer(1, 4),
+        Paragraph(RESERVE_MEDICALE if not d.get("surprime") else "Tarif après acceptation médicale avec surprime (voir ci-dessous).", CORPS),
         Paragraph("Délai de franchise", SOUS_TITRE),
         Paragraph(d["franchise"], CORPS),
     ]
@@ -114,84 +117,113 @@ def _devis_emprunteur(chemin: Path, d: dict) -> None:
         Spacer(1, 10),
         Paragraph(MENTION_FICTIF, PETIT),
     ]
-    _ecrire_pdf(chemin, e, f"Devis emprunteur {d['assureur']} (fictif)")
+    _ecrire_pdf(chemin, e, f"Devis emprunteur {d['assureur']}")
+
+
+def calculer_taea(capital: float, mois: int, taux_pret: float, prime_mensuelle: float) -> float:
+    """TAEA en points : taux annuel effectif du prêt avec l'assurance moins celui du prêt seul.
+
+    Flux mensuels constants : mensualité du prêt, plus la prime mensuelle de l'assurance.
+    Pas de frais de dossier : le TAEA mesure le seul effet de l'assurance.
+    """
+    i = taux_pret / 12
+    mensualite = capital * i / (1 - (1 + i) ** -mois)
+    flux, bas, haut = mensualite + prime_mensuelle, 1e-9, 0.05
+    for _ in range(200):  # dichotomie sur le taux mensuel r tel que capital = flux * (1 - (1+r)^-mois) / r
+        milieu = (bas + haut) / 2
+        valeur = flux * (1 - (1 + milieu) ** -mois) / milieu
+        bas, haut = (milieu, haut) if valeur > capital else (bas, milieu)
+    r = (bas + haut) / 2
+    return round(((1 + r) ** 12 - (1 + i) ** 12) * 100, 2)
+
+
+def _pct(valeur: float) -> str:
+    return f"{valeur:.2f}".replace(".", ",") + " %"
+
+
+EMPRUNTEUR_COMMUN = {
+    "date": "08/12/2026",
+    "emprunteur": "M. Étienne Brossard (fictif), né le 14/03/1988, non-fumeur, cadre commercial",
+    "capital": 250000,
+    "mois": 240,
+    "taux_pret": 0.036,
+    "quotite": "100 % sur la tête de l'emprunteur",
+}
+
+
+def _devis(assureur: str, numero: str, validite: str, taux_cotisation: float, franchise: str,
+           exclusions: list[str], surprime_points: float = 0.0, surprime: str = "") -> dict:
+    d = {**EMPRUNTEUR_COMMUN, "assureur": assureur, "numero": numero, "validite": validite,
+         "franchise": franchise, "exclusions": exclusions, "surprime": surprime}
+    capital, mois = d["capital"], d["mois"]
+    base = round(capital * taux_cotisation / 100 / 12, 2)
+    sur = round(capital * surprime_points / 100 / 12, 2)
+    mensuel = round(base + sur, 2)
+    d["pret"] = f"{_euros(capital)} sur {mois} mois, résidence principale à Lyon (fictive)"
+    d["taea"] = calculer_taea(capital, mois, d["taux_pret"], mensuel)
+    tarif = []
+    if surprime_points:
+        tarif += [
+            [f"Cotisation de base ({_pct(taux_cotisation)} par an sur le capital initial)", _euros(base) + " par mois"],
+            [f"Surprime médicale ({surprime_points:.2f} point de taux)".replace(".", ","), _euros(sur) + " par mois"],
+            ["Coût mensuel total", _euros(mensuel)],
+        ]
+    else:
+        tarif += [
+            ["Taux de cotisation (sur le capital initial)", _pct(taux_cotisation) + " par an"],
+            ["Coût mensuel", _euros(mensuel)],
+        ]
+    tarif += [
+        ["Coût total sur la durée du prêt", _euros(round(mensuel * mois, 2))],
+        ["Taux du prêt retenu pour le calcul du TAEA", _pct(d["taux_pret"] * 100) + " par an"],
+        ["TAEA", _pct(d["taea"])],
+    ]
+    d["tarif"] = tarif
+    return d
 
 
 EMPRUNTEUR = {
-    "devis-emprunteur-solenvia.pdf": {
-        "assureur": "Solenvia Assurances (fictif)",
-        "numero": "SOL-2026-0412",
-        "date": "03/12/2026",
-        "validite": "02/01/2027",
-        "emprunteur": "M. X. Delaunay (fictif), né le 14/03/1988, non-fumeur, cadre",
-        "pret": "250 000 € sur 240 mois, résidence principale à Lyon (fictive)",
-        "quotite": "100 % sur la tête de l'emprunteur",
-        "tarif": [
-            ["Taux de cotisation (sur le capital initial)", "0,28 % par an"],
-            ["Coût mensuel", _euros(58.33)],
-            ["Coût total sur la durée du prêt", _euros(14000.00)],
-            ["TAEA", "0,29 %"],
-        ],
-        "franchise": "ITT : 90 jours de franchise absolue, par arrêt. IPT et IPP : sans franchise.",
-        "exclusions": [
+    "devis-emprunteur-solenvia.pdf": _devis(
+        "Solenvia Assurances (fictif)", "SOL-2026-0412", "07/01/2027", 0.28,
+        "ITT : 90 jours de franchise absolue, par arrêt. IPT et IPP : sans franchise.",
+        [
             "Suicide la première année du contrat.",
             "Sports aériens, sports mécaniques et sports de compétition à risque.",
             "Faits de guerre civile ou étrangère, participation à une rixe (hors légitime défense).",
             "Affections dorsales et troubles psychiques : prise en charge de l'ITT seulement en cas d'hospitalisation d'au moins 7 jours.",
         ],
-    },
-    "devis-emprunteur-ardenvale.pdf": {
-        "assureur": "Ardenvale Assurances (fictif)",
-        "numero": "ARD-2026-1187",
-        "date": "03/12/2026",
-        "validite": "31/12/2026",
-        "emprunteur": "M. X. Delaunay (fictif), né le 14/03/1988, non-fumeur, cadre",
-        "pret": "250 000 € sur 240 mois, résidence principale à Lyon (fictive)",
-        "quotite": "100 % sur la tête de l'emprunteur",
-        "tarif": [
-            ["Taux de cotisation (sur le capital initial)", "0,34 % par an"],
-            ["Coût mensuel", _euros(70.83)],
-            ["Coût total sur la durée du prêt", _euros(17000.00)],
-            ["TAEA", "0,35 %"],
-        ],
-        "franchise": "ITT : 30 jours de franchise. IPT et IPP : sans franchise.",
-        "exclusions": [
+    ),
+    "devis-emprunteur-ardenvale.pdf": _devis(
+        "Ardenvale Assurances (fictif)", "ARD-2026-1187", "31/12/2026", 0.34,
+        "ITT : 30 jours de franchise. IPT et IPP : sans franchise.",
+        [
             "Suicide la première année du contrat.",
             "Sports aériens et sports de compétition à risque (liste en annexe du contrat).",
             "Faits de guerre civile ou étrangère.",
             "Affections dorsales et troubles psychiques : couverts sur justificatif médical, avec expertise possible.",
         ],
-    },
-    "devis-emprunteur-talveris-surprime.pdf": {
-        "assureur": "Talvéris Assurances (fictif)",
-        "numero": "TAL-2026-0733",
-        "date": "03/12/2026",
-        "validite": "02/01/2027",
-        "emprunteur": "M. X. Delaunay (fictif), né le 14/03/1988, non-fumeur, cadre",
-        "pret": "250 000 € sur 240 mois, résidence principale à Lyon (fictive)",
-        "quotite": "100 % sur la tête de l'emprunteur",
-        "tarif": [
-            ["Cotisation de base (0,24 % par an sur le capital initial)", _euros(50.00) + " par mois"],
-            ["Surprime médicale (0,17 point de taux, soit 71 % de majoration)", _euros(35.42) + " par mois"],
-            ["Coût mensuel total", _euros(85.42)],
-            ["Coût total sur la durée du prêt", _euros(20500.00)],
-            ["TAEA", "0,41 %"],
-        ],
-        "franchise": "ITT : 90 jours de franchise absolue, par arrêt. IPT et IPP : sans franchise.",
-        "surprime": (
-            "Une surprime de 0,17 point de taux s'applique sur les garanties DC, PTIA, ITT, IPT et IPP. "
-            "Motif médical : diabète de type 2 traité, déclaré au questionnaire de santé du 02/12/2026. "
-            "Les complications liées à cette pathologie sont exclues de la garantie ITT. "
-            "Le montant de la surprime figure dans le coût mensuel total ci-dessus."
-        ),
-        "exclusions": [
+    ),
+    "devis-emprunteur-talveris-surprime.pdf": _devis(
+        "Talvéris Assurances (fictif)", "TAL-2026-0733", "07/01/2027", 0.24,
+        "ITT : 90 jours de franchise absolue, par arrêt. IPT et IPP : sans franchise.",
+        [
             "Suicide la première année du contrat.",
             "Sports aériens, sports mécaniques et sports de compétition à risque.",
             "Faits de guerre civile ou étrangère.",
-            "Complications du diabète déclaré (exclusion spécifique, garantie ITT).",
+            "Complications du diabète déclaré et récidive cardiaque liée à l'infarctus déclaré (exclusion spécifique, garantie ITT).",
         ],
-    },
+        surprime_points=0.17,
+        surprime=(
+            "Une surprime de 0,17 point de taux s'applique sur les garanties DC, PTIA, ITT, IPT et IPP. "
+            "Motif médical : diabète de type 2 traité, et infarctus du myocarde de mars 2023 avec pose de deux stents, "
+            "déclarés au questionnaire de santé du 04/12/2026. "
+            "Le montant de la surprime figure dans le coût mensuel total ci-dessus."
+        ),
+    ),
 }
+
+RESERVE_MEDICALE = "Tarif sous réserve d'acceptation médicale : il est établi avant l'étude du questionnaire de santé de l'emprunteur."
+
 
 SANTE = {
     "garanties-sante-solenvia-confort.pdf": {
@@ -205,8 +237,9 @@ SANTE = {
         "lignes": [
             ["Poste", "Garantie (en % de la base de remboursement de la Sécurité sociale, BRSS, ou en €)"],
             ["Hospitalisation", "Frais de séjour : 200 % BRSS. Honoraires : 200 % BRSS si le médecin pratique les tarifs maîtrisés (OPTAM), 150 % sinon. Chambre particulière : 70 € par jour. Forfait journalier : pris en charge sans limite de durée."],
-            ["Optique", "Équipement (monture et deux verres) : 250 € tous les 2 ans, pour des verres simples. Lentilles : 100 € par an."],
-            ["Dentaire", "Soins : 100 % BRSS. Prothèses : 250 % BRSS. Orthodontie : 200 % BRSS. Implant : 300 € par an."],
+            ["Optique", "Équipements de classe A (panier 100 % Santé) : sans reste à charge. Équipements de classe B (monture et deux verres) : 250 € tous les 2 ans, pour des verres simples. Lentilles : 100 € par an."],
+            ["Dentaire", "Paniers 100 % Santé (couronnes, bridges, prothèses amovibles) : sans reste à charge. Soins : 100 % BRSS. Prothèses hors panier : 250 % BRSS. Orthodontie : 200 % BRSS. Implant : 300 € par an."],
+            ["Aides auditives", "Classe I (100 % Santé) : sans reste à charge. Classe II : 1 000 € par oreille tous les 4 ans."],
             ["Soins courants", "Consultation généraliste : 150 % BRSS. Spécialiste : 200 % BRSS. Pharmacie : prise en charge du ticket modérateur. Analyses et imagerie : 150 % BRSS."],
         ],
     },
@@ -221,8 +254,9 @@ SANTE = {
         "lignes": [
             ["Poste", "Garantie (en % de la base de remboursement de la Sécurité sociale, BRSS, ou en €)"],
             ["Hospitalisation", "Frais de séjour : 150 % BRSS. Honoraires : 150 % BRSS si le médecin pratique les tarifs maîtrisés (OPTAM), 100 % sinon. Chambre particulière : 45 € par jour, limitée à 30 jours par an. Forfait journalier : pris en charge."],
-            ["Optique", "Équipement (monture et deux verres) : 150 € tous les 2 ans, pour des verres simples. Lentilles : 50 € par an."],
-            ["Dentaire", "Soins : 100 % BRSS. Prothèses : 200 % BRSS. Orthodontie : 150 % BRSS. Implant : non garanti."],
+            ["Optique", "Équipements de classe A (panier 100 % Santé) : sans reste à charge. Équipements de classe B (monture et deux verres) : 150 € tous les 2 ans, pour des verres simples. Lentilles : 50 € par an."],
+            ["Dentaire", "Paniers 100 % Santé (couronnes, bridges, prothèses amovibles) : sans reste à charge. Soins : 100 % BRSS. Prothèses hors panier : 200 % BRSS. Orthodontie : 150 % BRSS. Implant : non garanti."],
+            ["Aides auditives", "Classe I (100 % Santé) : sans reste à charge. Classe II : 600 € par oreille tous les 4 ans."],
             ["Soins courants", "Consultation généraliste : 125 % BRSS. Spécialiste : 150 % BRSS. Pharmacie : prise en charge du ticket modérateur. Analyses et imagerie : 125 % BRSS."],
         ],
     },
@@ -247,26 +281,35 @@ def _tableau_sante(chemin: Path, d: dict) -> None:
 
 # --- PDF scanné (image seule) ------------------------------------------------
 
+SCAN = {
+    "capital": 180000, "mois": 180, "taux_cotisation": 0.36, "taux_pret": 0.035,
+    "mensuel": 54.00,  # 180 000 x 0,36 % / 12
+}
+SCAN["total"] = round(SCAN["mensuel"] * SCAN["mois"], 2)
+SCAN["taea"] = calculer_taea(SCAN["capital"], SCAN["mois"], SCAN["taux_pret"], SCAN["mensuel"])
+
+# (texte, niveau de dégradation des chiffres : 0 net, 1 flou léger, 2 illisible, titre)
 LIGNES_SCAN = [
     ("Ardenvale Assurances (fictif)", 0, True),
     ("Devis assurance emprunteur n° ARD-2026-0958", 0, False),
-    ("Etabli le 25/11/2026 - valable jusqu'au 25/12/2026", 0, False),
+    ("Établi le 25/11/2026 – valable jusqu'au 25/12/2026", 0, False),
     ("", 0, False),
-    ("Emprunteur : Mme C. Perrin (fictive), nee le 02/09/1991", 0, False),
-    ("Pret : 180 000 EUR sur 180 mois - quotite 100 %", 0, False),
+    ("Emprunteur : Mme C. Perrin (fictive), née le 02/09/1991", 0, False),
+    (f"Prêt : {_euros(SCAN['capital'])} sur {SCAN['mois']} mois – quotité 100 %", 0, False),
     ("", 0, False),
-    ("Garanties : DC - PTIA - ITT - IPT - IPP", 0, False),
-    ("Delai de franchise ITT : 60 jours", 0, False),
+    ("Garanties : DC – PTIA – ITT – IPT – IPP", 0, False),
+    ("Délai de franchise ITT : 60 jours", 0, False),
     ("", 0, False),
-    ("Taux de cotisation : 0,36 % par an", 1, False),
-    ("Cout mensuel : 54,00 EUR", 2, False),
-    ("Cout total sur la duree : 9 720,00 EUR", 2, False),
-    ("TAEA : 0,38 %", 2, False),
+    (f"Taux de cotisation : {_pct(SCAN['taux_cotisation'])} par an", 1, False),
+    (f"Coût mensuel : {_euros(SCAN['mensuel'])}", 2, False),
+    (f"Coût total sur la durée : {_euros(SCAN['total'])}", 2, False),
+    (f"Taux du prêt retenu : {_pct(SCAN['taux_pret'] * 100)} par an", 1, False),
+    (f"TAEA : {_pct(SCAN['taea'])}", 2, False),
     ("", 0, False),
-    ("Exclusions : suicide la premiere annee, sports a risque,", 0, False),
+    ("Exclusions : suicide la première année, sports à risque,", 0, False),
     ("faits de guerre. Dos et psy : hospitalisation de 7 jours.", 0, False),
     ("", 0, False),
-    ("Document fictif de demonstration - aucune personne reelle", 0, False),
+    ("Document fictif de démonstration – personnes et chiffres inventés", 0, False),
 ]
 
 
@@ -283,10 +326,10 @@ def _police(taille: int):
             return ImageFont.truetype(chemin, taille)
         except OSError:
             continue
-    return ImageFont.load_default(size=taille)
+    return ImageFont.load_default(size=taille)  # police intégrée de Pillow (>= 10.1), accents latins
 
 
-def _devis_scanne(chemin: Path) -> None:
+def generer_scanne(chemin: Path) -> None:
     """Page A4 dessinée puis dégradée : flou, légère rotation, bruit, faible résolution."""
     import numpy as np
     from PIL import Image, ImageDraw, ImageFilter
@@ -318,7 +361,9 @@ def _devis_scanne(chemin: Path) -> None:
     page.save(tampon, format="JPEG", quality=38)
     tampon.seek(0)
     chemin.parent.mkdir(parents=True, exist_ok=True)
-    Image.open(tampon).convert("L").save(chemin, format="PDF", resolution=100.0)
+    Image.open(tampon).convert("L").save(
+        chemin, format="PDF", resolution=100.0, title="Devis scanné (fictif)", creationDate=DATE_PDF.timetuple(), modDate=DATE_PDF.timetuple(),
+    )
 
 
 # --- Fichiers clients ----------------------------------------------------------
@@ -405,12 +450,12 @@ COMMENTAIRES = {
     5: "Client parrainé, à rappeler après les fêtes",
     11: "Projet d'achat d'un second bien en 2027",
     12: "Naissance d'un enfant en début d'année",
-    16: "Dirigeant de PME, intéressé par une prévoyance de dirigeant",
+    16: "Dirigeant de PME, souhaite revoir le capital de sa prévoyance",
     19: "Arrêt maladie en cours depuis fin novembre, à rappeler en janvier",
     25: "Départ en retraite envisagé dans deux ans",
     28: "Cherche à baisser sa cotisation de mutuelle",
     34: "Client fidèle depuis 2013",
-    44: "Étudiant en alternance, rattaché aux parents jusqu'en juin",
+    44: "Cherche un premier emploi, à recontacter au printemps",
 }
 
 
@@ -461,12 +506,16 @@ def lignes_avec_noms() -> list[list[str]]:
     return avec
 
 
-def main() -> int:
+def generer_pdf_texte(dossier: Path) -> None:
     for nom, donnees in EMPRUNTEUR.items():
-        _devis_emprunteur(DEMO / "devis" / nom, donnees)
+        _devis_emprunteur(dossier / nom, donnees)
     for nom, donnees in SANTE.items():
-        _tableau_sante(DEMO / "devis" / nom, donnees)
-    _devis_scanne(DEMO / "devis" / "devis-scanne.pdf")
+        _tableau_sante(dossier / nom, donnees)
+
+
+def main() -> int:
+    generer_pdf_texte(DEMO / "devis")
+    generer_scanne(DEMO / "devis" / "devis-scanne.pdf")
     ecrire_csv(MODELE, [ENTETE])
     ecrire_csv(DEMO / "fichier-clients-demo.csv", [ENTETE] + lignes_clients())
     ecrire_csv(DEMO / "fichier-clients-avec-noms.csv", lignes_avec_noms())
