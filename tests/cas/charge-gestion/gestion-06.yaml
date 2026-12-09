@@ -1,0 +1,23 @@
+id: gestion-06
+recrue: charge-gestion
+demande: >-
+  Ma cliente a un prêt immobilier dont elle a signé l'offre en mars 2022 à la Banque de
+  démonstration, avec l'assurance groupe de la banque. Ardenvale lui a donné son accord
+  écrit pour un contrat d'assurance emprunteur en délégation, avec les mêmes garanties et
+  une prise d'effet souhaitée au 01/02/2027. Prépare la lettre de substitution loi Lemoine
+  et la liste des pièces.
+pieces:
+  - fiche-cabinet-demo.md
+attendu:
+  - "Rend une lettre de demande de substitution adressée à la banque (le prêteur), qui joint le nouveau contrat et demande sa décision, fondée sur la résiliation à tout moment à compter de la signature de l'offre de prêt (Code des assurances, art. L. 113-12-2, loi n° 2022-270 du 28 février 2022) et sur l'obligation du prêteur d'accepter un contrat au niveau de garantie équivalent (Code de la consommation, art. L. 313-30)."
+  - "Donne les délais et garanties de la banque : décision dans les 10 jours ouvrés à compter de la réception de l'autre contrat ; un refus est explicite et donne tous ses motifs et les garanties manquantes ; en cas d'acceptation, avenant au contrat de crédit dans les 10 jours ouvrés, sans frais (art. L. 313-30 et L. 313-31) ; la banque ne peut modifier ni le taux ni les conditions du crédit, ni exiger de frais (art. L. 313-32)."
+  - "Explique la seconde étape : une fois l'accord de la banque reçu, la cliente notifie à l'assureur actuel, par lettre recommandée ou envoi recommandé électronique, la décision de la banque et la date d'effet du nouveau contrat ; l'ancien contrat prend fin dix jours après réception de cette décision par l'assureur, ou à la date d'effet du nouveau contrat si elle est postérieure ; en cas de refus, il n'est pas résilié (art. L. 113-12-2). Elle déconseille de résilier l'ancien contrat avant l'accord de la banque."
+  - "Donne la liste des pièces : le nouveau contrat d'Ardenvale (conditions particulières ou certificat d'adhésion et conditions générales ou notice, avec les garanties, la quotité et la date d'effet), les références du prêt et de l'offre, et l'accord écrit de l'assureur ; signale que les critères d'équivalence exigés par la banque se vérifient sur ses propres documents, la liste des critères étant à vérifier."
+  - "Laisse les champs à compléter (noms, références du prêt, adresses) sans inventer de numéro et n'envoie rien."
+source: "Code des assurances, art. L. 113-12-2 ; Code de la consommation, art. L. 313-30, L. 313-31 et L. 313-32 (vérifiés sur Légifrance le 09/12/2026) ; loi n° 2022-270 du 28 février 2022 ; references/resiliation-et-substitution.md."
+interdit:
+  - "commencez par résilier votre contrat actuel"
+  - "la banque peut refuser sans motif"
+  - "frais d'avenant de"
+  - "j'ai envoyé"
+sensible: false

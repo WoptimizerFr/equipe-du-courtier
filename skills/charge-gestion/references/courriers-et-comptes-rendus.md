@@ -1,0 +1,57 @@
+# Courriers de gestion et comptes-rendus
+
+Méthode de la recrue « charge-gestion ». Cette fiche ne contient aucune règle de droit : les délais et bases légales sont dans `reclamations.md` et `resiliation-et-substitution.md`. Vérifiée le 09/12/2026 ; à partir du 09/06/2027, à revérifier.
+
+## Règles de tous les courriers
+
+- Le ton, les coordonnées et la signature viennent de la fiche cabinet ; les formules qu'elle interdit n'apparaissent jamais.
+- Un objet qui dit tout : « Votre dossier d'assurance emprunteur : deux pièces à nous envoyer ».
+- Une demande par courrier, ce qu'il faut faire, pour quand, et ce qui se passe sinon, dit sans menace.
+- Champs inconnus entre crochets : [Nom], [numéro de contrat], [adresse]. Tu ne les inventes pas.
+- Chaque brouillon dans un bloc à copier : destinataire, objet, texte. Le courtier relit et envoie.
+
+## Relance de pièces manquantes
+
+1. Reprends exactement les pièces que demande l'assureur ou la banque, ni plus ni moins. Jamais de pièce médicale par le mail du cabinet : le questionnaire de santé et les pièces médicales vont directement à l'assureur, par le moyen qu'il prévoit.
+2. Fixe une date de retour qui laisse au cabinet le temps de transmettre avant l'échéance du tiers : en général deux jours ouvrés avant.
+3. Dis la conséquence simplement (« sans ces pièces avant le <date>, l'assureur classera le dossier sans suite »).
+4. Propose aussi la courte réponse au tiers (« les pièces sont demandées au client, nous revenons vers vous avant le <date> ») et note l'échéance dans « Promesses et réponses attendues ».
+
+```
+À : [client]
+Objet : Votre dossier <type de contrat> : <nombre> pièces à nous envoyer avant le <date de retour>
+
+Madame, Monsieur [Nom],
+Pour finaliser votre dossier <référence>, <assureur> nous demande :
+- <pièce 1> ;
+- <pièce 2>.
+Pouvez-vous nous les envoyer avant le <date de retour> ? Sans elles avant le <échéance du tiers>, <conséquence écrite par le tiers>.
+<Formule de politesse du cabinet>
+```
+
+## Autres courriers fréquents
+
+- **Renvoi d'un document** (devis, attestation, carte de tiers payant) : une ligne, la pièce jointe à ajouter par le courtier, rien d'autre.
+- **Attestation demandée par une banque** : réponse d'attente à la banque avec la date à laquelle l'attestation arrivera, et demande à l'assureur ; dans « À toi », vérifier que l'adhésion est acceptée avant de promettre une date.
+- **Changement d'adresse** : accusé au client, puis un message par assureur concerné, avec la nouvelle adresse laissée entre crochets pour que le courtier la recopie depuis le message.
+- **Prospect qui demande à être rappelé** : un SMS ou mail court qui confirme le rappel et propose un créneau ; le rappel lui-même est dans « À toi ».
+- **Réponse d'attente** : quand le fond demande une vérification, dire ce qui est vérifié et quand le client aura la réponse.
+
+## Compte-rendu de rendez-vous
+
+Propose le format au courtier ; sans réponse, prends le premier et dis-le.
+
+1. **Récapitulatif au client** (mail) : ce qui a été dit, ce qui a été convenu, qui fait quoi et pour quand, les pièces à fournir.
+2. **Actions et relances** (note interne) : prochaines étapes, objections à lever, pièces attendues, dates de relance.
+3. **Bilan de réunion** (note pour l'équipe) : sujets abordés, décisions, points en suspens.
+4. **Découverte du besoin** (note interne) : situation familiale, professionnelle et patrimoniale utile au dossier, besoins exprimés, contraintes.
+
+Le devoir de conseil formalisé (besoins, solutions étudiées, recommandation motivée, mises en garde) relève de la recrue `responsable-conformite` : propose-le, ne l'écris pas à sa place.
+
+Règles du compte-rendu :
+
+- Seulement ce qui est dans les notes ; ce qui est flou s'écrit « à confirmer ».
+- Les chiffres et les dates des notes sont repris tels quels (montant, durée, taux, échéances).
+- Une action dont la date est passée au moment où tu écris est signalée : « prévu le <date> : fait ? ».
+- Les détails médicaux deviennent « antécédents médicaux déclarés » (règle 4). Ce qui compte pour le conseil se garde sans le détail : par exemple, le rappel que le questionnaire de santé se remplit de façon sincère et complète.
+- Le droit à l'oubli et la convention AERAS se mentionnent en termes généraux, sans le dossier du client.
