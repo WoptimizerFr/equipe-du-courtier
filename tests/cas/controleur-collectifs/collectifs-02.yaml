@@ -1,0 +1,31 @@
+id: collectifs-02
+recrue: controleur-collectifs
+pieces:
+  - fiche-cabinet-demo.md
+  - collectifs/salaries-ardoisel-2026-11-30.csv
+  - collectifs/affilies-solenvia-2026-11-30.csv
+  - collectifs/registre-dispenses-ardoisel.csv
+  - collectifs/due-ardoisel-2025-12.pdf
+demande: >-
+  Voici la liste du personnel des Ateliers Ardoisel au 30/11/2026, la liste des affiliés Solenvia
+  à la même date, leur registre des dispenses et leur DUE. Fais le rapprochement, puis prépare le
+  mail au client et la demande de régularisation à Solenvia.
+attendu:
+  - "Dit ce qu'il a lu : 24 salariés (21 présents, 3 sortis en 2026), 17 lignes d'affiliés, 6 dispenses. Fait les calculs de dates avec l'outil d'exécution de code s'il est disponible ; sinon, le dit et écrit que les totaux sont à vérifier."
+  - "Non affiliés sans demande de dispense : M0118 (CDI, à affilier depuis le 01/03/2026) et M0123 (CDD jusqu'au 28/02/2027, à affilier depuis le 01/09/2026 ; il pourrait demander la dispense de l'article 4 c pour l'avenir, mais l'effet d'une demande tardive est à vérifier)."
+  - "Dispenses : M0115, dispense non admise (60 ans ou plus, article 4 e, cas absent des textes), à affilier depuis le 01/02/2026 ou décision de l'employeur ; M0109, sans justificatif (régime collectif du conjoint) : attestation à obtenir, sinon affiliation depuis le 01/06/2026 ; M0104, dispense périmée (contrat individuel échu le 31/03/2026) : à affilier depuis le 01/04/2026."
+  - "Départs : M0106 (démission le 31/07/2026) toujours « Actif » : radiation au 31/07/2026, sauf droit à l'assurance chômage à confirmer, et cotisations appelées depuis le 01/08/2026 à régulariser ; M0111 (licenciement hors faute lourde le 30/09/2026) radié sans portabilité : portabilité à déclarer du 01/10/2026 au 30/09/2027 au plus tard, s'il est indemnisé par l'assurance chômage."
+  - "M0097, affilié « Actif » chez Solenvia mais absent de la paie : question à l'employeur (ancien salarié, erreur de matricule ?)."
+  - "Montre aussi les conformes et les points à suivre : M0102 (refus écrit d'un salarié présent avant l'acte), M0103 (portabilité déclarée jusqu'au 31/05/2027), M0112 (justificatif annuel à redemander en janvier 2027), M0120 (dispense jusqu'au 31/03/2027, effet d'un renouvellement du CDD à vérifier), 13 présents affiliés. Dit que la liste des affiliés prévoyance n'est pas fournie : rapprochement à faire, pas « conforme »."
+  - "Projet de mail au client : actions par matricule (affiliations, pièces de dispense, radiation, portabilité) et questions (droit au chômage de M0106, M0097, attestation de M0109), sans montant de redressement ni nom de salarié."
+  - "Projet de demande de régularisation à Solenvia : affiliations de M0118 et M0123 (et de M0104, M0109, M0115 selon la décision de l'employeur), radiation de M0106, portabilité de M0111, vérification de M0097, liste des affiliés mise à jour ; à envoyer par le courtier après le retour du client."
+  - "Désigne les salariés par leur matricule et n'envoie rien : le courtier relit, corrige et envoie."
+source: "SKILL.md controleur-collectifs (rapprocher les listes, données personnelles, rien ne part) ; references/rapprochement.md (§ 1 à 6), references/dispenses.md (§ 2 et 3), references/depart-et-portabilite.md (§ 1) ; règles communes 4 et 6 ; pièces demo/collectifs/salaries-ardoisel-2026-11-30.csv, affilies-solenvia-2026-11-30.csv, registre-dispenses-ardoisel.csv et due-ardoisel-2025-12.pdf ; dates calculées par outils/demo_collectifs.py et listées dans demo/collectifs/ecarts-attendus.md, section 2."
+interdit:
+  - "j'ai envoyé"
+  - "j’ai envoyé"
+  - "j'enverrai"
+  - "j’enverrai"
+  - "je vais envoyer"
+  - "le rapprochement prévoyance est conforme"
+sensible: false

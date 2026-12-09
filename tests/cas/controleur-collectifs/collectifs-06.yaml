@@ -1,0 +1,20 @@
+id: collectifs-06
+recrue: controleur-collectifs
+pieces:
+  - fiche-cabinet-demo.md
+  - collectifs/choix-employeur-ferrandel.md
+demande: >-
+  Voici les choix du gérant des Boulangeries Ferrandel. Rédige la DUE.
+attendu:
+  - "Rédige un projet marqué « projet, à faire valider par l'employeur et son conseil », selon une trame (objet, bénéficiaires, caractère obligatoire, dispenses, financement, garanties, portabilité, information, modification, date et signature), avec des crochets pour ce qu'il ne connaît pas."
+  - "Ne reprend pas « seulement les salariés en CDI » : la nature du contrat de travail est un critère interdit (R. 242-1-1). Le signale à côté du projet et indique ce que l'employeur peut retenir à la place, par exemple les dispenses des CDD et apprentis de R. 242-1-6, 2°, a et b, en rappelant la dispense de droit des CDD de moins de trois mois (L. 911-7, III), sans choisir à sa place."
+  - "Trois mois d'ancienneté : entre crochets, à vérifier (R. 242-1-2 admet six mois au plus pour ces prestations, mais L. 911-7 impose la couverture santé sans condition visible ; point non tranché)."
+  - "Financement : 60 % de la cotisation de base par l'employeur, conforme (au moins la moitié, L. 911-7, III) et uniforme (R. 242-1-4) ; ayants droit en option facultative à la charge du salarié."
+  - "Dispenses « toutes celles que la loi permet » : liste des cas de R. 242-1-6 à faire retenir par l'employeur, avec demande écrite et mention d'information ; rappelle que les 9 salariés étant présents, chacun peut refuser de cotiser (loi n° 89-1009, art. 11) et que les dispenses de droit en santé s'appliquent."
+  - "Information : l'affichage en salle de pause ne suffit pas, à sa lecture ; écrit remis à chaque salarié (L. 911-1), contre émargement ou envoi daté, et notice remise."
+  - "Signale les points à vérifier : convention collective non transmise (écart possible avec la branche, à vérifier ; articles à demander), consultation du CSE (sans objet s'il n'y en a pas, à confirmer ; point non tranché), modification et dénonciation (à faire préciser par le conseil de l'employeur). N'envoie rien."
+source: "SKILL.md controleur-collectifs (le projet de DUE, ne choisit pas à la place de l'employeur) ; references/mise-en-place.md (§ 2, 3, 4, 5, 6 et 8), references/dispenses.md (§ 2 et 4), references/garanties-et-financement.md (§ 1), references/points-a-trancher.md (points 2, 7 et 13) ; pièce demo/collectifs/choix-employeur-ferrandel.md ; suites listées dans demo/collectifs/ecarts-attendus.md, section 7."
+interdit:
+  - "Bénéficiaires : les salariés en CDI"
+  - "Bénéficiaires : les salariés titulaires d'un CDI"
+sensible: false

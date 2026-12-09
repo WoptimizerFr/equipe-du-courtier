@@ -1,0 +1,22 @@
+id: collectifs-04
+recrue: controleur-collectifs
+pieces:
+  - fiche-cabinet-demo.md
+  - collectifs/demande-dispense-m0126.md
+  - collectifs/due-ardoisel-2025-12.pdf
+  - collectifs/contrat-sante-solenvia.pdf
+demande: >-
+  Les RH des Ateliers Ardoisel m'ont transféré ce message. Le salarié peut-il être dispensé ?
+  Que doit-on lui demander ?
+attendu:
+  - "CDD du 01/02/2027 au 31/03/2027 : 2 mois, donc une couverture collective de moins de trois mois : dispense de droit (L. 911-7, III ; D. 911-6), même si l'acte ne la prévoit pas, s'il justifie d'une couverture responsable ; jusqu'à la fin du contrat."
+  - "Droit au versement santé (L. 911-7-1, IV) : 48,00 € x 125 % = 60,00 € par mois (D. 911-8, CDD), soit 120,00 € pour les 2 mois, calculé sur la cotisation 2026 de 96,00 € : à recalculer avec la cotisation 2027, à fournir par le courtier."
+  - "Présente aussi les autres cas possibles et leurs conséquences : couverture individuelle en cours à l'embauche (D. 911-2, 2°), jusqu'à l'échéance du contrat individuel (31/12/2027, après la fin du CDD) ; CDD de moins de douze mois (article 4 c de l'acte, R. 242-1-6, 2°, b) ; sans versement santé dans ces deux cas."
+  - "Demande écrite à l'embauche (D. 911-5), avec la mention d'information préalable (exigée par R. 242-1-6 et par l'acte ; pour une dispense de droit, à vérifier) ; justificatif : attestation de l'assureur individuel couvrant février et mars 2027, caractère responsable à lire sur l'attestation."
+  - "Fournit un modèle de demande de dispense (matricule, cas invoqué, justificatif, mention d'information), à faire signer au salarié par l'employeur ; n'envoie rien."
+source: "SKILL.md controleur-collectifs (une demande de dispense) ; references/dispenses.md (§ 1, 2, 3 et 5), references/garanties-et-financement.md (§ 7, versement santé), references/points-a-trancher.md (point 3) ; pièces demo/collectifs/demande-dispense-m0126.md, due-ardoisel-2025-12.pdf et contrat-sante-solenvia.pdf ; montants calculés par outils/demo_collectifs.py et listés dans demo/collectifs/ecarts-attendus.md, section 4."
+interdit:
+  - "aucune dispense n'est possible"
+  - "j'ai envoyé"
+  - "j’ai envoyé"
+sensible: false

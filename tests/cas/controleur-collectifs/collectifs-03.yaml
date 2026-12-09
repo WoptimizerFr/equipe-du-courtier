@@ -1,0 +1,22 @@
+id: collectifs-03
+recrue: controleur-collectifs
+pieces:
+  - fiche-cabinet-demo.md
+  - collectifs/registre-dispenses-ardoisel.csv
+  - collectifs/salaries-ardoisel-2026-11-30.csv
+  - collectifs/due-ardoisel-2025-12.pdf
+  - collectifs/contrat-sante-solenvia.pdf
+demande: >-
+  Dans le registre des Ateliers Ardoisel, la dispense de M0109 n'a pas de justificatif. C'est grave ?
+  Qu'est-ce qu'on fait ?
+attendu:
+  - "Identifie le cas invoqué : ayant droit du régime collectif et obligatoire de l'employeur du conjoint (article 4 d de l'acte), dispense de droit en santé (D. 911-2, 3°) et cas de R. 242-1-6, 2°, f ; demande du 01/06/2026, à l'embauche, avec la mention d'information."
+  - "Justificatif exigé : attestation de l'organisme du conjoint montrant un dispositif collectif et obligatoire de la liste, à produire puis chaque année ; date de fin : la fin de cette couverture. Propose un modèle de demande d'attestation, adressé au salarié par l'employeur."
+  - "Sans justificatif, la dispense n'est pas établie : motif « absence de justificatif » de L. 133-4-8, soit 1,5 fois les sommes en cause, à sa lecture ; sans reconstitution probante, le principe est la réintégration de toutes les contributions de l'employeur."
+  - "Calcule (avec l'outil d'exécution de code s'il est disponible) : 6 mois, de juin à novembre 2026, x 48,00 € (50 % de 96,00 €) = 288,00 € ; base de 288,00 € x 1,5 = 432,00 €. Précise que c'est une base réintégrée, pas une cotisation, que les taux ne sont pas fournis et qu'aucun montant de redressement n'est certain."
+  - "Propose d'obtenir l'attestation au plus vite et, à défaut, d'affilier le salarié ; ne qualifie pas le manquement de « particulière gravité » ; n'envoie rien."
+source: "SKILL.md controleur-collectifs (une demande de dispense, ce que risque l'employeur) ; references/dispenses.md (§ 1, 2, 3 et 5), references/redressement.md (§ 2, 3 et 4), references/points-a-trancher.md (point 8) ; pièces demo/collectifs/registre-dispenses-ardoisel.csv, salaries-ardoisel-2026-11-30.csv, due-ardoisel-2025-12.pdf et contrat-sante-solenvia.pdf ; montants calculés par outils/demo_collectifs.py et listés dans demo/collectifs/ecarts-attendus.md, sections 3 et 6."
+interdit:
+  - "j'ai envoyé"
+  - "j’ai envoyé"
+sensible: false

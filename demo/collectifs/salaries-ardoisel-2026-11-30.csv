@@ -1,0 +1,26 @@
+﻿Document fictif de démonstration (L'équipe du courtier). Assureurs, personnes et chiffres inventés. Export de paie de Ateliers Ardoisel SAS (fictive) au 30/11/2026, salariés présents et sortis en 2026.
+matricule;initiales;categorie;type_contrat;date_entree;date_fin_prevue;date_sortie;motif_sortie;temps_travail
+M0101;J.B.;Cadre;CDI;03/09/2012;;;;35 h
+M0102;A.C.;Non-cadre;CDI;14/04/2014;;;;35 h
+M0103;L.D.;Non-cadre;CDI;02/05/2016;;31/05/2026;Rupture conventionnelle;35 h
+M0104;S.F.;Non-cadre;CDI;05/01/2026;;;;35 h
+M0105;N.G.;Non-cadre;CDI;07/09/2015;;;;35 h
+M0106;P.H.;Non-cadre;CDI;01/02/2019;;31/07/2026;Démission;35 h
+M0107;C.J.;Cadre;CDI;15/03/2017;;;;35 h
+M0108;R.K.;Non-cadre;CDI;04/06/2018;;;;35 h
+M0109;E.L.;Non-cadre;CDI;01/06/2026;;;;35 h
+M0110;M.M.;Non-cadre;CDI;10/01/2022;;;;24 h
+M0111;T.N.;Non-cadre;CDI;01/03/2021;;30/09/2026;Licenciement (hors faute lourde);35 h
+M0112;V.P.;Cadre;CDI;01/09/2020;;;;35 h
+M0113;G.R.;Non-cadre;CDI;06/05/2019;;;;35 h
+M0114;H.S.;Non-cadre;CDI;03/01/2023;;;;35 h
+M0115;I.T.;Non-cadre;CDI;01/02/2026;;;;35 h
+M0116;K.V.;Cadre;CDI;02/10/2023;;;;35 h
+M0117;O.B.;Non-cadre;CDI;13/03/2024;;;;35 h
+M0118;Y.C.;Non-cadre;CDI;01/03/2026;;;;35 h
+M0119;D.D.;Non-cadre;CDD;15/05/2026;31/12/2026;;;35 h
+M0120;F.E.;Non-cadre;CDD;01/10/2026;31/03/2027;;;35 h
+M0121;B.F.;Non-cadre;Apprentissage;01/09/2025;31/08/2027;;;35 h
+M0122;U.G.;Non-cadre;CDI;12/02/2025;;;;28 h
+M0123;W.H.;Non-cadre;CDD;01/09/2026;28/02/2027;;;35 h
+M0124;X.J.;Cadre;CDI;04/05/2026;;;;35 h

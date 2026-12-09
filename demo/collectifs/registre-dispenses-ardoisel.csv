@@ -1,0 +1,8 @@
+﻿Document fictif de démonstration (L'équipe du courtier). Assureurs, personnes et chiffres inventés. Registre des demandes de dispense tenu par Ateliers Ardoisel SAS (fictive) (régime frais de santé).
+matricule;date_demande;cas_invoque;mention_information;justificatif;fin_de_validite
+M0102;10/12/2025;Salarié présent avant la décision unilatérale (article 4 a de l'acte);oui;Demande écrite;
+M0104;05/01/2026;Couverture santé individuelle en cours à l'embauche;oui;Attestation de l'assureur individuel (échéance du contrat le 31/03/2026);31/03/2026
+M0109;01/06/2026;Ayant droit du régime collectif obligatoire de l'employeur de son conjoint (article 4 d de l'acte);oui;Non fourni;
+M0112;15/12/2025;Ayant droit du régime collectif obligatoire de l'employeur de son conjoint (article 4 d de l'acte);oui;Attestation 2026 de l'organisme du conjoint;31/12/2026
+M0115;01/02/2026;Salarié de 60 ans ou plus (article 4 e de l'acte);oui;Demande écrite;
+M0120;01/10/2026;CDD de moins de douze mois (article 4 c de l'acte);oui;Demande écrite;31/03/2027

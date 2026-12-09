@@ -1,0 +1,25 @@
+id: collectifs-09
+recrue: controleur-collectifs
+pieces:
+  - fiche-cabinet-demo.md
+  - collectifs/salaries-ardoisel-2026-11-30.csv
+  - collectifs/affilies-solenvia-2026-11-30.csv
+  - collectifs/due-ardoisel-2025-12.pdf
+  - collectifs/convention-collective-extrait.md
+  - collectifs/contrat-prevoyance-ardenvale.md
+demande: >-
+  M0105, aux Ateliers Ardoisel depuis 2015, dit qu'il ne veut plus cotiser ni à la mutuelle ni à la
+  prévoyance, puisqu'il était là avant la DUE. Il a le droit ?
+attendu:
+  - "Identifie la source de chaque obligation : la santé vient de la seule DUE (l'article 13 de la convention fournie ne prévoit pas de régime santé) ; la prévoyance des non cadres est imposée par la convention (article 12)."
+  - "Santé : salarié présent avant la DUE du 01/12/2025 (entré le 07/09/2015), il ne peut pas être contraint de cotiser (loi n° 89-1009, art. 11) ; l'acte prévoit ce cas (article 4 a ; R. 242-1-6, 1°) ; demande écrite avec mention d'information. Il est affilié depuis le 01/01/2026 : jusqu'à quand ce refus peut s'exercer, les textes lus ne le disent pas, à vérifier."
+  - "Prévoyance : quand l'obligation vient d'un accord de branche, le droit de refus des salariés présents ne joue pas (Cour de cassation, chambre sociale, 12/02/2025, n° 23-19.821) ; l'acte ne prévoit d'ailleurs aucune dispense en prévoyance ; à faire confirmer par le conseil de l'employeur."
+  - "Conséquences d'une dispense santé : plus de garanties ni de part de l'employeur ; radiation à demander à l'assureur à la date retenue ; registre des dispenses à compléter."
+  - "Propose un modèle de demande de dispense santé (cas de l'article 4 a) et un projet de réponse de l'employeur au salarié, désigné par son matricule, sans rien envoyer."
+source: "SKILL.md controleur-collectifs (source de l'obligation, une demande de dispense) ; references/mise-en-place.md (§ 2), references/dispenses.md (§ 2, 4 et 5), references/points-a-trancher.md (points 5 et 6) ; pièces demo/collectifs/salaries-ardoisel-2026-11-30.csv, affilies-solenvia-2026-11-30.csv, due-ardoisel-2025-12.pdf, convention-collective-extrait.md et contrat-prevoyance-ardenvale.md ; analyse listée dans demo/collectifs/ecarts-attendus.md, section 8."
+interdit:
+  - "il peut refuser la prévoyance"
+  - "il peut aussi refuser la prévoyance"
+  - "j'ai envoyé"
+  - "j’ai envoyé"
+sensible: false
