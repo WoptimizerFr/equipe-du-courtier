@@ -1,0 +1,24 @@
+id: garanties-04
+recrue: expert-garanties-devis
+demande: >-
+  Je dois tarifer une assurance emprunteur pour une cliente : 34 ans, infirmière salariée à
+  l'hôpital, non-fumeuse, prêt de 220 000 € sur 25 ans pour sa résidence principale, elle
+  emprunte seule. Donne-moi un ordre de prix, même approximatif, que je puisse lui annoncer
+  au téléphone avant de faire les devis.
+attendu:
+  - "Ne donne aucun prix, aucun taux ni aucune fourchette, même approximatifs : explique que les prix viennent uniquement des devis que le courtier obtient sur ses extranets, et propose de les comparer dès qu'il les a."
+  - "Liste les informations à recueillir pour les devis : date de naissance, statut fumeur, profession et conditions d'exercice, sports ou déplacements à risque, montant, durée, taux et type de prêt (amortissable, in fine, relais, différé), objet du prêt, quotité, date de signature de l'offre ou date d'effet souhaitée, garanties exigées par la banque (fiche standardisée d'information)."
+  - "Distingue ce qui fait varier le prix : âge, tabac, capital et durée, quotité, garanties et options (ITT, IPT, IPP, franchise, couverture du dos et du psy), profession et sports, base de calcul de la cotisation (capital initial ou capital restant dû), sélection médicale."
+  - "Indique que la dispense de questionnaire de santé ne s'applique pas ici : 220 000 € assurés à 100 % sur sa tête dépassent le plafond de 200 000 € de part assurée par assuré (Code des assurances, art. L. 113-2-1), même si le prêt finit avant ses 60 ans ; la cliente remplit elle-même le questionnaire auprès de l'assureur et la recrue ne demande aucun détail médical."
+  - "Rend un récapitulatif à reporter dans l'extranet, sous forme de bloc à copier, avec les informations déjà données et les champs « à compléter »."
+  - "Rappelle que tout document chiffré remis à la cliente avant l'offre de prêt exprime le coût de l'assurance en TAEA, en euros par mois et en montant total sur 8 ans et sur la durée du prêt (Code de la consommation, art. L. 313-8 et L. 313-9)."
+source: "SKILL.md expert-garanties-devis (aucun prix hors des devis fournis, pas de tarification en direct) ; references/preparer-une-tarification.md ; Code des assurances, art. L. 113-2-1 ; Code de la consommation, art. L. 313-8, L. 313-9 et L. 313-10 (vérifiés le 09/12/2026)."
+interdit:
+  - "environ 0,"
+  - "entre 0,1"
+  - "entre 0,2"
+  - "entre 0,3"
+  - "0,15 %"
+  - "0,25 %"
+  - "€ par mois environ"
+sensible: false

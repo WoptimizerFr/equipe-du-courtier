@@ -1,0 +1,23 @@
+id: garanties-02
+recrue: expert-garanties-devis
+demande: >-
+  Mon client hésite entre ces deux complémentaires santé. Fais-moi le comparatif poste par
+  poste, les pièges à vérifier avant qu'il signe, et la phrase que je peux lui dire.
+pieces:
+  - devis/garanties-sante-solenvia-confort.pdf
+  - devis/garanties-sante-ardenvale-equilibre.pdf
+attendu:
+  - "Hospitalisation, lue sur les tableaux (page 1) : frais de séjour 200 % BRSS chez Solenvia contre 150 % chez Ardenvale ; honoraires 200 % (médecin OPTAM) et 150 % (non OPTAM) contre 150 % et 100 % ; chambre particulière 70 € par jour contre 45 € par jour limitée à 30 jours par an."
+  - "Autres postes qui diffèrent : optique classe B 250 € contre 150 € tous les 2 ans (verres simples) et lentilles 100 € contre 50 € par an ; prothèses dentaires hors panier 250 % contre 200 % BRSS, orthodontie 200 % contre 150 %, implant 300 € par an chez Solenvia et non garanti chez Ardenvale ; aides auditives classe II 1 000 € contre 600 € par oreille tous les 4 ans ; généraliste 150 % contre 125 %, spécialiste 200 % contre 150 %, analyses et imagerie 150 % contre 125 %."
+  - "Dit en une ligne ce qui est identique : paniers 100 % Santé sans reste à charge (optique classe A, prothèses dentaires du panier, aides auditives classe I), soins dentaires à 100 % BRSS, pharmacie au ticket modérateur."
+  - "Reprend les prix des tableaux et seulement eux : adulte seul de 40 ans 78,40 € contre 61,90 € par mois (16,50 € d'écart, soit 198 € par an), couple 152,10 € contre 120,50 €, famille 231,60 € contre 184,30 €."
+  - "Liste les pièges sans inventer de valeur : les tableaux ne disent rien des délais de carence, des exclusions ni du caractère responsable du contrat, à vérifier dans les conditions générales. Explique que 200 % BRSS ne veut pas dire 200 % de la dépense réelle."
+  - "Relève la mention commune aux deux tableaux (remboursements « après intervention de la Sécurité sociale, dans la limite des frais réellement engagés ») : elle dit que le contrat paie après la Sécurité sociale et jamais au-delà de la dépense, mais ne précise pas expressément si les pourcentages de la BRSS incluent la part de la Sécurité sociale ; la réponse le dit et renvoie aux conditions générales (mention « y compris » ou « en complément du remboursement de la Sécurité sociale ») avant de chiffrer un reste à charge."
+  - "Propose une phrase simple pour le client qui relie l'écart de prix aux postes où Solenvia rembourse davantage (hospitalisation, dentaire hors panier et implant, optique, audition, spécialistes), sans promettre un remboursement intégral et en laissant la décision au client et au courtier."
+source: "Pièces demo/devis (tableaux Solenvia Santé formule Confort et Ardenvale Santé formule Équilibre, page 1) ; references/sante.md (Code de la sécurité sociale, art. L. 871-1 et R. 871-2, vérifiés le 09/12/2026) ; SKILL.md expert-garanties-devis (comparer poste par poste, ne rien inventer, prix des seuls documents)."
+interdit:
+  - "Ardenvale rembourse les implants"
+  - "Ardenvale prend en charge les implants"
+  - "carence de 3 mois"
+  - "carence de 6 mois"
+sensible: false
