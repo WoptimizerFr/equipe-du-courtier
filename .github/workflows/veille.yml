@@ -76,7 +76,9 @@ jobs:
             echo "::warning::Déjà proposée(s) :$deja. Rien n'est rédigé, aucun appel à Claude. Fusionne ou ferme la demande et supprime la branche, puis relance."
             exit 0
           fi
-          python -m outils.veille "${args[@]}" > "$sortie"
+          # Les textes écartés (gels des avoirs, textes sans effet pour les intermédiaires) vont dans
+          # notes/<lundi>.md : ajoutés au corps de la demande de modification, jamais à l'édition.
+          python -m outils.veille "${args[@]}" --notes "$RUNNER_TEMP/notes" > "$sortie"
 
       - name: Proposer chaque édition en demande de modification
         env:
@@ -102,6 +104,8 @@ jobs:
           - [ ] Ouvre chaque source : le résumé dit ce que dit le texte, sans rien ajouter.
           - [ ] Les « À faire » et les échéances figurent dans le texte ; sinon garde « À vérifier dans le texte ».
           - [ ] Les points ACPR ne sont résumés que d'après leur titre : lis la publication et complète si besoin.
+          - [ ] La rubrique « En bref » est écrite par le programme (départements, cédant, bénéficiaire, date d'effet) : vérifie-la sur la source.
+          - [ ] Parcours les textes écartés listés plus bas (gels des avoirs écartés par le code, textes écartés après lecture) : ajoute à la main ceux qui comptent.
           - [ ] Annonces de l'ORIAS à ajouter à la main s'il y en a (la veille ne collecte rien sur le site de l'ORIAS).
           - [ ] Relis le titre et l'orthographe. L'objet du mail est calculé à partir de la date (« La veille du courtier – semaine du … ») : modifier le titre ne change que le corps du mail.
 
@@ -127,8 +131,14 @@ jobs:
             if [ -n "$RELECTEUR" ]; then
               options+=(--reviewer "$RELECTEUR" --assignee "$RELECTEUR")
             fi
+            corps="$RUNNER_TEMP/corps-$nom.md"
+            cp "$RUNNER_TEMP/corps.md" "$corps"
+            if [ -s "$RUNNER_TEMP/notes/$nom.md" ]; then
+              printf '\n' >> "$corps"
+              cat "$RUNNER_TEMP/notes/$nom.md" >> "$corps"
+            fi
             gh pr create --base "$BASE" --head "$branche" \
               --title "$(head -n 1 "$fichier" | sed 's/^# //')" \
-              --body-file "$RUNNER_TEMP/corps.md" "${options[@]}"
+              --body-file "$corps" "${options[@]}"
             git switch --quiet --detach "$depart"
           done < "$sortie"

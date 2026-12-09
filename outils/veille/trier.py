@@ -8,10 +8,21 @@
    au-delà de TEXTE_MAX caractères, ce qui est signalé au modèle). ACPR : titre et extrait seulement,
    la veille ne lit qu'une page de l'ACPR par semaine et jamais les pages de publication.
 
-Garde-fous : le modèle n'écrit que ce que dit le texte ; « À vérifier dans le texte » sinon ; une
-échéance n'est gardée que si le passage cité figure dans le texte fourni ET y écrit la date (jamais une
-date calculée à partir d'un délai) ; pour l'ACPR (titre seul), « À faire » et échéance sont imposés par le
-code. Chaque appel est compté contre un plafond de coût (Compteur), vérifié avant l'appel (estimation)
+Familles traitées par le code (rejeu de 5 semaines, décembre 2026) :
+- arrêtés de gel des avoirs (« portant application des articles L. 562-… ») : écartés AVANT le tri, sans
+  appel à Claude, et listés pour le relecteur dans la demande de modification ;
+- arrêtés de reconnaissance de catastrophe naturelle : une ligne « En bref » écrite par le code, avec les
+  départements des communes reconnues lus dans le texte intégral (jamais dans l'entrée tronquée du modèle) ;
+- décisions de l'ACPR de transfert de portefeuille ou d'agrément : une ligne « En bref » (cédant,
+  bénéficiaire, date d'effet si le texte l'écrit), écrite par le code quand elle se lit sûrement dans le
+  texte, sinon par le modèle avec un schéma court dont chaque champ est contrôlé dans le texte.
+
+Garde-fous de la rédaction : le modèle n'écrit que ce que dit le texte ; « À faire » n'est gardé que si le
+passage qui l'impose est recopié du texte fourni ; une date n'est gardée que si le passage cité figure dans
+le texte fourni ET y écrit la date (jamais une date calculée à partir d'un délai), et seulement si c'est une
+date limite ou le début d'une règle qui s'applique au courtier ; un texte qui ne vise pas les intermédiaires
+sort de l'édition et va au relecteur ; pour l'ACPR (titre seul), « À faire » et échéance sont imposés par
+le code. Chaque appel est compté contre un plafond de coût (Compteur), vérifié avant l'appel (estimation)
 et après (consommation réelle). Une erreur de l'API Claude devient une ErreurTri.
 
 Clé : variable d'environnement ANTHROPIC_API_KEY uniquement.
@@ -23,11 +34,11 @@ import json
 import math
 import os
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 
 from . import legifrance
-from .modele import MOIS, Element, Requeteur
+from .modele import MOIS, Element, Requeteur, date_fr
 
 MODELE_TRI = "claude-sonnet-5-5"
 MODELE_REDACTION = "claude-opus-5-5"
@@ -38,6 +49,17 @@ LOT_TRI = 40  # éléments par appel de tri
 TEXTE_MAX = 40_000  # caractères du texte intégral donnés au modèle
 
 A_VERIFIER = "À vérifier dans le texte"
+RIEN_POUR_LES_INTERMEDIAIRES = "Le texte n'impose rien aux intermédiaires."
+AUCUNE_DATE = "Aucune date limite écrite dans le texte."
+DEPARTEMENTS_VOIR_ANNEXE = "voir l'annexe du texte"
+A_LIRE_DANS_LE_TEXTE = "opérations à lire dans le texte"
+MOTS_MIN_PASSAGE = 3  # un passage plus court ne peut pas porter une obligation
+
+# Familles reconnues sur le titre officiel (normalisé par _normaliser : minuscules, espaces simples).
+RE_GEL = re.compile(r"portant application (?:des articles|de l'article) l\. ?562-\d")
+RE_CAT_NAT = re.compile(r"portant reconnaissance de l'état de catastrophe naturelle")
+RE_DECISION_ACPR = re.compile(
+    r"^décision n[°º] ?\d{4}-(?:c|vp)-\d+\b.*?\bportant (?:approbation du transfert|agrément)")
 
 # Comptage du coût (voir PLAFOND_JETONS dans __main__.py). Chez les deux modèles, un jeton de sortie
 # (réflexion comprise) coûte 5 jetons d'entrée : il compte pour 5.
@@ -82,21 +104,59 @@ Règles absolues :
 1. Décris seulement ce que dit le texte fourni. N'ajoute aucune affirmation de droit tirée de tes \
 connaissances générales : aucun article, aucune date, aucun seuil, aucune obligation ni sanction qui ne \
 figure pas dans le texte fourni.
-2. a_faire : ce que le texte demande ou permet aux intermédiaires ou à leurs clients, seulement si le texte \
-le dit. Sinon écris exactement « {A_VERIFIER} ».
-3. echeance : une date au format AAAA-MM-JJ seulement si le texte l'écrit lui-même, avec le jour, le mois \
-et l'année (entrée en vigueur, date limite). Recopie alors dans passage_echeance, mot pour mot, le court \
-passage du texte qui contient cette date écrite. Ne calcule jamais de date : un délai sans date écrite \
-(« le lendemain de sa publication », « dans un délai de six mois ») donne echeance null et \
-passage_echeance vide ; reprends alors ce délai tel qu'il est écrit dans a_faire ou ce_que_ca_change.
-4. Écris avec tes mots, au tutoiement, en phrases courtes. Ne recopie pas de longs passages.
-5. Si le texte fourni est tronqué ou se limite à un titre, dis-le dans ce_que_ca_change au lieu de deviner.
-6. N'écris aucune adresse web ni aucun lien : la source est ajoutée par le programme.
+2. pour_les_intermediaires : vrai si le texte crée, change ou précise une règle qui s'applique aux \
+intermédiaires d'assurance ou en crédit, ou aux contrats et crédits qu'ils présentent à leurs clients ; faux \
+s'il ne vise que d'autres publics (banques, sociétés de gestion, administrations, organismes publics…). \
+publics_vises : recopie la mention « Publics concernés » de la notice si le texte en a une, sinon laisse vide. \
+raison : une ligne qui justifie ce choix d'après le texte.
+3. statut_a_faire :
+   - « le_texte_impose » : le texte lui-même demande ou permet quelque chose aux intermédiaires ou à leurs \
+clients. Recopie alors dans passage_a_faire, mot pour mot, le court passage du texte qui le dit, et \
+reformule ce passage dans a_faire sans rien y ajouter : ni vérification de portefeuille, ni criblage de \
+clients, ni conseil de bon sens que le texte ne donne pas.
+   - « rien_pour_les_intermediaires » : le texte ne demande ni ne permet rien aux intermédiaires ni à leurs clients.
+   - « incertain » : le texte fourni ne permet pas de le dire.
+   Dans ces deux derniers cas, laisse a_faire et passage_a_faire vides : le programme écrit « \
+{RIEN_POUR_LES_INTERMEDIAIRES} » ou « {A_VERIFIER} ».
+   Ne mets jamais dans a_faire les voies de recours ouvertes aux personnes visées par une mesure \
+individuelle (gel des avoirs, sanction, agrément, décision nominative) : ce ne sont pas des actions des \
+intermédiaires.
+4. echeance : une date au format AAAA-MM-JJ seulement si le texte l'écrit lui-même, avec le jour, le mois \
+et l'année. Recopie alors dans passage_echeance, mot pour mot, le court passage du texte qui contient cette \
+date écrite, et donne sa nature dans nature_date :
+   - « date_limite » : les intermédiaires ou leurs clients doivent agir avant cette date ;
+   - « debut_regle_lecteur » : une règle qui s'applique aux intermédiaires change à cette date (par exemple \
+des seuils qui s'appliquent, à compter de cette date, aux crédits qu'ils présentent) ;
+   - « date_d_effet_autre » : toute autre date, comme la date d'effet d'une décision ou l'entrée en vigueur \
+d'un texte qui vise d'autres publics ; écris-la alors dans ce_que_ca_change (« prend effet le … »).
+   Ne calcule jamais de date : un délai sans date écrite (« le lendemain de sa publication », « dans un \
+délai de six mois ») donne echeance null, nature_date null et passage_echeance vide ; reprends alors ce délai \
+tel qu'il est écrit dans ce_que_ca_change. Sans date, nature_date est null.
+5. Écris avec tes mots, au tutoiement, en phrases courtes. Ne recopie pas de longs passages : seuls \
+passage_a_faire et passage_echeance sont recopiés, courts et mot pour mot.
+6. Si le texte fourni est tronqué ou se limite à un titre, dis-le dans ce_que_ca_change au lieu de deviner. \
+Pour un texte tronqué, n'écris aucun périmètre (communes, départements, personnes, contrats) tiré de la \
+partie lue : la suite, non lue, peut l'étendre.
+7. N'écris aucune adresse web ni aucun lien : la source est ajoutée par le programme.
 
 Champs :
 - ce_qui_sort : une phrase courte, sans point final : la nature du texte, son auteur s'il est indiqué, son objet.
 - ce_que_ca_change : une à trois phrases sur ce que le texte change pour les courtiers ou leurs clients.
-- a_faire : une ou deux phrases, ou « {A_VERIFIER} ».
+- a_faire : une ou deux phrases si statut_a_faire vaut « le_texte_impose », sinon vide.
+"""
+
+CONSIGNE_DECISION = """\
+Tu relèves, dans une décision de l'Autorité de contrôle prudentiel et de résolution (ACPR) publiée au \
+Journal officiel, les opérations qu'elle approuve ou prononce, à partir du texte fourni et de lui seul.
+
+- operations : une entrée par transfert de portefeuille approuvé et par agrément accordé, dans l'ordre du \
+texte. Pour un transfert, nature « transfert », cedant = l'entreprise qui cède, beneficiaire = celle qui \
+reçoit. Pour un agrément, nature « agrement », cedant vide, beneficiaire = l'entreprise agréée. Recopie chaque \
+nom exactement comme le texte l'écrit, sans numéro d'immatriculation ni adresse. Ne relève pas les caducités.
+- date_effet : au format AAAA-MM-JJ, seulement si le texte écrit lui-même la date d'effet avec le jour, le \
+mois et l'année ; recopie alors dans passage_date_effet, mot pour mot, le court passage qui la contient. \
+Sinon date_effet null et passage_date_effet vide. Ne calcule jamais de date.
+N'écris rien d'autre, aucune adresse web ni aucun lien.
 """
 
 SCHEMA_TRI = {
@@ -120,16 +180,49 @@ SCHEMA_TRI = {
     "additionalProperties": False,
 }
 
+STATUTS_A_FAIRE = ("le_texte_impose", "rien_pour_les_intermediaires", "incertain")
+NATURES_DATE = ("date_limite", "debut_regle_lecteur", "date_d_effet_autre")
+
 SCHEMA_REDACTION = {
     "type": "object",
     "properties": {
+        "pour_les_intermediaires": {"type": "boolean"},
+        "publics_vises": {"type": "string"},
+        "raison": {"type": "string"},
         "ce_qui_sort": {"type": "string"},
         "ce_que_ca_change": {"type": "string"},
+        "statut_a_faire": {"type": "string", "enum": list(STATUTS_A_FAIRE)},
+        "passage_a_faire": {"type": "string"},
         "a_faire": {"type": "string"},
         "echeance": {"anyOf": [{"type": "string", "format": "date"}, {"type": "null"}]},
+        "nature_date": {"anyOf": [{"type": "string", "enum": list(NATURES_DATE)}, {"type": "null"}]},
         "passage_echeance": {"type": "string"},
     },
-    "required": ["ce_qui_sort", "ce_que_ca_change", "a_faire", "echeance", "passage_echeance"],
+    "required": ["pour_les_intermediaires", "publics_vises", "raison", "ce_qui_sort", "ce_que_ca_change",
+                 "statut_a_faire", "passage_a_faire", "a_faire", "echeance", "nature_date", "passage_echeance"],
+    "additionalProperties": False,
+}
+
+SCHEMA_DECISION = {
+    "type": "object",
+    "properties": {
+        "operations": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "nature": {"type": "string", "enum": ["transfert", "agrement"]},
+                    "cedant": {"type": "string"},
+                    "beneficiaire": {"type": "string"},
+                },
+                "required": ["nature", "cedant", "beneficiaire"],
+                "additionalProperties": False,
+            },
+        },
+        "date_effet": {"anyOf": [{"type": "string", "format": "date"}, {"type": "null"}]},
+        "passage_date_effet": {"type": "string"},
+    },
+    "required": ["operations", "date_effet", "passage_date_effet"],
     "additionalProperties": False,
 }
 
@@ -154,6 +247,46 @@ class Point:
     a_faire: str
     echeance: date | None
     texte_tronque: bool = False  # texte intégral coupé à TEXTE_MAX : l'édition le signale au lecteur
+    # Bloc date de l'édition : « date_limite » (Échéance), « debut_regle_lecteur » (À partir du), « aucune »
+    # (le texte lu en entier n'écrit aucune date), « a_verifier », « sans_bloc » (date d'effet pour d'autres
+    # publics). None : « date_limite » si echeance, sinon « a_verifier ».
+    etat_date: str | None = None
+    impose: bool = False  # « À faire » appuyé sur un passage recopié du texte : le point passe en tête
+
+
+@dataclass(frozen=True)
+class EnBref:
+    """Une ligne de la rubrique « En bref », écrite par le code à partir de champs lus dans le texte."""
+
+    element: Element
+    libelle: str  # « Catastrophe naturelle », « Décision de l'ACPR »
+    resume: str
+
+
+@dataclass(frozen=True)
+class Ecarte:
+    """Un texte absent de l'édition, montré au relecteur dans la demande de modification."""
+
+    element: Element
+    raison: str
+
+
+@dataclass(frozen=True)
+class Tri:
+    """Résultat du tri d'une période. Chaque liste suit l'ordre des éléments."""
+
+    points: list[Point] = field(default_factory=list)
+    en_bref: list[EnBref] = field(default_factory=list)
+    ecartes_code: list[Ecarte] = field(default_factory=list)  # gels des avoirs, sans appel à Claude
+    ecartes_lecture: list[Ecarte] = field(default_factory=list)  # lus en entier : ne visent pas les intermédiaires
+
+    def de(self, du: date, au: date) -> "Tri":
+        """Ce qui a été publié du `du` au `au` inclus."""
+        def garder(liste):
+            return [x for x in liste if du <= x.element.date <= au]
+
+        return Tri(garder(self.points), garder(self.en_bref), garder(self.ecartes_code),
+                   garder(self.ecartes_lecture))
 
 
 class Compteur:
@@ -347,27 +480,79 @@ def _echeance(brute, passage_cite: str, fourni: TexteFourni) -> date | None:
     return jour
 
 
-def _point(element: Element, donnees: dict, fourni: TexteFourni, quoi: str) -> Point:
-    champs = {}
-    for champ in ("ce_qui_sort", "ce_que_ca_change", "a_faire", "passage_echeance"):
-        valeur = donnees.get(champ)
-        if not isinstance(valeur, str):
-            raise ErreurTri(f"{quoi} : champ « {champ} » absent ou invalide.")
-        champs[champ] = _une_ligne(valeur)
+def _passage_dans_le_texte(passage_cite: str, fourni: TexteFourni) -> bool:
+    """Le passage cité (normalisé, au moins MOTS_MIN_PASSAGE mots) figure-t-il dans le texte intégral fourni ?"""
+    passage = _normaliser(passage_cite)
+    return fourni.integral and len(passage.split()) >= MOTS_MIN_PASSAGE and passage in _normaliser(fourni.texte)
+
+
+def _champ_texte(donnees: dict, champ: str, quoi: str) -> str:
+    valeur = donnees.get(champ)
+    if not isinstance(valeur, str):
+        raise ErreurTri(f"{quoi} : champ « {champ} » absent ou invalide.")
+    return _une_ligne(valeur)
+
+
+def _point(element: Element, donnees: dict, fourni: TexteFourni, quoi: str) -> Point | Ecarte:
+    """Champs du modèle -> Point contrôlé, ou Ecarte si le texte lu ne vise pas les intermédiaires."""
+    champs = {c: _champ_texte(donnees, c, quoi) for c in (
+        "ce_qui_sort", "ce_que_ca_change", "a_faire", "passage_a_faire", "passage_echeance", "raison",
+        "publics_vises")}
     if not champs["ce_qui_sort"] or not champs["ce_que_ca_change"]:
         raise ErreurTri(f"{quoi} : « ce_qui_sort » ou « ce_que_ca_change » vide.")
+    pour, statut, nature = (donnees.get(c) for c in ("pour_les_intermediaires", "statut_a_faire", "nature_date"))
+    if not isinstance(pour, bool):
+        raise ErreurTri(f"{quoi} : champ « pour_les_intermediaires » absent ou invalide.")
+    if statut not in STATUTS_A_FAIRE:
+        raise ErreurTri(f"{quoi} : champ « statut_a_faire » absent ou invalide.")
+    if nature is not None and nature not in NATURES_DATE:
+        raise ErreurTri(f"{quoi} : champ « nature_date » invalide.")
+
+    # Deuxième filtre, après lecture du texte intégral (le premier tri, sur les titres, garde dans le doute).
+    # Sans texte intégral (ACPR : titre seul), rien ne permet d'en juger : le point reste.
+    if fourni.integral and not pour:
+        raison = champs["raison"].rstrip(" .") or "le texte ne vise pas les intermédiaires"
+        publics = re.sub(r"(?i)^publics concern[ée]s\s*:\s*", "", champs["publics_vises"]).rstrip(" .")
+        if publics:
+            raison += f" (publics concernés : {publics})"
+        return Ecarte(element, raison)
+
+    # « À faire » : gardé seulement si le passage qui l'impose est recopié du texte fourni.
+    impose = statut == "le_texte_impose" and bool(champs["a_faire"]) \
+        and _passage_dans_le_texte(champs["passage_a_faire"], fourni)
+    if impose:
+        a_faire = champs["a_faire"]
+    elif statut == "rien_pour_les_intermediaires" and fourni.integral and not fourni.tronque:
+        a_faire = RIEN_POUR_LES_INTERMEDIAIRES
+    else:  # incertain, passage absent du texte, texte tronqué ou titre seul (ACPR)
+        a_faire = A_VERIFIER
+
+    # Date : gardée seulement si le passage cité l'écrit, et seulement si elle compte pour le lecteur.
+    proposee = donnees.get("echeance")
+    jour = _echeance(proposee, champs["passage_echeance"], fourni)
+    if not fourni.integral:
+        etat, jour = "a_verifier", None
+    elif nature == "date_d_effet_autre":
+        etat, jour = "sans_bloc", None
+    elif jour is not None and nature in ("date_limite", "debut_regle_lecteur"):
+        etat = nature
+    elif proposee is None and nature is None and not champs["passage_echeance"] and not fourni.tronque:
+        etat, jour = "aucune", None
+    else:  # date refusée par le contrôle, nature incohérente, ou texte tronqué sans date dans la partie lue
+        etat, jour = "a_verifier", None
     return Point(
         element=element,
         ce_qui_sort=champs["ce_qui_sort"].rstrip(" ."),
         ce_que_ca_change=champs["ce_que_ca_change"],
-        # Sans texte intégral (ACPR : titre seul), rien ne permet de dire quoi faire : imposé par le code.
-        a_faire=(champs["a_faire"] or A_VERIFIER) if fourni.integral else A_VERIFIER,
-        echeance=_echeance(donnees.get("echeance"), champs["passage_echeance"], fourni),
+        a_faire=a_faire,
+        echeance=jour,
         texte_tronque=fourni.tronque,
+        etat_date=etat,
+        impose=impose,
     )
 
 
-def _rediger(client, compteur: Compteur, element: Element, fourni: TexteFourni) -> Point:
+def _rediger(client, compteur: Compteur, element: Element, fourni: TexteFourni) -> Point | Ecarte:
     """Second temps : les champs du Point, écrits par Opus d'après le texte fourni."""
     message = (
         f"Source : {element.source}\n"
@@ -381,22 +566,188 @@ def _rediger(client, compteur: Compteur, element: Element, fourni: TexteFourni) 
     return _point(element, donnees, fourni, quoi)
 
 
+# --- Familles traitées par le code ------------------------------------------------
+
+def est_gel(element: Element) -> bool:
+    """Arrêté de gel des avoirs (« portant application des articles L. 562-2 », L. 562-2-2, L. 562-3…)."""
+    return bool(RE_GEL.search(_normaliser(element.titre)))
+
+
+def _est_cat_nat(element: Element) -> bool:
+    return bool(RE_URL_JORF.match(element.url)) and bool(RE_CAT_NAT.search(_normaliser(element.titre)))
+
+
+def _est_decision_acpr(element: Element) -> bool:
+    return bool(RE_URL_JORF.match(element.url)) and bool(RE_DECISION_ACPR.search(_normaliser(element.titre)))
+
+
+def _cellules(ligne: str) -> list[str]:
+    return [c.strip() for c in ligne.split(legifrance.SEPARATEUR_CELLULES.strip())]
+
+
+def departements_annexe(texte: str) -> list[str] | None:
+    """Départements des communes reconnues (tableau « Communes reconnues… » d'un arrêté de catastrophe
+    naturelle), lus dans le texte intégral rendu par legifrance.textes_jorf, dans l'ordre du texte.
+
+    None si la lecture n'est pas sûre : pas de titre « Communes reconnues », pas de tableau, en-tête dont
+    la première colonne n'est pas « Département », ligne qui n'a pas le nombre de cellules de l'en-tête
+    (cellules fusionnées), ligne de tableau avant tout en-tête, première cellule vide ou qui n'a pas la
+    forme d'un nom de département.
+    """
+    lignes = [ligne.strip() for ligne in texte.splitlines()]
+    debut = next((i for i, l in enumerate(lignes) if _normaliser(l).startswith("communes reconnues")), None)
+    if debut is None:
+        return None
+    # Le tableau s'arrête à l'annexe suivante (communes non reconnues, ajournées…) ou à la fin du texte.
+    fin = next((i for i in range(debut + 1, len(lignes))
+                if _normaliser(lignes[i]).startswith(("communes non reconnues", "annexe"))), len(lignes))
+    departements: list[str] = []
+    colonnes = None
+    for ligne in lignes[debut + 1:fin]:
+        if legifrance.SEPARATEUR_CELLULES.strip() not in ligne:
+            continue
+        cellules = _cellules(ligne)
+        if _normaliser(cellules[0]).startswith("département"):
+            colonnes = len(cellules)
+            continue
+        if colonnes is None or len(cellules) != colonnes:
+            return None
+        nom = cellules[0]
+        if not nom or len(nom) > 40 or re.search(r"\d", nom) or not re.match(r"[A-ZÀ-Ý]", nom):
+            return None
+        if nom not in departements:
+            departements.append(nom)
+    return departements or None
+
+
+def _en_bref_cat_nat(element: Element, texte: str) -> EnBref:
+    departements = departements_annexe(texte)
+    if departements:
+        return EnBref(element, "Catastrophe naturelle",
+                      f"Départements des communes reconnues : {', '.join(departements)}.")
+    return EnBref(element, "Catastrophe naturelle", f"Départements : {DEPARTEMENTS_VOIR_ANNEXE}.")
+
+
+_PREFIXES_NOM = r"(?:la société d'assurance mutuelle |la société d'assurance |la société |la mutuelle |la |l')?"
+_NOM = r"[A-ZÀ-Ý0-9][^,()]*?"
+_IMMATRICULATION = r"(?: \((?:SIREN|LEI|REGISTRE) : [^)]*\))?"
+RE_TRANSFERT_SIMPLE = re.compile(
+    r"Est approuvé le transfert [^.]*? qui s'y rattachent, de " + _PREFIXES_NOM + rf"(?P<cedant>{_NOM})"
+    + _IMMATRICULATION + r", dont le siège social est .+?, (?:à|au profit de) " + _PREFIXES_NOM
+    + rf"(?P<beneficiaire>{_NOM})" + _IMMATRICULATION + r", dont le siège social"
+)
+RE_DATE_EFFET = re.compile(r"(?:prend|prendra) effet à compter du (1er|\d{1,2}) (\w+) (\d{4})"
+                           r"|à la date d'effet du (1er|\d{1,2}) (\w+) (\d{4})")
+
+
+def _texte_decision(texte: str) -> str:
+    return re.sub(r"\s+", " ", texte.replace("’", "'").replace(" ", " ").replace(" ", " "))
+
+
+def _dates_effet(texte: str) -> set[date]:
+    dates = set()
+    for trouve in RE_DATE_EFFET.finditer(texte):
+        jour, mois, annee = [g for g in trouve.groups() if g is not None]
+        if mois.lower() not in MOIS:
+            continue
+        try:
+            dates.add(date(int(annee), MOIS.index(mois.lower()) + 1, 1 if jour == "1er" else int(jour)))
+        except ValueError:
+            continue
+    return dates
+
+
+def _decision_par_le_code(texte: str) -> tuple[list[tuple[str, str, str]], date | None] | None:
+    """Un seul transfert, sans agrément : (opérations, date d'effet écrite) ; None si ce n'est pas sûr."""
+    plat = _texte_decision(texte)
+    bas = plat.casefold()
+    if bas.count("est approuvé le transfert") != 1 or "sont approuvés" in bas or "agréé" in bas:
+        return None
+    trouves = list(RE_TRANSFERT_SIMPLE.finditer(plat))
+    dates = _dates_effet(plat)
+    if len(trouves) != 1 or len(dates) > 1:
+        return None
+    cedant, beneficiaire = trouves[0].group("cedant").strip(), trouves[0].group("beneficiaire").strip()
+    return [("transfert", cedant, beneficiaire)], (next(iter(dates)) if dates else None)
+
+
+def _decision_par_le_modele(client, compteur: Compteur, element: Element,
+                            texte: str) -> tuple[list[tuple[str, str, str]], date | None] | None:
+    """Schéma court ; chaque nom doit figurer dans le texte, la date d'effet y être écrite. None sinon."""
+    quoi = f"Lecture de la décision « {_une_ligne(element.titre)[:80]} »"
+    message = (f"Titre officiel : {_une_ligne(element.titre)}\n\n"
+               f"Texte de la décision :\n<texte>\n{texte[:TEXTE_MAX]}\n</texte>")
+    donnees = _appeler(client, compteur, MODELE_REDACTION, EFFORT_REDACTION, CONSIGNE_DECISION, message,
+                       SCHEMA_DECISION, quoi)
+    integral = TexteFourni(texte, integral=True)
+    dans_le_texte = _normaliser(texte)
+    operations = donnees.get("operations")
+    if not isinstance(operations, list) or not operations:
+        return None
+    lues: list[tuple[str, str, str]] = []
+    for operation in operations:
+        if not isinstance(operation, dict):
+            return None
+        nature, cedant, beneficiaire = (operation.get(c) for c in ("nature", "cedant", "beneficiaire"))
+        if nature not in ("transfert", "agrement") or not isinstance(cedant, str) or not isinstance(beneficiaire, str):
+            return None
+        cedant, beneficiaire = _une_ligne(cedant), _une_ligne(beneficiaire)
+        noms = [beneficiaire] + ([cedant] if nature == "transfert" else [])
+        if not all(n and _normaliser(n) in dans_le_texte for n in noms):
+            return None
+        lues.append((nature, cedant if nature == "transfert" else "", beneficiaire))
+    passage = donnees.get("passage_date_effet")
+    jour = _echeance(donnees.get("date_effet"), passage if isinstance(passage, str) else "", integral)
+    return lues, jour
+
+
+def _en_bref_decision(client, compteur: Compteur, element: Element, texte: str) -> EnBref:
+    lue = _decision_par_le_code(texte)
+    if lue is None:
+        lue = _decision_par_le_modele(client, compteur, element, texte)
+    if lue is None:
+        return EnBref(element, "Décision de l'ACPR",
+                      f"Cédant, bénéficiaire et date d'effet : {A_LIRE_DANS_LE_TEXTE}.")
+    operations, jour = lue
+    morceaux = [f"transfert de {cedant} vers {beneficiaire}" if nature == "transfert"
+                else f"agrément de {beneficiaire}" for nature, cedant, beneficiaire in operations]
+    resume = " ; ".join(morceaux)
+    resume = resume[0].upper() + resume[1:] + "."
+    if jour:
+        resume += f" Date d'effet : {date_fr(jour)}."
+    return EnBref(element, "Décision de l'ACPR", resume)
+
+
 def trier(elements: list[Element], *, client=None, requeter: Requeteur | None = None,
-          compteur: Compteur | None = None) -> list[Point]:
+          compteur: Compteur | None = None) -> Tri:
     """Ne garde que ce qui concerne les courtiers en assurance ou en crédit, et rédige chaque point.
 
     `client` : client Anthropic (ou factice) ; `requeter` : requêteur Légifrance ; `compteur` : plafond
     de coût du lancement (PLAFOND_JETONS de __main__.py par défaut). Toute erreur lève : jamais de
-    liste partielle. Les points suivent l'ordre des éléments.
+    résultat partiel. Chaque liste du Tri suit l'ordre des éléments.
     """
-    if not elements:
-        return []
+    ecartes_code = [Ecarte(e, "arrêté de gel des avoirs") for e in elements if est_gel(e)]
+    restants = [e for e in elements if not est_gel(e)]
+    if not restants:
+        return Tri(ecartes_code=ecartes_code)
     compteur = compteur or Compteur(_plafond_par_defaut())
     client = client or _client()
-    gardes = _gardes(client, compteur, elements)
+    gardes = _gardes(client, compteur, restants)
     for element in gardes:
         if element.url.startswith(legifrance.URL_TEXTE_JORF) and not RE_URL_JORF.match(element.url):
             raise ErreurTri(f"Adresse Légifrance non reconnue : {element.url}")
     identifiants = [m.group(1) for m in (RE_URL_JORF.match(e.url) for e in gardes) if m]
     textes = legifrance.textes_jorf(identifiants, requeter=requeter)
-    return [_rediger(client, compteur, e, _texte_fourni(e, textes)) for e in gardes]
+    points: list[Point] = []
+    en_bref: list[EnBref] = []
+    ecartes_lecture: list[Ecarte] = []
+    for element in gardes:
+        trouve = RE_URL_JORF.match(element.url)
+        if _est_cat_nat(element):
+            en_bref.append(_en_bref_cat_nat(element, textes[trouve.group(1)]))
+        elif _est_decision_acpr(element):
+            en_bref.append(_en_bref_decision(client, compteur, element, textes[trouve.group(1)]))
+        else:
+            resultat = _rediger(client, compteur, element, _texte_fourni(element, textes))
+            (points if isinstance(resultat, Point) else ecartes_lecture).append(resultat)
+    return Tri(points, en_bref, ecartes_code, ecartes_lecture)

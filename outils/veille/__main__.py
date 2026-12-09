@@ -3,6 +3,7 @@
 Usage (depuis la racine du dépôt) :
   python -m outils.veille --semaine-precedente [--a-partir-du AAAA-MM-JJ]
   python -m outils.veille --du AAAA-MM-JJ --au AAAA-MM-JJ [--sans-acpr] [--dossier CHEMIN]
+  ajouter --notes CHEMIN pour écrire, par édition, les textes écartés à montrer au relecteur
   ajouter --lister pour afficher les lundis des éditions visées, sans rien collecter ni écrire
 
 Le lundi L est le jour de publication : l'édition `veille/L.md` couvre la semaine de L-7 à L-1.
@@ -11,8 +12,11 @@ Le lundi L est le jour de publication : l'édition `veille/L.md` couvre la semai
 Un rejeu s'écrit hors de veille/ (--dossier) : toute édition ajoutée à veille/ sur main part par mail.
 
 Rien n'est envoyé ici : les éditions sont proposées par une demande de modification (veille.yml) et
-envoyées après fusion (publier-veille.yml). Les éditions ne sont écrites qu'à la fin, si tout a réussi :
-pas d'édition partielle. Les chemins écrits sont imprimés sur la sortie standard, une ligne chacun ;
+envoyées après fusion (publier-veille.yml). Avec --notes, chaque édition a son fichier de notes du même
+nom (gels des avoirs écartés par le code, textes écartés après lecture), ajouté par veille.yml au corps de
+la demande de modification ; il n'est jamais écrit dans veille/ ni imprimé sur la sortie standard.
+Les éditions ne sont écrites qu'à la fin, si tout a réussi : pas d'édition partielle. Les chemins écrits
+sont imprimés sur la sortie standard, une ligne chacun ;
 le journal va sur la sortie d'erreur, sans clé ni adresse.
 
 Variables d'environnement : PISTE_CLIENT_ID, PISTE_CLIENT_SECRET, ANTHROPIC_API_KEY.
@@ -30,8 +34,8 @@ from zoneinfo import ZoneInfo
 from .acpr import publications_acpr
 from .legifrance import nouveautes_legifrance
 from .modele import Element, ErreurSource, Requeteur
-from .rediger import rediger_edition, semaine_couverte
-from .trier import Compteur, ErreurTri, trier
+from .rediger import notes_relecture, rediger_edition, semaine_couverte
+from .trier import Compteur, ErreurTri, Tri, trier
 
 RACINE = Path(__file__).resolve().parent.parent.parent
 DOSSIER_EDITIONS = RACINE / "veille"
@@ -106,6 +110,9 @@ def _parser() -> argparse.ArgumentParser:
                         help="afficher les lundis des éditions visées (une ligne chacun), sans rien collecter ni écrire")
     parser.add_argument("--dossier", type=Path,
                         help="dossier où écrire les éditions (défaut : veille/ ; un rejeu s'écrit ailleurs)")
+    parser.add_argument("--notes", type=Path,
+                        help="dossier où écrire, pour chaque édition, les textes écartés (corps de la demande "
+                             "de modification) ; jamais dans veille/")
     return parser
 
 
@@ -118,6 +125,8 @@ def main(argv: list[str] | None = None, *, aujourdhui: date | None = None, clien
     dossier = Path(dossier or args.dossier or DOSSIER_EDITIONS)
     collecter = collecter or (lambda du, au, sans: _collecter(du, au, sans, requeter))
     try:
+        if args.notes and args.notes.resolve() == dossier.resolve():  # même nom de fichier : écraserait l'édition
+            raise ErreurVeille("--notes doit être un autre dossier que celui des éditions.")
         if args.a_partir_du:
             debut = _jour(args.a_partir_du, "--a-partir-du")
             if aujourdhui < debut:
@@ -146,18 +155,26 @@ def main(argv: list[str] | None = None, *, aujourdhui: date | None = None, clien
         elements = collecter(du, au, args.sans_acpr)
         _journal(f"{len(elements)} élément(s) collecté(s).")
         compteur = Compteur(PLAFOND_JETONS)
-        points = trier(elements, client=client, requeter=requeter, compteur=compteur)
-        _journal(f"{len(points)} point(s) gardé(s) ; {compteur.utilises} jetons pondérés sur {PLAFOND_JETONS}.")
+        tri = trier(elements, client=client, requeter=requeter, compteur=compteur)
+        _journal(f"{len(tri.points)} point(s), {len(tri.en_bref)} ligne(s) en bref, "
+                 f"{len(tri.ecartes_code)} écarté(s) par le code, {len(tri.ecartes_lecture)} écarté(s) après "
+                 f"lecture ; {compteur.utilises} jetons pondérés sur {PLAFOND_JETONS}.")
 
         a_ecrire: list[tuple[Path, str]] = []
+        notes: list[tuple[Path, str]] = []
         for lundi in lundis:
             debut_semaine, fin_semaine = semaine_couverte(lundi)
-            de_la_semaine = [p for p in points if debut_semaine <= p.element.date <= fin_semaine]
-            edition = rediger_edition(de_la_semaine, lundi)
+            semaine: Tri = tri.de(debut_semaine, fin_semaine)
+            for ecarte in semaine.ecartes_code + semaine.ecartes_lecture:
+                _journal(f"écarté ({ecarte.raison}) : {ecarte.element.titre[:120]}")
+            edition = rediger_edition(semaine.points, lundi, en_bref=semaine.en_bref)
             if edition is None:
                 _journal(f"semaine du {debut_semaine.isoformat()} : rien pour les courtiers, pas d'édition.")
             else:
                 a_ecrire.append((dossier / f"{lundi.isoformat()}.md", edition))
+                if args.notes:
+                    notes.append((args.notes / f"{lundi.isoformat()}.md",
+                                  notes_relecture(semaine.ecartes_code, semaine.ecartes_lecture)))
     except (ErreurVeille, ErreurSource, ErreurTri) as erreur:
         _journal(f"arrêtée. {erreur}")
         return 1
@@ -167,6 +184,10 @@ def main(argv: list[str] | None = None, *, aujourdhui: date | None = None, clien
     for chemin, edition in a_ecrire:
         chemin.write_text(edition, encoding="utf-8")
         print(chemin)
+    if notes:
+        args.notes.mkdir(parents=True, exist_ok=True)
+    for chemin, texte in notes:  # sortie standard réservée aux éditions (lue par veille.yml)
+        chemin.write_text(texte, encoding="utf-8")
     return 0
 
 

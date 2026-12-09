@@ -11,7 +11,7 @@ from datetime import date, timedelta
 
 from .legifrance import URL_TEXTE_JORF
 from .modele import date_fr
-from .trier import A_VERIFIER, Point
+from .trier import A_VERIFIER, AUCUNE_DATE, Ecarte, EnBref, Point
 
 TITRE = "La veille du courtier"
 MENTION = (
@@ -26,6 +26,12 @@ RE_ADRESSE_WEB = re.compile(r"(?i)\b(?:https?://|www\.)\S+")
 ADRESSE_RETIREE = "adresse retirée"
 NOTE_ACPR = "Résumé établi d'après le titre de la publication : lis-la avant d'agir."
 NOTE_TEXTE_LONG = "Texte long : résumé fait sur le début du texte, à lire en entier."
+TITRE_EN_BREF = "En bref"
+# Semaine sans point principal (décision du contrôleur, 09/12/2026, révisable par Laurent).
+OUVERTURE_SANS_POINT = (
+    "aucun texte de la semaine relevé par la veille ne change les obligations du courtier. "
+    "Pour information, les autres textes de la semaine, chacun avec sa source."
+)
 
 
 def semaine_couverte(lundi: date) -> tuple[date, date]:
@@ -73,11 +79,29 @@ def _adresse(url: str) -> str:
     return url.replace(" ", "%20").replace("(", "%28").replace(")", "%29")
 
 
-def _libelle_source(point: Point) -> str:
+def _libelle_source(point: Point | EnBref | Ecarte) -> str:
     if point.element.url.startswith(URL_TEXTE_JORF):
         return f"Journal officiel du {date_fr(point.element.date)}"
     organisme = point.element.source.split(" : ")[0]  # « ACPR : publications » -> « ACPR »
     return f"{organisme}, publication du {date_fr(point.element.date)}"
+
+
+def _lien(point: Point | EnBref | Ecarte) -> str:
+    return f"[{_md(point.element.titre)}]({_adresse(point.element.url)}), {_libelle_source(point)}"
+
+
+def _ligne_date(point: Point) -> list[str]:
+    """Le bloc date : seulement une date limite ou le début d'une règle pour le lecteur, ou ce qui est vrai."""
+    etat = point.etat_date or ("date_limite" if point.echeance else "a_verifier")
+    if etat == "sans_bloc":
+        return []
+    if etat == "date_limite" and point.echeance:
+        return [f"**Échéance.** {date_fr(point.echeance)}", ""]
+    if etat == "debut_regle_lecteur" and point.echeance:
+        return [f"**À partir du** {date_fr(point.echeance)}", ""]
+    if etat == "aucune":
+        return [f"**Échéance.** {AUCUNE_DATE}", ""]
+    return [f"**Échéance.** {A_VERIFIER}", ""]
 
 
 def _bloc(numero: int, point: Point) -> list[str]:
@@ -89,9 +113,8 @@ def _bloc(numero: int, point: Point) -> list[str]:
         "",
         f"**À faire.** {_modele(point.a_faire)}",
         "",
-        f"**Échéance.** {date_fr(point.echeance) if point.echeance else A_VERIFIER}",
-        "",
-        f"**Source.** [{_md(e.titre)}]({_adresse(e.url)}), {_libelle_source(point)}.",
+        *_ligne_date(point),
+        f"**Source.** {_lien(point)}.",
     ]
     if not e.url.startswith(URL_TEXTE_JORF):
         lignes += ["", NOTE_ACPR]
@@ -100,19 +123,50 @@ def _bloc(numero: int, point: Point) -> list[str]:
     return lignes + [""]
 
 
-def rediger_edition(points: list[Point], lundi: date) -> str | None:
-    """L'édition en Markdown, ou None si rien ne concerne les courtiers cette semaine (pas de mail)."""
-    if not points:
+def _rang(point: Point) -> int:
+    """Ordre de l'édition : le texte impose quelque chose, puis une date compte, puis le reste."""
+    if point.impose:
+        return 0
+    return 1 if point.echeance else 2
+
+
+def _ligne_en_bref(ligne: EnBref) -> str:
+    return f"- **{_md(ligne.libelle)}.** {_modele(ligne.resume)} Source : {_lien(ligne)}."
+
+
+def rediger_edition(points: list[Point], lundi: date, en_bref: list[EnBref] = ()) -> str | None:
+    """L'édition en Markdown, ou None si rien ne concerne les courtiers cette semaine (pas de mail).
+
+    Points où le texte impose quelque chose, puis points datés, puis les autres ; la rubrique « En bref »
+    (lignes écrites par le code) à la fin. Sans point principal, une phrase d'ouverture fixe le dit.
+    """
+    en_bref = list(en_bref)
+    if not points and not en_bref:
         return None
-    nombre = f"{len(points)} point{'s' if len(points) > 1 else ''}"
-    lignes = [
-        f"# {objet(lundi)}",
-        "",
-        f"Édition du lundi {date_fr(lundi)} : {nombre} pour les courtiers en assurance et les intermédiaires "
-        "en crédit. Chaque point renvoie à sa source.",
-        "",
-    ]
-    for numero, point in enumerate(points, start=1):
+    if points:
+        nombre = f"{len(points)} point{'s' if len(points) > 1 else ''}"
+        bref = f", et {len(en_bref)} texte{'s' if len(en_bref) > 1 else ''} en bref" if en_bref else ""
+        ouverture = (f"Édition du lundi {date_fr(lundi)} : {nombre} pour les courtiers en assurance et les "
+                     f"intermédiaires en crédit{bref}. Chaque point renvoie à sa source.")
+    else:
+        ouverture = f"Édition du lundi {date_fr(lundi)} : {OUVERTURE_SANS_POINT}"
+    lignes = [f"# {objet(lundi)}", "", ouverture, ""]
+    for numero, point in enumerate(sorted(points, key=_rang), start=1):
         lignes += _bloc(numero, point)
+    if en_bref:
+        lignes += [f"## {TITRE_EN_BREF}", ""] + [_ligne_en_bref(ligne) for ligne in en_bref] + [""]
     lignes += ["---", "", f"*{MENTION}*", "", SIGNATURE, ""]
     return "\n".join(lignes)
+
+
+def notes_relecture(ecartes_code: list[Ecarte], ecartes_lecture: list[Ecarte]) -> str:
+    """Pour le corps de la demande de modification : les textes absents de l'édition, à revoir."""
+    lignes = ["## Écartés par le code", "",
+              "Arrêtés de gel des avoirs : écartés avant le tri, sans appel à Claude, et absents de "
+              "l'édition.", ""]
+    lignes += [f"- {_lien(e)}." for e in ecartes_code] or ["Aucun."]
+    lignes += ["", "## Écartés après lecture", "",
+               "Textes lus en entier par Claude et jugés sans effet pour les intermédiaires : absents de "
+               "l'édition. Ajoute à la main ceux qui comptent.", ""]
+    lignes += [f"- {_lien(e)}. Raison : {_modele(e.raison)}" for e in ecartes_lecture] or ["Aucun."]
+    return "\n".join(lignes) + "\n"

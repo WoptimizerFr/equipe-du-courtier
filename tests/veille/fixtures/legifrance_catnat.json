@@ -1,0 +1,89 @@
+{
+ "executionTime": 12,
+ "dereferenced": false,
+ "id": "JORFTEXT000099000002",
+ "cid": "JORFTEXT000099000002",
+ "title": "Arrêté du 13 novembre 2026 portant reconnaissance de l'état de catastrophe naturelle",
+ "nor": "TEST0000000A",
+ "jorfText": null,
+ "visa": "",
+ "notice": "",
+ "nota": null,
+ "dateParution": null,
+ "dateTexte": null,
+ "nature": "ARRETE",
+ "sections": [
+  {
+   "id": "JORFSCTA000099000001",
+   "cid": "JORFSCTA000099000001",
+   "intOrdre": 1,
+   "etat": "VIGUEUR",
+   "title": "Annexe",
+   "sections": [],
+   "articles": [
+    {
+     "id": "JORFARTI000099000011",
+     "cid": "JORFARTI000099000011",
+     "intOrdre": 11000,
+     "etat": "VIGUEUR",
+     "num": null,
+     "content": "<p><br/>ANNEXE I<br/>Communes reconnues en état de catastrophe naturelle</p><p><div align=\"center\"><center><table border=\"1\"><tr><th><br/>Département</th><th><br/>Commune</th><th><br/>Phénomène naturel</th><th><br/>Date de début        <br/>     de la période        <br/>     de reconnaissance</th><th><br/>Date de fin        <br/>     de la période       <br/>      de reconnaissance</th><th><br/>Nombre        <br/>     de reconnaissances        <br/>     au cours des 5 dernières années hors PPRN        <br/>     (article 3 de l'arrêté)</th><th><br/>Motivations de la décision</th></tr><tr><td align=\"center\"><br/>Aude</td><td align=\"center\"><br/>Montredon-\n      <br/>\n    des-Corbières</td><td align=\"center\"><br/>Inondations et coulées de boue</td><td align=\"center\"><br/>03/10/2026</td><td align=\"center\"><br/>03/10/2026</td><td align=\"left\"></td><td align=\"left\"><br/>Les cumuls de précipitations lors de l'évènement présentent une période de retour supérieure à 10 ans.</td></tr><tr><td align=\"center\"><br/>Aude</td><td align=\"center\"><br/>Narbonne</td><td align=\"center\"><br/>Inondations et coulées de boue</td><td align=\"center\"><br/>03/10/2026</td><td align=\"center\"><br/>03/10/2026</td><td align=\"left\"><br/>1</td><td align=\"left\"><br/>Les cumuls de précipitations lors de l'évènement présentent une période de retour supérieure à 10 ans.</td></tr><tr><td align=\"center\"><br/>Hérault</td><td align=\"center\"><br/>Béziers</td><td align=\"center\"><br/>Inondations et coulées de boue</td><td align=\"center\"><br/>03/10/2026</td><td align=\"center\"><br/>03/10/2026</td><td align=\"left\"></td><td align=\"left\"><br/>Les cumuls de précipitations lors de l'évènement présentent une période de retour supérieure à 10 ans.</td></tr><tr><td align=\"center\"><br/>Hérault</td><td align=\"center\"><br/>Agde</td><td align=\"center\"><br/>Inondations et coulées de boue</td><td align=\"center\"><br/>03/10/2026</td><td align=\"center\"><br/>03/10/2026</td><td align=\"left\"></td><td align=\"left\"><br/>Les cumuls de précipitations lors de l'évènement présentent une période de retour supérieure à 10 ans.</td></tr><tr><td align=\"center\"><br/>Hérault</td><td align=\"center\"><br/>Sérignan</td><td align=\"center\"><br/>Inondations et coulées de boue</td><td align=\"center\"><br/>03/10/2026</td><td align=\"center\"><br/>03/10/2026</td><td align=\"left\"></td><td align=\"left\"><br/>Les cumuls de précipitations lors de l'évènement présentent une période de retour supérieure à 10 ans.</td></tr><tr><td align=\"center\"><br/>Hérault</td><td align=\"center\"><br/>Valras-Plage</td><td align=\"center\"><br/>Inondations et coulées de boue</td><td align=\"center\"><br/>03/10/2026</td><td align=\"center\"><br/>03/10/2026</td><td align=\"left\"></td><td align=\"left\"><br/>Les cumuls de précipitations lors de l'évènement présentent une période de retour supérieure à 10 ans.</td></tr><tr><td align=\"center\"><br/>Hérault</td><td align=\"center\"><br/>Vias</td><td align=\"center\"><br/>Inondations et coulées de boue</td><td align=\"center\"><br/>03/10/2026</td><td align=\"center\"><br/>03/10/2026</td><td align=\"left\"></td><td align=\"left\"><br/>Les cumuls de précipitations lors de l'évènement présentent une période de retour supérieure à 10 ans.</td></tr><tr><td align=\"center\"><br/>Hérault</td><td align=\"center\"><br/>Portiragnes</td><td align=\"center\"><br/>Inondations et coulées de boue</td><td align=\"center\"><br/>03/10/2026</td><td align=\"center\"><br/>03/10/2026</td><td align=\"left\"></td><td align=\"left\"><br/>Les cumuls de précipitations lors de l'évènement présentent une période de retour supérieure à 10 ans.</td></tr><tr><td align=\"center\"><br/>Pyrénées-Orientales</td><td align=\"center\"><br/>Perpignan</td><td align=\"center\"><br/>Inondations et coulées de boue</td><td align=\"center\"><br/>03/10/2026</td><td align=\"center\"><br/>03/10/2026</td><td align=\"left\"></td><td align=\"left\"><br/>Les cumuls de précipitations lors de l'évènement présentent une période de retour supérieure à 10 ans.</td></tr><tr><td align=\"center\"><br/>Pyrénées-Orientales</td><td align=\"center\"><br/>Canet-en-Roussillon</td><td align=\"center\"><br/>Inondations et coulées de boue</td><td align=\"center\"><br/>03/10/2026</td><td align=\"center\"><br/>03/10/2026</td><td align=\"left\"></td><td align=\"left\"><br/>Les cumuls de précipitations lors de l'évènement présentent une période de retour supérieure à 10 ans.</td></tr><tr><td align=\"center\"><br/>Pyrénées-Orientales</td><td align=\"center\"><br/>Elne</td><td align=\"center\"><br/>Inondations et coulées de boue</td><td align=\"center\"><br/>03/10/2026</td><td align=\"center\"><br/>03/10/2026</td><td align=\"left\"></td><td align=\"left\"><br/>Les cumuls de précipitations lors de l'évènement présentent une période de retour supérieure à 10 ans.</td></tr><tr><td align=\"center\"><br/>Var</td><td align=\"center\"><br/>Fréjus</td><td align=\"center\"><br/>Inondations et coulées de boue</td><td align=\"center\"><br/>03/10/2026</td><td align=\"center\"><br/>03/10/2026</td><td align=\"left\"></td><td align=\"left\"><br/>Les cumuls de précipitations lors de l'évènement présentent une période de retour supérieure à 10 ans.</td></tr><tr><td align=\"center\"><br/>Var</td><td align=\"center\"><br/>Saint-Raphaël</td><td align=\"center\"><br/>Inondations et coulées de boue</td><td align=\"center\"><br/>03/10/2026</td><td align=\"center\"><br/>03/10/2026</td><td align=\"left\"><br/>2</td><td align=\"left\"><br/>Les cumuls de précipitations lors de l'évènement présentent une période de retour supérieure à 10 ans.</td></tr><tr><td align=\"center\"><br/>Bouches-du-Rhône</td><td align=\"center\"><br/>Arles</td><td align=\"center\"><br/>Inondations et coulées de boue</td><td align=\"center\"><br/>03/10/2026</td><td align=\"center\"><br/>03/10/2026</td><td align=\"left\"></td><td align=\"left\"><br/>Les cumuls de précipitations lors de l'évènement présentent une période de retour supérieure à 10 ans.</td></tr></table></center></div></p>",
+     "nota": null,
+     "comporteLiens": true
+    }
+   ]
+  },
+  {
+   "id": "JORFSCTA000099000002",
+   "cid": "JORFSCTA000099000002",
+   "intOrdre": 2,
+   "etat": "VIGUEUR",
+   "title": "Annexe",
+   "sections": [],
+   "articles": [
+    {
+     "id": "JORFARTI000099000012",
+     "cid": "JORFARTI000099000012",
+     "intOrdre": 12000,
+     "etat": "VIGUEUR",
+     "num": null,
+     "content": "<p><br/>ANNEXE II<br/>Communes non reconnues en état de catastrophe naturelle</p><p><div align=\"center\"><center><table border=\"1\"><tr><th><br/>Département</th><th><br/>Commune</th><th><br/>Phénomène naturel</th><th><br/>Date de début        <br/>     de la période        <br/>     de reconnaissance</th><th><br/>Date de fin        <br/>     de la période       <br/>      de reconnaissance</th><th><br/>Nombre        <br/>     de reconnaissances        <br/>     au cours des 5 dernières années hors PPRN        <br/>     (article 3 de l'arrêté)</th><th><br/>Motivations de la décision</th></tr><tr><td align=\"center\"><br/>Ain</td><td align=\"center\"><br/>Fareins</td><td align=\"center\"><br/>Inondations et coulées de boue</td><td align=\"center\"><br/>03/10/2026</td><td align=\"center\"><br/>03/10/2026</td><td align=\"left\"></td><td align=\"left\"><br/>Les cumuls de précipitations lors de l'évènement présentent une période de retour supérieure à 10 ans.</td></tr><tr><td align=\"center\"><br/>Gard</td><td align=\"center\"><br/>Beaucaire</td><td align=\"center\"><br/>Inondations et coulées de boue</td><td align=\"center\"><br/>03/10/2026</td><td align=\"center\"><br/>03/10/2026</td><td align=\"left\"></td><td align=\"left\"><br/>Les cumuls de précipitations lors de l'évènement présentent une période de retour supérieure à 10 ans.</td></tr></table></center></div></p>",
+     "nota": null,
+     "comporteLiens": true
+    }
+   ]
+  }
+ ],
+ "articles": [
+  {
+   "id": "JORFARTI000099000001",
+   "cid": "JORFARTI000099000001",
+   "intOrdre": 1000,
+   "etat": "VIGUEUR",
+   "num": "1",
+   "content": "<p><br/>En application du <a href=\"/affichCode.do?cidTexte=LEGITEXT000006073984&dateTexte=&categorieLien=cid\" title=\"Code des assurances\">code des assurances</a>, les demandes de reconnaissance de l'état de catastrophe naturelle ont été examinées pour les dommages causés par les inondations et coulées de boue.<br/>Les communes faisant l'objet d'une constatation de l'état de catastrophe naturelle sont listées en annexe I du présent arrêté.</p>",
+   "nota": null,
+   "comporteLiens": true
+  },
+  {
+   "id": "JORFARTI000099000002",
+   "cid": "JORFARTI000099000002",
+   "intOrdre": 2000,
+   "etat": "VIGUEUR",
+   "num": "2",
+   "content": "<p><br/>L'état de catastrophe naturelle constaté par arrêté peut ouvrir droit à la garantie des assurés contre les effets des catastrophes naturelles sur les biens faisant l'objet des contrats d'assurance visés au <a href=\"/affichCode.do?cidTexte=LEGITEXT000006073984&dateTexte=&categorieLien=cid\" title=\"Code des assurances\">code des assurances</a>.</p>",
+   "nota": null,
+   "comporteLiens": true
+  },
+  {
+   "id": "JORFARTI000099000003",
+   "cid": "JORFARTI000099000003",
+   "intOrdre": 3000,
+   "etat": "VIGUEUR",
+   "num": "3",
+   "content": "<p><br/>Le présent arrêté sera publié au Journal officiel de la République française.</p>",
+   "nota": null,
+   "comporteLiens": true
+  }
+ ]
+}

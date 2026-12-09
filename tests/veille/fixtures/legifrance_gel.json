@@ -1,0 +1,28 @@
+{
+ "executionTime": 12,
+ "dereferenced": false,
+ "id": "JORFTEXT000099000001",
+ "cid": "JORFTEXT000099000001",
+ "title": "Arrêté du 27 novembre 2026 portant application des articles L. 562-2 et suivants du code monétaire et financier",
+ "nor": "TEST0000000A",
+ "jorfText": null,
+ "visa": "",
+ "notice": "",
+ "nota": null,
+ "dateParution": null,
+ "dateTexte": null,
+ "nature": "ARRETE",
+ "sections": [],
+ "articles": [
+  {
+   "id": "JORFARTI000099000001",
+   "cid": "JORFARTI000099000001",
+   "intOrdre": 1000,
+   "etat": "VIGUEUR",
+   "num": null,
+   "content": "<p><br/>Par arrêté du ministre de l'intérieur et du ministre de l'économie, des finances et de la souveraineté industrielle, énergétique et numérique en date du 27 novembre 2026, vu le <a href=\"/affichCode.do?cidTexte=LEGITEXT000006072026&dateTexte=&categorieLien=cid\" title=\"Code monétaire et financier\">code monétaire et financier</a>, notamment ses articles L. 562-2 et suivants, les fonds et ressources économiques qui appartiennent à, sont possédés, détenus ou contrôlés par M. Personne FICTIVE, né le 1er janvier 1980 à Exempleville (00), font l'objet d'une mesure de gel des avoirs pour une durée de six mois à compter de la publication du présent extrait au Journal officiel de la République française.</p><p><br/>Notification des voies et délais de recours</p><p><br/>Le présent arrêté peut être contesté dans les deux mois à compter de sa notification.</p>",
+   "nota": null,
+   "comporteLiens": true
+  }
+ ]
+}

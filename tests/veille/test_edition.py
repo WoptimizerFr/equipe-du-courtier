@@ -1,6 +1,7 @@
 """Tests du tri, de l'édition et de l'envoi de la veille. Aucun appel réseau : client Claude,
 requêteurs Légifrance et Brevo factices, collecte injectée."""
 
+import dataclasses
 import json
 import re
 import subprocess
@@ -44,13 +45,25 @@ def point(element: Element, echeance: date | None = None) -> trier.Point:
 
 # --- Faux client Claude --------------------------------------------------------
 
-class FauxClient:
-    """Imite client.messages.create. Tri : garde les éléments dont le titre contient « garder ».
-    Rédaction : renvoie `redaction` (ou des champs par défaut) et note le texte reçu."""
+REDACTION_PAR_DEFAUT = {
+    "pour_les_intermediaires": True, "publics_vises": "", "raison": "vise les intermédiaires",
+    "ce_qui_sort": "Un arrêté modifie les frais d'inscription au registre.",
+    "ce_que_ca_change": "Les frais d'inscription changent.",
+    "statut_a_faire": "incertain", "passage_a_faire": "", "a_faire": "",
+    "echeance": None, "nature_date": None, "passage_echeance": "",
+}
 
-    def __init__(self, redaction=None, usage=(1000, 200), oublier=None):
+
+class FauxClient:
+    """Imite client.messages.create. Tri : garde les éléments dont le titre contient « garder » (ou selon
+    `garder`). Rédaction : renvoie `redaction` (ou des champs par défaut) ; lecture d'une décision de
+    l'ACPR : renvoie `decision`. Chaque sortie a exactement les champs exigés par le schéma demandé."""
+
+    def __init__(self, redaction=None, usage=(1000, 200), oublier=None, garder=None, decision=None):
         self.appels: list[dict] = []
         self.redaction = redaction
+        self.decision = decision
+        self.garder = garder or (lambda titre: "garder" in titre)
         self.usage = usage
         self.oublier = oublier  # numéro d'élément que le tri « oublie »
         self.messages = self
@@ -63,17 +76,16 @@ class FauxClient:
             for numero, titre in re.findall(r"^\[(\d+)\].*?Titre : (.*)$", message, re.MULTILINE):
                 if self.oublier is not None and int(numero) == self.oublier:
                     continue
-                decisions.append({"numero": int(numero), "garder": "garder" in titre,
-                                  "raison": "concerne les courtiers" if "garder" in titre else "hors sujet"})
+                garde = self.garder(titre)
+                decisions.append({"numero": int(numero), "garder": garde,
+                                  "raison": "concerne les courtiers" if garde else "hors sujet"})
             sortie = {"decisions": decisions}
+        elif demande["system"] == trier.CONSIGNE_DECISION:
+            sortie = self.decision or {"operations": [], "date_effet": None, "passage_date_effet": ""}
         else:
-            sortie = self.redaction or {
-                "ce_qui_sort": "Un arrêté modifie les frais d'inscription au registre.",
-                "ce_que_ca_change": "Les frais d'inscription changent.",
-                "a_faire": "Prévoir le nouveau montant.",
-                "echeance": None,
-                "passage_echeance": "",
-            }
+            sortie = self.redaction or dict(REDACTION_PAR_DEFAUT)
+        schema = demande["output_config"]["format"]["schema"]
+        assert set(sortie) == set(schema["required"]), "sortie factice hors du schéma demandé"
         return SimpleNamespace(
             content=[SimpleNamespace(type="text", text=json.dumps(sortie, ensure_ascii=False))],
             stop_reason="end_turn",
@@ -102,10 +114,11 @@ TEXTE_ARRETE = "Article 1er : les frais d'inscription sont portés à 40 euros �
 class FauxLegifrance:
     """Requêteur PISTE : jeton et /consult/jorf ; rien d'autre n'est permis."""
 
-    def __init__(self, articles=None, statut=200):
+    def __init__(self, articles=None, statut=200, fixtures=None):
         self.appels: list[tuple[str, str, dict | None]] = []
         self.statut = statut
         self.articles = articles
+        self.fixtures = fixtures or {}  # identifiant JORFTEXT -> réponse /consult/jorf (JSON brut)
 
     def __call__(self, methode, url, entetes, corps=None):
         self.appels.append((methode, url, json.loads(corps) if corps and url.endswith("/consult/jorf") else None))
@@ -113,6 +126,8 @@ class FauxLegifrance:
             return 200, (FIXTURES / "legifrance_jeton.json").read_text(encoding="utf-8")
         if url.endswith("/consult/jorf"):
             ident = json.loads(corps)["textCid"]
+            if ident in self.fixtures:
+                return self.statut, self.fixtures[ident]
             articles = self.articles if self.articles is not None else [
                 {"id": "JORFARTI000000000001", "num": "1er", "content": f"<p>{TEXTE_ARRETE}</p>"}]
             return self.statut, json.dumps({"id": ident, "title": "Arrêté du 26 novembre 2026",
@@ -239,9 +254,9 @@ def test_tri_en_deux_temps(identifiants_piste):
     ecarte = jo(12, date(2026, 12, 3), "Décret relatif à une appellation d'origine")
     publication = acpr(date(2026, 12, 2), "Recommandation à garder")
     client, piste = FauxClient(), FauxLegifrance()
-    points = trier.trier([garde, ecarte, publication], client=client, requeter=piste,
-                         compteur=trier.Compteur(10_000_000))
-    assert [p.element for p in points] == [garde, publication]
+    resultat = trier.trier([garde, ecarte, publication], client=client, requeter=piste,
+                           compteur=trier.Compteur(10_000_000))
+    assert [p.element for p in resultat.points] == [garde, publication]
     # Premier temps : un seul appel de tri, sur titre et extrait, avec Sonnet.
     tri = [a for a in client.appels if a["model"] == trier.MODELE_TRI]
     assert len(tri) == 1 and "appellation d'origine" in tri[0]["messages"][0]["content"]
@@ -260,25 +275,14 @@ def test_tri_en_deux_temps(identifiants_piste):
     assert trier.A_VERIFIER in redaction[0]["system"]
 
 
-def test_a_verifier_quand_le_texte_ne_dit_rien(identifiants_piste):
-    client = FauxClient(redaction={"ce_qui_sort": "Un arrêté sort.", "ce_que_ca_change": "Peu de chose.",
-                                   "a_faire": "", "echeance": None, "passage_echeance": ""})
-    [p] = trier.trier([jo(11, date(2026, 12, 3), "Arrêté à garder")], client=client,
-                      requeter=FauxLegifrance(), compteur=trier.Compteur(10_000_000))
-    assert p.a_faire == trier.A_VERIFIER and p.echeance is None
-    edition = rediger.rediger_edition([p], date(2026, 12, 7))
-    assert edition.count(trier.A_VERIFIER) == 2  # à faire et échéance
-
-
 def test_echeance_sans_passage_du_texte_est_ecartee(identifiants_piste):
-    inventee = {"ce_qui_sort": "Un arrêté sort.", "ce_que_ca_change": "Les frais changent.",
-                "a_faire": "Payer.", "echeance": "2027-06-30", "passage_echeance": "au plus tard le 30 juin 2027"}
+    inventee = _redaction("2027-06-30", "au plus tard le 30 juin 2027")
     [p] = trier.trier([jo(11, date(2026, 12, 3), "Arrêté à garder")], client=FauxClient(redaction=inventee),
-                      requeter=FauxLegifrance(), compteur=trier.Compteur(10_000_000))
+                      requeter=FauxLegifrance(), compteur=trier.Compteur(10_000_000)).points
     assert p.echeance is None  # le passage cité n'est pas dans le texte fourni
-    citee = dict(inventee, echeance="2027-03-01", passage_echeance="à compter du 1er mars 2027")
+    citee = _redaction("2027-03-01", "à compter du 1er mars 2027")
     [p] = trier.trier([jo(11, date(2026, 12, 3), "Arrêté à garder")], client=FauxClient(redaction=citee),
-                      requeter=FauxLegifrance(), compteur=trier.Compteur(10_000_000))
+                      requeter=FauxLegifrance(), compteur=trier.Compteur(10_000_000)).points
     assert p.echeance == date(2027, 3, 1)
 
 
@@ -309,7 +313,7 @@ def test_plafond_verifie_avant_l_appel():
 
 
 def test_sans_element_aucun_appel():
-    assert trier.trier([], client=Interdit(), requeter=Interdit()) == []
+    assert trier.trier([], client=Interdit(), requeter=Interdit()) == trier.Tri()
 
 
 def test_texte_long_tronque_et_signale(identifiants_piste):
@@ -325,9 +329,9 @@ def test_texte_long_tronque_et_signale(identifiants_piste):
 def test_texte_tronque_signale_au_lecteur(identifiants_piste):
     long = [{"num": str(i), "content": "<p>" + "x" * 1000 + "</p>"} for i in range(100)]
     [tronque] = trier.trier([jo(11, date(2026, 12, 3), "Arrêté à garder")], client=FauxClient(),
-                            requeter=FauxLegifrance(articles=long), compteur=trier.Compteur(10_000_000))
+                            requeter=FauxLegifrance(articles=long), compteur=trier.Compteur(10_000_000)).points
     [entier] = trier.trier([jo(12, date(2026, 12, 3), "Arrêté à garder")], client=FauxClient(),
-                           requeter=FauxLegifrance(), compteur=trier.Compteur(10_000_000))
+                           requeter=FauxLegifrance(), compteur=trier.Compteur(10_000_000)).points
     assert tronque.texte_tronque and not entier.texte_tronque
     edition = rediger.rediger_edition([tronque, entier], date(2026, 12, 7))
     blocs = edition.split("\n## ")[1:]
@@ -635,7 +639,10 @@ def test_workflow_veille():
     assert "c'est l'objet du mail" not in texte and "ne change que le corps du mail" in texte
     # Une semaine déjà proposée est repérée avant la rédaction : aucune dépense Claude à la relance.
     assert texte.index("--lister") < texte.index("git ls-remote") \
-        < texte.index('python -m outils.veille "${args[@]}" > "$sortie"')
+        < texte.index('python -m outils.veille "${args[@]}" --notes "$RUNNER_TEMP/notes" > "$sortie"')
+    # Les textes écartés vont au corps de la demande de chaque édition, jamais dans l'édition.
+    assert 'cat "$RUNNER_TEMP/notes/$nom.md" >> "$corps"' in texte and '--body-file "$corps"' in texte
+    assert "textes écartés listés plus bas" in texte and "« En bref »" in texte
     for secret in ("PISTE_CLIENT_ID", "PISTE_CLIENT_SECRET", "ANTHROPIC_API_KEY"):
         assert f"${{{{ secrets.{secret} }}}}" in texte
     assert wf.get("permissions") == {}
@@ -711,9 +718,14 @@ TEXTE_DELAIS = (
 )
 
 
-def _redaction(echeance, passage, a_faire="Déclarer tes données."):
-    return {"ce_qui_sort": "Un arrêté sort.", "ce_que_ca_change": "Les règles changent.", "a_faire": a_faire,
-            "echeance": echeance, "passage_echeance": passage}
+def _redaction(echeance=None, passage="", a_faire="Déclarer tes données.", *, nature="auto", statut="incertain",
+               passage_a_faire="", pour=True, publics="", raison="vise les intermédiaires"):
+    """Sortie de rédaction complète (schéma SCHEMA_REDACTION). Une date a par défaut la nature « date_limite »."""
+    return {"pour_les_intermediaires": pour, "publics_vises": publics, "raison": raison,
+            "ce_qui_sort": "Un arrêté sort.", "ce_que_ca_change": "Les règles changent.",
+            "statut_a_faire": statut, "passage_a_faire": passage_a_faire, "a_faire": a_faire,
+            "echeance": echeance, "nature_date": ("date_limite" if echeance else None) if nature == "auto" else nature,
+            "passage_echeance": passage}
 
 
 @pytest.mark.parametrize("echeance, passage, attendue", [
@@ -729,7 +741,7 @@ def test_echeance_gardee_seulement_si_le_passage_ecrit_la_date(identifiants_pist
     [p] = trier.trier([jo(11, date(2026, 12, 3), "Arrêté à garder")],
                       client=FauxClient(redaction=_redaction(echeance, passage)),
                       requeter=FauxLegifrance(articles=[{"num": "1er", "content": f"<p>{TEXTE_DELAIS}</p>"}]),
-                      compteur=trier.Compteur(10_000_000))
+                      compteur=trier.Compteur(10_000_000)).points
     assert p.echeance == attendue
 
 
@@ -743,7 +755,7 @@ def test_consigne_redaction_sans_calcul_de_date_ni_adresse():
 def test_acpr_a_faire_et_echeance_imposes_par_le_code():
     publication = acpr(date(2027, 1, 8), "Recommandation à garder du 8 janvier 2027")
     client = FauxClient(redaction=_redaction("2027-01-08", "du 8 janvier 2027", a_faire="Mets à jour tes documents."))
-    [p] = trier.trier([publication], client=client, requeter=Interdit(), compteur=trier.Compteur(10_000_000))
+    [p] = trier.trier([publication], client=client, requeter=Interdit(), compteur=trier.Compteur(10_000_000)).points
     assert p.a_faire == trier.A_VERIFIER and p.echeance is None
     assert p.ce_que_ca_change == "Les règles changent."
 
@@ -819,3 +831,289 @@ def test_adresses_ecrites_par_le_modele_neutralisees():
     assert edition.count(rediger.ADRESSE_RETIREE) == 3
     html = envoyer.markdown_en_html(edition)
     assert re.findall(r'href="([^"]+)"', html) == [f"{URL_JO}JORFTEXT000000000001"]
+
+
+# --- Corrections du tri après le rejeu de 5 semaines (tâche 10b) ---------------------
+
+TEXTE_REGLES = (
+    "Article 1er : les seuils de l'usure applicables à compter du 20 novembre 2026 figurent au tableau. "
+    "Article 2 : les intermédiaires en crédit remettent la fiche d'information avant le 31 mars 2027."
+)
+LUNDI_10B = date(2026, 11, 23)
+
+
+def _trier_un(redaction, element=None, articles=None):
+    element = element or jo(11, date(2026, 11, 19), "Avis à garder sur le seuil de l'usure")
+    articles = articles or [{"num": "1er", "content": f"<p>{TEXTE_REGLES}</p>"}]
+    return trier.trier([element], client=FauxClient(redaction=redaction), requeter=FauxLegifrance(articles=articles),
+                       compteur=trier.Compteur(10_000_000))
+
+
+def _fixture(nom: str) -> dict:
+    return json.loads((FIXTURES / nom).read_text(encoding="utf-8"))
+
+
+def _element_jo(brut: dict, jour: date) -> Element:
+    return Element(source="Légifrance : Journal officiel", date=jour, titre=brut["title"],
+                   url=f"{URL_JO}{brut['id']}", extrait="")
+
+
+def _en_bref(edition: str) -> str:
+    return edition.split("## En bref", 1)[1].split("\n---", 1)[0]
+
+
+@pytest.mark.parametrize("nature, echeance, passage, bloc", [
+    ("date_limite", "2027-03-31", "avant le 31 mars 2027", "**Échéance.** 31 mars 2027"),
+    ("debut_regle_lecteur", "2026-11-20", "applicables à compter du 20 novembre 2026",
+     "**À partir du** 20 novembre 2026"),
+    ("date_d_effet_autre", "2026-11-20", "applicables à compter du 20 novembre 2026", None),
+])
+def test_c1_bloc_date_selon_la_nature_de_la_date(identifiants_piste, nature, echeance, passage, bloc):
+    [p] = _trier_un(_redaction(echeance, passage, nature=nature)).points
+    edition = rediger.rediger_edition([p], LUNDI_10B)
+    if bloc:
+        assert bloc in edition
+    else:  # date d'effet pour d'autres publics : pas de bloc date (elle va dans « Ce que ça change »)
+        assert p.echeance is None and "**À partir du**" not in edition
+    assert ("**Échéance.**" in edition) == (nature == "date_limite")
+    assert trier.SCHEMA_REDACTION["properties"]["nature_date"]["anyOf"][0]["enum"] == list(trier.NATURES_DATE)
+
+
+def test_c2_textes_fixes_quand_rien_n_est_ecrit_ou_que_c_est_refuse(identifiants_piste, monkeypatch):
+    [rien] = _trier_un(_redaction(a_faire="", statut="rien_pour_les_intermediaires")).points
+    assert rien.a_faire == "Le texte n'impose rien aux intermédiaires."
+    [incertain] = _trier_un(_redaction(a_faire="", statut="incertain")).points
+    assert incertain.a_faire == "À vérifier dans le texte"
+    # Texte lu en entier, aucune date proposée, passage vide : c'est dit, pas « à vérifier ».
+    assert "**Échéance.** Aucune date limite écrite dans le texte." in rediger.rediger_edition([incertain], LUNDI_10B)
+    # Date refusée par le contrôle (passage absent du texte) : à vérifier.
+    [refusee] = _trier_un(_redaction("2027-06-30", "au plus tard le 30 juin 2027", a_faire="")).points
+    assert refusee.echeance is None
+    assert "**Échéance.** À vérifier dans le texte" in rediger.rediger_edition([refusee], LUNDI_10B)
+    # Texte tronqué : la suite non lue peut porter une date ou une obligation, rien n'est affirmé.
+    monkeypatch.setattr(trier, "TEXTE_MAX", 50)
+    [tronque] = _trier_un(_redaction(a_faire="", statut="rien_pour_les_intermediaires")).points
+    assert tronque.a_faire == trier.A_VERIFIER
+    assert "**Échéance.** À vérifier dans le texte" in rediger.rediger_edition([tronque], LUNDI_10B)
+
+
+def test_c3_a_faire_garde_seulement_si_le_passage_qui_l_impose_est_recopie(identifiants_piste):
+    invente = _redaction(statut="le_texte_impose", a_faire="Vérifie les contrats de ton portefeuille.",
+                         passage_a_faire="les intermédiaires vérifient leur portefeuille")
+    [p] = _trier_un(invente).points
+    assert p.a_faire == trier.A_VERIFIER and not p.impose
+    cite = _redaction(statut="le_texte_impose", a_faire="Remets la fiche d'information avant le 31 mars 2027.",
+                      passage_a_faire="les  intermédiaires en crédit remettent la fiche d’information")
+    [p] = _trier_un(cite).points  # espaces et apostrophe typographique : mêmes formes que passage_echeance
+    assert p.a_faire == "Remets la fiche d'information avant le 31 mars 2027." and p.impose
+    [p] = _trier_un(_redaction(statut="le_texte_impose", a_faire="Agis.", passage_a_faire="les")).points
+    assert p.a_faire == trier.A_VERIFIER  # un mot isolé ne porte pas une obligation
+    assert "reformule ce passage dans a_faire sans rien y ajouter" in trier.CONSIGNE_REDACTION
+
+
+def test_c4_pas_de_voies_de_recours_des_personnes_visees_dans_a_faire():
+    consigne = trier.CONSIGNE_REDACTION
+    assert "Ne mets jamais dans a_faire les voies de recours" in consigne and "mesure individuelle" in consigne
+
+
+def test_c5_gel_des_avoirs_ecarte_par_le_code_sans_appel(identifiants_piste):
+    brut = _fixture("legifrance_gel.json")
+    gel = _element_jo(brut, date(2026, 11, 28))
+    gel_562_3 = jo(55063915, date(2026, 11, 4), "Arrêté du 3 novembre 2026 portant application des articles "
+                   "L. 562-3 et suivants du code monétaire et financier")
+    seuls = trier.trier([gel, gel_562_3], client=Interdit(), requeter=Interdit())
+    assert seuls == trier.Tri(ecartes_code=[trier.Ecarte(gel, "arrêté de gel des avoirs"),
+                                            trier.Ecarte(gel_562_3, "arrêté de gel des avoirs")])
+    # Mêlé à un autre texte : jamais montré au tri, jamais lu, absent de l'édition, listé pour le relecteur.
+    autre = jo(11, date(2026, 11, 27), "Arrêté à garder")
+    client = FauxClient(garder=lambda titre: True)
+    piste = FauxLegifrance(fixtures={brut["id"]: json.dumps(brut)})
+    tri = trier.trier([gel, autre], client=client, requeter=piste, compteur=trier.Compteur(10_000_000))
+    assert all("562" not in a["messages"][0]["content"] for a in client.appels)
+    assert [a[2]["textCid"] for a in piste.appels if a[2]] == ["JORFTEXT000000000011"]
+    edition = rediger.rediger_edition(tri.points, date(2026, 11, 30), en_bref=tri.en_bref)
+    assert gel.url not in edition and "gel" not in edition.casefold()
+    notes = rediger.notes_relecture(tri.ecartes_code, tri.ecartes_lecture)
+    section = notes.split("## Écartés par le code", 1)[1].split("## Écartés après lecture", 1)[0]
+    assert f"[{brut['title']}]({gel.url})" in section
+
+
+def test_c6_tableau_rendu_une_ligne_par_rangee(identifiants_piste):
+    tableau = ('<table border="1"><tr><th><br/>Catégories</th><th>Taux</th><th>Seuil</th></tr>'
+               '<tr><td align="left">Prêts-<br/>relais</td><td>4,87 %</td><td>6,49 %</td></tr></table>')
+    textes = legifrance.textes_jorf(["JORFTEXT000000000011"],
+                                    requeter=FauxLegifrance(articles=[{"num": "1", "content": tableau}]))
+    assert "Catégories | Taux | Seuil\nPrêts- relais | 4,87 % | 6,49 %" in textes["JORFTEXT000000000011"]
+
+
+def test_c6_catastrophe_naturelle_en_bref_avec_les_departements_du_texte_integral(identifiants_piste, monkeypatch):
+    monkeypatch.setattr(trier, "TEXTE_MAX", 2_500)  # le Var et les Bouches-du-Rhône sont au-delà de la coupe
+    brut = _fixture("legifrance_catnat.json")
+    element = _element_jo(brut, date(2026, 11, 15))
+    client = FauxClient(garder=lambda titre: True)
+    tri = trier.trier([element], client=client, requeter=FauxLegifrance(fixtures={brut["id"]: json.dumps(brut)}),
+                      compteur=trier.Compteur(10_000_000))
+    assert tri.points == [] and [a["model"] for a in client.appels] == [trier.MODELE_TRI]  # aucune rédaction
+    [ligne] = tri.en_bref
+    assert ligne.resume == ("Départements des communes reconnues : Aude, Hérault, Pyrénées-Orientales, Var, "
+                            "Bouches-du-Rhône.")  # annexe II (Ain, Gard : non reconnues) exclue
+    bref = _en_bref(rediger.rediger_edition([], date(2026, 11, 16), en_bref=tri.en_bref))
+    assert f"({element.url}), Journal officiel du 15 novembre 2026" in bref and "Arrêté du 13 novembre 2026" in bref
+    assert "À faire" not in bref and "Échéance" not in bref and "déclar" not in bref.casefold()
+
+
+def test_c6_departements_illisibles_renvoient_a_l_annexe(identifiants_piste):
+    brut = _fixture("legifrance_catnat.json")
+    annexe = brut["sections"][0]["articles"][0]
+    fusionnee = annexe["content"].replace('<td align="center"><br/>Var</td><td align="center"><br/>Fréjus</td>',
+                                          '<td align="center" colspan="2"><br/>Var : Fréjus</td>', 1)
+    assert fusionnee != annexe["content"]
+    annexe["content"] = fusionnee
+    tri = trier.trier([_element_jo(brut, date(2026, 11, 15))], client=FauxClient(garder=lambda titre: True),
+                      requeter=FauxLegifrance(fixtures={brut["id"]: json.dumps(brut)}),
+                      compteur=trier.Compteur(10_000_000))
+    assert [b.resume for b in tri.en_bref] == ["Départements : voir l'annexe du texte."]
+    assert trier.departements_annexe("Article 1er\nAucun tableau.") is None
+    assert "n'écris aucun périmètre (communes, départements, personnes, contrats)" in trier.CONSIGNE_REDACTION
+
+
+def test_c7_decision_acpr_en_bref_par_le_code(identifiants_piste):
+    brut = _fixture("legifrance_decision_acpr.json")
+    element = _element_jo(brut, date(2026, 11, 5))
+    client = FauxClient(garder=lambda titre: True)
+    tri = trier.trier([element], client=client, requeter=FauxLegifrance(fixtures={brut["id"]: json.dumps(brut)}),
+                      compteur=trier.Compteur(10_000_000))
+    assert tri.points == [] and [a["model"] for a in client.appels] == [trier.MODELE_TRI]
+    [ligne] = tri.en_bref
+    assert ligne.libelle == "Décision de l'ACPR"
+    assert ligne.resume == ("Transfert de Mutuelle Exemple Provence vers Exemple Méditerranée mutuelle. "
+                            "Date d'effet : 31 décembre 2026.")
+    bref = _en_bref(rediger.rediger_edition([], date(2026, 11, 9), en_bref=tri.en_bref))
+    assert element.url in bref and "À faire" not in bref and "Échéance" not in bref
+    # Sans date d'effet écrite : aucune date.
+    brut["articles"][2]["content"] = "<p><br/>La présente décision entre en vigueur dès sa notification.</p>"
+    tri = trier.trier([element], client=FauxClient(garder=lambda titre: True),
+                      requeter=FauxLegifrance(fixtures={brut["id"]: json.dumps(brut)}),
+                      compteur=trier.Compteur(10_000_000))
+    assert tri.en_bref[0].resume == "Transfert de Mutuelle Exemple Provence vers Exemple Méditerranée mutuelle."
+
+
+DECISION_AGREMENT = [
+    {"num": "1", "content": "<p><br/>La mutuelle Exemple Santé (SIREN : 000 000 010), dont le siège social est "
+                            "situé à Lyon (69000), 1, rue de l'Exemple, est agréée pour pratiquer en France les "
+                            "opérations relevant des branches suivantes :<br/>1 - Accidents ;<br/>2 - Maladie.</p>"},
+    {"num": "2", "content": "<p><br/>Est approuvé le transfert par voie de fusion-absorption du portefeuille "
+                            "d'opérations, avec les droits et obligations qui s'y rattachent, de la mutuelle Exemple "
+                            "Ancienne (SIREN : 000 000 011), dont le siège social est situé à Lyon (69000), 3, rue de "
+                            "l'Exemple, à la mutuelle Exemple Santé (SIREN : 000 000 010), dont le siège social est à "
+                            "Lyon (69000), 1, rue de l'Exemple.</p>"},
+    {"num": "3", "content": "<p><br/>La présente décision prendra effet à compter du 31 décembre 2026.</p>"},
+]
+TITRE_AGREMENT = ("Décision n° 2026-C-91 du 27 novembre 2026 portant agrément d'une mutuelle et approbation du "
+                  "transfert du portefeuille d'opérations d'une mutuelle par voie de fusion-absorption")
+
+
+@pytest.mark.parametrize("decision, resume", [
+    ({"operations": [{"nature": "agrement", "cedant": "", "beneficiaire": "Exemple Santé"},
+                     {"nature": "transfert", "cedant": "Exemple Ancienne", "beneficiaire": "Exemple Santé"}],
+      "date_effet": "2026-12-31", "passage_date_effet": "prendra effet à compter du 31 décembre 2026"},
+     "Agrément de Exemple Santé ; transfert de Exemple Ancienne vers Exemple Santé. Date d'effet : 31 décembre 2026."),
+    ({"operations": [{"nature": "transfert", "cedant": "Exemple Ancienne", "beneficiaire": "Exemple Santé"}],
+      "date_effet": "2027-01-01", "passage_date_effet": "prendra effet à compter du 1er janvier 2027"},
+     "Transfert de Exemple Ancienne vers Exemple Santé."),  # date absente du texte : retirée
+    ({"operations": [{"nature": "transfert", "cedant": "Exemple Disparue", "beneficiaire": "Exemple Santé"}],
+      "date_effet": None, "passage_date_effet": ""},
+     "Cédant, bénéficiaire et date d'effet : opérations à lire dans le texte."),  # nom absent du texte
+])
+def test_c7_decision_acpr_lue_par_le_modele_avec_un_schema_court(identifiants_piste, decision, resume):
+    element = jo(91, date(2026, 11, 29), TITRE_AGREMENT)
+    client = FauxClient(garder=lambda titre: True, decision=decision)
+    tri = trier.trier([element], client=client, requeter=FauxLegifrance(articles=DECISION_AGREMENT),
+                      compteur=trier.Compteur(10_000_000))
+    [lecture] = [a for a in client.appels if a["model"] != trier.MODELE_TRI]
+    assert lecture["system"] == trier.CONSIGNE_DECISION
+    assert lecture["output_config"]["format"]["schema"] == trier.SCHEMA_DECISION
+    assert tri.points == [] and [b.resume for b in tri.en_bref] == [resume]
+
+
+def test_c8_texte_qui_ne_vise_pas_les_intermediaires_va_au_relecteur(identifiants_piste):
+    hors = _redaction(a_faire="", pour=False, publics="Publics concernés : établissements de crédit.",
+                      raison="vise les seuls établissements de crédit")
+    element = jo(12, date(2026, 11, 19), "Arrêté à garder sur la détention de produits dérivés")
+    tri = _trier_un(hors, element=element)
+    assert tri.points == []
+    [ecarte] = tri.ecartes_lecture
+    assert ecarte.raison == "vise les seuls établissements de crédit (publics concernés : établissements de crédit)"
+    notes = rediger.notes_relecture(tri.ecartes_code, tri.ecartes_lecture)
+    section = notes.split("## Écartés après lecture", 1)[1]
+    assert f"({element.url})" in section and "Raison : vise les seuls établissements de crédit" in section
+    # ACPR (titre seul) : rien ne permet d'en juger, la publication reste dans l'édition.
+    garde = trier.trier([acpr(date(2026, 11, 18), "Recommandation à garder")], client=FauxClient(redaction=hors),
+                        requeter=Interdit(), compteur=trier.Compteur(10_000_000))
+    assert len(garde.points) == 1 and garde.ecartes_lecture == []
+    assert "En cas de doute réel, garde l'élément" in trier.CONSIGNE_TRI
+
+
+def test_c9_ordre_impose_puis_date_puis_le_reste_et_en_bref_a_la_fin():
+    simple = point(jo(1, date(2026, 11, 17), "Arrêté simple"))
+    datee = point(jo(2, date(2026, 11, 18), "Arrêté daté"), echeance=date(2027, 3, 1))
+    impose = dataclasses.replace(point(jo(3, date(2026, 11, 19), "Arrêté qui impose")), impose=True)
+    bref = trier.EnBref(jo(4, date(2026, 11, 16), "Arrêté de catastrophe naturelle"), "Catastrophe naturelle",
+                        "Départements des communes reconnues : Aude.")
+    edition = rediger.rediger_edition([simple, datee, impose], LUNDI_10B, en_bref=[bref])
+    positions = [edition.index(x.element.url) for x in (impose, datee, simple, bref)]
+    assert positions == sorted(positions)
+    assert edition.index("## 1. ") < positions[0] < edition.index("## 2. ") < positions[1] < edition.index("## 3. ")
+    assert edition.index("## 3. ") < edition.index("## En bref") < positions[3]
+
+
+def test_semaine_avec_seulement_des_lignes_en_bref(tmp_path, identifiants_piste, capsys):
+    bref = trier.EnBref(jo(4, date(2026, 11, 16), "Arrêté de catastrophe naturelle"), "Catastrophe naturelle",
+                        "Départements des communes reconnues : Aude.")
+    edition = rediger.rediger_edition([], LUNDI_10B, en_bref=[bref])
+    assert ("Édition du lundi 23 novembre 2026 : aucun texte de la semaine relevé par la veille ne change les "
+            "obligations du courtier.") in edition
+    assert "## En bref" in edition and "## 1." not in edition and edition.rstrip().endswith(rediger.SIGNATURE)
+    assert rediger.rediger_edition([], LUNDI_10B, en_bref=[]) is None
+    # De bout en bout : un gel (écarté) et un arrêté de catastrophe naturelle (en bref) dans la semaine.
+    gel, catnat = _fixture("legifrance_gel.json"), _fixture("legifrance_catnat.json")
+    elements = [_element_jo(gel, date(2026, 11, 12)), _element_jo(catnat, date(2026, 11, 15))]
+    notes = tmp_path / "notes"
+    code = principal.main(["--du", "2026-11-09", "--au", "2026-11-15", "--sans-acpr", "--notes", str(notes)],
+                          aujourdhui=date(2026, 12, 9), client=FauxClient(garder=lambda titre: True),
+                          requeter=FauxLegifrance(fixtures={catnat["id"]: json.dumps(catnat)}),
+                          collecter=lambda du, au, sans: elements, dossier=tmp_path / "editions")
+    assert code == 0
+    sortie = capsys.readouterr()
+    assert sortie.out.split() == [str(tmp_path / "editions" / "2026-11-16.md")]  # les notes ne sont pas imprimées
+    ecrite = (tmp_path / "editions" / "2026-11-16.md").read_text(encoding="utf-8")
+    assert rediger.OUVERTURE_SANS_POINT in ecrite and "Aude, Hérault" in ecrite and "562" not in ecrite
+    note = (notes / "2026-11-16.md").read_text(encoding="utf-8")
+    assert gel["title"] in note and "## Écartés après lecture" in note
+    assert "écarté (arrêté de gel des avoirs)" in sortie.err
+
+
+def test_notes_jamais_dans_le_dossier_des_editions(tmp_path, capsys):
+    code = principal.main(["--du", "2026-11-09", "--au", "2026-11-15", "--notes", str(tmp_path)],
+                          aujourdhui=date(2026, 12, 9), client=Interdit(), requeter=Interdit(),
+                          collecter=lambda *a: (_ for _ in ()).throw(AssertionError("collecte interdite")),
+                          dossier=tmp_path)
+    assert code == 1 and "--notes" in capsys.readouterr().err
+
+
+def test_schemas_conformes_aux_sorties_structurees():
+    """Sorties structurées : chaque objet ferme ses champs et les exige tous."""
+    def objets(schema):
+        if isinstance(schema, dict):
+            if schema.get("type") == "object":
+                yield schema
+            for valeur in schema.values():
+                yield from objets(valeur)
+        elif isinstance(schema, list):
+            for valeur in schema:
+                yield from objets(valeur)
+
+    for schema in (trier.SCHEMA_TRI, trier.SCHEMA_REDACTION, trier.SCHEMA_DECISION):
+        for objet in objets(schema):
+            assert objet["additionalProperties"] is False
+            assert set(objet["required"]) == set(objet["properties"])

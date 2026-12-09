@@ -1,0 +1,58 @@
+{
+ "executionTime": 12,
+ "dereferenced": false,
+ "id": "JORFTEXT000099000003",
+ "cid": "JORFTEXT000099000003",
+ "title": "Décision n° 2026-VP-90 du 2 novembre 2026 portant approbation du transfert, par voie de fusion-absorption, du portefeuille d'opérations d'une mutuelle",
+ "nor": "TEST0000000A",
+ "jorfText": null,
+ "visa": "<p align=\"left\"><br/>Le vice-président,<br/>Vu le <a href=\"/affichCode.do?cidTexte=LEGITEXT000006072026&dateTexte=&categorieLien=cid\" title=\"Code monétaire et financier\">code monétaire et financier</a> ;</p>",
+ "notice": "",
+ "nota": null,
+ "dateParution": null,
+ "dateTexte": null,
+ "nature": "ARRETE",
+ "sections": [],
+ "articles": [
+  {
+   "id": "JORFARTI000099000001",
+   "cid": "JORFARTI000099000001",
+   "intOrdre": 1000,
+   "etat": "VIGUEUR",
+   "num": "1",
+   "content": "<p><br/>Est approuvé le transfert par voie de fusion-absorption du portefeuille d'opérations, avec les droits et obligations qui s'y rattachent, de la mutuelle Mutuelle Exemple Provence (SIREN : 000 000 001), dont le siège social est situé à Avignon (84000), 1, rue de l'Exemple, à la mutuelle Exemple Méditerranée mutuelle (SIREN : 000 000 002), dont le siège social est à Marseille (13001), 2, rue de l'Exemple.</p>",
+   "nota": null,
+   "comporteLiens": true
+  },
+  {
+   "id": "JORFARTI000099000002",
+   "cid": "JORFARTI000099000002",
+   "intOrdre": 2000,
+   "etat": "VIGUEUR",
+   "num": "2",
+   "content": "<p><br/>Est constatée la caducité de l'agrément accordé à la mutuelle Mutuelle Exemple Provence, dont le siège social est situé à Avignon (84000), 1, rue de l'Exemple.</p>",
+   "nota": null,
+   "comporteLiens": true
+  },
+  {
+   "id": "JORFARTI000099000003",
+   "cid": "JORFARTI000099000003",
+   "intOrdre": 3000,
+   "etat": "VIGUEUR",
+   "num": "3",
+   "content": "<p><br/>La présente décision prend effet à compter du 31 décembre 2026.</p>",
+   "nota": null,
+   "comporteLiens": true
+  },
+  {
+   "id": "JORFARTI000099000004",
+   "cid": "JORFARTI000099000004",
+   "intOrdre": 4000,
+   "etat": "VIGUEUR",
+   "num": "4",
+   "content": "<p><br/>La présente décision sera publiée au Journal officiel de la République française.</p>",
+   "nota": null,
+   "comporteLiens": true
+  }
+ ]
+}

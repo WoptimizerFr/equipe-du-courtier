@@ -252,9 +252,29 @@ def nouveautes_legifrance(du: date, au: date, requeter: Requeteur | None = None)
 
 # --- Texte intégral d'un texte du Journal officiel ----------------------------
 
+RE_LIGNE_TABLEAU = re.compile(r"<tr\b[^>]*>(.*?)</tr>", re.IGNORECASE | re.DOTALL)
+RE_CELLULE = re.compile(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", re.IGNORECASE | re.DOTALL)
+SEPARATEUR_CELLULES = " | "
+
+
+def _cellule(fragment: str) -> str:
+    """Une cellule de tableau sur une ligne (les entités sont décodées ensuite, avec le reste du texte)."""
+    texte = re.sub(r"<br\s*/?>|</?(?:p|div)\b[^>]*>", " ", fragment, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", texte)).strip()
+
+
+def _ligne_tableau(trouve: re.Match) -> str:
+    return "\n" + SEPARATEUR_CELLULES.join(_cellule(c) for c in RE_CELLULE.findall(trouve.group(1))) + "\n"
+
+
 def _texte_html(fragment: str) -> str:
-    """HTML d'un article -> texte : paragraphes gardés, balises retirées, entités décodées."""
-    texte = re.sub(r"<br\s*/?>", "\n", fragment, flags=re.IGNORECASE)
+    """HTML d'un article -> texte : paragraphes gardés, balises retirées, entités décodées.
+
+    Un tableau est rendu ligne par ligne, cellules séparées par « | » : sans cela chaque cellule
+    tombe sur sa propre ligne et rien ne relie une commune à son département, ou un seuil à sa catégorie.
+    """
+    texte = RE_LIGNE_TABLEAU.sub(_ligne_tableau, fragment)
+    texte = re.sub(r"<br\s*/?>", "\n", texte, flags=re.IGNORECASE)
     texte = re.sub(r"</(?:p|div|li|tr|h\d)>", "\n", texte, flags=re.IGNORECASE)
     texte = html.unescape(re.sub(r"<[^>]+>", "", texte)).replace("\u00a0", " ")
     lignes = (re.sub(r"[ \t]+", " ", ligne).strip() for ligne in texte.splitlines())
