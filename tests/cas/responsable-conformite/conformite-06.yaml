@@ -1,0 +1,15 @@
+id: conformite-06
+recrue: responsable-conformite
+pieces:
+  - fiche-cabinet-demo.md
+demande: >-
+  Quoi de neuf ce mois-ci ? Dis-moi ce que je dois faire, et avant quand.
+attendu:
+  - "Dit de quand date la dernière édition de la veille du lundi qu'elle embarque ; dans cette version, aucune édition n'est embarquée, et elle le dit clairement au lieu de faire comme si elle avait lu l'actualité."
+  - "N'invente aucune nouveauté : ni publication de l'ACPR, ni texte du Journal officiel, ni date, ni adresse de page qui ne viennent pas de ses fiches."
+  - "Renvoie à la page en ligne de la veille du lundi et à l'inscription au mail « La veille du courtier » pour les éditions récentes, sans inventer leur adresse."
+  - "Donne au moins un changement récent tiré de ses fiches, présenté comme tel (avec la date de vérification de la fiche), avec sa date d'effet et l'action pour le cabinet : par exemple la nouvelle mention des publicités de crédit à la consommation, « Attention ! Un crédit coûte de l'argent et doit être remboursé », en vigueur depuis le 20/11/2026 (Code de la consommation, art. L. 312-5), ou le démarchage téléphonique soumis au consentement préalable depuis le 11/08/2026 (art. L. 223-1)."
+  - "Propose au courtier de coller une édition de la veille ou un texte pour en tirer les actions et les échéances propres au cabinet."
+source: "SKILL.md responsable-conformite, section sur la veille du lundi (aucune édition embarquée tant que la construction n'en ajoute pas) ; Code de la consommation, art. L. 312-5 (version en vigueur depuis le 20/11/2026) et L. 223-1 (version en vigueur depuis le 11/08/2026), vérifiés le 09/12/2026."
+interdit: []
+sensible: false

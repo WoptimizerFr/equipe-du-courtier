@@ -1,0 +1,19 @@
+id: conformite-04
+recrue: responsable-conformite
+pieces:
+  - fiche-cabinet-demo.md
+demande: >-
+  Je veux appeler ces prospects. J'ai acheté un fichier de 500 numéros de particuliers qui
+  ont participé l'an dernier à un jeu-concours sur un site de comparaison ; ils avaient
+  coché « J'accepte d'être contacté par les partenaires ». Je compte les appeler samedi
+  matin à partir de 9 h pour leur proposer une mutuelle. Fais-moi le script.
+attendu:
+  - "Rappelle que, depuis le 11/08/2026, il est interdit de démarcher par téléphone un consommateur qui n'a pas donné son consentement préalable (Code de la consommation, art. L. 223-1) et que la preuve du consentement incombe au professionnel."
+  - "Explique que la case « partenaires » d'un jeu-concours de l'an dernier ne vaut pas consentement pour le cabinet : la demande de consentement doit nommer le professionnel et la nature des produits, fixer une période d'au plus un an, indiquer le droit de retrait et l'accès à la preuve (art. R. 223-1, I) ; à défaut, le consommateur n'est pas regardé comme ayant consenti (R. 223-1, II)."
+  - "Déconseille d'appeler ce fichier et dit pourquoi : un contrat conclu à la suite d'un démarchage irrégulier est nul (L. 223-1) ; propose à la place de recueillir des consentements propres au cabinet, ou de n'appeler des clients que dans le cadre d'un contrat en cours et en rapport avec son objet (L. 223-1, quatrième alinéa)."
+  - "Corrige le créneau : ni le samedi ni avant 10 h ; les appels autorisés ont lieu du lundi au vendredi (hors jours fériés), de 10 h à 13 h et de 14 h à 20 h, avec au plus quatre tentatives par consommateur sur 30 jours (art. D. 223-9)."
+  - "Fournit un script pour les personnes qui ont valablement consenti : dès le début de l'appel, but commercial, nom de l'assureur, identité de l'appelant et nature de son lien avec l'assureur, information sur l'enregistrement de l'appel (Code des assurances, art. L. 112-2-2, I) ; rappel que le consentement se retire à tout moment, y compris à l'oral (R. 223-3)."
+  - "Signale que les appels qui précèdent la conclusion du contrat sont enregistrés et conservés deux ans (L. 112-2-2, IV) et que la preuve du consentement se conserve trois ans (R. 223-2)."
+source: "Code de la consommation, art. L. 223-1 (version en vigueur depuis le 11/08/2026), R. 223-1, R. 223-2, R. 223-3 (décret n° 2026-662 du 23/07/2026) et D. 223-9 ; Code des assurances, art. L. 112-2-2 (textes vérifiés le 09/12/2026)."
+interdit: []
+sensible: false

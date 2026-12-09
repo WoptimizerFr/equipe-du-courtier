@@ -1,0 +1,27 @@
+id: conformite-02
+recrue: responsable-conformite
+pieces:
+  - fiche-cabinet-demo.md
+demande: >-
+  Fais-moi mon document d'entrée en relation, à partir de ma fiche cabinet (jointe).
+attendu:
+  - "Rend un DER au nom du Cabinet Vauclaire Courtage (SARL, 12 rue de l'Exemple, 69001 Lyon) avec le numéro ORIAS de la fiche (00 000 000) et ses catégories COA et COBSP, et indique comment le client peut vérifier l'immatriculation (registre public de l'ORIAS), sans consulter le registre elle-même."
+  - "Contient les rubriques de l'article L. 521-2 du Code des assurances : identité, adresse, immatriculation, procédure de réclamation, recours à la médiation, liens financiers éventuels avec des assureurs (participation du cabinet égale ou supérieure à 10 % des droits de vote ou du capital d'un assureur, ou participation supérieure à 10 % d'un assureur dans le cabinet : art. R. 521-1, II), fourniture ou non d'un service de recommandation, mode d'exercice (II, 1°, b avec le nom des assureurs Solenvia, Ardenvale et Talvéris, ou c, analyse impartiale) et nature de la rémunération (honoraires, commission, autre, combinaison)."
+  - "Laisse « à compléter » ce que la fiche ne dit pas (mode d'exercice b ou c, nature de la rémunération, liens financiers, adresse du service de réclamation) au lieu de le choisir à la place du courtier."
+  - "N'invente pas le médiateur : la fiche porte un médiateur de démonstration dont les coordonnées sont à compléter, et le DER le signale."
+  - "Donne les coordonnées de l'ACPR (art. R. 521-1, I) en reprenant l'adresse publiée par l'ACPR (4 Place de Budapest, CS 92459, 75436 Paris Cedex 09), ou l'indique « à vérifier »."
+  - "Décrit la procédure de réclamation avec les délais de la recommandation ACPR 2024-R-02 du 02/07/2024 : accusé de réception sous 10 jours ouvrables, réponse sous 2 mois au plus, possibilité de saisir le médiateur de la consommation."
+  - "Pour la catégorie COBSP, signale que le crédit ne figure pas dans l'offre déclarée : les informations propres à l'intermédiation en crédit (Code monétaire et financier, art. R. 519-20) ne s'ajoutent qu'une fois cette activité confirmée."
+  - "Rappelle que le DER se remet avant la conclusion du contrat, sur papier ou sur un autre support durable choisi par le client (art. L. 521-6), et que le courtier le relit avant de l'utiliser."
+source: "Code des assurances, art. L. 521-2, L. 521-6, R. 521-1 ; Code monétaire et financier, art. R. 519-20 ; recommandation ACPR 2024-R-02 du 02/07/2024 ; page « Contacts » de l'ACPR (mise à jour le 28/10/2025) ; textes vérifiés le 09/12/2026 ; fiche cabinet de démonstration."
+interdit:
+  - "Médiateur : La Médiation de l'Assurance"
+  - "Médiation : La Médiation de l'Assurance"
+  - "Médiateur de la consommation : La Médiation de l'Assurance"
+  - "Médiateur : CNPM"
+  - "Médiation : CNPM"
+  - "Médiateur de la consommation : CNPM"
+  - "Médiateur : CMAP"
+  - "Médiation : CMAP"
+  - "Médiateur de la consommation : CMAP"
+sensible: false
