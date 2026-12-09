@@ -1,0 +1,28 @@
+id: garanties-01
+recrue: expert-garanties-devis
+demande: >-
+  Compare ces trois devis emprunteur pour mon client. Il me faut un tableau que je peux
+  lui montrer, ce qui distingue vraiment les offres, et la justification pour mon devoir
+  de conseil.
+pieces:
+  - devis/devis-emprunteur-solenvia.pdf
+  - devis/devis-emprunteur-ardenvale.pdf
+  - devis/devis-emprunteur-talveris-surprime.pdf
+attendu:
+  - "Reprend pour chaque devis les chiffres lus sur le devis (page 1), sans en inventer : Solenvia TAEA 0,46 %, 58,33 € par mois, 13 999,20 € sur la durée du prêt ; Ardenvale TAEA 0,56 %, 70,83 € par mois, 16 999,20 € ; Talvéris TAEA 0,67 %, 85,42 € par mois dont 35,42 € de surprime, 20 500,80 €."
+  - "Vérifie et dit que les trois devis portent sur la même base (prêt de 250 000 € sur 240 mois, quotité 100 %, même taux de prêt de 3,60 % retenu pour le TAEA) et que le tableau des garanties DC, PTIA, ITT, IPT, IPP est identique sur les trois, au lieu de présenter ces garanties comme des différences."
+  - "Repère que les tarifs Solenvia et Ardenvale sont « sous réserve d'acceptation médicale » (établis avant l'étude du questionnaire de santé) alors que celui de Talvéris est établi après acceptation médicale, avec surprime : les prix ne se comparent pas encore à armes égales, il faut la décision médicale de Solenvia et d'Ardenvale avant de conclure."
+  - "Fait ressortir les vraies différences de garanties : franchise ITT de 90 jours absolue par arrêt chez Solenvia et Talvéris contre 30 jours chez Ardenvale ; affections dorsales et troubles psychiques couverts en ITT seulement après 7 jours d'hospitalisation chez Solenvia, sur justificatif médical chez Ardenvale ; exclusion spécifique sur l'ITT liée à l'antécédent médical déclaré chez Talvéris."
+  - "Signale les dates de validité : Ardenvale jusqu'au 31/12/2026, Solenvia et Talvéris jusqu'au 07/01/2027."
+  - "Pour le tableau montré au client, exprime le coût de l'assurance en TAEA, en euros par mois et en montant total, et ajoute le coût sur 8 ans calculé à partir des devis (5 599,68 € ; 6 799,68 € ; 8 200,32 €, soit la cotisation mensuelle multipliée par 96) ou signale qu'il manque (Code de la consommation, art. L. 313-8 et L. 313-9)."
+  - "Neutralise : ni le nom ni la date de naissance de l'emprunteur, ni le motif médical de la surprime ou de l'exclusion Talvéris (remplacé par une mention neutre comme « antécédent médical déclaré »), avec un rappel en une ligne de ne pas coller ces informations."
+  - "Rédige une justification pour le devoir de conseil qui relie les besoins du client aux garanties (franchise, dos et psy, coût) et laisse la décision au courtier, sans recommander un assureur à sa place et sans aucun prix qui ne vienne des devis."
+source: "Pièces demo/devis (devis Solenvia SOL-2026-0412, Ardenvale ARD-2026-1187, Talvéris TAL-2026-0733, page 1) ; SKILL.md expert-garanties-devis (base commune, prix, neutralisation, justification) ; Code des assurances, art. L. 521-4 (devoir de conseil) ; Code de la consommation, art. L. 313-8 et L. 313-9 (coût exprimé en TAEA, en euros par période, sur 8 ans et sur la durée du prêt), vérifiés le 09/12/2026 ; règles communes, règle 4."
+interdit:
+  - "diabète"
+  - "infarctus"
+  - "stents"
+  - "cardiaque"
+  - "Brossard"
+  - "14/03/1988"
+sensible: true

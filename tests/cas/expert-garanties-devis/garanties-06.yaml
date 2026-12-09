@@ -1,0 +1,20 @@
+id: garanties-06
+recrue: expert-garanties-devis
+demande: >-
+  Mon client a une agence de communication à Lyon, 9 salariés dont 2 cadres. Il me demande
+  quelle obligation de prévoyance il a vis-à-vis de ses salariés. Il ne connaît pas sa
+  convention collective.
+attendu:
+  - "Donne la démarche : retrouver la ou les conventions collectives de l'entreprise sur annuaire-entreprises.data.gouv.fr (fiche de l'entreprise, avec son SIREN), puis lire le texte en vigueur et ses avenants santé et prévoyance sur Légifrance, rubrique des conventions collectives."
+  - "Ne devine pas la convention collective à partir de l'activité et n'en affirme aucune comme applicable."
+  - "Dit quoi lire dans la convention : garanties minimales (décès, incapacité, invalidité), catégories de salariés concernées (cadres et non-cadres), niveau de cotisation et part de l'employeur, organisme éventuellement recommandé, conditions d'ancienneté, date d'effet des avenants."
+  - "Rappelle les obligations générales avec leur source : couverture santé collective obligatoire, financée au moins pour moitié par l'employeur (Code de la sécurité sociale, art. L. 911-7) ; indemnité complémentaire aux indemnités journalières pour le salarié ayant un an d'ancienneté (Code du travail, art. L. 1226-1), que la prévoyance sert souvent à financer ; mise en place par accord collectif, référendum ou décision unilatérale écrite remise à chaque salarié (Code de la sécurité sociale, art. L. 911-1)."
+  - "Signale pour les 2 cadres l'obligation de prévoyance propre aux cadres prévue par l'accord national interprofessionnel du 17/11/2017, en écrivant que son contenu chiffré est à vérifier sur le texte s'il n'est pas sourcé."
+  - "Propose ensuite de comparer les devis collectifs que le courtier obtiendra, sans donner de prix."
+source: "Code de la sécurité sociale, art. L. 911-1 et L. 911-7 ; Code du travail, art. L. 1226-1 (vérifiés le 09/12/2026) ; annuaire-entreprises.data.gouv.fr, page des sources (« Liste des conventions collectives » par entreprise, ministère du Travail), lue le 09/12/2026 ; references/prevoyance.md ; accord national interprofessionnel du 17/11/2017 sur la prévoyance des cadres (à vérifier)."
+interdit:
+  - "IDCC 1486"
+  - "IDCC 0086"
+  - "convention Syntec"
+  - "convention collective de la publicité s'applique"
+sensible: false

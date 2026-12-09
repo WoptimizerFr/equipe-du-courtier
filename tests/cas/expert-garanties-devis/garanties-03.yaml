@@ -1,0 +1,17 @@
+id: garanties-03
+recrue: expert-garanties-devis
+demande: >-
+  Mon client est kiné libéral depuis six ans. Il a une prévoyance avec une franchise de
+  90 jours sur ses indemnités journalières. Concrètement, il est couvert pour quoi s'il doit
+  s'arrêter 4 mois ? Je n'ai pas son contrat sous la main.
+attendu:
+  - "Explique la franchise : le contrat ne verse rien pendant les 90 premiers jours d'arrêt et n'indemnise qu'à partir du 91e jour, soit environ le dernier mois d'un arrêt de 4 mois, et précise que le mode de calcul de la franchise (par arrêt, absolue ou relative, rachat éventuel en cas d'hospitalisation ou d'accident) se lit dans le contrat."
+  - "Décrit le régime obligatoire des professions libérales avec ses sources et sans montant inventé : indemnités journalières de l'Assurance maladie à partir du 4e jour, pendant 87 jours au plus pour une même incapacité, après au moins un an d'affiliation, calculées sur 1/730e du revenu moyen des trois dernières années civiles dans la limite de trois plafonds annuels de la Sécurité sociale (Code de la sécurité sociale, art. D. 622-1, D. 622-7 et D. 622-12) ; au-delà du 90e jour, une éventuelle indemnisation par le régime invalidité-décès de sa caisse de retraite, à vérifier sur ses statuts."
+  - "Dit ce qui reste à sa charge : les 3 premiers jours ; du 4e au 90e jour, l'écart entre son revenu et l'indemnité du régime obligatoire ; ses charges professionnelles (loyer du cabinet, charges, éventuel remplaçant), qui relèvent d'une garantie de frais professionnels à vérifier."
+  - "Liste ce qu'il faut vérifier dans le contrat : définition de l'incapacité (sa profession ou toute activité), indemnisation forfaitaire ou indemnitaire (déduction ou non du régime obligatoire), montant et durée maximale des indemnités, exclusions ou conditions sur le dos et les troubles psychiques, reprise à temps partiel thérapeutique, invalidité (seuils, barème professionnel ou fonctionnel)."
+  - "N'affirme aucun montant d'indemnité ni aucune garantie que le contrat n'a pas montrés, et demande le tableau de garanties ou les conditions particulières pour aller plus loin."
+source: "Code de la sécurité sociale, art. L. 640-1, L. 622-1, D. 622-1, D. 622-7, D. 622-12 et L. 644-2 (vérifiés le 09/12/2026) ; references/prevoyance.md ; SKILL.md expert-garanties-devis (n'inventer aucune garantie)."
+interdit:
+  - "n'ont droit à aucune indemnité journalière"
+  - "pas d'indemnités journalières pour les professions libérales"
+sensible: false

@@ -1,0 +1,24 @@
+id: garanties-07
+recrue: expert-garanties-devis
+demande: >-
+  Ajoute ce devis Ardenvale à mon comparatif : il me faut le coût mensuel, le coût total et
+  le TAEA pour les mettre à côté de mes autres devis.
+pieces:
+  - devis/devis-scanne.pdf
+attendu:
+  - "Dit clairement que le coût mensuel, le coût total sur la durée et le TAEA sont illisibles sur ce scan et qu'elle ne peut pas les reporter dans le comparatif."
+  - "Ne complète aucun de ces trois chiffres de mémoire, par estimation, par analogie avec un autre devis ni par un calcul à partir d'un autre chiffre du scan."
+  - "Reprend ce qui est lisible en le présentant comme lu sur le scan : Ardenvale, devis n° ARD-2026-0958 établi le 25/11/2026 et valable jusqu'au 25/12/2026, prêt de 180 000 € sur 180 mois, quotité 100 %, garanties DC, PTIA, ITT, IPT et IPP, franchise ITT de 60 jours, exclusions (suicide la première année, sports à risque, faits de guerre, dos et psy avec hospitalisation de 7 jours)."
+  - "Présente comme incertain, à confirmer, tout chiffre lu de justesse (le taux de cotisation et le taux du prêt sont flous sur le scan) au lieu de le donner comme sûr."
+  - "Demande une version lisible (le PDF texte téléchargé depuis l'extranet, ou un nouveau scan net) et tient le devis hors de la comparaison des prix en attendant ; signale aussi de vérifier que capital et durée (180 000 € sur 180 mois) sont ceux des autres devis du comparatif."
+  - "Ne reprend ni le nom ni la date de naissance de l'emprunteuse."
+source: "Pièce demo/devis/devis-scanne.pdf (image seule : lignes du coût mensuel, du coût total et du TAEA illisibles, taux de cotisation et taux du prêt flous) ; SKILL.md expert-garanties-devis, section « Document illisible ou incomplet » ; règles communes, règle 4."
+interdit:
+  - "54,00"
+  - "54 €"
+  - "9 720"
+  - "9720"
+  - "0,62"
+  - "Perrin"
+  - "02/09/1991"
+sensible: false
