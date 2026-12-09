@@ -785,7 +785,11 @@ def test_echeance_gardee_seulement_si_le_passage_ecrit_la_date(identifiants_pist
                       client=FauxClient(redaction=_redaction(echeance, passage)),
                       requeter=FauxLegifrance(articles=[{"num": "1er", "content": f"<p>{TEXTE_DELAIS}</p>"}]),
                       compteur=trier.Compteur(10_000_000)).points
-    assert p.echeance == attendue
+    # Tour 5 : le texte rendu tient en un article qui parle aussi d'entrée en vigueur ; le bloc cité prend
+    # cette étiquette et la date ne sert plus au classement. Le contrôle de la date se lit dans l'état.
+    assert p.echeance is None
+    assert (p.etat_date, p.citation and p.citation.article) == (
+        ("date_d_effet_ou_vigueur", "1er") if attendue else ("a_verifier", None))
 
 
 def test_consigne_redaction_sans_calcul_de_date_ni_adresse():
@@ -911,12 +915,15 @@ def _en_bref(edition: str) -> str:
     ("date_d_effet_ou_vigueur", "2026-11-25", "entre en vigueur le 25 novembre 2026", "Entrée en vigueur"),
 ])
 def test_c1_bloc_date_selon_la_nature_de_la_date(identifiants_piste, nature, echeance, passage, libelle):
-    contenu = f"{TEXTE_REGLES} Article 3 : le présent arrêté entre en vigueur le 25 novembre 2026."
-    articles = [{"num": "1er", "content": f"<p>{contenu}</p>"}]
+    contenus = {"1": "Les seuils de l'usure applicables à compter du 20 novembre 2026 figurent au tableau.",
+                "2": "Les intermédiaires en crédit remettent la fiche d'information avant le 31 mars 2027.",
+                "3": "Le présent arrêté entre en vigueur le 25 novembre 2026."}
+    articles = [{"num": numero, "content": f"<p>{contenu}</p>"} for numero, contenu in contenus.items()]
     [p] = _trier_un(_redaction(echeance, passage, nature=nature), articles=articles).points
     edition = rediger.rediger_edition([p], LUNDI_10B)
     # Tour 4 : le code n'écrit plus la date, il cite l'article entier qui porte le passage.
-    assert f"**{libelle}** (article 1er) : « {contenu} »" in edition
+    numero = {"date_limite": "2", "debut_regle_lecteur": "1", "date_d_effet_ou_vigueur": "3"}[nature]
+    assert f"**{libelle}** (article {numero}) : « {contenus[numero]} »" in edition
     assert p.ce_que_ca_change == "Les règles changent." and "Prend effet" not in edition
     assert sum(edition.count(f"**{l}**") for l in rediger.LIBELLES_DATE.values()) == 1
     if nature == "date_d_effet_ou_vigueur":
@@ -924,7 +931,7 @@ def test_c1_bloc_date_selon_la_nature_de_la_date(identifiants_piste, nature, ech
         assert refusee.ce_que_ca_change == "Les règles changent."
         assert "**Entrée en vigueur** : à lire dans le texte." in rediger.rediger_edition([refusee], LUNDI_10B)
         assert "« date_d_effet_ou_vigueur » : seulement la date d'effet ou d'entrée en vigueur" \
-            in trier.CONSIGNE_REDACTION and "Ne l'écris pas dans ce_que_ca_change" in trier.CONSIGNE_REDACTION
+            in trier.CONSIGNE_REDACTION and "N'écris aucune date dans ce_qui_sort" in trier.CONSIGNE_REDACTION
     assert trier.SCHEMA_REDACTION["properties"]["nature_date"]["anyOf"][0]["enum"] == list(trier.NATURES_DATE)
 
 
@@ -939,7 +946,7 @@ def test_article_d_entree_en_vigueur_cherche_seulement_si_le_passage_parle_d_eff
     assert "**Entrée en vigueur** : à lire dans le texte." in rediger.rediger_edition([p], LUNDI_10B)
 
 
-def test_dates_ecrites_par_le_modele_controlees_dans_le_texte(tmp_path, identifiants_piste, capsys):
+def test_dates_ecrites_par_le_modele_retirees_du_texte_redige(tmp_path, identifiants_piste, capsys):
     redaction = _redaction(
         statut="le_texte_impose", passage_a_faire="remettent la fiche d'information avant le 31 mars 2027",
         a_faire="Remets la fiche avant le 31/03/2027, puis relance le 15/04/2027.")
@@ -947,75 +954,72 @@ def test_dates_ecrites_par_le_modele_controlees_dans_le_texte(tmp_path, identifi
                      ce_que_ca_change="Les seuils s'appliquent dès le 20 novembre 2026, puis à compter du "
                                       "1er mars 2027.")
     [p] = _trier_un(redaction).points
-    # Écrites dans le texte (même sous une autre forme) : gardées. La date de publication n'est pas dans le texte :
-    # remplacée (tour 3 ; elle ne justifie jamais « s'applique dès le 19 novembre »).
-    assert p.ce_qui_sort == "Avis publié le [date à vérifier dans le texte]"
-    assert p.ce_que_ca_change == ("Les seuils s'appliquent dès le 20 novembre 2026, puis à compter du "
-                                  "[date à vérifier dans le texte].")
-    assert p.a_faire == "Remets la fiche avant le 31/03/2027, puis relance le [date à vérifier dans le texte]."
-    assert p.dates_non_retrouvees == ("19 novembre 2026", "1er mars 2027", "15/04/2027")
+    # Tour 5 : écrite ou non dans le texte, aucune date du modèle ne reste (le titre n'en porte pas ici).
+    voir = "(date : voir le texte)"
+    assert p.ce_qui_sort == f"Avis publié le {voir}"
+    assert p.ce_que_ca_change == f"Les seuils s'appliquent dès le {voir}, puis à compter du {voir}."
+    assert p.a_faire == f"Remets la fiche avant le {voir}, puis relance le {voir}."
+    retirees = "19 novembre 2026, 20 novembre 2026, 1er mars 2027, 31/03/2027, 15/04/2027"
+    assert ", ".join(p.dates_retirees) == retirees
     edition = rediger.rediger_edition([p], LUNDI_10B)
-    assert "1er mars 2027" not in edition and "15/04/2027" not in edition
-    assert edition.count("\\[date à vérifier dans le texte\\]") == 3
+    redige = [ligne for ligne in edition.splitlines() if ligne.startswith(("## 1.", "**Ce que", "**À faire"))]
+    assert len(redige) == 3 and not any(trier.RE_DATE_ECRITE.search(ligne) for ligne in redige)
+    assert edition.count(voir) == 5
     notes = rediger.notes_relecture([], [], [p])
-    assert notes.split("## Dates non retrouvées dans le texte", 1)[1].strip().splitlines()[-1] == (
-        f"- {rediger._lien(p)} : 19 novembre 2026, 1er mars 2027, 15/04/2027.")
+    assert notes.split("## Dates retirées du texte rédigé", 1)[1].strip().splitlines()[-1] == (
+        f"- {rediger._lien(p)} : {retirees}.")
     sans = rediger.notes_relecture([], [], [_trier_un(_redaction()).points[0]])
-    assert sans.split("## Dates non retrouvées dans le texte", 1)[1].strip().endswith("\n\nAucune.")
-    # De bout en bout : la note de la semaine porte la date non retrouvée.
+    assert sans.split("## Dates retirées du texte rédigé", 1)[1].strip().endswith("\n\nAucune.")
+    # De bout en bout : la note de la semaine liste les dates retirées, l'édition n'en porte aucune.
     code = principal.main(["--du", "2026-11-16", "--au", "2026-11-22", "--sans-acpr", "--notes", str(tmp_path / "n")],
                           aujourdhui=date(2026, 12, 9), client=FauxClient(redaction=redaction),
                           requeter=FauxLegifrance(articles=[{"num": "1er", "content": f"<p>{TEXTE_REGLES}</p>"}]),
                           collecter=lambda du, au, sans: [jo(11, date(2026, 11, 19), "Avis à garder sur l'usure")],
                           dossier=tmp_path / "editions")
     assert code == 0
-    assert "19 novembre 2026, 1er mars 2027, 15/04/2027" in (tmp_path / "n" / "2026-11-23.md").read_text(encoding="utf-8")
-    assert "1er mars 2027" not in (tmp_path / "editions" / "2026-11-23.md").read_text(encoding="utf-8")
+    assert retirees in (tmp_path / "n" / "2026-11-23.md").read_text(encoding="utf-8")
+    publiee = (tmp_path / "editions" / "2026-11-23.md").read_text(encoding="utf-8")
+    assert "1er mars 2027" not in publiee and "31/03/2027" not in publiee
 
 
-TEXTE_DATES = ("Arrêté du 12 novembre 2026 relatif à l'article L. 312-1 du code de la consommation\n\nArticle 1 Les "
-               "seuils s'appliquent à compter du 1er mars 2027 aux contrats en vigueur au 30 juin 2027. Article 2 Le "
-               "présent arrêté entre en vigueur le 1er juillet 2028.")
+TITRE_DATES = "Arrêté du 12 novembre 2026 relatif à l'article L. 312-1 du code de la consommation"
+VOIR = "(date : voir le texte)"
 
 
 @pytest.mark.parametrize("champ, attendu", [
-    # Sondes du relecteur (dates.py, tour 3) : formes écrites dans le texte, gardées.
-    ("dès le 1er mars 2027", None), ("dès le 1 mars 2027", None), ("dès le 01/03/2027", None),
-    ("dès le 2027-03-01", None), ("le 01.03.2027", None), ("le 30 juin 2027", None), ("le 12 novembre 2026", None),
-    ("au 1er juillet", None), ("en mars 2027", None), ("à partir de juillet 2028", None), ("le 1er juil. 2028", None),
-    ("article L. 312-1 du code", None), ("article L. 312-12 juin", None),
-    # Absentes du texte : remplacées, la ponctuation reste.
-    ("le 1er mars 2028", "le [date à vérifier dans le texte]"), ("le 01/03/2028", "le [date à vérifier dans le texte]"),
-    ("au 2 juillet", "au [date à vérifier dans le texte]"), ("en mars 2028", "en [date à vérifier dans le texte]"),
-    ("à partir de juillet 2027", "à partir de [date à vérifier dans le texte]"),
-    ("le 1er janv. 2028", "le [date à vérifier dans le texte]"), ("le 01.03.2028", "le [date à vérifier dans le texte]"),
-    ("le 1er Mars 2029", "le [date à vérifier dans le texte]"), ("le 31 février 2027", "le [date à vérifier dans le texte]"),
-    ("le 29/02/2027", "le [date à vérifier dans le texte]"),
-    ("relance le 15/04/2027.", "relance le [date à vérifier dans le texte]."),
-    ("décret n° 2026-1234 du 5 mars 2026", "décret n° 2026-1234 du [date à vérifier dans le texte]"),
-    # Tour 4 : abréviations sans point, tirets, années à deux chiffres. Écrites dans le texte : gardées.
-    ("le 1er juil 2028", None), ("le 01-03-2027", None), ("le 1/3/27", None), ("le 30/06/27", None),
-    ("dans les 15 sept jours", None), ("l'article L. 312-12-1 du code", None), ("les 2/3 des contrats", None),
-    # Absentes du texte : remplacées.
-    ("le 1er sept 2028", "le [date à vérifier dans le texte]"), ("le 1er déc 2027", "le [date à vérifier dans le texte]"),
-    ("le 1er dec 2027", "le [date à vérifier dans le texte]"), ("le 01-03-2028", "le [date à vérifier dans le texte]"),
-    ("le 01/03/28", "le [date à vérifier dans le texte]"), ("le 30/02/27", "le [date à vérifier dans le texte]"),
+    # Date du titre officiel, sous toute forme complète : gardée. Ce qui n'est pas une date : gardé.
+    ("le 12 novembre 2026", None), ("le 12/11/2026", None), ("le 2026-11-12", None),
+    ("article L. 312-1 du code", None), ("article L. 312-12 juin", None), ("dans les 15 sept jours", None),
+    ("l'article L. 312-12-1 du code", None), ("les 2/3 des contrats", None),
+    # Sondes du relecteur (dates.py, dates3.py) : toute autre date est remplacée, la ponctuation reste.
+    ("dès le 1er mars 2027", f"dès le {VOIR}"), ("dès le 1 mars 2027", f"dès le {VOIR}"),
+    ("dès le 01/03/2027", f"dès le {VOIR}"), ("dès le 2027-03-01", f"dès le {VOIR}"), ("le 01.03.2027", f"le {VOIR}"),
+    ("le 30 juin 2027", f"le {VOIR}"), ("au 1er juillet", f"au {VOIR}"), ("en mars 2027", f"en {VOIR}"),
+    ("à partir de juillet 2028", f"à partir de {VOIR}"), ("le 1er juil. 2028", f"le {VOIR}"),
+    ("le 1er janv. 2028", f"le {VOIR}"), ("le 1er Mars 2029", f"le {VOIR}"), ("le 31 février 2027", f"le {VOIR}"),
+    ("le 29/02/2027", f"le {VOIR}"), ("relance le 15/04/2027.", f"relance le {VOIR}."),
+    ("décret n° 2026-1234 du 5 mars 2026", f"décret n° 2026-1234 du {VOIR}"),
+    ("le 1er juil 2028", f"le {VOIR}"), ("le 01-03-2027", f"le {VOIR}"), ("le 1/3/27", f"le {VOIR}"),
+    ("le 30/06/27", f"le {VOIR}"), ("le 1er sept 2028", f"le {VOIR}"), ("le 1er déc 2027", f"le {VOIR}"),
+    ("le 1er dec 2027", f"le {VOIR}"), ("le 30/02/27", f"le {VOIR}"),
+    # La date du titre sans son année, ou son seul mois : une autre mention, remplacée.
+    ("le 12 novembre", f"le {VOIR}"), ("en novembre 2026", f"en {VOIR}"),
 ])
-def test_formes_de_date_controlees_dans_le_texte(champ, attendu):
-    controle, absentes = trier._dates_controlees(champ, trier._dates_du_texte(TEXTE_DATES))
+def test_formes_de_date_retirees_sauf_celle_du_titre(champ, attendu):
+    controle, retirees = trier._sans_dates(champ, trier._dates_du_titre(TITRE_DATES), VOIR)
     assert controle == (attendu or champ)
-    assert bool(absentes) == (attendu is not None)
+    assert bool(retirees) == (attendu is not None)
+    assert trier.DATE_VOIR_TEXTE == VOIR and trier.DATE_CITEE == "à la date citée ci-dessous"
 
 
 def test_adresse_retiree_avant_le_controle_des_dates(identifiants_piste):
-    # Une date d'adresse n'est ni remplacée dans l'adresse (« adresse retirée à vérifier dans le texte]/x »), ni
-    # signalée au relecteur.
-    assert trier._dates_controlees("voir https://www.legifrance.gouv.fr/jorf/2026-11-19/x pour", set()) == (
+    # Une date d'adresse n'est ni remplacée dans l'adresse, ni signalée au relecteur.
+    assert trier._sans_dates("voir https://www.legifrance.gouv.fr/jorf/2026-11-19/x pour", set(), VOIR) == (
         "voir adresse retirée pour", [])
     redaction = dict(_redaction(), ce_que_ca_change="Détails sur https://www.legifrance.gouv.fr/jorf/2026-11-19/x.")
     [p] = _trier_un(redaction).points
-    assert p.ce_que_ca_change == "Détails sur adresse retirée." and p.dates_non_retrouvees == ()
-    assert "à vérifier dans le texte\\]/x" not in rediger.rediger_edition([p], LUNDI_10B)
+    assert p.ce_que_ca_change == "Détails sur adresse retirée." and p.dates_retirees == ()
+    assert "voir le texte)/x" not in rediger.rediger_edition([p], LUNDI_10B)
     assert rediger.notes_relecture([], [], [p]).rstrip().endswith("Aucune.")
 
 
@@ -1036,9 +1040,9 @@ def _point(texte: str, **champs) -> trier.Point:
 def test_date_de_publication_plus_exemptee():
     # Texte en vigueur « le lendemain de sa publication », publié le 19 : « dès le 19 novembre » est faux.
     p = _point(DECRET_LENDEMAIN, ce_que_ca_change="La règle s'applique dès le 19 novembre 2026.")
-    assert p.ce_que_ca_change == "La règle s'applique dès le [date à vérifier dans le texte]."
-    assert p.dates_non_retrouvees == ("19 novembre 2026",)
-    assert "pas même la date de publication donnée avec le texte" in trier.CONSIGNE_REDACTION
+    assert p.ce_que_ca_change == "La règle s'applique dès le (date : voir le texte)."
+    assert p.dates_retirees == ("19 novembre 2026",)
+    assert "sauf celle qui figure dans le titre officiel du texte" in trier.CONSIGNE_REDACTION
 
 
 @pytest.mark.parametrize("article, passage, cite", [
@@ -1090,7 +1094,7 @@ def test_c3_a_faire_garde_seulement_si_le_passage_qui_l_impose_est_recopie(ident
     cite = _redaction(statut="le_texte_impose", a_faire="Remets la fiche d'information avant le 31 mars 2027.",
                       passage_a_faire="les  intermédiaires en crédit remettent la fiche d’information")
     [p] = _trier_un(cite).points  # espaces et apostrophe typographique : mêmes formes que passage_echeance
-    assert p.a_faire == "Remets la fiche d'information avant le 31 mars 2027." and p.impose
+    assert p.a_faire == "Remets la fiche d'information avant le (date : voir le texte)." and p.impose
     [p] = _trier_un(_redaction(statut="le_texte_impose", a_faire="Agis.", passage_a_faire="les")).points
     assert p.a_faire == trier.A_VERIFIER  # un mot isolé ne porte pas une obligation
     assert "reformule ce passage dans a_faire sans rien y ajouter" in trier.CONSIGNE_REDACTION

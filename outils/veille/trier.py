@@ -22,8 +22,7 @@ passage qui l'impose est recopié du texte fourni ; une date n'est gardée que s
 le texte fourni ET y écrit la date (jamais une date calculée à partir d'un délai), et seulement si c'est une
 date limite, le début d'une règle qui s'applique au courtier ou une entrée en vigueur ; cette date n'est
 jamais écrite par le code : il cite l'article entier qui la porte, ou renvoie au texte (citations.py) ; toute
-autre date écrite par le modèle
-(même la date de publication) est remplacée si le texte ne l'écrit pas ; un texte qui ne vise pas les
+date écrite par le modèle dans ses champs est remplacée, sauf celle du titre officiel ; un texte qui ne vise pas les
 intermédiaires sort de l'édition et va au relecteur ; pour l'ACPR (titre seul), « À faire » et échéance sont imposés par
 le code. Chaque appel est compté contre un plafond de coût (Compteur), vérifié avant l'appel (estimation)
 et après (consommation réelle). Une erreur de l'API Claude devient une ErreurTri.
@@ -41,7 +40,7 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from . import decisions_acpr, legifrance
-from .citations import Citation, article_du_passage
+from .citations import Citation, article_du_passage, intitule_usure
 from .citations import normaliser as _normaliser
 from .modele import MOIS, Element, Requeteur
 
@@ -57,7 +56,10 @@ A_VERIFIER = "À vérifier dans le texte"
 RIEN_POUR_LES_INTERMEDIAIRES = "Le texte n'impose rien aux intermédiaires."
 AUCUNE_DATE = "Pas de date fixe dans le texte."
 DEPARTEMENTS_VOIR_ANNEXE = "voir l'annexe du texte"
-DATE_A_VERIFIER = "[date à vérifier dans le texte]"  # date écrite par le modèle, absente du texte
+# Une date n'apparaît dans l'édition que dans une citation exacte ou dans le titre officiel : toute autre
+# date écrite par le modèle est remplacée (décision du contrôleur, relecture 10b, tour 5).
+DATE_CITEE = "à la date citée ci-dessous"  # le point a un bloc de date avec citation
+DATE_VOIR_TEXTE = "(date : voir le texte)"
 MOTS_MIN_PASSAGE = 3  # un passage plus court ne peut pas porter une obligation
 # Seule l'adresse de l'Element est un lien : une adresse écrite par le modèle est retirée, avant tout contrôle.
 RE_ADRESSE_WEB = re.compile(r"(?i)\b(?:https?://|www\.)\S+")
@@ -67,6 +69,7 @@ ADRESSE_RETIREE = "adresse retirée"
 # Gels : articles L. 562-… du code monétaire et financier (les L. 562-… du code de l'environnement sont les
 # plans de prévention des risques naturels, liés aux catastrophes naturelles).
 RE_GEL = re.compile(r"portant application (?:des articles|de l'article) l\. ?562-\d.*? du code monétaire et financier")
+RE_AVIS_USURE = re.compile(r"^avis relatif\b.*\busure\b")  # avis trimestriel des seuils de l'usure
 RE_CAT_NAT = re.compile(r"portant reconnaissance de l'état de catastrophe naturelle")
 RE_DECISION_ACPR = re.compile(
     r"^décision n[°º] ?\d{4}-(?:c|vp)-\d+\b.*?\bportant (?:approbation du transfert|agrément)")
@@ -140,14 +143,15 @@ nature_date :
 des seuils qui s'appliquent, à compter de cette date, aux crédits qu'ils présentent) ;
    - « date_d_effet_ou_vigueur » : seulement la date d'effet ou d'entrée en vigueur d'un texte ou d'une \
 décision qui vise d'autres publics ; passage_echeance contient alors le mot « effet » ou « vigueur » du \
-texte. Ne l'écris pas dans ce_que_ca_change : le programme cite l'article du texte qui la porte.
+texte.
    Toute autre date écrite (une date limite qui ne s'impose qu'à d'autres publics, par exemple) : donne-la \
 dans echeance avec son passage et laisse nature_date null ; le programme renvoie le lecteur au texte.
    Ne calcule jamais de date : un délai sans date écrite (« le lendemain de sa publication », « dans un \
 délai de six mois ») donne echeance null, nature_date null et passage_echeance vide ; reprends alors ce délai \
-tel qu'il est écrit dans ce_que_ca_change. Sans date, nature_date est null. N'écris nulle part une date que \
-le texte n'écrit pas, pas même la date de publication donnée avec le texte : le programme la remplace par \
-« {DATE_A_VERIFIER} ».
+tel qu'il est écrit dans ce_que_ca_change. Sans date, nature_date est null.
+   N'écris aucune date dans ce_qui_sort, ce_que_ca_change ni a_faire, quelle que soit sa nature, sauf celle \
+qui figure dans le titre officiel du texte : le programme cite lui-même l'article du texte qui porte la date, \
+et remplace toute autre date par « {DATE_VOIR_TEXTE} ».
 5. Écris avec tes mots, au tutoiement, en phrases courtes. Ne recopie pas de longs passages : seuls \
 passage_a_faire et passage_echeance sont recopiés, courts et mot pour mot.
 6. Si le texte fourni est tronqué ou se limite à un titre, dis-le dans ce_que_ca_change au lieu de deviner. \
@@ -233,9 +237,9 @@ class Point:
     etat_date: str | None = None
     citation: Citation | None = None
     impose: bool = False  # « À faire » appuyé sur un passage recopié du texte : le point passe en tête
-    # Dates écrites par le modèle et absentes du texte, telles qu'il les a écrites : remplacées par
-    # DATE_A_VERIFIER dans les champs, listées dans les notes de relecture.
-    dates_non_retrouvees: tuple[str, ...] = ()
+    # Dates écrites par le modèle dans ses champs, telles qu'il les a écrites : remplacées par DATE_CITEE ou
+    # DATE_VOIR_TEXTE, listées dans les notes de relecture.
+    dates_retirees: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -523,37 +527,31 @@ def _date_ecrite(trouve: re.Match) -> tuple[str, object] | None:
         return None
 
 
-def _dates_du_texte(texte: str) -> set[tuple[str, object]]:
-    """Mentions de date que le texte écrit ; une date complète vaut aussi pour son jour et son mois."""
-    connues: set[tuple[str, object]] = set()
-    for mention in map(_date_ecrite, RE_DATE_ECRITE.finditer(_normaliser(texte))):
-        if mention is None:
-            continue
-        connues.add(mention)
-        if mention[0] == "date":
-            jour = mention[1]
-            connues |= {("jour", (jour.day, jour.month)), ("mois", (jour.month, jour.year))}
-    return connues
+def _dates_du_titre(titre: str) -> set[tuple[str, object]]:
+    """Mentions de date écrites dans le titre officiel (date de signature de l'acte), telles quelles."""
+    return {m for m in map(_date_ecrite, RE_DATE_ECRITE.finditer(_normaliser(titre))) if m is not None}
 
 
-def _dates_controlees(champ: str, connues: set[tuple[str, object]]) -> tuple[str, list[str]]:
-    """Champ sans adresse web, chaque date absente de `connues` remplacée par DATE_A_VERIFIER ; renvoie aussi
-    ces mentions."""
-    absentes: list[str] = []
+def _sans_dates(champ: str, du_titre: set[tuple[str, object]], remplacement: str) -> tuple[str, list[str]]:
+    """Champ sans adresse web, chaque date remplacée, sauf celles du titre officiel ; renvoie aussi les
+    mentions remplacées."""
+    retirees: list[str] = []
 
     def controler(trouve: re.Match) -> str:
-        if _date_ecrite(trouve) in connues:
+        if _date_ecrite(trouve) in du_titre:
             return trouve.group(0)
-        absentes.append(trouve.group(0))
-        return DATE_A_VERIFIER
+        retirees.append(trouve.group(0))
+        return remplacement
 
-    return RE_DATE_ECRITE.sub(controler, sans_adresse(champ)), absentes
+    return RE_DATE_ECRITE.sub(controler, sans_adresse(champ)), retirees
 
 
-# Date d'effet du texte : formulations réelles seulement (« à cet effet », « contrats en vigueur au » n'en sont
+# Entrée en vigueur : formulations réelles seulement (« à cet effet », « contrats en vigueur au » n'en sont
 # pas ; « les articles 2 et 3 entrent en vigueur » ne date pas tout le texte).
 RE_EFFET_ECRIT = re.compile(r"\bprend(?:ra)? effet\b|\bprise d'effet\b|\bdate d'effet\b|\bentre(?:ra)? en vigueur\b"
                             r"|\bentrée en vigueur\b")
+
+
 def _champ_texte(donnees: dict, champ: str, quoi: str) -> str:
     valeur = donnees.get(champ)
     if not isinstance(valeur, str):
@@ -595,16 +593,6 @@ def _point(element: Element, donnees: dict, fourni: TexteFourni, quoi: str) -> P
     else:  # incertain, passage absent du texte, texte tronqué ou titre seul (ACPR)
         a_faire = A_VERIFIER
 
-    # Dates libres écrites par le modèle : gardées seulement si le texte fourni les écrit. La date de
-    # publication, donnée au modèle avec le texte, n'en fait pas partie (« s'applique dès le 19 novembre »
-    # pour un texte en vigueur le lendemain de sa publication du 19 serait faux).
-    connues = _dates_du_texte(fourni.texte)
-    ce_qui_sort, absentes_titre = _dates_controlees(champs["ce_qui_sort"], connues)
-    ce_que_ca_change, absentes_change = _dates_controlees(champs["ce_que_ca_change"], connues)
-    absentes_faire: list[str] = []
-    if impose:
-        a_faire, absentes_faire = _dates_controlees(a_faire, connues)
-
     # Date : gardée seulement si le passage cité l'écrit. Le code ne l'écrit jamais lui-même : il cite
     # l'article entier qui porte le passage (avec ses conditions, exceptions et limites), ou renvoie au texte.
     proposee = donnees.get("echeance")
@@ -615,16 +603,37 @@ def _point(element: Element, donnees: dict, fourni: TexteFourni, quoi: str) -> P
     elif nature == "date_d_effet_ou_vigueur":
         # Entrée en vigueur : l'article n'est cherché que si le passage recopié parle d'effet ou de vigueur.
         effet = jour is not None and RE_EFFET_ECRIT.search(_normaliser(champs["passage_echeance"]))
-        citation = article_du_passage(fourni.texte, champs["passage_echeance"], fourni.tronque) if effet \
-            else Citation()
+        citation = article_du_passage(fourni.texte, champs["passage_echeance"], fourni.tronque, element.titre) \
+            if effet else Citation()
         etat, jour = nature, None
     elif jour is not None and nature in ("date_limite", "debut_regle_lecteur"):
         etat = nature
-        citation = article_du_passage(fourni.texte, champs["passage_echeance"], fourni.tronque)
+        citation = article_du_passage(fourni.texte, champs["passage_echeance"], fourni.tronque, element.titre)
+        # L'étiquette est choisie par le code : un article cité qui parle d'effet ou de vigueur est une
+        # entrée en vigueur, quelle que soit la nature donnée par le modèle.
+        if citation.texte and RE_EFFET_ECRIT.search(_normaliser(citation.texte)):
+            etat, jour = "date_d_effet_ou_vigueur", None
     elif proposee is None and nature is None and not champs["passage_echeance"] and not fourni.tronque:
         etat, jour = "aucune", None
     else:  # date refusée par le contrôle, nature incohérente, ou texte tronqué sans date dans la partie lue
         etat, jour = "a_verifier", None
+    # Avis des seuils de l'usure (pas d'article numéroté) : le bloc « À partir du » cite la ligne d'intitulé
+    # du tableau, lue par le code, ou renvoie au texte ; rien ne vient ici du modèle.
+    if fourni.integral and RE_AVIS_USURE.search(_normaliser(element.titre)):
+        citation = intitule_usure(fourni.texte)
+        etat = "debut_regle_lecteur"
+        lue = _date_ecrite(RE_DATE_ECRITE.search(citation.texte)) if citation.texte else None
+        jour = lue[1] if lue and lue[0] == "date" else None  # pour le classement de l'édition seulement
+
+    # Aucune date écrite par le modèle n'atteint l'édition, sauf celle du titre officiel : une date n'y
+    # paraît que dans une citation exacte.
+    du_titre = _dates_du_titre(element.titre)
+    remplacement = DATE_CITEE if citation and citation.texte else DATE_VOIR_TEXTE
+    ce_qui_sort, retirees_titre = _sans_dates(champs["ce_qui_sort"], du_titre, remplacement)
+    ce_que_ca_change, retirees_change = _sans_dates(champs["ce_que_ca_change"], du_titre, remplacement)
+    retirees_faire: list[str] = []
+    if impose:
+        a_faire, retirees_faire = _sans_dates(a_faire, du_titre, remplacement)
     return Point(
         element=element,
         ce_qui_sort=ce_qui_sort.rstrip(" ."),
@@ -635,7 +644,7 @@ def _point(element: Element, donnees: dict, fourni: TexteFourni, quoi: str) -> P
         etat_date=etat,
         citation=citation,
         impose=impose,
-        dates_non_retrouvees=tuple(absentes_titre + absentes_change + absentes_faire),
+        dates_retirees=tuple(retirees_titre + retirees_change + retirees_faire),
     )
 
 

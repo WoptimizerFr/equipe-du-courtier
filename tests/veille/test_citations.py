@@ -69,7 +69,8 @@ def test_la_date_n_est_jamais_imprimee_hors_de_la_citation_de_l_article(phrase, 
     point = _point(_texte(f"Article 2\n{phrase}"), echeance=echeance, nature_date=nature, passage_echeance=passage)
     entier = " ".join(phrase.split())
     assert point.citation == Citation("2", entier)
-    assert _bloc_date(point) == f"**{LIBELLES[nature]}** (article 2) : « {entier} »"
+    # Tour 5 : l'article cité parle d'entrée en vigueur, l'étiquette ne suit plus la nature du modèle.
+    assert _bloc_date(point) == f"**Entrée en vigueur** (article 2) : « {entier} »"
     # Aucune phrase du code ne porte la date : hors de la citation, l'édition ne l'écrit nulle part.
     edition = rediger.rediger_edition([point], LUNDI)
     jour = date_fr(date.fromisoformat(echeance))
@@ -184,4 +185,170 @@ def test_citation_exacte_intitules_et_markdown():
     seul = "\n\n".join([TITRE, "Article 1\nLa fiche est remise avant le 31 mars 2027."])
     assert citations.article_du_passage(seul, "avant le 31 mars 2027").article == "1"
     assert citations.article_du_passage(seul, "") == citations.article_du_passage(seul, " ") == Citation()
-    assert "cite l'article" in trier.CONSIGNE_REDACTION and "pas dans la notice" in trier.CONSIGNE_REDACTION
+    assert "cite lui-même l'article" in trier.CONSIGNE_REDACTION and "pas dans la notice" in trier.CONSIGNE_REDACTION
+
+
+# --- Relecture 10b, tour 5 ---------------------------------------------------------------
+
+def _element(titre: str = "Décret n° 2026-1100 du 17 novembre 2026") -> Element:
+    return Element("Légifrance : Journal officiel", date(2026, 11, 19), titre, f"{URL_JO}JORFTEXT000000000001", "")
+
+
+def _point_de(element: Element, texte: str, tronque: bool = False, **champs) -> trier.Point:
+    return trier._point(element, dict(BASE, **champs), trier.TexteFourni(texte, integral=True, tronque=tronque), "q")
+
+
+def test_r1_preuve_du_relecteur_aucune_date_du_modele_hors_citation():
+    # point4.py : le texte dit « à une date fixée par arrêté…, et au plus tard le 1er juillet 2027 » et le modèle
+    # écrit « entre en vigueur le 1er juillet 2027 » : la date du modèle n'atteint plus l'édition.
+    article = ("Le présent décret entre en vigueur à une date fixée par arrêté du ministre chargé de l'économie, et "
+               "au plus tard le 1er juillet 2027.")
+    point = _point(_texte(f"Article 2\n{article}"), ce_que_ca_change="Le décret entre en vigueur le 1er juillet 2027.",
+                   ce_qui_sort="Décret applicable au 1er juillet 2027", echeance="2027-07-01",
+                   nature_date="debut_regle_lecteur", passage_echeance="et au plus tard le 1er juillet 2027")
+    assert point.ce_que_ca_change == "Le décret entre en vigueur le à la date citée ci-dessous."
+    assert point.ce_qui_sort == "Décret applicable au à la date citée ci-dessous"
+    assert point.dates_retirees == ("1er juillet 2027", "1er juillet 2027")
+    edition = rediger.rediger_edition([point], LUNDI)
+    assert [l for l in edition.splitlines() if "2027" in l] == [f"**Entrée en vigueur** (article 2) : « {article} »"]
+    notes = rediger.notes_relecture([], [], [point])
+    assert "## Dates retirées du texte rédigé" in notes and "non retrouvées" not in notes
+    assert notes.rstrip().endswith(": 1er juillet 2027, 1er juillet 2027.")
+
+
+def test_r1_date_du_titre_gardee_et_point_sans_bloc_de_date():
+    element = _element("Décret n° 2026-1100 du 17 novembre 2026 relatif à l'information des emprunteurs")
+    texte = "\n\n".join([element.titre, ARTICLE_1, "Article 2\nLa fiche est remise avant le 31 mars 2027."])
+    # Sans bloc de date cité : « (date : voir le texte) ». La date du titre (signature de l'acte) reste.
+    point = _point_de(element, texte, statut_a_faire="le_texte_impose",
+                      passage_a_faire="La fiche est remise avant le 31 mars 2027",
+                      a_faire="Remets la fiche avant le 31 mars 2027.",
+                      ce_qui_sort="Décret du 17 novembre 2026, publié le 19 novembre 2026",
+                      ce_que_ca_change="La fiche change dès le 17 novembre, et en mars 2027 pour tous.")
+    assert point.ce_qui_sort == "Décret du 17 novembre 2026, publié le (date : voir le texte)"
+    assert point.ce_que_ca_change == "La fiche change dès le (date : voir le texte), et en (date : voir le texte) pour tous."
+    assert point.a_faire == "Remets la fiche avant le (date : voir le texte)."
+    assert point.dates_retirees == ("19 novembre 2026", "17 novembre", "mars 2027", "31 mars 2027")
+    assert point.citation is None and point.etat_date == "aucune"
+    edition = rediger.rediger_edition([point], LUNDI)
+    assert "31 mars 2027" not in edition and "17 novembre 2026" in edition
+    # ACPR (titre seul) : même règle.
+    acpr = Element("ACPR : publications", date(2026, 11, 18), "Recommandation 2026-R-01 du 3 novembre 2026",
+                   "https://acpr.banque-france.fr/fr/x", "")
+    p = trier._point(acpr, dict(BASE, ce_que_ca_change="Recommandation du 3 novembre 2026, applicable le 1er/01/2027 "
+                                                      "ou le 01/01/2027."),
+                     trier.TexteFourni(acpr.titre, integral=False), "q")
+    assert p.ce_que_ca_change == ("Recommandation du 3 novembre 2026, applicable le 1er/01/2027 ou le "
+                                  "(date : voir le texte).")
+    for interdit in ("aucune date", "sauf celle qui figure dans le titre", "(date : voir le texte)"):
+        assert interdit in trier.CONSIGNE_REDACTION
+
+
+# JORFTEXT000055064545 (avis des seuils de l'usure, novembre 2026), réduit : pas d'article numéroté, un intitulé
+# de tableau en capitales qui porte la date.
+TITRE_USURE = ("Avis relatif aux nouvelles catégories du seuil de l'usure issues de l'arrêté du 7 août 2026 modifiant "
+               "l'arrêté du 24 août 2006 fixant les catégories de prêts servant de base à l'application de l'article "
+               "L. 314-6 du code de la consommation")
+INTITULE_USURE = ("TAUX EFFECTIFS MOYENS PRATIQUES PAR LES ÉTABLISSEMENTS DE CRÉDIT AU COURS DU TROISIÈME TRIMESTRE DE "
+                  "L'ANNÉE 2026 POUR LES DIVERSES CATÉGORIES DE CRÉDITS ET SEUILS DE L'USURE CORRESPONDANTS "
+                  "APPLICABLES À COMPTER DU 20 NOVEMBRE 2026")
+TABLEAU_USURE = ("Catégories | Taux effectif pratiqué par les établissements de crédit et les sociétés de financement "
+                 "au cours des trois mois précédant le 1er octobre 2026 | Seuil de l'usure applicable à compter du "
+                 "20 novembre 2026\nPrêts d'un montant inférieur ou égal à 3 000 euros (1) | 17,7 % | 23,6 %")
+
+
+def _usure(corps: str, **champs) -> trier.Point:
+    return _point_de(_element(TITRE_USURE), TITRE_USURE + "\n\n" + corps,
+                     ce_que_ca_change="Les seuils changent à compter du 20 novembre 2026.", **champs)
+
+
+@pytest.mark.parametrize("champs", [
+    dict(echeance="2026-11-20", nature_date="debut_regle_lecteur",
+         passage_echeance="Seuil de l'usure applicable à compter du 20 novembre 2026"),
+    dict(echeance="2026-11-20", nature_date="date_limite", passage_echeance="à compter du 20 novembre 2026"),
+    dict(),  # le modèle ne propose aucune date : le bloc vient du code
+])
+def test_avis_de_l_usure_le_bloc_cite_la_ligne_d_intitule_du_tableau(champs):
+    point = _usure(f"{INTITULE_USURE}\n{TABLEAU_USURE}", **champs)
+    assert point.citation == Citation(None, INTITULE_USURE) and point.echeance == date(2026, 11, 20)
+    assert _bloc_date(point) == f"**À partir du** : « {INTITULE_USURE} »"
+    assert point.ce_que_ca_change == "Les seuils changent à compter du à la date citée ci-dessous."
+    edition = rediger.rediger_edition([point], LUNDI)
+    assert "20 novembre 2026" not in edition and edition.count("20 NOVEMBRE 2026") == 1
+
+
+@pytest.mark.parametrize("corps", [
+    TABLEAU_USURE,                                                              # ligne absente
+    f"{INTITULE_USURE} (1)\n{TABLEAU_USURE}",                                   # ligne non conforme : suite
+    f"{INTITULE_USURE.replace(' 20 NOVEMBRE 2026', '')}\n{TABLEAU_USURE}",      # sans date
+    f"{INTITULE_USURE.removesuffix(' 2026')}\n{TABLEAU_USURE}",                 # sans année
+    f"{INTITULE_USURE.replace('CORRESPONDANTS ', '')}\n{TABLEAU_USURE}",        # autre gabarit
+    f"{INTITULE_USURE}\n{TABLEAU_USURE}\n{INTITULE_USURE.replace('20 NOV', '21 NOV')}",  # deux lignes différentes
+])
+def test_avis_de_l_usure_ligne_absente_ou_non_conforme_renvoi(corps):
+    point = _usure(corps, echeance="2026-11-20", nature_date="debut_regle_lecteur",
+                   passage_echeance="à compter du 20 novembre 2026")
+    assert point.citation == Citation() and point.echeance is None
+    assert _bloc_date(point) == "**À partir du** : à lire dans le texte."
+    assert point.ce_que_ca_change == "Les seuils changent à compter du (date : voir le texte)."
+    assert "20 novembre 2026" not in rediger.rediger_edition([point], LUNDI)
+
+
+def test_famille_de_l_usure_reconnue_sur_l_intitule_de_l_avis():
+    corps = f"{INTITULE_USURE}\n{TABLEAU_USURE}"
+    for titre in ("Avis relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du "
+                  "code monétaire et financier concernant l'usure", TITRE_USURE):
+        assert _point_de(_element(titre), f"{titre}\n\n{corps}").citation == Citation(None, INTITULE_USURE)
+    for titre in ("Arrêté du 7 août 2026 fixant les catégories de prêts relatifs à l'usure",
+                  "Avis à garder sur le seuil de l'usure", "Avis relatif à l'usufruit des contrats"):
+        assert _point_de(_element(titre), f"{titre}\n\n{corps}").citation is None
+    # Avis dont seul le titre a été lu : rien n'est affirmé sur sa date.
+    titre_seul = trier._point(_element(TITRE_USURE), dict(BASE), trier.TexteFourni(TITRE_USURE, integral=False), "q")
+    assert titre_seul.citation is None and titre_seul.etat_date == "a_verifier"
+    # Deux fois la même ligne (deux tableaux) : citée une fois ; mois sans accent, « 1ER ».
+    assert citations.intitule_usure(f"{INTITULE_USURE}\n{TABLEAU_USURE}\n{INTITULE_USURE}") == Citation(None, INTITULE_USURE)
+    ligne = "SEUILS DE L’USURE CORRESPONDANTS APPLICABLES À COMPTER DU 1ER FEVRIER 2027"
+    assert citations.intitule_usure(ligne + "\nx") == Citation(None, ligne)
+
+
+def test_texte_sans_article_corps_entier_cite_ou_renvoi():
+    titre = "Arrêté du 23 octobre 2026 portant nomination à la commission d'immatriculation"
+    corps = ("Par arrêté du ministre de l'économie en date du 23 octobre 2026, sont nommés, à compter du "
+             "17 novembre 2026, membres de la commission :\n1° M. Exemple, membre titulaire ;\n2° Mme Exemple.")
+    entier = " ".join(corps.split())
+    champs = dict(echeance="2026-11-17", nature_date="debut_regle_lecteur",
+                  passage_echeance="à compter du 17 novembre 2026")
+    element = _element(titre)
+    point = _point_de(element, "\n\n".join([titre, "Notice :\nPublics concernés : tous.", corps]), **champs)
+    assert point.citation == Citation(None, entier)
+    assert _bloc_date(point) == f"**À partir du** : « {entier} »"
+    long = corps + "\n" + "x" * (citations.LONGUEUR_MAX - len(entier))
+    for texte, tronque in [("\n\n".join([titre, long]), False),                       # plus de 600 caractères
+                           ("\n\n".join([titre, corps, "[Texte tronqué]"]), True),    # texte coupé
+                           ("\n\n".join(["Autre titre", corps]), False),              # titre non reconnu en tête
+                           (corps, False),                                             # pas de titre du tout
+                           ("\n\n".join([titre, "Notice :\nNommés à compter du 17 novembre 2026.", "Corps."]), False)]:
+        refuse = _point_de(element, texte, tronque=tronque, **champs)
+        assert refuse.citation == Citation(), texte[:40]
+        assert _bloc_date(refuse) == "**À partir du** : à lire dans le texte."
+    # Articles rendus sur une ligne (intitulé non isolé) : ce n'est pas un texte sans article, rien n'est cité.
+    une_ligne = "\n\n".join([titre, "Article 1 Sont nommés, à compter du 17 novembre 2026, les membres."])
+    assert _point_de(element, une_ligne, **champs).citation == Citation()
+    limite = corps + "\n" + "x" * (citations.LONGUEUR_MAX - len(entier) - 1)
+    assert len(" ".join(limite.split())) == citations.LONGUEUR_MAX
+    assert _point_de(element, "\n\n".join([titre, limite]), **champs).citation.texte == " ".join(limite.split())
+
+
+def test_etiquette_choisie_par_le_code_d_apres_l_article_cite():
+    # Cas réel (JORFTEXT000055150370, article 7) : le modèle dit « date_limite », l'article est une entrée en vigueur.
+    texte = _texte("Article 7\nLe présent décret entre en vigueur le 1er janvier 2027.",
+                   "Article 8\nLa fiche est remise avant le 31 mars 2027.")
+    for nature in ("date_limite", "debut_regle_lecteur", "date_d_effet_ou_vigueur"):
+        point = _point(texte, echeance="2027-01-01", nature_date=nature,
+                       passage_echeance="entre en vigueur le 1er janvier 2027")
+        assert _bloc_date(point) == ("**Entrée en vigueur** (article 7) : « Le présent décret entre en vigueur le "
+                                     "1er janvier 2027. »")
+        assert point.etat_date == "date_d_effet_ou_vigueur" and point.echeance is None
+    # L'article cité ne parle ni d'effet ni de vigueur : l'étiquette de la nature reste.
+    point = _point(texte, echeance="2027-03-31", nature_date="date_limite", passage_echeance="avant le 31 mars 2027")
+    assert _bloc_date(point).startswith("**Échéance** (article 8)") and point.echeance == date(2027, 3, 31)
