@@ -22,8 +22,8 @@ passage qui l'impose est recopié du texte fourni ; une date n'est gardée que s
 le texte fourni ET y écrit la date (jamais une date calculée à partir d'un délai), et seulement si c'est une
 date limite, le début d'une règle qui s'applique au courtier ou une entrée en vigueur ; cette date n'est
 jamais écrite par le code : il cite l'article entier qui la porte, ou renvoie au texte (citations.py) ; toute
-date écrite par le modèle dans ses champs est remplacée, sauf celle du titre officiel ; un texte qui ne vise pas les
-intermédiaires sort de l'édition et va au relecteur ; pour l'ACPR (titre seul), « À faire » et échéance sont imposés par
+date écrite par le modèle dans ses champs est remplacée, sauf la date du titre qui désigne l'acte ; un texte qui ne vise pas
+les intermédiaires sort de l'édition et va au relecteur ; pour l'ACPR (titre seul), « À faire » et échéance sont imposés par
 le code. Chaque appel est compté contre un plafond de coût (Compteur), vérifié avant l'appel (estimation)
 et après (consommation réelle). Une erreur de l'API Claude devient une ErreurTri.
 
@@ -56,8 +56,8 @@ A_VERIFIER = "À vérifier dans le texte"
 RIEN_POUR_LES_INTERMEDIAIRES = "Le texte n'impose rien aux intermédiaires."
 AUCUNE_DATE = "Pas de date fixe dans le texte."
 DEPARTEMENTS_VOIR_ANNEXE = "voir l'annexe du texte"
-# Une date n'apparaît dans l'édition que dans une citation exacte ou dans le titre officiel : toute autre
-# date écrite par le modèle est remplacée (décision du contrôleur, relecture 10b, tour 5).
+# Une date n'apparaît dans l'édition que dans une citation exacte ou, dans le titre officiel, comme désignation
+# de l'acte : toute autre date écrite par le modèle est remplacée (décision du contrôleur, relecture 10b, tour 5).
 DATE_VOIR_TEXTE = "(date : voir le texte)"
 MOTS_MIN_PASSAGE = 3  # un passage plus court ne peut pas porter une obligation
 # Seule l'adresse de l'Element est un lien : une adresse écrite par le modèle est retirée, avant tout contrôle.
@@ -533,8 +533,17 @@ RE_DESIGNATION_ACTE = re.compile(
     r"(?:\s+(?:n[°º]\s*)?[\w./-]*\d[\w./-]*)?\s+du\s+$")
 
 
+# « depuis le décret du … », « à compter de l'arrêté du … » : l'acte sert de point de départ, la date est une date
+# d'effet ou d'échéance, pas une désignation.
+RE_PREPOSITION_TEMPS = re.compile(
+    r"(?i)\b(?:depuis|dès|avant|après|jusqu'(?:à|au)|à compter (?:de|d'|du)|à partir (?:de|d'|du))"
+    r"\s*(?:l'|le\s|la\s|les\s|du\s|de la\s|cet\s|ce\s)?\s*$")
+
+
 def _designe_un_acte(trouve: re.Match) -> bool:
-    return RE_DESIGNATION_ACTE.search(trouve.string[:trouve.start()]) is not None
+    avant = trouve.string[:trouve.start()]
+    acte = RE_DESIGNATION_ACTE.search(avant)
+    return acte is not None and RE_PREPOSITION_TEMPS.search(avant[:acte.start()]) is None
 
 
 def _dates_du_titre(titre: str) -> set[tuple[str, object]]:
@@ -643,7 +652,7 @@ def _point(element: Element, donnees: dict, fourni: TexteFourni, quoi: str) -> P
         lue = _date_ecrite(RE_DATE_ECRITE.search(citation.texte)) if citation.texte else None
         jour = lue[1] if lue and lue[0] == "date" else None  # pour le classement de l'édition seulement
 
-    # Aucune date écrite par le modèle n'atteint l'édition, sauf celle du titre officiel : une date n'y
+    # Aucune date écrite par le modèle n'atteint l'édition, sauf la date du titre qui désigne l'acte : une date n'y
     # paraît que dans une citation exacte.
     du_titre = _dates_du_titre(element.titre)
     ce_qui_sort, retirees_titre = _sans_dates(champs["ce_qui_sort"], du_titre, DATE_VOIR_TEXTE)

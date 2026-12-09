@@ -76,7 +76,7 @@ def test_2_une_echeance_dans_un_article_qui_parle_de_vigueur_reste_une_echeance(
     "Le présent décret entre en vigueur le 1er janvier 2027", "Les mesures entreront en vigueur le 1er janvier 2027",
     "Ces règles entrent en vigueur le 1er janvier 2027", "Il prend effet le 1er janvier 2027",
     "Il prendra effet le 1er janvier 2027", "Ces règles prennent effet le 1er janvier 2027",
-    "Ces règles prendront effet le 1er janvier 2027", "Les règles entreront en vigueur le 1er janvier 2027"])
+    "Ces règles prendront effet le 1er janvier 2027", "Il entrera en vigueur le 1er janvier 2027"])
 def test_2_formes_verbales_d_entree_en_vigueur(passage):
     texte = T + f"\n\nArticle 7\n{passage}."
     for nature in ("date_limite", "debut_regle_lecteur"):
@@ -167,3 +167,28 @@ def test_4_date_gardee_quand_elle_designe_l_acte(titre, champ):
 def test_4_la_consigne_limite_la_date_du_titre_a_la_designation_de_l_acte():
     assert "sauf celle qui figure dans le titre officiel" not in trier.CONSIGNE_REDACTION
     assert "désigner l'acte" in trier.CONSIGNE_REDACTION and "date d'effet" in trier.CONSIGNE_REDACTION
+
+
+# 10c, compléments du contrôleur ---------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("champ", [
+    "Depuis le décret du 17 novembre 2026, tu dois remettre la fiche.",
+    "Le décret est applicable à compter de l'arrêté du 17 novembre 2026.",
+    "Dès l'arrêté du 17 novembre 2026, la fiche est due.", "Avant le décret du 17 novembre 2026.",
+    "Jusqu'au décret du 17 novembre 2026.", "À partir du décret du 17 novembre 2026.",
+    "Après l'avis du 17 novembre 2026."])
+def test_designation_apres_une_preposition_de_temps_remplacee(champ):
+    controle, retirees = trier._sans_dates(champ, trier._dates_du_titre(T), VOIR)
+    assert VOIR in controle and "17 novembre 2026" not in controle and retirees == ["17 novembre 2026"]
+
+
+def test_designation_en_sujet_gardee():
+    champ = "Le décret n° 2026-1234 du 17 novembre 2026 modifie la fiche."
+    assert trier._sans_dates(champ, trier._dates_du_titre(T), VOIR) == (champ, [])
+
+
+def test_date_du_titre_qui_ne_designe_pas_un_acte_n_est_pas_gardee():
+    titre = "Décret relatif aux fiches, applicable au 1er janvier 2027"
+    assert trier._dates_du_titre(titre) == set()
+    controle, retirees = trier._sans_dates("L'arrêté du 1er janvier 2027 change.", trier._dates_du_titre(titre), VOIR)
+    assert controle == f"L'arrêté du {VOIR} change." and retirees == ["1er janvier 2027"]
