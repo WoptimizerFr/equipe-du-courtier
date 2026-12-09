@@ -323,3 +323,116 @@ def test_corpus_chaque_siege_des_phrases_d_operation_appartient_a_une_partie_ecr
                 immatriculations += len(re.findall(r"\((?:siren|lei|registre)\b", bas))
         parties = sum(2 if nature == "transfert" else 1 for nature, _, _ in lue.operations)
         assert sieges == parties and immatriculations <= sieges, ident
+
+
+# --- Relecture 10b, tour 4 ---------------------------------------------------------------
+
+PUB = "La présente décision sera publiée au Journal officiel de la République française."
+SA = "dont le siège social est situé à Paris (75009), 1, rue A"
+
+
+def _transfert(cedant: str, beneficiaire: str) -> str:
+    return ("Est approuvé le transfert d'une partie du portefeuille de contrats, avec les droits et obligations qui "
+            f"s'y rattachent, de la société {cedant} (SIREN : 1), {SA}, à la société {beneficiaire} (SIREN : 2), {SA}.")
+
+
+AG_ZETA = (f"La société Zeta (SIREN : 3), {SA}, est agréée pour pratiquer en France les opérations relevant des "
+           "branches suivantes : 1 - Accidents.")
+
+
+def _ligne(corps: str) -> str:
+    return d.resume(TITRE, TITRE + "\n\n" + corps)
+
+
+@pytest.mark.parametrize("corps, ligne", [
+    # 2023-C-50 (JORFTEXT000048622078), noms réduits : agrément à l'article 1, transfert à l'article 2, et la
+    # seule date du texte est celle du transfert (et de la caducité du cédant).
+    (f"Article 1 La société MNCAP SA (SIREN : 922 807 615), {SA}, est agréée pour pratiquer en France les opérations "
+     "correspondant aux branches suivantes mentionnées à l'article R. 321-1 du code précité : - 15 - Caution ; "
+     "- 17 - Protection juridique. "
+     "Article 2 Est approuvé le transfert de la totalité du portefeuille d'opérations, avec les droits et "
+     f"obligations qui s'y rattachent, de la mutuelle MNCAP-AC (SIREN : 442 839 452), {SA}, à la société MNCAP SA "
+     "(SIREN : 922 807 615), dont le siège social est situé à la même adresse. Le transfert de portefeuille prendra "
+     "effet le 31 décembre 2023. "
+     "Article 3 Est constatée la caducité totale des agréments accordés à la mutuelle MNCAP-AC (SIREN : 442 839 "
+     f"452), {SA}, pour pratiquer les opérations relevant des branches suivantes : - 15 - Caution. La caducité "
+     f"prendra effet le 31 décembre 2023. Article 4 {PUB}",
+     "Agrément de MNCAP SA ; transfert de MNCAP-AC vers MNCAP SA. Date d'effet : à vérifier dans le texte."),
+    # Deux transferts et « Le transfert prendra effet le … » : la date n'appartient à aucun des deux sûrement.
+    (f"Article 1 {_transfert('Alpha', 'Beta')} Article 2 {_transfert('Gamma', 'Delta')} Article 3 Le transfert "
+     f"prendra effet le 31 décembre 2026. Article 4 {PUB}",
+     "Transfert de Alpha vers Beta ; transfert de Gamma vers Delta. Date d'effet : à vérifier dans le texte."),
+    (f"Article 1 {_transfert('Alpha', 'Beta')} Le transfert prendra effet le 31 décembre 2026. "
+     f"Article 2 {_transfert('Gamma', 'Delta')} Article 3 {PUB}",
+     "Transfert de Alpha vers Beta ; transfert de Gamma vers Delta. Date d'effet : à vérifier dans le texte."),
+    (f"Article 1 {AG_ZETA} Article 2 {_transfert('Alpha', 'Zeta')} L'opération prendra effet le 31 décembre 2026. "
+     f"Article 3 {PUB}",
+     "Agrément de Zeta ; transfert de Alpha vers Zeta. Date d'effet : à vérifier dans le texte."),
+    # Rappel de la date du transfert à côté d'un agrément : même règle.
+    (f"Article 1 {AG_ZETA} Article 2 {_transfert('Alpha', 'Zeta')} Article 3 Le transfert d'une partie du "
+     "portefeuille de contrats, avec les droits et obligations qui s'y rattachent, est approuvé à la date d'effet "
+     f"du 31 décembre 2026. Article 4 {PUB}",
+     "Agrément de Zeta ; transfert de Alpha vers Zeta. Date d'effet : à vérifier dans le texte."),
+    # Plusieurs opérations : seule une phrase dont le sujet est la décision date la ligne.
+    (f"Article 1 {_transfert('Alpha', 'Beta')} Article 2 {_transfert('Gamma', 'Delta')} Article 3 La présente "
+     f"décision prend effet le 31 décembre 2026. Article 4 {PUB}",
+     "Transfert de Alpha vers Beta ; transfert de Gamma vers Delta. Date d'effet : 31 décembre 2026."),
+    (f"Article 1 {AG_ZETA} Article 2 {_transfert('Alpha', 'Zeta')} Article 3 Cette décision prend effet le "
+     f"31 décembre 2026. Le transfert prendra effet le 31 décembre 2026. Article 4 {PUB}",
+     "Agrément de Zeta ; transfert de Alpha vers Zeta. Date d'effet : 31 décembre 2026."),
+])
+def test_plusieurs_operations_la_date_ne_vient_que_d_une_phrase_sur_la_decision(corps, ligne):
+    assert _ligne(corps) == ligne
+
+
+@pytest.mark.parametrize("corps, ligne", [
+    # Une seule opération : « Le transfert » et « L'opération » la désignent, la date est gardée.
+    (f"Article 1 {_transfert('Alpha', 'Beta')} Le transfert prendra effet le 31 décembre 2026. Article 2 {PUB}",
+     "Transfert de Alpha vers Beta. Date d'effet : 31 décembre 2026."),
+    (f"Article 1 {AG_ZETA} L'opération prendra effet le 31 décembre 2026. Article 2 {PUB}",
+     "Agrément de Zeta. Date d'effet : 31 décembre 2026."),
+    # Un agrément seul et « Le transfert prendra effet » : le sujet ne désigne pas l'opération lue.
+    (f"Article 1 {AG_ZETA} Le transfert prendra effet le 31 décembre 2026. Article 2 {PUB}",
+     "Agrément de Zeta. Date d'effet : à vérifier dans le texte."),
+    # La date de la caducité de l'agrément du cédant n'est pas celle du transfert.
+    (f"Article 1 {_transfert('Alpha', 'Beta')} Article 2 Est constatée la caducité de l'agrément accordé à la "
+     f"société Alpha (SIREN : 1), {SA}. La caducité prendra effet le 31 décembre 2026. Article 3 {PUB}",
+     "Transfert de Alpha vers Beta. Date d'effet : à vérifier dans le texte."),
+])
+def test_une_seule_operation_le_sujet_doit_la_designer(corps, ligne):
+    assert _ligne(corps) == ligne
+
+
+def test_decision_reelle_a_deux_operations_datee_par_la_presente_decision():
+    cas = _fixture("legifrance_decisions_acpr_corpus.json")["JORFTEXT000046618294"]  # 2022-C-56, AGEAS
+    assert "La présente décision prend effet le 25 novembre 2022." in cas["texte"]
+    assert d.resume(cas["texte"].splitlines()[0], cas["texte"]) == (
+        "Agrément de AGEAS RETRAITE ; transfert de AGEAS FRANCE vers AGEAS RETRAITE. Date d'effet : 25 novembre 2022.")
+
+
+def test_caducite_acceptee_seulement_pour_un_cedant_de_la_decision():
+    cedant = (f"Article 1 {_transfert('Alpha', 'Beta')} Article 2 Est constatée la caducité de l'agrément accordé à "
+              f"la société ALPHA (SIREN : 1), {SA}. Article 3 {PUB}")
+    assert _ligne(cedant) == "Transfert de Alpha vers Beta."
+    for tiers in ("Omega", "Beta"):  # un tiers, ou le bénéficiaire : ligne fixe
+        assert _lue(cedant.replace("société ALPHA", f"société {tiers}")) is None
+    assert _lue(f"Article 1 {AG_ZETA} Article 2 Est constatée la caducité de l'agrément accordé à la société Omega "
+                f"(SIREN : 9), {SA}, pour pratiquer les opérations relevant de la branche 15 - Caution. "
+                f"Article 3 {PUB}") is None
+
+
+@pytest.mark.parametrize("ajout_cedant, ajout_beneficiaire", [
+    (", et de l'entreprise Delta", ""),      # sonde du relecteur : deuxième cédant sans siège ni SIREN
+    ("", ", puis à l'union Gamma"),          # sonde du relecteur : deuxième bénéficiaire sans marque
+    (" et de l'entreprise Delta", ""),       # chaque marque seule
+    ("", ", puis Gamma"),
+    ("", " et l'union Gamma"),
+    ("", ", avec sa succursale Gamma"),
+    ("", ", dénommée Gamma par ailleurs"),
+])
+def test_marques_de_partie_ajoutees_au_tour_4(ajout_cedant, ajout_beneficiaire):
+    corps = ("Article 1 Est approuvé le transfert du portefeuille de contrats, avec les droits et obligations qui s'y "
+             f"rattachent, de la société Alpha (SIREN : 1), {SA}{ajout_cedant}, à la société Beta (SIREN : 2), dont "
+             f"le siège social est situé à Lyon (69000), 2, rue B{ajout_beneficiaire}. Article 2 {PUB}")
+    assert _lue(corps.replace(ajout_cedant or ajout_beneficiaire, "", 1)) == d.Decision(ALPHA_BETA)
+    assert _lue(corps) is None

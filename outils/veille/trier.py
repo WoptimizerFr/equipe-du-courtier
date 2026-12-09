@@ -20,8 +20,9 @@ Familles traitées par le code (rejeu de 5 semaines, décembre 2026) :
 Garde-fous de la rédaction : le modèle n'écrit que ce que dit le texte ; « À faire » n'est gardé que si le
 passage qui l'impose est recopié du texte fourni ; une date n'est gardée que si le passage cité figure dans
 le texte fourni ET y écrit la date (jamais une date calculée à partir d'un délai), et seulement si c'est une
-date limite ou le début d'une règle qui s'applique au courtier ; une date d'effet n'est écrite que si la
-phrase du texte qui la porte ne pose ni condition ni seconde date ; toute autre date écrite par le modèle
+date limite, le début d'une règle qui s'applique au courtier ou une entrée en vigueur ; cette date n'est
+jamais écrite par le code : il cite l'article entier qui la porte, ou renvoie au texte (citations.py) ; toute
+autre date écrite par le modèle
 (même la date de publication) est remplacée si le texte ne l'écrit pas ; un texte qui ne vise pas les
 intermédiaires sort de l'édition et va au relecteur ; pour l'ACPR (titre seul), « À faire » et échéance sont imposés par
 le code. Chaque appel est compté contre un plafond de coût (Compteur), vérifié avant l'appel (estimation)
@@ -40,8 +41,9 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from . import decisions_acpr, legifrance
-from .decisions_acpr import RE_CONDITION
-from .modele import MOIS, Element, Requeteur, date_fr
+from .citations import Citation, article_du_passage
+from .citations import normaliser as _normaliser
+from .modele import MOIS, Element, Requeteur
 
 MODELE_TRI = "claude-sonnet-5-5"
 MODELE_REDACTION = "claude-opus-5-5"
@@ -131,13 +133,14 @@ individuelle (gel des avoirs, sanction, agrément, décision nominative) : ce ne
 intermédiaires.
 4. echeance : une date au format AAAA-MM-JJ seulement si le texte l'écrit lui-même, avec le jour, le mois \
 et l'année. Recopie alors dans passage_echeance, mot pour mot, le court passage du texte qui contient cette \
-date écrite, et donne sa nature dans nature_date :
+date écrite (prends-le dans un article du texte, pas dans la notice), et donne sa nature dans \
+nature_date :
    - « date_limite » : les intermédiaires ou leurs clients doivent agir avant cette date ;
    - « debut_regle_lecteur » : une règle qui s'applique aux intermédiaires change à cette date (par exemple \
 des seuils qui s'appliquent, à compter de cette date, aux crédits qu'ils présentent) ;
    - « date_d_effet_ou_vigueur » : seulement la date d'effet ou d'entrée en vigueur d'un texte ou d'une \
 décision qui vise d'autres publics ; passage_echeance contient alors le mot « effet » ou « vigueur » du \
-texte. Ne l'écris pas dans ce_que_ca_change : le programme l'y ajoute après l'avoir contrôlée dans le texte.
+texte. Ne l'écris pas dans ce_que_ca_change : le programme cite l'article du texte qui la porte.
    Toute autre date écrite (une date limite qui ne s'impose qu'à d'autres publics, par exemple) : donne-la \
 dans echeance avec son passage et laisse nature_date null ; le programme renvoie le lecteur au texte.
    Ne calcule jamais de date : un délai sans date écrite (« le lendemain de sa publication », « dans un \
@@ -223,10 +226,12 @@ class Point:
     a_faire: str
     echeance: date | None
     texte_tronque: bool = False  # texte intégral coupé à TEXTE_MAX : l'édition le signale au lecteur
-    # Bloc date de l'édition : « date_limite » (Échéance), « debut_regle_lecteur » (À partir du), « aucune »
-    # (le texte lu en entier n'écrit aucune date), « a_verifier », « sans_bloc » (date d'effet pour d'autres
-    # publics). None : « date_limite » si echeance, sinon « a_verifier ».
+    # Bloc date de l'édition : « date_limite » (Échéance), « debut_regle_lecteur » (À partir du),
+    # « date_d_effet_ou_vigueur » (Entrée en vigueur), « aucune » (le texte lu en entier n'écrit aucune date),
+    # « a_verifier ». None : « date_limite » si echeance, sinon « a_verifier ». `echeance` sert au classement
+    # de l'édition et n'est jamais imprimée : le bloc cite l'article (`citation`) ou renvoie au texte.
     etat_date: str | None = None
+    citation: Citation | None = None
     impose: bool = False  # « À faire » appuyé sur un passage recopié du texte : le point passe en tête
     # Dates écrites par le modèle et absentes du texte, telles qu'il les a écrites : remplacées par
     # DATE_A_VERIFIER dans les champs, listées dans les notes de relecture.
@@ -402,11 +407,6 @@ def _gardes(client, compteur: Compteur, elements: list[Element]) -> list[Element
     return gardes
 
 
-def _normaliser(texte: str) -> str:
-    texte = texte.replace("’", "'").replace("‘", "'").replace(" ", " ").replace(" ", " ")
-    return re.sub(r"\s+", " ", texte).strip().casefold()
-
-
 @dataclass(frozen=True)
 class TexteFourni:
     """Ce que le modèle reçoit pour rédiger un point."""
@@ -480,12 +480,17 @@ _MOIS_ECRITS = {**{m: i for i, m in enumerate(MOIS, 1)}, "fevrier": 2, "aout": 8
                 "janv.": 1, "févr.": 2, "fevr.": 2, "fév.": 2, "fev.": 2, "avr.": 4, "juil.": 7, "sept.": 9,
                 "oct.": 10, "nov.": 11, "déc.": 12, "dec.": 12}
 _MOIS_RE = "|".join(re.escape(m) for m in sorted(_MOIS_ECRITS, key=len, reverse=True))
-# Une mention de date : complète (« 1er mars 2027 », « 1er janv. 2028 », « 01/03/2027 », « 01.03.2027 »,
-# « 2027-03-01 »), jour et mois sans année (« au 1er juillet »), mois et année (« en mars 2028 »).
+# Abréviations sans point (« 1er sept 2028 ») : lues seulement dans une date complète, « sept » étant aussi un nombre.
+_MOIS_ECRITS |= {m.rstrip("."): i for m, i in _MOIS_ECRITS.items() if m.endswith(".")}
+_MOIS_RE_COMPLET = "|".join(re.escape(m) for m in sorted(_MOIS_ECRITS, key=len, reverse=True))
+# Une mention de date : complète (« 1er mars 2027 », « 1er janv. 2028 », « 1er sept 2028 », « 01/03/2027 »,
+# « 01.03.2027 », « 01-03-2027 », « 01/03/27 », « 2027-03-01 »), jour et mois sans année (« au 1er juillet »),
+# mois et année (« en mars 2028 »).
 # Un nombre collé à un tiret ou à un point (« L. 312-12 juin ») n'est pas un jour.
 RE_DATE_ECRITE = re.compile(
-    rf"(?<![\d/.-])(?P<j>1er|\d{{1,2}})\s+(?P<m>{_MOIS_RE})\s+(?P<a>\d{{4}})(?!\d)"
-    rf"|(?<![\d/.-])(?P<jn>\d{{1,2}})(?P<sep>[/.])(?P<mn>\d{{1,2}})(?P=sep)(?P<an>\d{{4}})(?![\d/]|\.\d)"
+    rf"(?<![\d/.-])(?P<j>1er|\d{{1,2}})\s+(?P<m>{_MOIS_RE_COMPLET})\s+(?P<a>\d{{4}})(?!\d)"
+    rf"|(?<![\d/.-])(?P<jn>\d{{1,2}})(?P<sep>[/.-])(?P<mn>\d{{1,2}})(?P=sep)(?P<an>\d{{4}})(?![\d/-]|\.\d)"
+    rf"|(?<![\d/.-])(?P<jc>\d{{1,2}})/(?P<mc>\d{{1,2}})/(?P<ac>\d{{2}})(?![\d/-]|\.\d)"
     rf"|(?<![\d-])(?P<ai>\d{{4}})-(?P<mi>\d{{2}})-(?P<ji>\d{{2}})(?![\d-])"
     rf"|(?<![\d/.-])(?P<jj>1er|\d{{1,2}})\s+(?P<mj>{_MOIS_RE})(?![\w])"
     rf"|(?<![\w.-])(?P<mm>{_MOIS_RE})\s+(?P<am>\d{{4}})(?!\d)",
@@ -505,6 +510,8 @@ def _date_ecrite(trouve: re.Match) -> tuple[str, object] | None:
             return "date", date(int(g("a")), _MOIS_ECRITS[g("m").casefold()], jour(g("j")))
         if g("jn"):
             return "date", date(int(g("an")), int(g("mn")), int(g("jn")))
+        if g("jc"):  # année à deux chiffres : 20AA
+            return "date", date(2000 + int(g("ac")), int(g("mc")), int(g("jc")))
         if g("ai"):
             return "date", date(int(g("ai")), int(g("mi")), int(g("ji")))
         if g("jj"):
@@ -547,45 +554,6 @@ def _dates_controlees(champ: str, connues: set[tuple[str, object]]) -> tuple[str
 # pas ; « les articles 2 et 3 entrent en vigueur » ne date pas tout le texte).
 RE_EFFET_ECRIT = re.compile(r"\bprend(?:ra)? effet\b|\bprise d'effet\b|\bdate d'effet\b|\bentre(?:ra)? en vigueur\b"
                             r"|\bentrée en vigueur\b")
-# Fin de phrase dans le texte normalisé ; pas le point d'un renvoi (« l. 312-1 », « art. 3 », « al. 2 »).
-RE_FIN_DE_PHRASE = re.compile(r"(?<!\b[a-z])(?<!\bart)(?<!\bal)[.;!?](?= |$)")
-
-
-def _phrases_du_passage(passage: str, texte: str) -> list[str]:
-    """Phrases (normalisées) du texte qui contiennent le passage normalisé, à chacune de ses occurrences. Une
-    fin de ligne finit aussi la phrase : le titre et « Article 3 » n'ont pas de point final."""
-    lignes = [_normaliser(ligne) for ligne in texte.splitlines() if ligne.strip()]
-    plat = " ".join(lignes)  # == _normaliser(texte)
-    fins = [0, len(plat)] + [m.end() for m in RE_FIN_DE_PHRASE.finditer(plat)]
-    position = 0
-    for ligne in lignes:
-        position += len(ligne)
-        fins.append(position)
-        position += 1
-    phrases = []
-    debut = plat.find(passage) if passage else -1
-    while debut >= 0:
-        gauche = max(f for f in fins if f <= debut)
-        droite = min(f for f in fins if f >= debut + len(passage))
-        phrases.append(plat[gauche:droite].strip())
-        debut = plat.find(passage, debut + 1)
-    return phrases
-
-
-def _date_d_effet_sure(passage_cite: str, fourni: TexteFourni) -> bool:
-    """Le passage (déjà contrôlé) parle d'effet ou de vigueur, et chaque phrase du texte qui le porte ne pose
-    aucune condition et n'écrit qu'une date."""
-    passage = _normaliser(passage_cite)
-    phrases = _phrases_du_passage(passage, fourni.texte)
-    if not RE_EFFET_ECRIT.search(passage) or not phrases:
-        return False
-    for phrase in phrases:
-        dates = {m for m in map(_date_ecrite, RE_DATE_ECRITE.finditer(phrase)) if m and m[0] == "date"}
-        if RE_CONDITION.search(phrase) or len(dates) > 1:
-            return False
-    return True
-
-
 def _champ_texte(donnees: dict, champ: str, quoi: str) -> str:
     valeur = donnees.get(champ)
     if not isinstance(valeur, str):
@@ -637,22 +605,22 @@ def _point(element: Element, donnees: dict, fourni: TexteFourni, quoi: str) -> P
     if impose:
         a_faire, absentes_faire = _dates_controlees(a_faire, connues)
 
-    # Date : gardée seulement si le passage cité l'écrit, et seulement si elle compte pour le lecteur.
+    # Date : gardée seulement si le passage cité l'écrit. Le code ne l'écrit jamais lui-même : il cite
+    # l'article entier qui porte le passage (avec ses conditions, exceptions et limites), ou renvoie au texte.
     proposee = donnees.get("echeance")
     jour = _echeance(proposee, champs["passage_echeance"], fourni)
+    citation = None
     if not fourni.integral:
         etat, jour = "a_verifier", None
     elif nature == "date_d_effet_ou_vigueur":
-        # Pas de bloc date : la date d'effet, contrôlée, est écrite par le code dans « Ce que ça change »,
-        # seulement si le passage recopié parle d'effet ou d'entrée en vigueur et que sa phrase, dans le
-        # texte, ne pose aucune condition (« sous réserve de la publication du décret… ») ni seconde date.
-        if not ce_que_ca_change.endswith((".", "!", "?", "…")):
-            ce_que_ca_change += "."
-        effet = jour is not None and _date_d_effet_sure(champs["passage_echeance"], fourni)
-        ce_que_ca_change += f" Prend effet le {date_fr(jour)}." if effet else f" Date d'effet : {A_VERIFIER.lower()}."
-        etat, jour = "sans_bloc", None
+        # Entrée en vigueur : l'article n'est cherché que si le passage recopié parle d'effet ou de vigueur.
+        effet = jour is not None and RE_EFFET_ECRIT.search(_normaliser(champs["passage_echeance"]))
+        citation = article_du_passage(fourni.texte, champs["passage_echeance"], fourni.tronque) if effet \
+            else Citation()
+        etat, jour = nature, None
     elif jour is not None and nature in ("date_limite", "debut_regle_lecteur"):
         etat = nature
+        citation = article_du_passage(fourni.texte, champs["passage_echeance"], fourni.tronque)
     elif proposee is None and nature is None and not champs["passage_echeance"] and not fourni.tronque:
         etat, jour = "aucune", None
     else:  # date refusée par le contrôle, nature incohérente, ou texte tronqué sans date dans la partie lue
@@ -665,6 +633,7 @@ def _point(element: Element, donnees: dict, fourni: TexteFourni, quoi: str) -> P
         echeance=jour,
         texte_tronque=fourni.tronque,
         etat_date=etat,
+        citation=citation,
         impose=impose,
         dates_non_retrouvees=tuple(absentes_titre + absentes_change + absentes_faire),
     )

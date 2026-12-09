@@ -173,7 +173,8 @@ def test_chaque_point_a_sa_source():
         assert p.element.url in bloc
         assert rediger.date_fr(p.element.date) in bloc
     assert "5 janvier 2027" in blocs[0] and "ACPR, publication du 8 janvier 2027" in blocs[1]
-    assert "1er mars 2027" in blocs[0]
+    # La date du Point n'est jamais écrite par le code (tour 4) : citation de l'article, ou renvoi au texte.
+    assert "**Échéance** : à lire dans le texte." in blocs[0] and "1er mars 2027" not in blocs[0]
 
 
 def test_plafond_de_cout(tmp_path, monkeypatch, identifiants_piste, capsys):
@@ -904,38 +905,38 @@ def _en_bref(edition: str) -> str:
     return edition.split("## En bref", 1)[1].split("\n---", 1)[0]
 
 
-@pytest.mark.parametrize("nature, echeance, passage, bloc", [
-    ("date_limite", "2027-03-31", "avant le 31 mars 2027", "**Échéance.** 31 mars 2027"),
-    ("debut_regle_lecteur", "2026-11-20", "applicables à compter du 20 novembre 2026",
-     "**À partir du** 20 novembre 2026"),
-    ("date_d_effet_ou_vigueur", "2026-11-25", "entre en vigueur le 25 novembre 2026", None),
+@pytest.mark.parametrize("nature, echeance, passage, libelle", [
+    ("date_limite", "2027-03-31", "avant le 31 mars 2027", "Échéance"),
+    ("debut_regle_lecteur", "2026-11-20", "applicables à compter du 20 novembre 2026", "À partir du"),
+    ("date_d_effet_ou_vigueur", "2026-11-25", "entre en vigueur le 25 novembre 2026", "Entrée en vigueur"),
 ])
-def test_c1_bloc_date_selon_la_nature_de_la_date(identifiants_piste, nature, echeance, passage, bloc):
-    articles = [{"num": "1er", "content": f"<p>{TEXTE_REGLES} Article 3 : le présent arrêté entre en vigueur le "
-                                          "25 novembre 2026.</p>"}]
+def test_c1_bloc_date_selon_la_nature_de_la_date(identifiants_piste, nature, echeance, passage, libelle):
+    contenu = f"{TEXTE_REGLES} Article 3 : le présent arrêté entre en vigueur le 25 novembre 2026."
+    articles = [{"num": "1er", "content": f"<p>{contenu}</p>"}]
     [p] = _trier_un(_redaction(echeance, passage, nature=nature), articles=articles).points
     edition = rediger.rediger_edition([p], LUNDI_10B)
-    if bloc:
-        assert bloc in edition
-    else:  # date d'effet pour d'autres publics : pas de bloc ; le code l'écrit, contrôlée, dans « Ce que ça change »
-        assert p.echeance is None and "**À partir du**" not in edition
-        assert p.ce_que_ca_change == "Les règles changent. Prend effet le 25 novembre 2026."
+    # Tour 4 : le code n'écrit plus la date, il cite l'article entier qui porte le passage.
+    assert f"**{libelle}** (article 1er) : « {contenu} »" in edition
+    assert p.ce_que_ca_change == "Les règles changent." and "Prend effet" not in edition
+    assert sum(edition.count(f"**{l}**") for l in rediger.LIBELLES_DATE.values()) == 1
+    if nature == "date_d_effet_ou_vigueur":
         [refusee] = _trier_un(_redaction("2026-11-21", passage, nature=nature), articles=articles).points
-        assert refusee.ce_que_ca_change == "Les règles changent. Date d'effet : à vérifier dans le texte."
+        assert refusee.ce_que_ca_change == "Les règles changent."
+        assert "**Entrée en vigueur** : à lire dans le texte." in rediger.rediger_edition([refusee], LUNDI_10B)
         assert "« date_d_effet_ou_vigueur » : seulement la date d'effet ou d'entrée en vigueur" \
             in trier.CONSIGNE_REDACTION and "Ne l'écris pas dans ce_que_ca_change" in trier.CONSIGNE_REDACTION
-    assert ("**Échéance.**" in edition) == (nature == "date_limite")
     assert trier.SCHEMA_REDACTION["properties"]["nature_date"]["anyOf"][0]["enum"] == list(trier.NATURES_DATE)
 
 
-def test_date_d_effet_ecrite_seulement_si_le_passage_parle_d_effet_ou_de_vigueur(identifiants_piste):
+def test_article_d_entree_en_vigueur_cherche_seulement_si_le_passage_parle_d_effet_ou_de_vigueur(identifiants_piste):
     texte = ("Article 1 Les établissements de crédit transmettent leur rapport annuel à l'Autorité avant le "
              "30 juin 2027. Article 2 Le présent arrêté entre en vigueur le lendemain de sa publication.")
     redaction = dict(_redaction("2027-06-30", "avant le 30 juin 2027", nature="date_d_effet_ou_vigueur"),
                      ce_que_ca_change="Le texte entre en vigueur le lendemain de sa publication")
     [p] = _trier_un(redaction, articles=[{"num": "1", "content": f"<p>{texte}</p>"}]).points
-    assert p.ce_que_ca_change == ("Le texte entre en vigueur le lendemain de sa publication. "
-                                  "Date d'effet : à vérifier dans le texte.")
+    assert p.ce_que_ca_change == "Le texte entre en vigueur le lendemain de sa publication"
+    assert p.citation == trier.Citation() and p.echeance is None
+    assert "**Entrée en vigueur** : à lire dans le texte." in rediger.rediger_edition([p], LUNDI_10B)
 
 
 def test_dates_ecrites_par_le_modele_controlees_dans_le_texte(tmp_path, identifiants_piste, capsys):
@@ -992,6 +993,13 @@ TEXTE_DATES = ("Arrêté du 12 novembre 2026 relatif à l'article L. 312-1 du co
     ("le 29/02/2027", "le [date à vérifier dans le texte]"),
     ("relance le 15/04/2027.", "relance le [date à vérifier dans le texte]."),
     ("décret n° 2026-1234 du 5 mars 2026", "décret n° 2026-1234 du [date à vérifier dans le texte]"),
+    # Tour 4 : abréviations sans point, tirets, années à deux chiffres. Écrites dans le texte : gardées.
+    ("le 1er juil 2028", None), ("le 01-03-2027", None), ("le 1/3/27", None), ("le 30/06/27", None),
+    ("dans les 15 sept jours", None), ("l'article L. 312-12-1 du code", None), ("les 2/3 des contrats", None),
+    # Absentes du texte : remplacées.
+    ("le 1er sept 2028", "le [date à vérifier dans le texte]"), ("le 1er déc 2027", "le [date à vérifier dans le texte]"),
+    ("le 1er dec 2027", "le [date à vérifier dans le texte]"), ("le 01-03-2028", "le [date à vérifier dans le texte]"),
+    ("le 01/03/28", "le [date à vérifier dans le texte]"), ("le 30/02/27", "le [date à vérifier dans le texte]"),
 ])
 def test_formes_de_date_controlees_dans_le_texte(champ, attendu):
     controle, absentes = trier._dates_controlees(champ, trier._dates_du_texte(TEXTE_DATES))
@@ -1033,39 +1041,27 @@ def test_date_de_publication_plus_exemptee():
     assert "pas même la date de publication donnée avec le texte" in trier.CONSIGNE_REDACTION
 
 
-@pytest.mark.parametrize("texte, passage, attendu", [
-    # Sondes du relecteur (point2.py, tour 3) : « à cet effet », « contrats en vigueur au » n'ouvrent pas la porte.
-    ("Article 1 Les établissements transmettent à cet effet leur rapport avant le 30 juin 2027.",
-     "transmettent à cet effet leur rapport avant le 30 juin 2027", None),
-    ("Article 2 Les contrats en vigueur au 31 décembre 2027 sont déclarés.",
-     "Les contrats en vigueur au 31 décembre 2027", None),
-    ("Article 3 Les articles 1 et 2 entrent en vigueur le 1er juillet 2027.", "entrent en vigueur le 1er juillet 2027",
-     None),
-    # Condition dans la phrase du texte, hors du passage recopié (avant ou après, même après « art. 5 »).
-    ("Article 3 Le présent arrêté entre en vigueur le 1er juillet 2027, sous réserve de la publication du décret "
-     "mentionné à l'article 2.", "entre en vigueur le 1er juillet 2027", None),
-    ("Article 3 Sous réserve de l'avis de la commission, le présent arrêté entre en vigueur le 1er juillet 2027.",
-     "entre en vigueur le 1er juillet 2027", None),
-    ("Article 3 Le présent arrêté entre en vigueur le 1er juillet 2027, après l'avis prévu à l'art. 5, sauf pour les "
-     "contrats en cours.", "entre en vigueur le 1er juillet 2027", None),
-    ("Article 3 Le présent arrêté prend effet le 1er juillet 2027 à défaut d'opposition.",
-     "prend effet le 1er juillet 2027", None),
-    # Deuxième date dans la phrase : la date d'effet ne vaut pas pour tout.
-    ("Article 3 Le présent arrêté entre en vigueur le 1er juillet 2027 pour les contrats conclus après le "
-     "1er janvier 2028.", "entre en vigueur le 1er juillet 2027", None),
-    # Phrase simple, même après un renvoi « l'article R. 321-1. » : date écrite.
-    ("Article 2 Les dispositions de l'article R. 321-1 sont modifiées. Article 3 Le présent arrêté entre en vigueur "
-     "le 1er juillet 2027.", "entre en vigueur le 1er juillet 2027", "1er juillet 2027"),
-    ("Article 3 La date d'effet du présent arrêté est fixée au 1er juillet 2027.",
-     "La date d'effet du présent arrêté est fixée au 1er juillet 2027", "1er juillet 2027"),
+@pytest.mark.parametrize("article, passage, cite", [
+    # Sondes du relecteur (point2.py, tour 3) : « à cet effet », « contrats en vigueur au » et les formes
+    # plurielles n'ouvrent pas la porte ; l'article n'est alors ni cité ni nommé.
+    ("Les établissements transmettent à cet effet leur rapport avant le 30 juin 2027.",
+     "transmettent à cet effet leur rapport avant le 30 juin 2027", False),
+    ("Les contrats en vigueur au 31 décembre 2027 sont déclarés.", "Les contrats en vigueur au 31 décembre 2027", False),
+    ("Les articles 1 et 2 entrent en vigueur le 1er juillet 2027.", "entrent en vigueur le 1er juillet 2027", False),
+    # Passage d'effet : l'article est cité en entier, condition comprise (tour 4), sans phrase du code.
+    ("Le présent arrêté entre en vigueur le 1er juillet 2027, après l'avis prévu à l'art. 5, sauf pour les contrats "
+     "en cours.", "entre en vigueur le 1er juillet 2027", True),
+    ("La date d'effet du présent arrêté est fixée au 1er juillet 2027.",
+     "La date d'effet du présent arrêté est fixée au 1er juillet 2027", True),
 ])
-def test_date_d_effet_seulement_si_sa_phrase_ne_pose_ni_condition_ni_seconde_date(texte, passage, attendu):
-    p = _point("Arrêté du 1er décembre 2026\n\n" + texte, ce_que_ca_change="Les règles changent pour les banques",
+def test_entree_en_vigueur_citee_seulement_si_le_passage_parle_d_effet_ou_de_vigueur(article, passage, cite):
+    p = _point(f"Arrêté du 1er décembre 2026\n\nArticle 3\n{article}",
+               ce_que_ca_change="Les règles changent pour les banques",
                echeance=trier._date_ecrite(trier.RE_DATE_ECRITE.search(passage))[1].isoformat(),
                nature_date="date_d_effet_ou_vigueur", passage_echeance=passage)
-    fin = f"Prend effet le {attendu}." if attendu else "Date d'effet : à vérifier dans le texte."
-    assert p.ce_que_ca_change == f"Les règles changent pour les banques. {fin}"
-    assert p.echeance is None and p.etat_date == "sans_bloc"
+    assert p.ce_que_ca_change == "Les règles changent pour les banques"
+    assert p.echeance is None and p.etat_date == "date_d_effet_ou_vigueur"
+    assert p.citation == (trier.Citation("3", article) if cite else trier.Citation())
 
 
 def test_c2_textes_fixes_quand_rien_n_est_ecrit_ou_que_c_est_refuse(identifiants_piste, monkeypatch):

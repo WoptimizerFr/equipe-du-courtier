@@ -4,7 +4,7 @@ Aucun modèle. Lecture par liste blanche : la décision est découpée en articl
 phrase de chaque article doit correspondre, d'un bout à l'autre, à un gabarit connu :
 - un transfert : un seul cédant et un seul bénéficiaire, chacun suivi de son siège ;
 - un agrément : une seule entreprise, suivie de son siège ;
-- le constat de caducité de l'agrément d'une entreprise (après une fusion), non repris dans la ligne ;
+- le constat de caducité de l'agrément d'un cédant de la décision, non repris dans la ligne ;
 - le rappel de la date d'effet d'un transfert unique, sans aucun nom ;
 - une phrase d'effet (« La présente décision prend effet… », « Le transfert prendra effet… ») ;
 - la phrase de publication au Journal officiel (avec ou sans le délai d'observation des créanciers).
@@ -18,7 +18,8 @@ lue, et la ligne renvoie au texte sans nom ni date. Mieux vaut une ligne qui ren
 qui en oublie la moitié.
 
 Date d'effet : écrite seulement si chaque phrase d'effet est de la forme simple « … prend effet le
-<date> » et qu'elles donnent toutes la même date. Une phrase d'effet qui dit autre chose (condition, portée,
+<date> », qu'elles donnent toutes la même date et que le sujet d'une d'elles couvre toute la ligne (la
+décision ; ou, pour une opération unique, « l'opération » ou « le transfert » qui la désigne). Une phrase d'effet qui dit autre chose (condition, portée,
 plusieurs dates, immatriculation au registre du commerce) donne « Date d'effet : à vérifier dans le
 texte. » ; une phrase d'effet sans date, « Date d'effet : à lire dans le texte. ».
 """
@@ -47,7 +48,8 @@ _POINT_ADMIS = (r"\b(?:bd|av|ul|St|Ste|bât|imm)\."
                 r"|\)\.(?= \d{1,2}\. )")
 # Marques d'une autre partie (décision du contrôleur, 09/12/2026) et d'une autre opération.
 _PARTIE = (r"(?i:\bsièges?\b|\bsiren\b|\blei\b|\bregistres?\b|\bau profit\b|\bainsi qu|\bsociétés?\b"
-           r"|\bmutuelles?\b|\bcaisses?\b|\binstitutions?\b)|\bet à\b")
+           r"|\bmutuelles?\b|\bcaisses?\b|\binstitutions?\b|\bentreprises?\b|\bdénommée\b|\bunions?\b"
+           r"|\bsuccursales?\b|\bpuis\b)|\bet à\b")
 _OPERATION = r"(?i:\bagré|\bapprouv|\btransf[eé]r|\bretir|\bretraits?\b|\bcaducit|\beffets?\b|\bvigueur\b)"
 
 
@@ -97,11 +99,14 @@ _RCS = (r"à compter de l'immatriculation de la société au [Rr]egistre du comm
         r"(?: dont l'avis sera inséré au Bulletin officiel des annonces civiles et commerciales?)?"
         r"(?: en application de l'article R\. ?\d+(?:-\d+)* du code de commerce)?")
 _PUBLIEE = r"[Ll]a présente décision sera publiée au Journal officiel de la République française"
-_SUJET_EFFET = (r"(?:[Ll]a présente décision|[Ll]a décision|[Cc]ette décision|[Ll]'opération"
-                r"|[Ll]e transfert(?: de portefeuille)?|[Ll]a caducité|" + _PUBLIEE + " et)")
+# Le sujet dit ce que la date concerne : la décision entière, l'opération, le transfert ou la caducité.
+_SUJET_EFFET = (r"(?:(?P<decision>[Ll]a présente décision|[Ll]a décision|[Cc]ette décision|" + _PUBLIEE + " et)"
+                r"|(?P<operation>[Ll]'opération)|(?P<transfert>[Ll]e transfert(?: de portefeuille)?)"
+                r"|(?P<caducite>[Ll]a caducité))")
 _VERBE_EFFET = r"(?:prend|prendra) effet|(?:entre|entrera) en vigueur"
 RE_EFFET = re.compile(
     rf"(?P<avant>{_MOMENT}, )?{_SUJET_EFFET} (?:{_VERBE_EFFET}) (?P<moment>{_RCS}|{_MOMENT})\.{_FIN}")
+SUJETS = ("decision", "operation", "transfert", "caducite")
 RE_PUBLICATION = re.compile(
     r"(?:En l'absence d'observations des créanciers dans le délai prévu au (?:premier|deuxième|troisième) alinéa "
     r"de l'article (?:(?:[LR]\. ?)?\d+(?:-\d+)* du [Cc]ode (?:des assurances|de la mutualité|de la sécurité sociale)"
@@ -177,7 +182,7 @@ def lire(texte: str) -> Decision | None:
         return None
     operations: list[tuple[str, str, str]] = []
     rappels = 0
-    simples: set[date] = set()
+    simples: list[tuple[str, date]] = []  # (sujet de la phrase, date) des phrases d'effet qui ne disent qu'une date
     autres: list[str] = []  # phrases d'effet qui ne se réduisent pas à une date
     caducs: list[str] = []  # entreprises dont l'agrément devient caduc : non écrites, mais contrôlées
     for article in lus:
@@ -194,12 +199,12 @@ def lire(texte: str) -> Decision | None:
                 jour = _jour(RE_DATE.search(trouve.group("date")))
                 if jour is None:
                     return None
-                simples.add(jour)
+                simples.append(("transfert", jour))
             elif nature == "effet":
                 jour = _jour(RE_DATE.search(trouve.group("moment"))) if RE_MOMENT_SIMPLE.fullmatch(
                     trouve.group("moment")) and not trouve.group("avant") else None
                 if jour is not None:
-                    simples.add(jour)
+                    simples.append((next(sujet for sujet in SUJETS if trouve.group(sujet)), jour))
                 else:
                     autres.append(trouve.group(0))
             elif nature == "caducite":
@@ -210,12 +215,23 @@ def lire(texte: str) -> Decision | None:
     noms = [nom for _, cedant, beneficiaire in operations for nom in (cedant, beneficiaire) if nom] + caducs
     if any(RE_LIEN_DANS_UN_NOM.search(nom) for nom in noms):
         return None
-    if len(simples) > 1:
+    # Une caducité n'est admise que pour un cédant de la décision (suite d'un transfert total).
+    cedants = {cedant.casefold() for nature, cedant, _ in operations if nature == "transfert"}
+    if any(nom.casefold() not in cedants for nom in caducs):
+        return None
+    if len({jour for _, jour in simples}) > 1:
         return None
     if autres:
         a_verifier = any(RE_CONDITION.search(phrase) or RE_DATE.search(phrase) for phrase in autres)
         return Decision(tuple(operations), effet=EFFET_A_VERIFIER if a_verifier or simples else EFFET_A_LIRE)
-    return Decision(tuple(operations), date_effet=next(iter(simples)) if simples else None)
+    # La date vaut pour toute la ligne : avec plusieurs opérations, seule une phrase sur la décision la donne ;
+    # avec une seule, « L'opération » la désigne, « Le transfert » aussi si c'en est un. Jamais « La caducité ».
+    seule = operations[0][0] if len(operations) == 1 else None
+    designent = {"decision"} | ({"operation"} if seule else set()) | ({"transfert"} if seule == "transfert" else set())
+    retenues = {jour for sujet, jour in simples if sujet in designent}
+    if retenues:
+        return Decision(tuple(operations), date_effet=next(iter(retenues)))
+    return Decision(tuple(operations), effet=EFFET_A_VERIFIER if simples else None)
 
 
 def ligne_a_lire(titre: str) -> str:

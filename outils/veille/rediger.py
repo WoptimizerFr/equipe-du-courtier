@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 from datetime import date, timedelta
 
+from .citations import Citation
 from .legifrance import URL_TEXTE_JORF
 from .modele import date_fr
 from .trier import A_VERIFIER, AUCUNE_DATE, DATE_A_VERIFIER, Ecarte, EnBref, Point, sans_adresse
@@ -24,6 +25,9 @@ RE_A_ECHAPPER = re.compile(r"([\\`*_\[\]<>])")
 NOTE_ACPR = "Résumé établi d'après le titre de la publication : lis-la avant d'agir."
 NOTE_TEXTE_LONG = "Texte long : résumé fait sur le début du texte, à lire en entier."
 TITRE_EN_BREF = "En bref"
+LIBELLES_DATE = {"date_limite": "Échéance", "debut_regle_lecteur": "À partir du",
+                 "date_d_effet_ou_vigueur": "Entrée en vigueur"}
+A_LIRE_DANS_LE_TEXTE = "à lire dans le texte"
 # Semaine sans point principal (décision du contrôleur, 09/12/2026, révisable par Laurent).
 OUVERTURE_SANS_POINT = "aucun texte retenu cette semaine ne change les obligations du courtier."
 
@@ -76,14 +80,16 @@ def _lien(point: Point | EnBref | Ecarte) -> str:
 
 
 def _ligne_date(point: Point) -> list[str]:
-    """Le bloc date : seulement une date limite ou le début d'une règle pour le lecteur, ou ce qui est vrai."""
+    """Le bloc date. Aucune date n'est écrite par le code : l'article qui la porte est cité en entier, ou le
+    lecteur est renvoyé au texte."""
     etat = point.etat_date or ("date_limite" if point.echeance else "a_verifier")
-    if etat == "sans_bloc":
-        return []
-    if etat == "date_limite" and point.echeance:
-        return [f"**Échéance.** {date_fr(point.echeance)}", ""]
-    if etat == "debut_regle_lecteur" and point.echeance:
-        return [f"**À partir du** {date_fr(point.echeance)}", ""]
+    if etat in LIBELLES_DATE:
+        libelle, citation = LIBELLES_DATE[etat], point.citation or Citation()
+        if citation.texte:
+            return [f"**{libelle}** (article {_md(citation.article)}) : « {_md(citation.texte)} »", ""]
+        if citation.article:
+            return [f"**{libelle}** : {A_LIRE_DANS_LE_TEXTE}, article {_md(citation.article)}.", ""]
+        return [f"**{libelle}** : {A_LIRE_DANS_LE_TEXTE}.", ""]
     if etat == "aucune":
         return [f"**Échéance.** {AUCUNE_DATE}", ""]
     return [f"**Échéance.** {A_VERIFIER}", ""]
