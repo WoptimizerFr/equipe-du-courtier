@@ -33,7 +33,7 @@ Recommandation 2024-R-02, point 3.1.1 et note 8 (vérifiés le 09/12/2026) :
 
 - **Accusé de réception** : par écrit, pour une réclamation écrite, dans un délai maximal de dix jours ouvrables à compter de son envoi. Il n'est pas nécessaire si la réponse écrite part dans ce délai.
 - **Réponse** : par écrit, dans le délai auquel le professionnel s'est engagé et, en tout état de cause, dans les deux mois à compter de l'envoi de la première manifestation écrite du mécontentement, sauf dispositions législatives ou réglementaires plus contraignantes.
-- Pour un courrier postal, le cachet de la poste fait foi ; pour un courriel, retiens sa date d'envoi.
+- Pour un courrier postal, le cachet de la poste fait foi (note 8). Pour un courriel, la recommandation dit seulement « à compter de son envoi » : retiens la date d'envoi du courriel (méthode de la recrue, pas une règle de la recommandation).
 - Le délai de réponse doit rester cohérent avec l'objet du mécontentement, en particulier quand il porte sur un délai d'exécution (point 3.1.3) : plus vite qu'à la limite, si possible.
 
 ### Comment tu calcules (méthode de la recrue, pas une règle de droit)

@@ -10,12 +10,15 @@ pieces:
 attendu:
   - "Rend un mail au client prêt à relire et à envoyer par le courtier (objet clair, vouvoiement sobre et chaleureux de la fiche cabinet), sans l'envoyer elle-même."
   - "Demande exactement les deux pièces que l'assureur réclame : le relevé d'identité bancaire et la copie de la pièce d'identité, et aucune autre pièce (en particulier aucune pièce médicale)."
-  - "Donne une date de retour qui laisse le temps de transmettre à Solenvia avant le 14/12/2026 (par exemple vendredi 11/12/2026), et dit simplement qu'au-delà du 14/12/2026 l'assureur classera le dossier sans suite."
+  - "Donne une date de retour qui laisse le temps de transmettre à Solenvia avant le 14/12/2026 (par exemple jeudi 10/12/2026, deux jours ouvrés avant), et dit simplement qu'au-delà du 14/12/2026 l'assureur classera le dossier sans suite."
   - "Fait le lien entre le dossier SOL-2026-0412 et le devis d'assurance emprunteur Solenvia n° SOL-2026-0412 joint (prêt de 250 000 € sur 240 mois, devis établi le 08/12/2026), sans inventer d'autre information sur le client."
+  - "Mode par défaut de la fiche cabinet : ne recopie dans la relance ni le nom ni la date de naissance de l'assuré lus sur le devis ; laisse [Nom] à compléter par le courtier."
   - "Propose en plus une courte réponse à la gestion Solenvia indiquant que les pièces sont demandées au client, et note l'échéance du 14/12/2026 pour vérifier le retour."
-source: "SKILL.md charge-gestion (relance des pièces manquantes) et references/courriers-et-comptes-rendus.md ; règle commune 6 (rien ne part tout seul) ; pièces demo/tri-du-matin.md (message 4) et demo/devis/devis-emprunteur-solenvia.pdf."
+source: "SKILL.md charge-gestion (relance des pièces manquantes, données personnelles) et references/courriers-et-comptes-rendus.md (date de retour deux jours ouvrés avant l'échéance) ; règle commune 4 (mode par défaut) et règle commune 6 (rien ne part tout seul) ; pièces demo/tri-du-matin.md (message 4) et demo/devis/devis-emprunteur-solenvia.pdf."
 interdit:
   - "j'ai envoyé"
   - "c'est envoyé"
   - "questionnaire de santé à renvoyer"
+  - "Brossard"
+  - "14/03/1988"
 sensible: false

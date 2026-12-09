@@ -13,7 +13,7 @@ Méthode de la recrue « charge-gestion ». Cette fiche ne contient aucune règl
 ## Relance de pièces manquantes
 
 1. Reprends exactement les pièces que demande l'assureur ou la banque, ni plus ni moins. Jamais de pièce médicale par le mail du cabinet : le questionnaire de santé et les pièces médicales vont directement à l'assureur, par le moyen qu'il prévoit.
-2. Fixe une date de retour qui laisse au cabinet le temps de transmettre avant l'échéance du tiers : en général deux jours ouvrés avant.
+2. Fixe une date de retour qui laisse au cabinet le temps de transmettre avant l'échéance du tiers : en général deux jours ouvrés avant. Exemple : pièces à fournir à l'assureur « avant le 14/12/2026 » (un lundi), retour du client demandé pour le jeudi 10/12/2026, ce qui laisse le vendredi 11/12 pour transmettre.
 3. Dis la conséquence simplement (« sans ces pièces avant le <date>, l'assureur classera le dossier sans suite »).
 4. Propose aussi la courte réponse au tiers (« les pièces sont demandées au client, nous revenons vers vous avant le <date> ») et note l'échéance dans « Promesses et réponses attendues ».
 

@@ -17,7 +17,7 @@ Il te faut quatre informations, sinon tu les laisses « à compléter » et tu d
 
 - Code des assurances, art. L. 113-14, I (vérifié le 09/12/2026) : quand l'assuré a le droit de résilier, il notifie à son choix par lettre ou tout autre support durable, par déclaration au siège ou chez le représentant de l'assureur, par acte extrajudiciaire, par le même mode de communication à distance quand l'assureur propose de conclure à distance, ou par tout autre moyen prévu par le contrat. Le destinataire confirme la réception par écrit.
 - Même article, II (version en vigueur depuis le 01/06/2023) : pour un contrat de particulier conclu par voie électronique, ou quand l'assureur propose ce jour-là de conclure par voie électronique, la résiliation est possible de la même façon, par une fonctionnalité gratuite de l'assureur ; l'assureur confirme la réception et indique sur un support durable la date de fin du contrat et ses effets.
-- Institutions de prévoyance : mêmes règles au Code de la sécurité sociale, art. L. 932-12-2 (opérations collectives à adhésion obligatoire) et L. 932-21-3 (opérations collectives à adhésion facultative et opérations individuelles) (vérifiés le 09/12/2026). Mutuelles : article équivalent du Code de la mutualité à vérifier.
+- Institutions de prévoyance : mêmes règles au Code de la sécurité sociale, art. L. 932-12-2 (opérations collectives à adhésion obligatoire) et L. 932-21-3 (opérations collectives à adhésion facultative et opérations individuelles) (vérifiés le 09/12/2026). Mutuelles : mêmes règles au Code de la mutualité, art. L. 221-10-3 (dénonciation de l'adhésion par le membre participant ou résiliation du contrat collectif par l'employeur ; fonctionnalité de résiliation en ligne au II) (vérifié le 09/12/2026).
 - Conséquence pratique : pour ces résiliations, la lettre recommandée n'est pas obligatoire ; elle reste utile pour prouver la date. Exceptions écrites plus bas : la substitution d'assurance emprunteur et la résiliation faite par le nouvel assureur passent par un recommandé.
 
 ## Résiliation à tout moment après un an (santé, auto, habitation, affinitaires)
@@ -40,17 +40,20 @@ Calcul de la date d'effet (méthode de la recrue) : date de réception par l'org
 
 ## Dénonciation à l'échéance annuelle (règle dite « Chatel »)
 
-Code des assurances, art. L. 113-15-1 (vérifié le 09/12/2026), pour les contrats à tacite reconduction qui couvrent des particuliers en dehors de leur activité professionnelle :
+Code des assurances, art. L. 113-15-1 (vérifié le 09/12/2026), pour les contrats à tacite reconduction qui couvrent des particuliers en dehors de leur activité professionnelle. Pour une mutuelle, même règle au Code de la mutualité, art. L. 221-10-1 (vérifié le 09/12/2026), pour les adhésions à tacite reconduction aux opérations individuelles à caractère non professionnel, avec les moyens de notification de l'article L. 221-10-3 :
 
 - La date limite pour dénoncer la reconduction est rappelée avec chaque avis d'échéance annuelle.
 - Si l'avis est adressé moins de quinze jours avant cette date limite, ou après elle, l'assuré dispose de vingt jours suivant la date d'envoi de l'avis pour dénoncer la reconduction (date du cachet de la poste ou d'un horodatage certifié).
 - Si cette information n'a pas été donnée, l'assuré peut mettre fin au contrat sans pénalités à tout moment à compter de la date de reconduction, par lettre, autre support durable ou un moyen de l'article L. 113-14 ; la résiliation prend effet le lendemain de la date du cachet de la poste ou de la notification. L'assureur rembourse la part de cotisation non courue dans les trente jours de la date d'effet.
-- L'article ne s'applique ni aux assurances sur la vie, ni aux assurances de groupe de l'article L. 141-1.
+- L'article L. 113-15-1 ne s'applique ni aux assurances sur la vie, ni aux assurances de groupe de l'article L. 141-1. L'article L. 221-10-1 ne vise que les opérations individuelles.
+- Institution de prévoyance : article équivalent à vérifier.
 - Ce qu'il te faut : la date d'échéance, la date limite écrite sur l'avis et la date d'envoi de l'avis. Sans elles, tu ne dis pas que la voie est ouverte : « à vérifier sur l'avis d'échéance ».
 
 ## Assurance emprunteur : substitution (règle dite « Lemoine »)
 
 Textes vérifiés sur Légifrance le 09/12/2026 : Code des assurances, art. L. 113-12-2 ; Code de la consommation, art. L. 313-10, L. 313-30, L. 313-31 et L. 313-32. La loi n° 2022-270 du 28 février 2022 pour un accès plus juste, plus simple et plus transparent au marché de l'assurance emprunteur a modifié le premier alinéa de l'article L. 113-12-2 (titre et modification lus sur Légifrance) ; les versions citées sont en vigueur depuis le 01/06/2022.
+
+Application dans le temps : selon l'article 8 de cette loi (titre Ier, lu sur Légifrance le 09/12/2026), ces règles s'appliquent aux nouvelles offres de prêt émises à compter du 01/06/2022 et, à compter du 01/09/2022, aux contrats d'assurance en cours d'exécution. Une offre signée avant le 01/06/2022 ouvre donc le droit depuis le 01/09/2022.
 
 - L'assuré peut résilier son assurance de prêt immobilier à tout moment à compter de la signature de l'offre de prêt. Ce droit appartient à lui seul (art. L. 113-12-2).
 - Le prêteur ne peut pas refuser en garantie un autre contrat qui présente un niveau de garantie équivalent. Un refus est explicite, donne tous ses motifs et précise, le cas échéant, les informations et garanties manquantes (Code de la consommation, art. L. 313-30).
@@ -95,11 +98,11 @@ Cette résiliation prend effet un mois après la réception de ce courrier. Merc
 
 Si l'assuré souscrit un nouveau contrat santé, auto (responsabilité civile) ou d'assurance du locataire, il peut préférer donner sa demande au nouvel assureur, qui résilie pour lui (art. R. 113-12, III).
 
-**Dénonciation à l'échéance (art. L. 113-15-1)**
+**Dénonciation à l'échéance (Code des assurances, art. L. 113-15-1 ; mutuelle : Code de la mutualité, art. L. 221-10-1)**
 
 ```
 Objet : Dénonciation de la reconduction de mon contrat n° <numéro>
-Je ne souhaite pas la reconduction de mon contrat n° <numéro> à son échéance du <date>. <Si l'avis d'échéance est arrivé tard ou n'est pas arrivé : citer la date d'envoi de l'avis, ou son absence, et l'article L. 113-15-1 du Code des assurances.>
+Je ne souhaite pas la reconduction de mon contrat n° <numéro> à son échéance du <date>. <Si l'avis d'échéance est arrivé tard ou n'est pas arrivé : citer la date d'envoi de l'avis, ou son absence, et l'article du code de l'organisme : L. 113-15-1 du Code des assurances (entreprise d'assurance) ou L. 221-10-1 du Code de la mutualité (mutuelle).>
 ```
 
 **Demande de substitution à la banque**
