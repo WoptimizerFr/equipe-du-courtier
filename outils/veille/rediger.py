@@ -11,7 +11,7 @@ from datetime import date, timedelta
 
 from .legifrance import URL_TEXTE_JORF
 from .modele import date_fr
-from .trier import A_VERIFIER, AUCUNE_DATE, DATE_A_VERIFIER, Ecarte, EnBref, Point
+from .trier import A_VERIFIER, AUCUNE_DATE, DATE_A_VERIFIER, Ecarte, EnBref, Point, sans_adresse
 
 TITRE = "La veille du courtier"
 MENTION = (
@@ -21,9 +21,6 @@ MENTION = (
 )
 SIGNATURE = "La veille du courtier, par L'équipe du courtier, logiciel libre sous licence MIT."
 RE_A_ECHAPPER = re.compile(r"([\\`*_\[\]<>])")
-# Seule l'adresse de l'Element est un lien : une adresse écrite par le modèle est retirée.
-RE_ADRESSE_WEB = re.compile(r"(?i)\b(?:https?://|www\.)\S+")
-ADRESSE_RETIREE = "adresse retirée"
 NOTE_ACPR = "Résumé établi d'après le titre de la publication : lis-la avant d'agir."
 NOTE_TEXTE_LONG = "Texte long : résumé fait sur le début du texte, à lire en entier."
 TITRE_EN_BREF = "En bref"
@@ -56,19 +53,10 @@ def _md(texte: str) -> str:
     return RE_A_ECHAPPER.sub(r"\\\1", re.sub(r"\s+", " ", texte).strip())
 
 
-def _sans_adresse(texte: str) -> str:
-    """Retire les adresses web d'un champ écrit par le modèle (la ponctuation finale reste)."""
-    def retirer(trouve: re.Match) -> str:
-        adresse = trouve.group(0)
-        fin = adresse.rstrip(".,;:!?)»")
-        return ADRESSE_RETIREE + adresse[len(fin):]
-
-    return RE_ADRESSE_WEB.sub(retirer, texte)
-
-
 def _modele(texte: str) -> str:
-    """Champ écrit par le modèle : sans adresse web, sur une ligne, Markdown neutralisé."""
-    return _md(_sans_adresse(texte))
+    """Champ écrit par le modèle : sans adresse web (seule l'adresse de l'Element est un lien), sur une ligne,
+    Markdown neutralisé."""
+    return _md(sans_adresse(texte))
 
 
 def _adresse(url: str) -> str:

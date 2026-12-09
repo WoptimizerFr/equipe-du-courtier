@@ -111,10 +111,11 @@ TEXTE_ARRETE = "Article 1er : les frais d'inscription sont portés à 40 euros �
 class FauxLegifrance:
     """Requêteur PISTE : jeton et /consult/jorf ; rien d'autre n'est permis."""
 
-    def __init__(self, articles=None, statut=200, fixtures=None):
+    def __init__(self, articles=None, statut=200, fixtures=None, notice="<p>Publics concernés : intermédiaires.</p>"):
         self.appels: list[tuple[str, str, dict | None]] = []
         self.statut = statut
         self.articles = articles
+        self.notice = notice  # vide pour une décision de l'ACPR (jamais de notice au Journal officiel)
         self.fixtures = fixtures or {}  # identifiant JORFTEXT -> réponse /consult/jorf (JSON brut)
 
     def __call__(self, methode, url, entetes, corps=None):
@@ -128,7 +129,7 @@ class FauxLegifrance:
             articles = self.articles if self.articles is not None else [
                 {"id": "JORFARTI000000000001", "num": "1er", "content": f"<p>{TEXTE_ARRETE}</p>"}]
             return self.statut, json.dumps({"id": ident, "title": "Arrêté du 26 novembre 2026",
-                                            "notice": "<p>Publics concernés : intermédiaires.</p>",
+                                            "notice": self.notice,
                                             "articles": articles, "sections": []})
         raise AssertionError(f"adresse non prévue : {url}")
 
@@ -869,7 +870,7 @@ def test_adresses_ecrites_par_le_modele_neutralisees():
                     echeance=None)
     edition = rediger.rediger_edition([p], date(2027, 1, 11))
     assert "exemple.invalid" not in edition and "autre.invalid" not in edition
-    assert edition.count(rediger.ADRESSE_RETIREE) == 3
+    assert edition.count(trier.ADRESSE_RETIREE) == 3
     html = envoyer.markdown_en_html(edition)
     assert re.findall(r'href="([^"]+)"', html) == [f"{URL_JO}JORFTEXT000000000001"]
 
@@ -945,18 +946,19 @@ def test_dates_ecrites_par_le_modele_controlees_dans_le_texte(tmp_path, identifi
                      ce_que_ca_change="Les seuils s'appliquent dès le 20 novembre 2026, puis à compter du "
                                       "1er mars 2027.")
     [p] = _trier_un(redaction).points
-    # Écrites dans le texte (même sous une autre forme) ou date de publication : gardées.
-    assert p.ce_qui_sort == "Avis publié le 19 novembre 2026"
+    # Écrites dans le texte (même sous une autre forme) : gardées. La date de publication n'est pas dans le texte :
+    # remplacée (tour 3 ; elle ne justifie jamais « s'applique dès le 19 novembre »).
+    assert p.ce_qui_sort == "Avis publié le [date à vérifier dans le texte]"
     assert p.ce_que_ca_change == ("Les seuils s'appliquent dès le 20 novembre 2026, puis à compter du "
                                   "[date à vérifier dans le texte].")
     assert p.a_faire == "Remets la fiche avant le 31/03/2027, puis relance le [date à vérifier dans le texte]."
-    assert p.dates_non_retrouvees == ("1er mars 2027", "15/04/2027")
+    assert p.dates_non_retrouvees == ("19 novembre 2026", "1er mars 2027", "15/04/2027")
     edition = rediger.rediger_edition([p], LUNDI_10B)
     assert "1er mars 2027" not in edition and "15/04/2027" not in edition
-    assert edition.count("\\[date à vérifier dans le texte\\]") == 2
+    assert edition.count("\\[date à vérifier dans le texte\\]") == 3
     notes = rediger.notes_relecture([], [], [p])
     assert notes.split("## Dates non retrouvées dans le texte", 1)[1].strip().splitlines()[-1] == (
-        f"- {rediger._lien(p)} : 1er mars 2027, 15/04/2027.")
+        f"- {rediger._lien(p)} : 19 novembre 2026, 1er mars 2027, 15/04/2027.")
     sans = rediger.notes_relecture([], [], [_trier_un(_redaction()).points[0]])
     assert sans.split("## Dates non retrouvées dans le texte", 1)[1].strip().endswith("\n\nAucune.")
     # De bout en bout : la note de la semaine porte la date non retrouvée.
@@ -966,8 +968,104 @@ def test_dates_ecrites_par_le_modele_controlees_dans_le_texte(tmp_path, identifi
                           collecter=lambda du, au, sans: [jo(11, date(2026, 11, 19), "Avis à garder sur l'usure")],
                           dossier=tmp_path / "editions")
     assert code == 0
-    assert "1er mars 2027, 15/04/2027" in (tmp_path / "n" / "2026-11-23.md").read_text(encoding="utf-8")
+    assert "19 novembre 2026, 1er mars 2027, 15/04/2027" in (tmp_path / "n" / "2026-11-23.md").read_text(encoding="utf-8")
     assert "1er mars 2027" not in (tmp_path / "editions" / "2026-11-23.md").read_text(encoding="utf-8")
+
+
+TEXTE_DATES = ("Arrêté du 12 novembre 2026 relatif à l'article L. 312-1 du code de la consommation\n\nArticle 1 Les "
+               "seuils s'appliquent à compter du 1er mars 2027 aux contrats en vigueur au 30 juin 2027. Article 2 Le "
+               "présent arrêté entre en vigueur le 1er juillet 2028.")
+
+
+@pytest.mark.parametrize("champ, attendu", [
+    # Sondes du relecteur (dates.py, tour 3) : formes écrites dans le texte, gardées.
+    ("dès le 1er mars 2027", None), ("dès le 1 mars 2027", None), ("dès le 01/03/2027", None),
+    ("dès le 2027-03-01", None), ("le 01.03.2027", None), ("le 30 juin 2027", None), ("le 12 novembre 2026", None),
+    ("au 1er juillet", None), ("en mars 2027", None), ("à partir de juillet 2028", None), ("le 1er juil. 2028", None),
+    ("article L. 312-1 du code", None), ("article L. 312-12 juin", None),
+    # Absentes du texte : remplacées, la ponctuation reste.
+    ("le 1er mars 2028", "le [date à vérifier dans le texte]"), ("le 01/03/2028", "le [date à vérifier dans le texte]"),
+    ("au 2 juillet", "au [date à vérifier dans le texte]"), ("en mars 2028", "en [date à vérifier dans le texte]"),
+    ("à partir de juillet 2027", "à partir de [date à vérifier dans le texte]"),
+    ("le 1er janv. 2028", "le [date à vérifier dans le texte]"), ("le 01.03.2028", "le [date à vérifier dans le texte]"),
+    ("le 1er Mars 2029", "le [date à vérifier dans le texte]"), ("le 31 février 2027", "le [date à vérifier dans le texte]"),
+    ("le 29/02/2027", "le [date à vérifier dans le texte]"),
+    ("relance le 15/04/2027.", "relance le [date à vérifier dans le texte]."),
+    ("décret n° 2026-1234 du 5 mars 2026", "décret n° 2026-1234 du [date à vérifier dans le texte]"),
+])
+def test_formes_de_date_controlees_dans_le_texte(champ, attendu):
+    controle, absentes = trier._dates_controlees(champ, trier._dates_du_texte(TEXTE_DATES))
+    assert controle == (attendu or champ)
+    assert bool(absentes) == (attendu is not None)
+
+
+def test_adresse_retiree_avant_le_controle_des_dates(identifiants_piste):
+    # Une date d'adresse n'est ni remplacée dans l'adresse (« adresse retirée à vérifier dans le texte]/x »), ni
+    # signalée au relecteur.
+    assert trier._dates_controlees("voir https://www.legifrance.gouv.fr/jorf/2026-11-19/x pour", set()) == (
+        "voir adresse retirée pour", [])
+    redaction = dict(_redaction(), ce_que_ca_change="Détails sur https://www.legifrance.gouv.fr/jorf/2026-11-19/x.")
+    [p] = _trier_un(redaction).points
+    assert p.ce_que_ca_change == "Détails sur adresse retirée." and p.dates_non_retrouvees == ()
+    assert "à vérifier dans le texte\\]/x" not in rediger.rediger_edition([p], LUNDI_10B)
+    assert rediger.notes_relecture([], [], [p]).rstrip().endswith("Aucune.")
+
+
+DECRET_LENDEMAIN = ("Décret n° 2026-1100 du 17 novembre 2026 relatif à l'information des emprunteurs\n\nArticle 1 Les "
+                    "intermédiaires en crédit remettent la fiche à l'emprunteur. Article 2 Le présent décret entre en "
+                    "vigueur le lendemain de sa publication au Journal officiel de la République française.")
+POINT_BASE = {"pour_les_intermediaires": True, "publics_vises": "", "raison": "r", "ce_qui_sort": "Décret",
+              "statut_a_faire": "incertain", "passage_a_faire": "", "a_faire": "", "echeance": None,
+              "nature_date": None, "passage_echeance": ""}
+
+
+def _point(texte: str, **champs) -> trier.Point:
+    element = Element("Légifrance : Journal officiel", date(2026, 11, 19), "Décret n° 2026-1100",
+                      f"{URL_JO}JORFTEXT000000000001", "")
+    return trier._point(element, dict(POINT_BASE, **champs), trier.TexteFourni(texte, integral=True), "q")
+
+
+def test_date_de_publication_plus_exemptee():
+    # Texte en vigueur « le lendemain de sa publication », publié le 19 : « dès le 19 novembre » est faux.
+    p = _point(DECRET_LENDEMAIN, ce_que_ca_change="La règle s'applique dès le 19 novembre 2026.")
+    assert p.ce_que_ca_change == "La règle s'applique dès le [date à vérifier dans le texte]."
+    assert p.dates_non_retrouvees == ("19 novembre 2026",)
+    assert "pas même la date de publication donnée avec le texte" in trier.CONSIGNE_REDACTION
+
+
+@pytest.mark.parametrize("texte, passage, attendu", [
+    # Sondes du relecteur (point2.py, tour 3) : « à cet effet », « contrats en vigueur au » n'ouvrent pas la porte.
+    ("Article 1 Les établissements transmettent à cet effet leur rapport avant le 30 juin 2027.",
+     "transmettent à cet effet leur rapport avant le 30 juin 2027", None),
+    ("Article 2 Les contrats en vigueur au 31 décembre 2027 sont déclarés.",
+     "Les contrats en vigueur au 31 décembre 2027", None),
+    ("Article 3 Les articles 1 et 2 entrent en vigueur le 1er juillet 2027.", "entrent en vigueur le 1er juillet 2027",
+     None),
+    # Condition dans la phrase du texte, hors du passage recopié (avant ou après, même après « art. 5 »).
+    ("Article 3 Le présent arrêté entre en vigueur le 1er juillet 2027, sous réserve de la publication du décret "
+     "mentionné à l'article 2.", "entre en vigueur le 1er juillet 2027", None),
+    ("Article 3 Sous réserve de l'avis de la commission, le présent arrêté entre en vigueur le 1er juillet 2027.",
+     "entre en vigueur le 1er juillet 2027", None),
+    ("Article 3 Le présent arrêté entre en vigueur le 1er juillet 2027, après l'avis prévu à l'art. 5, sauf pour les "
+     "contrats en cours.", "entre en vigueur le 1er juillet 2027", None),
+    ("Article 3 Le présent arrêté prend effet le 1er juillet 2027 à défaut d'opposition.",
+     "prend effet le 1er juillet 2027", None),
+    # Deuxième date dans la phrase : la date d'effet ne vaut pas pour tout.
+    ("Article 3 Le présent arrêté entre en vigueur le 1er juillet 2027 pour les contrats conclus après le "
+     "1er janvier 2028.", "entre en vigueur le 1er juillet 2027", None),
+    # Phrase simple, même après un renvoi « l'article R. 321-1. » : date écrite.
+    ("Article 2 Les dispositions de l'article R. 321-1 sont modifiées. Article 3 Le présent arrêté entre en vigueur "
+     "le 1er juillet 2027.", "entre en vigueur le 1er juillet 2027", "1er juillet 2027"),
+    ("Article 3 La date d'effet du présent arrêté est fixée au 1er juillet 2027.",
+     "La date d'effet du présent arrêté est fixée au 1er juillet 2027", "1er juillet 2027"),
+])
+def test_date_d_effet_seulement_si_sa_phrase_ne_pose_ni_condition_ni_seconde_date(texte, passage, attendu):
+    p = _point("Arrêté du 1er décembre 2026\n\n" + texte, ce_que_ca_change="Les règles changent pour les banques",
+               echeance=trier._date_ecrite(trier.RE_DATE_ECRITE.search(passage))[1].isoformat(),
+               nature_date="date_d_effet_ou_vigueur", passage_echeance=passage)
+    fin = f"Prend effet le {attendu}." if attendu else "Date d'effet : à vérifier dans le texte."
+    assert p.ce_que_ca_change == f"Les règles changent pour les banques. {fin}"
+    assert p.echeance is None and p.etat_date == "sans_bloc"
 
 
 def test_c2_textes_fixes_quand_rien_n_est_ecrit_ou_que_c_est_refuse(identifiants_piste, monkeypatch):
@@ -1100,12 +1198,21 @@ def test_c7_decision_acpr_en_bref_par_le_code(identifiants_piste):
                             "Date d'effet : 31 décembre 2026.")
     bref = _en_bref(rediger.rediger_edition([], date(2026, 11, 9), en_bref=tri.en_bref))
     assert element.url in bref and "À faire" not in bref and "Échéance" not in bref
-    # Sans date d'effet écrite : aucune date.
+    # Phrase d'effet sans date : le lecteur est renvoyé au texte (relecture 10b, tour 3).
     brut["articles"][2]["content"] = "<p><br/>La présente décision entre en vigueur dès sa notification.</p>"
     tri = trier.trier([element], client=FauxClient(garder=lambda titre: True),
                       requeter=FauxLegifrance(fixtures={brut["id"]: json.dumps(brut)}),
                       compteur=trier.Compteur(10_000_000))
-    assert tri.en_bref[0].resume == "Transfert de Mutuelle Exemple Provence vers Exemple Méditerranée mutuelle."
+    assert tri.en_bref[0].resume == ("Transfert de Mutuelle Exemple Provence vers Exemple Méditerranée mutuelle. "
+                                     "Date d'effet : à lire dans le texte.")
+    # Condition dans la phrase d'effet : aucune date écrite.
+    brut["articles"][2]["content"] = ("<p><br/>Sous réserve de l'approbation de l'autorité belge, la présente décision "
+                                      "prend effet à compter du 1er janvier 2027.</p>")
+    tri = trier.trier([element], client=FauxClient(garder=lambda titre: True),
+                      requeter=FauxLegifrance(fixtures={brut["id"]: json.dumps(brut)}),
+                      compteur=trier.Compteur(10_000_000))
+    assert tri.en_bref[0].resume == ("Transfert de Mutuelle Exemple Provence vers Exemple Méditerranée mutuelle. "
+                                     "Date d'effet : à vérifier dans le texte.")
 
 
 SIEGE = "dont le siège social est situé à Lyon (69000), 3, rue de l'Exemple"
@@ -1135,7 +1242,7 @@ def _ligne_decision(*phrases: str) -> str:
     """La ligne « En bref » d'une décision ; échoue si Claude est appelé pour autre chose que le tri."""
     client = FauxClient(garder=lambda titre: True)
     tri = trier.trier([jo(91, date(2026, 11, 29), TITRE_DECISION)], client=client,
-                      requeter=FauxLegifrance(articles=[_article(n, p) for n, p in enumerate(phrases, 1)]),
+                      requeter=FauxLegifrance(articles=[_article(n, p) for n, p in enumerate(phrases, 1)], notice=""),
                       compteur=trier.Compteur(10_000_000))
     assert [a["model"] for a in client.appels] == [trier.MODELE_TRI] and tri.points == []
     [ligne] = tri.en_bref
@@ -1195,8 +1302,9 @@ def test_c7_caducite_ou_retrait_jamais_lus_comme_un_agrement(identifiants_piste)
 
 def test_c7_date_d_effet_seulement_dans_une_phrase_d_effet(identifiants_piste):
     transfert = _transfert("Exemple Ancienne", "Exemple Santé")
+    # Phrase hors gabarit (« est applicable ») : liste blanche, ligne fixe.
     assert _ligne_decision(transfert, "La présente décision est applicable à compter du 31 décembre 2026.") == \
-        "Transfert de Exemple Ancienne vers Exemple Santé."
+        A_LIRE_C91
     assert _ligne_decision(transfert, "Le transfert prend effet le 1er janvier 2027.") == \
         "Transfert de Exemple Ancienne vers Exemple Santé. Date d'effet : 1er janvier 2027."
     # Rappel de la date d'un transfert unique (forme de VP-50 et C-47) : pas une opération de plus.
@@ -1207,94 +1315,6 @@ def test_c7_date_d_effet_seulement_dans_une_phrase_d_effet(identifiants_piste):
     # Le même rappel avec deux transferts : à quel transfert se rapporte-t-il ? Ligne fixe.
     assert _ligne_decision(transfert, _transfert("Exemple Tierce", "Exemple Santé", debut="Est également approuvé"),
                            rappel) == A_LIRE_C91
-
-
-DECISIONS_REELLES = "legifrance_decisions_acpr_reelles.json"  # textes rendus par textes_jorf (PISTE)
-
-
-def _lue(corps: str):
-    return trier._decision_par_le_code("Décision n° 2026-C-99 du 1er décembre 2026 portant approbation du "
-                                       "transfert\n\n" + corps)
-
-
-@pytest.mark.parametrize("ident, denommee", [
-    ("JORFTEXT000046562366", "la société dénommée BPCE"),  # 2022-C-32 : un cédant, deux bénéficiaires
-    ("JORFTEXT000044793659", "l'entreprise d'assurance dénommée PREVOYANCE"),  # 2021-C-37 : idem
-    ("JORFTEXT000050855315", "la mutuelle dénommée Mutuelle des Services"),  # 2024-C-47 : deux transferts + agrément
-])
-def test_c7_decisions_reelles_a_plusieurs_parties_jamais_lues_a_moitie(ident, denommee):
-    texte = _fixture(DECISIONS_REELLES)[ident]
-    assert trier._decision_par_le_code(texte) is None
-    # Sans « dénommée », le premier transfert se lit : l'autre partie doit quand même rendre la décision illisible.
-    assert denommee in texte
-    assert trier._decision_par_le_code(texte.replace(" dénommée", "")) is None
-
-
-def test_c7_decisions_reelles_lues():
-    reelles = _fixture(DECISIONS_REELLES)
-    assert trier._decision_par_le_code(reelles["JORFTEXT000050855334"].replace(" dénommée", "")) == (
-        [("transfert", "LA PROBITE", "HARMONIE MUTUELLE")], date(2024, 12, 31))  # « L'opération prendra effet au »
-    # Rappel de la date sans aucun nom (avec ou sans virgule avant « avec ») ; « au profit de ».
-    assert trier._decision_par_le_code(reelles["JORFTEXT000055112259"])[1] == date(2026, 12, 31)
-    assert trier._decision_par_le_code(reelles["JORFTEXT000055003271"]) == (
-        [("transfert", "MUTUELLE DES TRANSPORTS EN COMMUN DE L'AGGLOMERATION TROYENNE", "HARMONIE MUTUELLE")],
-        date(2026, 12, 31))
-
-
-S = "dont le siège social est situé à Lyon (69000), 3, rue de l'Exemple"
-UN_TRANSFERT = (f"Article 1 Est approuvé le transfert d'une partie du portefeuille de contrats, avec les droits et "
-                f"obligations qui s'y rattachent, de la société Alpha (SIREN : 1), {S}, à la société Beta (SIREN : 2), "
-                f"{S}.")
-
-
-@pytest.mark.parametrize("corps", [
-    # Phrases du relecteur (revue du tour 1).
-    f"Article 1 Est approuvé le transfert par voie de fusion-absorption des portefeuilles d'opérations, avec les "
-    f"droits et obligations qui s'y rattachent, de la mutuelle Alpha (SIREN : 1), {S}, et de la mutuelle Beta "
-    f"(SIREN : 2), {S}, à la mutuelle Gamma (SIREN : 3), {S}.",
-    f"Article 1 Est approuvé le transfert d'une partie du portefeuille de contrats, avec les droits et obligations "
-    f"qui s'y rattachent, de la société Alpha (SIREN : 1), {S}, à la société Beta (SIREN : 2), {S}, ainsi que de la "
-    f"société Delta (SIREN : 4), {S}, à la société Epsilon (SIREN : 5), {S}.",
-    UN_TRANSFERT + " Article 2 Le transfert du portefeuille de contrats de la société Delta à la société Epsilon, "
-    "avec les droits et obligations qui s'y rattachent, est approuvé à la date d'effet du 31 décembre 2026.",
-    UN_TRANSFERT + f" Article 2 La société Beta (SIREN : 2), {S}, est également agréée pour pratiquer en France "
-    "les opérations de la branche 9.",
-    UN_TRANSFERT + " Article 2 Les sociétés Beta et Delta sont agréées pour pratiquer en France les opérations de "
-    "la branche 9.",
-    UN_TRANSFERT + " Article 2 L'agrément pour pratiquer les opérations de la branche 9 est accordé à la société "
-    f"Delta (SIREN : 4), {S}.",
-    UN_TRANSFERT + " Article 2 Le transfert prend effet au 1er janvier 2027 pour les contrats collectifs et au "
-    "1er avril 2027 pour les autres.",
-    # Bénéficiaire sans siège écrit : jamais avalé par l'adresse du cédant ni collé au nom lu.
-    f"Article 1 Est approuvé le transfert d'une partie du portefeuille de contrats, avec les droits et obligations "
-    f"qui s'y rattachent, de la société Alpha (SIREN : 1), {S}, à la société Beta, et à la société Gamma "
-    f"(SIREN : 3), {S}.",
-    f"Article 1 Est approuvé le transfert d'une partie du portefeuille de contrats, avec les droits et obligations "
-    f"qui s'y rattachent, de la société Alpha (SIREN : 1), {S}, à Beta, à la société Gamma (SIREN : 3), {S}.",
-    f"Article 1 Est approuvé le transfert d'une partie du portefeuille de contrats, avec les droits et obligations "
-    f"qui s'y rattachent, de la société Alpha (SIREN : 1), {S}, à la société Beta et à la société Gamma "
-    f"(SIREN : 3), {S}.",
-    # Partie nommée hors de toute phrase lue ; retrait d'agrément.
-    UN_TRANSFERT + f" Article 2 La présente décision est notifiée à la société Delta, {S}.",
-    UN_TRANSFERT + " Article 2 Est prononcé le retrait de l'agrément de la société Beta pour la branche 10.",
-    UN_TRANSFERT + " Article 2 Est prononcé le retrait de la société Beta de la liste des entreprises autorisées.",
-    # Agrément dans la phrase du transfert ; deuxième partie dans la phrase d'un agrément.
-    UN_TRANSFERT[:-1] + ", agréée pour pratiquer la branche 9.",
-    f"Article 1 La société Beta (SIREN : 2), {S}, est agréée pour pratiquer en France les opérations de la "
-    f"branche 9, de même que la société Delta (SIREN : 4), {S}.",
-    # Agrément écrit dans une phrase de caducité : jamais ignoré à côté d'un transfert lu.
-    UN_TRANSFERT + f" Article 2 La société Delta (SIREN : 4), {S}, est agréée pour pratiquer la branche 9 malgré la "
-    "caducité constatée de son agrément pour la branche 10.",
-])
-def test_c7_toute_partie_non_lue_rend_la_decision_illisible(corps):
-    assert _lue(UN_TRANSFERT) == ([("transfert", "Alpha", "Beta")], None)
-    assert _lue(corps) is None
-
-
-def test_c7_retraite_n_est_pas_un_retrait():
-    agrement = (f"Article 1 La société Exemple Retraite Supplémentaire (SIREN : 9), {S}, est agréée pour pratiquer "
-                "les opérations de retraite professionnelle supplémentaire.")
-    assert _lue(agrement) == ([("agrement", "", "Exemple Retraite Supplémentaire")], None)
 
 
 def test_c8_texte_qui_ne_vise_pas_les_intermediaires_va_au_relecteur(identifiants_piste):
