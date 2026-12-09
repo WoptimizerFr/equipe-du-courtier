@@ -6,7 +6,10 @@ dans les variables d'environnement PISTE_CLIENT_ID et PISTE_CLIENT_SECRET.
 Points d'accès (API Légifrance « lf-engine-app », portail https://piste.gouv.fr, catalogue DILA) :
   - jeton : POST https://oauth.piste.gouv.fr/api/oauth/token
   - recherche : POST https://api.piste.gouv.fr/dila/legifrance/lf-engine-app/search
-    avec fond « JORF » (Journal officiel), facette DATE_PUBLICATION, tri PUBLICATION_DATE_DESC.
+    avec fond « JORF » (Journal officiel), facette DATE_PUBLICATION, tri PUBLICATION_DATE_DESC ;
+  - texte intégral d'un texte du JO : POST https://api.piste.gouv.fr/dila/legifrance/lf-engine-app/consult/jorf
+    avec {"textCid": "JORFTEXT…"} (chemin et corps repris du client Légifrance du plugin berryer, la
+    documentation PISTE étant derrière Cloudflare ; forme de la réponse à confirmer au premier vrai appel).
 
 Deux lectures (la seconde est un PROXY à fort rappel, pas une liste d'articles modifiés : on
 n'a pas trouvé d'API de modifications d'articles entre deux dates), toutes deux par /search sur le fond JORF :
@@ -20,6 +23,7 @@ ErreurLegifrance : jamais une liste vide, qui se lirait « rien de nouveau ».
 
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -32,6 +36,7 @@ from .modele import requeter as requeter_reel
 
 URL_JETON = "https://oauth.piste.gouv.fr/api/oauth/token"
 URL_RECHERCHE = "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app/search"
+URL_CONSULT_JORF = "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app/consult/jorf"
 URL_TEXTE_JORF = "https://www.legifrance.gouv.fr/jorf/id/"
 
 VARIABLE_ID = "PISTE_CLIENT_ID"
@@ -74,6 +79,8 @@ PAGES_MAX = 10  # 500 textes par expression : au-delà, la fenêtre est trop lar
 EXTRAIT_MAX = 300
 PARIS = ZoneInfo("Europe/Paris")
 RE_ID_JORF = re.compile(r"^(JORFTEXT\d{12})")
+RE_ID_TEXTE = re.compile(r"^JORFTEXT\d{12}$")
+PROFONDEUR_MAX = 20  # niveaux de sections imbriquées lus dans un texte du JO
 
 
 class ErreurLegifrance(ErreurSource):
@@ -241,3 +248,91 @@ def nouveautes_legifrance(du: date, au: date, requeter: Requeteur | None = None)
             if du <= element.date <= au:
                 vus.setdefault(element.url, element)
     return sorted(vus.values(), key=lambda e: (e.date, e.titre), reverse=True)
+
+
+# --- Texte intégral d'un texte du Journal officiel ----------------------------
+
+def _texte_html(fragment: str) -> str:
+    """HTML d'un article -> texte : paragraphes gardés, balises retirées, entités décodées."""
+    texte = re.sub(r"<br\s*/?>", "\n", fragment, flags=re.IGNORECASE)
+    texte = re.sub(r"</(?:p|div|li|tr|h\d)>", "\n", texte, flags=re.IGNORECASE)
+    texte = html.unescape(re.sub(r"<[^>]+>", "", texte)).replace("\u00a0", " ")
+    lignes = (re.sub(r"[ \t]+", " ", ligne).strip() for ligne in texte.splitlines())
+    return "\n".join(ligne for ligne in lignes if ligne)
+
+
+def _contenu_article(article) -> str:
+    if not isinstance(article, dict):
+        return ""
+    for cle in ("content", "texteHtml", "texte"):
+        valeur = article.get(cle)
+        if isinstance(valeur, str) and _texte_html(valeur):
+            return _texte_html(valeur)
+    return ""
+
+
+def _parcourir_texte(noeud: dict, quoi: str, profondeur: int = 0) -> tuple[list[str], int]:
+    """(parties du texte dans l'ordre, nombre d'articles lus) : articles du nœud, puis ses sections."""
+    if profondeur > PROFONDEUR_MAX:
+        raise ErreurLegifrance(f"{quoi} : plus de {PROFONDEUR_MAX} niveaux de sections, forme non reconnue.")
+    parties: list[str] = []
+    lus = 0
+    articles, sections = noeud.get("articles") or [], noeud.get("sections") or []
+    if not isinstance(articles, list) or not isinstance(sections, list):
+        raise ErreurLegifrance(f"{quoi} : forme de réponse non reconnue (articles ou sections).")
+    for article in articles:
+        contenu = _contenu_article(article)
+        if contenu:
+            numero = article.get("num")
+            parties.append(f"Article {numero}\n{contenu}" if isinstance(numero, str) and numero else contenu)
+            lus += 1
+    for section in sections:
+        if not isinstance(section, dict):
+            raise ErreurLegifrance(f"{quoi} : section de forme non reconnue.")
+        titre = section.get("title")
+        sous_parties, sous_lus = _parcourir_texte(section, quoi, profondeur + 1)
+        if sous_parties:
+            if isinstance(titre, str) and _nettoyer(titre):
+                parties.append(_nettoyer(titre))
+            parties.extend(sous_parties)
+            lus += sous_lus
+    return parties, lus
+
+
+def textes_jorf(identifiants: list[str], requeter: Requeteur | None = None) -> dict[str, str]:
+    """Texte intégral de chaque texte du JO (identifiant JORFTEXT…), en texte brut : titre, notice, articles.
+
+    Un seul jeton pour tous les textes. Statut non 2xx, réponse non reconnue ou texte sans article
+    lisible : ErreurLegifrance, jamais un texte vide.
+    """
+    uniques = list(dict.fromkeys(identifiants))
+    for identifiant in uniques:
+        if not isinstance(identifiant, str) or not RE_ID_TEXTE.match(identifiant):
+            raise ErreurLegifrance(f"Identifiant de texte du JO invalide : {identifiant!r}.")
+    if not uniques:
+        return {}
+    appeler = requeter or requeter_reel
+    jeton = _jeton(appeler)
+    textes: dict[str, str] = {}
+    for identifiant in uniques:
+        quoi = f"Texte du JO {identifiant}"
+        statut, brut = appeler(
+            "POST", URL_CONSULT_JORF,
+            {"Authorization": f"Bearer {jeton}", "Content-Type": "application/json", "Accept": "application/json"},
+            json.dumps({"textCid": identifiant}).encode("utf-8"),
+        )
+        donnees = _json(statut, brut, quoi)
+        if "articles" not in donnees and "sections" not in donnees:
+            raise ErreurLegifrance(f"{quoi} : forme de réponse non reconnue (ni articles ni sections).")
+        corps, lus = _parcourir_texte(donnees, quoi)
+        if not lus:
+            raise ErreurLegifrance(f"{quoi} : aucun article lisible dans la réponse (forme non reconnue).")
+        entete = []
+        titre = donnees.get("title")
+        if isinstance(titre, str) and _nettoyer(titre):
+            entete.append(_nettoyer(titre))
+        notice = donnees.get("notice")
+        if isinstance(notice, str) and _texte_html(notice):
+            entete.append("Notice :\n" + _texte_html(notice))
+        textes[identifiant] = "\n\n".join(entete + corps)
+    return textes

@@ -1,0 +1,58 @@
+# Envoi de la veille : quand une édition veille/AAAA-MM-JJ.md arrive sur main (fusion de la demande
+# ouverte par veille.yml), elle part par Brevo. Seules les éditions ajoutées partent : une édition
+# corrigée après coup n'est pas renvoyée, et une campagne déjà créée sous le même nom bloque l'envoi.
+#
+# Réglages du dépôt (Settings) :
+#   secrets   BREVO_API_KEY, VEILLE_EXPEDITEUR_EMAIL (en secret pour être masquée dans les journaux)
+#   variables VEILLE_LISTE (pilotes ou public), BREVO_LISTE_PILOTES, BREVO_LISTE_PUBLIC (numéros de
+#             liste Brevo), VEILLE_EXPEDITEUR_NOM
+name: Envoi de la veille
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "veille/**"
+
+permissions: {}
+
+concurrency:
+  group: publier-veille
+  cancel-in-progress: false
+
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Vérifier la liste visée
+        env:
+          VEILLE_LISTE: ${{ vars.VEILLE_LISTE }}
+        run: |
+          case "$VEILLE_LISTE" in
+            pilotes|public) echo "Liste visée : $VEILLE_LISTE" ;;
+            *) echo "::error::La variable VEILLE_LISTE doit valoir pilotes ou public." ; exit 1 ;;
+          esac
+
+      - name: Envoyer les éditions ajoutées
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          VEILLE_EXPEDITEUR_EMAIL: ${{ secrets.VEILLE_EXPEDITEUR_EMAIL }}
+          VEILLE_EXPEDITEUR_NOM: ${{ vars.VEILLE_EXPEDITEUR_NOM }}
+          BREVO_LISTE_PILOTES: ${{ vars.BREVO_LISTE_PILOTES }}
+          BREVO_LISTE_PUBLIC: ${{ vars.BREVO_LISTE_PUBLIC }}
+          VEILLE_LISTE: ${{ vars.VEILLE_LISTE }}
+        run: |
+          set -euo pipefail
+          git diff --diff-filter=A --name-only HEAD^ HEAD > "$RUNNER_TEMP/ajoutes.txt"
+          python -m outils.veille.envoyer --liste "$VEILLE_LISTE" --ajoutes "$RUNNER_TEMP/ajoutes.txt"

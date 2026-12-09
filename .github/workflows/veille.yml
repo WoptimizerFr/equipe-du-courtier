@@ -1,0 +1,119 @@
+# Veille du lundi : rédige l'édition de la semaine passée et la propose en demande de modification.
+# Rien n'est envoyé ici : l'envoi part de publier-veille.yml, quand le relecteur fusionne.
+#
+# Réglages du dépôt (Settings) :
+#   secrets  PISTE_CLIENT_ID, PISTE_CLIENT_SECRET, ANTHROPIC_API_KEY
+#   variable VEILLE_RELECTEUR : identifiant GitHub du relecteur (demande de relecture et assignation)
+#   Actions > General : cocher « Allow GitHub Actions to create and approve pull requests »
+name: Veille du lundi
+
+on:
+  schedule:
+    - cron: "0 5 * * 1" # lundi 5 h UTC (6 h ou 7 h à Paris)
+  workflow_dispatch:
+    inputs:
+      du:
+        description: "Premier jour, un lundi (AAAA-MM-JJ). Vide : la semaine précédente."
+        required: false
+        default: ""
+      au:
+        description: "Dernier jour, un dimanche (AAAA-MM-JJ), avec du."
+        required: false
+        default: ""
+
+permissions: {}
+
+concurrency:
+  group: veille
+  cancel-in-progress: false
+
+jobs:
+  rediger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Installer le client Claude
+        run: python -m pip install --quiet "anthropic>=2.18,<3"
+
+      - name: Rédiger les éditions
+        env:
+          PISTE_CLIENT_ID: ${{ secrets.PISTE_CLIENT_ID }}
+          PISTE_CLIENT_SECRET: ${{ secrets.PISTE_CLIENT_SECRET }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EVENEMENT: ${{ github.event_name }}
+          DU: ${{ inputs.du }}
+          AU: ${{ inputs.au }}
+        run: |
+          set -euo pipefail
+          sortie="$RUNNER_TEMP/editions.txt"
+          if [ -n "$DU" ] || [ -n "$AU" ]; then
+            python -m outils.veille --du "$DU" --au "$AU" > "$sortie"
+          elif [ "$EVENEMENT" = "schedule" ]; then
+            python -m outils.veille --semaine-precedente --a-partir-du 2027-01-11 > "$sortie"
+          else
+            python -m outils.veille --semaine-precedente > "$sortie"
+          fi
+
+      - name: Proposer chaque édition en demande de modification
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELECTEUR: ${{ vars.VEILLE_RELECTEUR }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          sortie="$RUNNER_TEMP/editions.txt"
+          if [ ! -s "$sortie" ]; then
+            echo "Aucune édition : rien ne concerne les courtiers sur la période, pas de demande de modification."
+            exit 0
+          fi
+          if [ -z "$RELECTEUR" ]; then
+            echo "::warning::Variable VEILLE_RELECTEUR vide : demande ouverte sans relecteur ni assignation."
+          fi
+          cat > "$RUNNER_TEMP/corps.md" <<'FIN'
+          Édition de la veille du lundi, rédigée à partir du Journal officiel (Légifrance) et des publications de l'ACPR. Rien n'est encore parti : relis-la avant de fusionner.
+
+          À vérifier avant de fusionner :
+
+          - [ ] Chaque point concerne bien les courtiers en assurance ou les intermédiaires en crédit ; retire ceux qui n'ont rien à faire là.
+          - [ ] Ouvre chaque source : le résumé dit ce que dit le texte, sans rien ajouter.
+          - [ ] Les « À faire » et les échéances figurent dans le texte ; sinon garde « À vérifier dans le texte ».
+          - [ ] Les points ACPR ne sont résumés que d'après leur titre : lis la publication et complète si besoin.
+          - [ ] Annonces de l'ORIAS à ajouter à la main s'il y en a (la veille ne collecte rien sur le site de l'ORIAS).
+          - [ ] Relis le titre de l'édition (c'est l'objet du mail) et l'orthographe.
+
+          Fusionner envoie le mail par Brevo à la liste réglée dans la variable VEILLE_LISTE (pilotes ou public). Pour ne rien envoyer, ferme la demande sans fusionner. Une correction faite après la fusion ne repart pas.
+          FIN
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          depart="$(git rev-parse HEAD)"
+          while IFS= read -r chemin; do
+            [ -n "$chemin" ] || continue
+            nom="$(basename "$chemin" .md)"
+            fichier="veille/$nom.md"
+            branche="veille/$nom"
+            if git ls-remote --exit-code --heads origin "$branche" > /dev/null; then
+              echo "::warning::La branche $branche existe déjà : édition du $nom non reproposée."
+              continue
+            fi
+            git switch --quiet -c "$branche" "$depart"
+            git add -- "$fichier"
+            git commit --quiet -m "veille : édition du $nom"
+            git push --quiet origin "$branche"
+            options=()
+            if [ -n "$RELECTEUR" ]; then
+              options+=(--reviewer "$RELECTEUR" --assignee "$RELECTEUR")
+            fi
+            gh pr create --base "$BASE" --head "$branche" \
+              --title "$(head -n 1 "$fichier" | sed 's/^# //')" \
+              --body-file "$RUNNER_TEMP/corps.md" "${options[@]}"
+            git switch --quiet --detach "$depart"
+          done < "$sortie"
