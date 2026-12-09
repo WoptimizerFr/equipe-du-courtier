@@ -1,0 +1,6 @@
+{
+  "access_token": "jeton-de-test-sans-valeur",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "scope": "openid"
+}

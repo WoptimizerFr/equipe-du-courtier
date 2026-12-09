@@ -1,0 +1,224 @@
+"""Lecteur Légifrance par l'API PISTE (DILA), en production.
+
+Authentification OAuth « client credentials » ; les identifiants se lisent UNIQUEMENT
+dans les variables d'environnement PISTE_CLIENT_ID et PISTE_CLIENT_SECRET.
+
+Points d'accès (API Légifrance « lf-engine-app », portail https://piste.gouv.fr, catalogue DILA) :
+  - jeton : POST https://oauth.piste.gouv.fr/api/oauth/token
+  - recherche : POST https://api.piste.gouv.fr/dila/legifrance/lf-engine-app/search
+    avec fond « JORF » (Journal officiel), facette DATE_PUBLICATION, tri PUBLICATION_DATE_DESC.
+
+Deux lectures, toutes deux par /search sur le fond JORF :
+  1. les textes du Journal officiel qui contiennent une expression de la liste MOTS_CLES ;
+  2. les textes du Journal officiel qui citent l'un des trois codes suivis (CODES), au sens
+     de leur nom exact : lois, ordonnances, décrets et arrêtés qui modifient ou appliquent ces codes.
+
+Toute erreur (identifiants absents, jeton ou recherche refusés, réponse non reconnue) lève
+ErreurLegifrance : jamais une liste vide, qui se lirait « rien de nouveau ».
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from datetime import date, datetime
+from urllib.parse import urlencode
+from zoneinfo import ZoneInfo
+
+from .modele import Element, ErreurSource, Requeteur
+from .modele import requeter as requeter_reel
+
+URL_JETON = "https://oauth.piste.gouv.fr/api/oauth/token"
+URL_RECHERCHE = "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app/search"
+URL_TEXTE_JORF = "https://www.legifrance.gouv.fr/jorf/id/"
+
+VARIABLE_ID = "PISTE_CLIENT_ID"
+VARIABLE_SECRET = "PISTE_CLIENT_SECRET"
+
+# Codes suivis : identifiant Légifrance -> nom exact (celui qu'emploient les textes).
+CODES = {
+    "LEGITEXT000006073984": "Code des assurances",
+    "LEGITEXT000006072026": "Code monétaire et financier",
+    "LEGITEXT000006069565": "Code de la consommation",
+}
+
+# Expressions cherchées dans le Journal officiel (recherche EXACTE : une expression entière,
+# jamais « assurance » seule, qui ramène les textes d'assurance maladie et de sécurité sociale).
+# Liste volontairement large : le tri fin est fait ensuite (tâche suivante), pas ici.
+MOTS_CLES = (
+    "intermédiaire d'assurance",       # statut de base du courtier et de l'agent (art. L. 511-1)
+    "intermédiaires d'assurance",
+    "intermédiaire en assurance",
+    "courtier d'assurance",
+    "courtier en assurance",
+    "courtage d'assurance",
+    "distribution d'assurance",       # directive DDA et ses transpositions
+    "ORIAS",                          # registre unique des intermédiaires
+    "intermédiaire en opérations de banque",   # IOBSP
+    "IOBSP",
+    "assurance emprunteur",
+    "crédit immobilier",
+    "crédit à la consommation",
+    "démarchage téléphonique",        # prospection : loi du 24 juillet 2020 et suites
+)
+
+NATURES_CODES = ("LOI", "ORDONNANCE", "DECRET", "ARRETE")  # écarte avis, décisions, nominations
+SOURCE_JO = "Légifrance : Journal officiel"
+TAILLE_PAGE = 50
+PAGES_MAX = 10  # 500 textes par expression : au-delà, la fenêtre est trop large, on le dit
+EXTRAIT_MAX = 300
+PARIS = ZoneInfo("Europe/Paris")
+RE_ID_JORF = re.compile(r"^(JORFTEXT\d{12})")
+
+
+class ErreurLegifrance(ErreurSource):
+    """Légifrance (PISTE) n'a pas pu être lu."""
+
+
+def _identifiants() -> tuple[str, str]:
+    cle = os.environ.get(VARIABLE_ID, "").strip()
+    secret = os.environ.get(VARIABLE_SECRET, "").strip()
+    if not cle or not secret:
+        manquantes = [n for n, v in ((VARIABLE_ID, cle), (VARIABLE_SECRET, secret)) if not v]
+        raise ErreurLegifrance(
+            "Identifiants PISTE absents : définir les variables d'environnement "
+            f"{VARIABLE_ID} et {VARIABLE_SECRET} (manquante(s) : {', '.join(manquantes)}). "
+            "Ils viennent de l'application PISTE de production créée sur piste.gouv.fr."
+        )
+    return cle, secret
+
+
+def _json(statut: int, texte: str, quoi: str) -> dict:
+    if statut in (401, 403):
+        raise ErreurLegifrance(
+            f"{quoi} : accès refusé (HTTP {statut}). Identifiants invalides, application PISTE "
+            "non abonnée à l'API Légifrance, ou secret expiré."
+        )
+    if not 200 <= statut < 300:
+        raise ErreurLegifrance(f"{quoi} : réponse HTTP {statut}.")
+    try:
+        donnees = json.loads(texte)
+    except ValueError as err:
+        raise ErreurLegifrance(f"{quoi} : réponse qui n'est pas du JSON.") from err
+    if not isinstance(donnees, dict):
+        raise ErreurLegifrance(f"{quoi} : forme de réponse non reconnue.")
+    return donnees
+
+
+def _jeton(requeter: Requeteur) -> str:
+    cle, secret = _identifiants()
+    corps = urlencode(
+        {"grant_type": "client_credentials", "client_id": cle, "client_secret": secret, "scope": "openid"}
+    ).encode("ascii")
+    statut, texte = requeter("POST", URL_JETON, {"Content-Type": "application/x-www-form-urlencoded"}, corps)
+    jeton = _json(statut, texte, "Jeton PISTE").get("access_token")
+    if not isinstance(jeton, str) or not jeton:
+        raise ErreurLegifrance("Jeton PISTE : pas de access_token dans la réponse.")
+    return jeton
+
+
+def _date(valeur) -> date | None:
+    """Date d'une réponse Légifrance : millisecondes depuis 1970 ou texte ISO."""
+    if isinstance(valeur, bool):
+        return None
+    if isinstance(valeur, (int, float)) or (isinstance(valeur, str) and valeur.isdigit()):
+        return datetime.fromtimestamp(int(valeur) / 1000, PARIS).date()
+    if isinstance(valeur, str):
+        try:
+            return date.fromisoformat(valeur[:10])
+        except ValueError:
+            return None
+    return None
+
+
+def _nettoyer(texte: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", texte)).strip()
+
+
+def _extrait(resultat: dict) -> str:
+    for section in resultat.get("sections") or []:
+        for passage in (section or {}).get("extracts") or []:
+            for valeur in (passage or {}).get("values") or []:
+                if isinstance(valeur, str) and _nettoyer(valeur):
+                    return _nettoyer(valeur)[:EXTRAIT_MAX]
+    return ""
+
+
+def _chercher(requeter: Requeteur, jeton: str, expression: str, du: date, au: date,
+              natures: tuple[str, ...] = ()) -> list[dict]:
+    """Tous les résultats JORF de l'expression sur la période (publication), pages réunies."""
+    filtres = [{"facette": "DATE_PUBLICATION", "dates": {"start": du.isoformat(), "end": au.isoformat()}}]
+    if natures:
+        filtres.append({"facette": "NATURE", "valeurs": list(natures)})
+    resultats: list[dict] = []
+    for page in range(1, PAGES_MAX + 1):
+        corps = {
+            "fond": "JORF",
+            "recherche": {
+                "champs": [{
+                    "typeChamp": "ALL",
+                    "operateur": "ET",
+                    "criteres": [{"typeRecherche": "EXACTE", "valeur": expression, "operateur": "ET"}],
+                }],
+                "operateur": "ET",
+                "filtres": filtres,
+                "pageNumber": page,
+                "pageSize": TAILLE_PAGE,
+                "sort": "PUBLICATION_DATE_DESC",
+                "typePagination": "DEFAUT",
+            },
+        }
+        statut, texte = requeter(
+            "POST", URL_RECHERCHE,
+            {"Authorization": f"Bearer {jeton}", "Content-Type": "application/json", "Accept": "application/json"},
+            json.dumps(corps).encode("utf-8"),
+        )
+        reponse = _json(statut, texte, f"Recherche Légifrance « {expression} »")
+        total = reponse.get("totalResultNumber")
+        liste = reponse.get("results")
+        if liste is None and total == 0:
+            liste = []
+        if not isinstance(liste, list) or not isinstance(total, int):
+            raise ErreurLegifrance(f"Recherche Légifrance « {expression} » : forme de réponse non reconnue.")
+        resultats.extend(liste)
+        if len(resultats) >= total or not liste:
+            return resultats
+    raise ErreurLegifrance(
+        f"Recherche Légifrance « {expression} » : plus de {PAGES_MAX * TAILLE_PAGE} textes sur "
+        f"{du.isoformat()} à {au.isoformat()} ; réduire la période."
+    )
+
+
+def _element(resultat, source: str, expression: str) -> Element:
+    """Un résultat de recherche -> Element, ou ErreurLegifrance si sa forme est inconnue."""
+    try:
+        titre_brut = resultat["titles"][0]
+        identifiant = RE_ID_JORF.match(titre_brut["id"]).group(1)
+        titre = _nettoyer(titre_brut["title"])
+        jour = _date(resultat.get("datePublication") or titre_brut.get("startDate"))
+    except (KeyError, IndexError, TypeError, AttributeError) as err:
+        raise ErreurLegifrance(f"Recherche Légifrance « {expression} » : résultat de forme non reconnue.") from err
+    if jour is None or not titre:
+        raise ErreurLegifrance(f"Recherche Légifrance « {expression} » : date ou titre manquant.")
+    return Element(source=source, date=jour, titre=titre, url=URL_TEXTE_JORF + identifiant,
+                   extrait=_extrait(resultat))
+
+
+def nouveautes_legifrance(du: date, au: date, requeter: Requeteur | None = None) -> list[Element]:
+    """Textes du Journal officiel publiés de `du` à `au` inclus qui touchent notre métier.
+
+    Journal officiel par mots-clés, puis textes citant les trois codes suivis. Un texte n'est
+    rendu qu'une fois. Plus récent d'abord.
+    """
+    appeler = requeter or requeter_reel
+    jeton = _jeton(appeler)
+    vus: dict[str, Element] = {}
+    lectures = [(SOURCE_JO, mot, ()) for mot in MOTS_CLES]
+    lectures += [(f"Légifrance : {nom}", nom.lower(), NATURES_CODES) for nom in CODES.values()]
+    for source, expression, natures in lectures:
+        for resultat in _chercher(appeler, jeton, expression, du, au, natures):
+            element = _element(resultat, source, expression)
+            if du <= element.date <= au:
+                vus.setdefault(element.url, element)
+    return sorted(vus.values(), key=lambda e: (e.date, e.titre), reverse=True)

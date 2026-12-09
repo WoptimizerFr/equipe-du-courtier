@@ -1,0 +1,97 @@
+{
+  "totalResultNumber": 3,
+  "results": [
+    {
+      "titles": [
+        {
+          "id": "JORFTEXT000055201875",
+          "cid": "JORFTEXT000055201875",
+          "title": "Arrêté du 26 novembre 2026 portant modification de l'arrêté du 20 décembre 2012 fixant le montant des frais d'inscription annuels au registre unique des intermédiaires mentionné à l'article L. 546-1 du code monétaire et financier",
+          "nature": "ARRETE",
+          "legalStatus": "VIGUEUR",
+          "startDate": 1796684400000
+        }
+      ],
+      "nature": "ARRETE",
+      "etat": "VIGUEUR",
+      "datePublication": 1796684400000,
+      "sections": [
+        {
+          "id": "x",
+          "title": "Article 1",
+          "extracts": [
+            {
+              "id": "a",
+              "num": "1",
+              "values": [
+                "Le montant des frais d'inscription annuels perçus par l'organisme mentionné à l'article L. 512-1 du <mark>code des assurances</mark> est fixé à 4 176 francs CFP."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titles": [
+        {
+          "id": "JORFTEXT000055178004",
+          "cid": "JORFTEXT000055178004",
+          "title": "Décision n° 2026-C-47 du 21 octobre 2026 portant approbation du transfert, par voie de fusion-absorption, du portefeuille de contrats d'une société d'assurance",
+          "nature": "Décision",
+          "legalStatus": "VIGUEUR",
+          "startDate": 1796252400000
+        }
+      ],
+      "nature": "Décision",
+      "etat": "VIGUEUR",
+      "datePublication": 1796252400000,
+      "sections": [
+        {
+          "id": "x",
+          "title": "Article 1",
+          "extracts": [
+            {
+              "id": "a",
+              "num": "1",
+              "values": [
+                "Vu le <mark>code des assurances</mark>, notamment ses articles L. 324-1 , L. 324-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titles": [
+        {
+          "id": "JORFTEXT000055145079",
+          "cid": "JORFTEXT000055145079",
+          "title": "Avis n° 515024 du 19 novembre 2026 du Conseil d'Etat statuant au contentieux",
+          "nature": "AVIS",
+          "legalStatus": "VIGUEUR",
+          "startDate": "2026-11-26T00:00:00.000+0100"
+        }
+      ],
+      "nature": "AVIS",
+      "etat": "VIGUEUR",
+      "datePublication": "2026-11-26T00:00:00.000+0100",
+      "sections": [
+        {
+          "id": "x",
+          "title": "Article 1",
+          "extracts": [
+            {
+              "id": "a",
+              "num": "1",
+              "values": [
+                "article R. 421-1 du <mark>code des assurances</mark>"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "executionTime": 42,
+  "typePagination": "DEFAUT"
+}
