@@ -536,12 +536,13 @@ RE_DESIGNATION_ACTE = re.compile(
 # « depuis le décret du … », « à compter de l'arrêté du … » : l'acte sert de point de départ, la date est une date
 # d'effet ou d'échéance, pas une désignation.
 RE_PREPOSITION_TEMPS = re.compile(
-    r"(?i)\b(?:depuis|dès|avant|après|jusqu'(?:à|au)|à compter (?:de|d'|du)|à partir (?:de|d'|du))"
-    r"\s*(?:l'|le\s|la\s|les\s|du\s|de la\s|cet\s|ce\s)?\s*$")
+    r"(?i)\b(?:depuis|dès|avant|après|jusqu'(?:à|au)|à compter|à partir)\s+(?:(?:de|d'|du)\s*)?"
+    r"(?:la date\s+(?:de l'|du|de la|de)\s*)?(?:l'|le\s|la\s|les\s|du\s|de la\s|un\s|une\s|cet\s|ce\s)?"
+    r"(?:(?!que\b|qui\b|dont\b|si\b)\w+\s+){0,2}$")
 
 
 def _designe_un_acte(trouve: re.Match) -> bool:
-    avant = trouve.string[:trouve.start()]
+    avant = trouve.string[:trouve.start()].replace("’", "'")
     acte = RE_DESIGNATION_ACTE.search(avant)
     return acte is not None and RE_PREPOSITION_TEMPS.search(avant[:acte.start()]) is None
 

@@ -192,3 +192,26 @@ def test_date_du_titre_qui_ne_designe_pas_un_acte_n_est_pas_gardee():
     assert trier._dates_du_titre(titre) == set()
     controle, retirees = trier._sans_dates("L'arrêté du 1er janvier 2027 change.", trier._dates_du_titre(titre), VOIR)
     assert controle == f"L'arrêté du {VOIR} change." and retirees == ["1er janvier 2027"]
+
+
+@pytest.mark.parametrize("champ", [
+    "Le décret est applicable à compter de l’arrêté du 17 novembre 2026.",
+    "Jusqu’au décret du 17 novembre 2026.", "Dès l’avis du 17 novembre 2026, la fiche est due.",
+    "Depuis l’arrêté du 17 novembre 2026.",
+    "À compter d'un décret du 17 novembre 2026.", "À compter d’un décret du 17 novembre 2026.",
+    "Depuis le nouveau décret du 17 novembre 2026.", "Depuis le tout nouveau décret du 17 novembre 2026.",
+    "À compter de la date du décret du 17 novembre 2026.", "À partir de la date de l'arrêté du 17 novembre 2026.",
+    "À partir de la date de l’arrêté du 17 novembre 2026."])
+def test_designation_point_de_depart_formes_complementaires_remplacees(champ):
+    controle, retirees = trier._sans_dates(champ, trier._dates_du_titre(T), VOIR)
+    assert VOIR in controle and "17 novembre 2026" not in controle and retirees == ["17 novembre 2026"]
+
+
+@pytest.mark.parametrize("champ", [
+    "Le décret n° 2026-1234 du 17 novembre 2026 modifie la fiche.",
+    "En application du décret du 17 novembre 2026, la fiche change.",
+    "Avant que le décret du 17 novembre 2026 ne change la fiche, tu la remets.",
+    "Selon l’avis du 17 novembre 2026, la fiche change."])
+def test_designations_gardees_malgre_les_formes_complementaires(champ):
+    titre = T + " et l'avis du 17 novembre 2026"
+    assert trier._sans_dates(champ, trier._dates_du_titre(titre), VOIR) == (champ, [])
