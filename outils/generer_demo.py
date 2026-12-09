@@ -24,7 +24,8 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, Tabl
 
 RACINE = Path(__file__).resolve().parent.parent
 DEMO = RACINE / "demo"
-MODELE = RACINE / "skills" / "analyste-opportunites" / "assets" / "modele-fichier-clients.csv"
+# Le modèle vit dans demo/ jusqu'à la tâche qui écrit la recrue Analyste opportunités (il ira dans son assets/).
+MODELE = DEMO / "modele-fichier-clients.csv"
 
 AUJOURD_HUI = date(2026, 12, 9)  # date de référence des échéances du fichier clients
 

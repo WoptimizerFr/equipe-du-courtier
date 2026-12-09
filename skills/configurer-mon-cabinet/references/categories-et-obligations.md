@@ -38,7 +38,12 @@ Définition de l'intermédiation : art. L. 519-1 (vérifié le 09/12/2026). L'as
 - Tout consommateur a le droit de recourir gratuitement à un médiateur de la consommation, et le professionnel garantit ce recours : Code de la consommation, art. L. 612-1 (vérifié le 09/12/2026).
 - Le professionnel communique au consommateur les coordonnées du ou des médiateurs compétents : Code de la consommation, art. L. 616-1 (vérifié le 09/12/2026).
 - Le nom du médiateur du cabinet vient du courtier. Tu ne le déduis pas de sa catégorie.
+- L'association professionnelle agréée offre aussi un service de médiation à ses membres (voir plus bas) : demande au courtier quel médiateur il indique à ses clients.
 
 ## Association professionnelle
 
-Aucune obligation d'adhésion à une association professionnelle n'a été vérifiée pour cette fiche : écris « à vérifier » et laisse le courtier indiquer s'il adhère à une association. Ne dis ni que c'est obligatoire, ni que ça ne l'est pas.
+Textes en vigueur depuis le 01/04/2022, lus sur Légifrance le 09/12/2026 (vérifié le 09/12/2026). Le texte des articles ne cite pas la loi qui les a créés : tu ne cites pas de numéro de loi.
+
+- Assurance : Code des assurances, art. L. 513-3, I. Aux fins de leur immatriculation au registre, les courtiers d'assurance ou de réassurance et leurs mandataires adhèrent à une association professionnelle agréée. Cette association offre notamment un service de médiation et vérifie les conditions d'accès et d'exercice de leurs membres. Le II exclut notamment les établissements de crédit et sociétés de financement, les sociétés de gestion de portefeuille, les entreprises d'investissement et les agents généraux d'assurance inscrits sous un même numéro.
+- Banque et services de paiement : Code monétaire et financier, art. L. 519-11, I. Aux fins de leur immatriculation, les intermédiaires en opérations de banque et en services de paiement et leurs mandataires adhèrent à une association professionnelle agréée, au contenu identique. Le II exclut les mandataires exclusifs et les mandataires non exclusifs liés par mandat, ainsi que certains intermédiaires européens.
+- Le nom de l'association du cabinet vient du courtier. Tu ne le devines pas. Si le courtier ne sait pas s'il est soumis à l'obligation, écris « à compléter » : l'article L. 513-3 vise les courtiers d'assurance et leurs mandataires, l'article L. 519-11 les intermédiaires en opérations de banque.

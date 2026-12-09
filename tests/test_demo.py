@@ -42,7 +42,8 @@ def test_fichiers_attendus_presents():
         assert (DEMO / nom).is_file(), nom
     for nom in [*DEVIS_EMPRUNTEUR, *TABLEAUX_SANTE, "devis-scanne.pdf"]:
         assert (DEMO / "devis" / nom).is_file(), nom
-    assert (RACINE / "skills/analyste-opportunites/assets/modele-fichier-clients.csv").is_file()
+    assert (DEMO / "modele-fichier-clients.csv").is_file()
+    assert not (RACINE / "skills" / "analyste-opportunites").exists()
 
 
 @pytest.mark.parametrize("nom,mots", {**DEVIS_EMPRUNTEUR, **TABLEAUX_SANTE}.items())
@@ -85,7 +86,7 @@ def _lire(chemin: Path):
 
 
 def test_modele_clients_entete_seule_avec_bom():
-    chemin = RACINE / "skills/analyste-opportunites/assets/modele-fichier-clients.csv"
+    chemin = DEMO / "modele-fichier-clients.csv"
     brut = chemin.read_bytes()
     assert brut.startswith(b"\xef\xbb\xbf")
     assert brut.decode("utf-8-sig").strip() == ENTETE
@@ -143,3 +144,15 @@ def test_fiche_demo_sans_donnee_de_client_et_marquee_fictive():
     texte = (DEMO / "fiche-cabinet-demo.md").read_text(encoding="utf-8")
     assert "00 000 000 (fictif)" in texte
     assert "COA" in texte and "COBSP" in texte
+
+
+def test_references_citent_association_et_mediateur():
+    ref = (RACINE / "skills/configurer-mon-cabinet/references/categories-et-obligations.md").read_text(encoding="utf-8")
+    for article in ("L. 513-3", "L. 519-11", "L. 612-1"):
+        assert article in ref
+    assert "vérifié le 09/12/2026" in ref
+
+
+def test_skill_ne_tranche_pas_les_sigles():
+    skill = (RACINE / "skills/configurer-mon-cabinet/SKILL.md").read_text(encoding="utf-8")
+    assert "sigles" in skill and "attestation" in skill

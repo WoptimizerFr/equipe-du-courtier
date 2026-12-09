@@ -11,7 +11,7 @@
 - Numéro ORIAS : 00 000 000 (fictif)
 - Catégories : COA (courtier d'assurance) et COBSP (courtier en opérations de banque et en services de paiement)
 - Médiateur : médiateur de démonstration (fictif), coordonnées à compléter
-- Association professionnelle : association de démonstration (fictive) ; obligation d'adhésion à vérifier
+- Association professionnelle : association de démonstration (fictive)
 
 ## Offre
 - Produits distribués : santé, prévoyance, assurance emprunteur
@@ -22,7 +22,7 @@
 - Spécialités : assurance emprunteur en délégation, prévoyance des TNS
 
 ## Charte
-- Logo : fichier joint au projet (logo-vauclaire-fictif.png, non fourni dans le dépôt)
+- Logo : fichier à joindre au projet par le courtier (non fourni dans le dépôt)
 - Couleurs : bleu nuit #1F3A5F, ambre #E0A030, gris clair #F2F4F7
 - Police : Source Sans 3
 - Ton : vouvoiement, sobre et chaleureux
@@ -38,5 +38,4 @@
 
 ## Points à compléter
 - Coordonnées du médiateur.
-- Association professionnelle : obligation d'adhésion à vérifier.
 - Courtage en crédit : à confirmer dans l'offre.
