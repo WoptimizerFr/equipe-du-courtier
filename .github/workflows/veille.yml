@@ -34,6 +34,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      issues: write # ticket des textes écartés d'une semaine sans édition
     steps:
       - uses: actions/checkout@v7
 
@@ -79,6 +80,20 @@ jobs:
           # Les textes écartés (gels des avoirs, textes sans effet pour les intermédiaires) vont dans
           # notes/<lundi>.md : ajoutés au corps de la demande de modification, jamais à l'édition.
           python -m outils.veille "${args[@]}" --notes "$RUNNER_TEMP/notes" > "$sortie"
+
+      - name: Signaler les textes écartés des semaines sans édition
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          for note in "$RUNNER_TEMP"/notes/*.md; do
+            [ -e "$note" ] || continue
+            nom="$(basename "$note" .md)"
+            if grep -q "/$nom\.md\$" "$RUNNER_TEMP/editions.txt"; then
+              continue # semaine avec édition : les notes vont dans sa demande de modification
+            fi
+            gh issue create --title "Veille du $nom : textes écartés à relire" --body-file "$note"
+          done
 
       - name: Proposer chaque édition en demande de modification
         env:

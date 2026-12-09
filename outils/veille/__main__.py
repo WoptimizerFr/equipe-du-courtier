@@ -14,7 +14,9 @@ Un rejeu s'écrit hors de veille/ (--dossier) : toute édition ajoutée à veill
 Rien n'est envoyé ici : les éditions sont proposées par une demande de modification (veille.yml) et
 envoyées après fusion (publier-veille.yml). Avec --notes, chaque édition a son fichier de notes du même
 nom (gels des avoirs écartés par le code, textes écartés après lecture), ajouté par veille.yml au corps de
-la demande de modification ; il n'est jamais écrit dans veille/ ni imprimé sur la sortie standard.
+la demande de modification ; une semaine sans édition mais avec des textes écartés a aussi ses notes, dont
+veille.yml fait un ticket. Les notes ne sont jamais écrites sous veille/ ni imprimées sur la sortie
+standard.
 Les éditions ne sont écrites qu'à la fin, si tout a réussi : pas d'édition partielle. Les chemins écrits
 sont imprimés sur la sortie standard, une ligne chacun ;
 le journal va sur la sortie d'erreur, sans clé ni adresse.
@@ -125,8 +127,10 @@ def main(argv: list[str] | None = None, *, aujourdhui: date | None = None, clien
     dossier = Path(dossier or args.dossier or DOSSIER_EDITIONS)
     collecter = collecter or (lambda du, au, sans: _collecter(du, au, sans, requeter))
     try:
-        if args.notes and args.notes.resolve() == dossier.resolve():  # même nom de fichier : écraserait l'édition
-            raise ErreurVeille("--notes doit être un autre dossier que celui des éditions.")
+        if args.notes and any(args.notes.resolve().is_relative_to(interdit.resolve())
+                              for interdit in (dossier, DOSSIER_EDITIONS)):
+            # Même nom de fichier que l'édition (écrasée), ou fichier sous veille/ (parti par mail après fusion).
+            raise ErreurVeille("--notes doit être hors du dossier des éditions et hors de veille/.")
         if args.a_partir_du:
             debut = _jour(args.a_partir_du, "--a-partir-du")
             if aujourdhui < debut:
@@ -172,9 +176,11 @@ def main(argv: list[str] | None = None, *, aujourdhui: date | None = None, clien
                 _journal(f"semaine du {debut_semaine.isoformat()} : rien pour les courtiers, pas d'édition.")
             else:
                 a_ecrire.append((dossier / f"{lundi.isoformat()}.md", edition))
-                if args.notes:
-                    notes.append((args.notes / f"{lundi.isoformat()}.md",
-                                  notes_relecture(semaine.ecartes_code, semaine.ecartes_lecture)))
+            # Avec une édition : corps de la demande de modification. Sans édition mais avec des textes
+            # écartés : veille.yml en fait un ticket, pour qu'ils ne restent pas dans le seul journal.
+            if args.notes and (edition is not None or semaine.ecartes_code or semaine.ecartes_lecture):
+                notes.append((args.notes / f"{lundi.isoformat()}.md",
+                              notes_relecture(semaine.ecartes_code, semaine.ecartes_lecture)))
     except (ErreurVeille, ErreurSource, ErreurTri) as erreur:
         _journal(f"arrêtée. {erreur}")
         return 1

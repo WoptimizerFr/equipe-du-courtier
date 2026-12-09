@@ -56,13 +56,12 @@ REDACTION_PAR_DEFAUT = {
 
 class FauxClient:
     """Imite client.messages.create. Tri : garde les éléments dont le titre contient « garder » (ou selon
-    `garder`). Rédaction : renvoie `redaction` (ou des champs par défaut) ; lecture d'une décision de
-    l'ACPR : renvoie `decision`. Chaque sortie a exactement les champs exigés par le schéma demandé."""
+    `garder`). Rédaction : renvoie `redaction` (ou des champs par défaut). Chaque sortie a exactement les
+    champs exigés par le schéma demandé."""
 
-    def __init__(self, redaction=None, usage=(1000, 200), oublier=None, garder=None, decision=None):
+    def __init__(self, redaction=None, usage=(1000, 200), oublier=None, garder=None):
         self.appels: list[dict] = []
         self.redaction = redaction
-        self.decision = decision
         self.garder = garder or (lambda titre: "garder" in titre)
         self.usage = usage
         self.oublier = oublier  # numéro d'élément que le tri « oublie »
@@ -80,8 +79,6 @@ class FauxClient:
                 decisions.append({"numero": int(numero), "garder": garde,
                                   "raison": "concerne les courtiers" if garde else "hors sujet"})
             sortie = {"decisions": decisions}
-        elif demande["system"] == trier.CONSIGNE_DECISION:
-            sortie = self.decision or {"operations": [], "date_effet": None, "passage_date_effet": ""}
         else:
             sortie = self.redaction or dict(REDACTION_PAR_DEFAUT)
         schema = demande["output_config"]["format"]["schema"]
@@ -647,7 +644,37 @@ def test_workflow_veille():
         assert f"${{{{ secrets.{secret} }}}}" in texte
     assert wf.get("permissions") == {}
     [job] = wf["jobs"].values()
-    assert job["permissions"] == {"contents": "write", "pull-requests": "write"}
+    assert job["permissions"] == {"contents": "write", "pull-requests": "write", "issues": "write"}
+
+
+def test_workflow_veille_ticket_pour_les_ecartes_d_une_semaine_sans_edition(tmp_path):
+    [job] = _workflow("veille.yml")["jobs"].values()
+    noms = [e.get("name", "") for e in job["steps"]]
+    signaler = noms.index("Signaler les textes écartés des semaines sans édition")
+    proposer = noms.index("Proposer chaque édition en demande de modification")
+    assert noms.index("Rédiger les éditions") < signaler < proposer
+    script = job["steps"][signaler]["run"]
+    # gh factice : note chaque appel. Semaine du 16/11 avec édition, semaine du 23/11 sans édition.
+    (tmp_path / "bin").mkdir()
+    gh = tmp_path / "bin" / "gh"
+    gh.write_text('#!/bin/sh\nprintf "%s\\n" "$@" >> "$RUNNER_TEMP/gh.txt"\n', encoding="utf-8")
+    gh.chmod(0o755)
+    (tmp_path / "notes").mkdir()
+    (tmp_path / "notes" / "2026-11-16.md").write_text("## Écartés par le code\n", encoding="utf-8")
+    (tmp_path / "notes" / "2026-11-23.md").write_text("## Écartés après lecture\n", encoding="utf-8")
+    (tmp_path / "editions.txt").write_text("/depot/veille/2026-11-16.md\n", encoding="utf-8")
+    env = {"PATH": f"{tmp_path / 'bin'}:/usr/bin:/bin", "RUNNER_TEMP": str(tmp_path)}
+    sortie = subprocess.run(["bash", "-c", script], env=env, capture_output=True, text=True)
+    assert sortie.returncode == 0, sortie.stderr
+    assert (tmp_path / "gh.txt").read_text(encoding="utf-8").splitlines() == [
+        "issue", "create", "--title", "Veille du 2026-11-23 : textes écartés à relire",
+        "--body-file", str(tmp_path / "notes" / "2026-11-23.md")]
+    # Aucune note (relance d'une semaine déjà proposée) : rien.
+    vide = tmp_path / "vide"
+    vide.mkdir()
+    (vide / "editions.txt").write_text("", encoding="utf-8")
+    assert subprocess.run(["bash", "-c", script], env=dict(env, RUNNER_TEMP=str(vide))).returncode == 0
+    assert not (vide / "gh.txt").exists()
 
 
 def test_workflow_publier_veille():
@@ -873,8 +900,13 @@ def test_c1_bloc_date_selon_la_nature_de_la_date(identifiants_piste, nature, ech
     edition = rediger.rediger_edition([p], LUNDI_10B)
     if bloc:
         assert bloc in edition
-    else:  # date d'effet pour d'autres publics : pas de bloc date (elle va dans « Ce que ça change »)
+    else:  # date d'effet pour d'autres publics : pas de bloc ; le code l'écrit, contrôlée, dans « Ce que ça change »
         assert p.echeance is None and "**À partir du**" not in edition
+        assert p.ce_que_ca_change == "Les règles changent. Prend effet le 20 novembre 2026."
+        [refusee] = _trier_un(_redaction("2026-11-21", passage, nature=nature)).points  # passage sans cette date
+        assert refusee.ce_que_ca_change == "Les règles changent. Date d'effet : à vérifier dans le texte."
+        assert "date_d_effet_autre" in trier.CONSIGNE_REDACTION and "Ne l'écris pas dans ce_que_ca_change" \
+            in trier.CONSIGNE_REDACTION
     assert ("**Échéance.**" in edition) == (nature == "date_limite")
     assert trier.SCHEMA_REDACTION["properties"]["nature_date"]["anyOf"][0]["enum"] == list(trier.NATURES_DATE)
 
@@ -885,7 +917,7 @@ def test_c2_textes_fixes_quand_rien_n_est_ecrit_ou_que_c_est_refuse(identifiants
     [incertain] = _trier_un(_redaction(a_faire="", statut="incertain")).points
     assert incertain.a_faire == "À vérifier dans le texte"
     # Texte lu en entier, aucune date proposée, passage vide : c'est dit, pas « à vérifier ».
-    assert "**Échéance.** Aucune date limite écrite dans le texte." in rediger.rediger_edition([incertain], LUNDI_10B)
+    assert "**Échéance.** Pas de date fixe dans le texte." in rediger.rediger_edition([incertain], LUNDI_10B)
     # Date refusée par le contrôle (passage absent du texte) : à vérifier.
     [refusee] = _trier_un(_redaction("2027-06-30", "au plus tard le 30 juin 2027", a_faire="")).points
     assert refusee.echeance is None
@@ -921,6 +953,10 @@ def test_c5_gel_des_avoirs_ecarte_par_le_code_sans_appel(identifiants_piste):
     gel = _element_jo(brut, date(2026, 11, 28))
     gel_562_3 = jo(55063915, date(2026, 11, 4), "Arrêté du 3 novembre 2026 portant application des articles "
                    "L. 562-3 et suivants du code monétaire et financier")
+    # Code de l'environnement, L. 562-1 et suivants : plans de prévention des risques naturels, pas un gel.
+    pprn = jo(77, date(2026, 11, 4), "Arrêté du 2 novembre 2026 portant application de l'article L. 562-1 du code "
+              "de l'environnement")
+    assert not trier.est_gel(pprn)
     seuls = trier.trier([gel, gel_562_3], client=Interdit(), requeter=Interdit())
     assert seuls == trier.Tri(ecartes_code=[trier.Ecarte(gel, "arrêté de gel des avoirs"),
                                             trier.Ecarte(gel_562_3, "arrêté de gel des avoirs")])
@@ -974,6 +1010,18 @@ def test_c6_departements_illisibles_renvoient_a_l_annexe(identifiants_piste):
                       compteur=trier.Compteur(10_000_000))
     assert [b.resume for b in tri.en_bref] == ["Départements : voir l'annexe du texte."]
     assert trier.departements_annexe("Article 1er\nAucun tableau.") is None
+
+
+def test_c6_annexe_coupee_jamais_montree_complete():
+    entete = "Département | Commune | Phénomène naturel"
+    debut = ["ANNEXE I", "Communes reconnues en état de catastrophe naturelle", entete,
+             "Aude | Narbonne | Inondations"]
+    non_reconnues = ["Annexe", "ANNEXE II", "Communes non reconnues en état de catastrophe naturelle", entete,
+                     "Ain | Fareins | Inondations"]
+    suite = ["Annexe", "ANNEXE I (suite)", entete, "Var | Fréjus | Inondations"]
+    assert trier.departements_annexe("\n".join(debut + non_reconnues)) == ["Aude"]
+    assert trier.departements_annexe("\n".join(debut + non_reconnues + suite)) is None
+    assert trier.departements_annexe("\n".join(debut + suite)) is None
     assert "n'écris aucun périmètre (communes, départements, personnes, contrats)" in trier.CONSIGNE_REDACTION
 
 
@@ -998,42 +1046,105 @@ def test_c7_decision_acpr_en_bref_par_le_code(identifiants_piste):
     assert tri.en_bref[0].resume == "Transfert de Mutuelle Exemple Provence vers Exemple Méditerranée mutuelle."
 
 
-DECISION_AGREMENT = [
-    {"num": "1", "content": "<p><br/>La mutuelle Exemple Santé (SIREN : 000 000 010), dont le siège social est "
-                            "situé à Lyon (69000), 1, rue de l'Exemple, est agréée pour pratiquer en France les "
-                            "opérations relevant des branches suivantes :<br/>1 - Accidents ;<br/>2 - Maladie.</p>"},
-    {"num": "2", "content": "<p><br/>Est approuvé le transfert par voie de fusion-absorption du portefeuille "
-                            "d'opérations, avec les droits et obligations qui s'y rattachent, de la mutuelle Exemple "
-                            "Ancienne (SIREN : 000 000 011), dont le siège social est situé à Lyon (69000), 3, rue de "
-                            "l'Exemple, à la mutuelle Exemple Santé (SIREN : 000 000 010), dont le siège social est à "
-                            "Lyon (69000), 1, rue de l'Exemple.</p>"},
-    {"num": "3", "content": "<p><br/>La présente décision prendra effet à compter du 31 décembre 2026.</p>"},
-]
-TITRE_AGREMENT = ("Décision n° 2026-C-91 du 27 novembre 2026 portant agrément d'une mutuelle et approbation du "
+SIEGE = "dont le siège social est situé à Lyon (69000), 3, rue de l'Exemple"
+TITRE_DECISION = ("Décision n° 2026-C-91 du 27 novembre 2026 portant agrément d'une mutuelle et approbation du "
                   "transfert du portefeuille d'opérations d'une mutuelle par voie de fusion-absorption")
+A_LIRE_C91 = ("Décision n° 2026-C-91 de l'ACPR (agrément d'une mutuelle et approbation du transfert du portefeuille "
+              "d'opérations d'une mutuelle par voie de fusion-absorption) : opérations à lire dans le texte.")
 
 
-@pytest.mark.parametrize("decision, resume", [
-    ({"operations": [{"nature": "agrement", "cedant": "", "beneficiaire": "Exemple Santé"},
-                     {"nature": "transfert", "cedant": "Exemple Ancienne", "beneficiaire": "Exemple Santé"}],
-      "date_effet": "2026-12-31", "passage_date_effet": "prendra effet à compter du 31 décembre 2026"},
-     "Agrément de Exemple Santé ; transfert de Exemple Ancienne vers Exemple Santé. Date d'effet : 31 décembre 2026."),
-    ({"operations": [{"nature": "transfert", "cedant": "Exemple Ancienne", "beneficiaire": "Exemple Santé"}],
-      "date_effet": "2027-01-01", "passage_date_effet": "prendra effet à compter du 1er janvier 2027"},
-     "Transfert de Exemple Ancienne vers Exemple Santé."),  # date absente du texte : retirée
-    ({"operations": [{"nature": "transfert", "cedant": "Exemple Disparue", "beneficiaire": "Exemple Santé"}],
-      "date_effet": None, "passage_date_effet": ""},
-     "Cédant, bénéficiaire et date d'effet : opérations à lire dans le texte."),  # nom absent du texte
-])
-def test_c7_decision_acpr_lue_par_le_modele_avec_un_schema_court(identifiants_piste, decision, resume):
-    element = jo(91, date(2026, 11, 29), TITRE_AGREMENT)
-    client = FauxClient(garder=lambda titre: True, decision=decision)
-    tri = trier.trier([element], client=client, requeter=FauxLegifrance(articles=DECISION_AGREMENT),
+def _article(numero: int, phrase: str) -> dict:
+    return {"num": str(numero), "content": f"<p><br/>{phrase}</p>"}
+
+
+def _transfert(cedant: str, beneficiaire: str, debut: str = "Est approuvé", vers: str = "à") -> str:
+    return (f"{debut} le transfert par voie de fusion-absorption du portefeuille d'opérations, avec les droits et "
+            f"obligations qui s'y rattachent, de la mutuelle {cedant} (SIREN : 000 000 011), {SIEGE}, {vers} la "
+            f"mutuelle {beneficiaire} (SIREN : 000 000 010), {SIEGE}.")
+
+
+AGREMENT_SANTE = (f"La mutuelle Exemple Santé (SIREN : 000 000 010), {SIEGE}, est agréée pour pratiquer en France les "
+                  "opérations relevant des branches suivantes :<br/>1 - Accidents ;<br/>2 - Maladie.")
+CADUCITE = f"Est constatée la caducité de l'agrément accordé à la mutuelle Exemple Ancienne, {SIEGE}."
+EFFET = "La présente décision prendra effet à compter du 31 décembre 2026."
+
+
+def _ligne_decision(*phrases: str) -> str:
+    """La ligne « En bref » d'une décision ; échoue si Claude est appelé pour autre chose que le tri."""
+    client = FauxClient(garder=lambda titre: True)
+    tri = trier.trier([jo(91, date(2026, 11, 29), TITRE_DECISION)], client=client,
+                      requeter=FauxLegifrance(articles=[_article(n, p) for n, p in enumerate(phrases, 1)]),
                       compteur=trier.Compteur(10_000_000))
-    [lecture] = [a for a in client.appels if a["model"] != trier.MODELE_TRI]
-    assert lecture["system"] == trier.CONSIGNE_DECISION
-    assert lecture["output_config"]["format"]["schema"] == trier.SCHEMA_DECISION
-    assert tri.points == [] and [b.resume for b in tri.en_bref] == [resume]
+    assert [a["model"] for a in client.appels] == [trier.MODELE_TRI] and tri.points == []
+    [ligne] = tri.en_bref
+    return ligne.resume
+
+
+def test_c7_roles_fixes_par_la_phrase_sans_modele():
+    assert not hasattr(trier, "CONSIGNE_DECISION") and not hasattr(trier, "SCHEMA_DECISION")
+
+
+@pytest.mark.parametrize("vers", ["à", "au profit de"])
+def test_c7_cedant_et_beneficiaire_lus_a_leur_place(identifiants_piste, vers):
+    assert _ligne_decision(_transfert("Exemple Ancienne", "Exemple Santé", vers=vers), EFFET) == \
+        "Transfert de Exemple Ancienne vers Exemple Santé. Date d'effet : 31 décembre 2026."
+
+
+def test_c7_plusieurs_operations_toutes_lues(identifiants_piste):
+    assert _ligne_decision(AGREMENT_SANTE, _transfert("Exemple Ancienne", "Exemple Santé"),
+                           _transfert("Exemple Tierce", "Exemple Santé", debut="Est également approuvé"),
+                           CADUCITE, EFFET) == (
+        "Agrément de Exemple Santé ; transfert de Exemple Ancienne vers Exemple Santé ; transfert de Exemple "
+        "Tierce vers Exemple Santé. Date d'effet : 31 décembre 2026.")
+
+
+@pytest.mark.parametrize("phrases", [
+    # Liste « Sont approuvés… » (forme de C-57) : jamais lue, même à côté d'un transfert lisible.
+    ("Sont approuvés, les transferts d'une partie des portefeuilles de contrats, avec les droits et obligations "
+     f"qui s'y rattachent, de :<br/>- la société Exemple A (SIREN : 1), {SIEGE}, à la société Exemple B "
+     f"(SIREN : 2), {SIEGE} ;<br/>- la société Exemple C (SIREN : 3), {SIEGE}, à la société Exemple D (SIREN : 4), "
+     f"{SIEGE}.", _transfert("Exemple Ancienne", "Exemple Santé"), EFFET),
+    # Deuxième transfert illisible (sigle entre parenthèses) : le nombre d'opérations lues ne colle pas.
+    (_transfert("Exemple Ancienne", "Exemple Santé"),
+     _transfert("Exemple Tierce (ET)", "Exemple Santé", debut="Est également approuvé"), EFFET),
+    # Agrément illisible (forme de C-58) à côté d'un transfert lisible.
+    (AGREMENT_SANTE.replace("Exemple Santé (SIREN", "Exemple Santé (ES) (SIREN"),
+     _transfert("Exemple Ancienne", "Exemple Santé"), EFFET),
+    # Deux dates d'effet différentes.
+    (_transfert("Exemple Ancienne", "Exemple Santé"), EFFET, "Le transfert prend effet le 1er janvier 2027."),
+])
+def test_c7_lecture_incomplete_donne_la_ligne_fixe_sans_nom_ni_date(identifiants_piste, phrases):
+    ligne = _ligne_decision(*phrases)
+    assert ligne == A_LIRE_C91
+    assert "Exemple" not in ligne and "2026-12-31" not in ligne and "décembre" not in ligne
+
+
+def test_c7_caducite_ou_retrait_jamais_lus_comme_un_agrement(identifiants_piste):
+    # La caducité accompagne le transfert : seul le transfert est lu.
+    assert _ligne_decision(_transfert("Exemple Ancienne", "Exemple Santé"), CADUCITE) == \
+        "Transfert de Exemple Ancienne vers Exemple Santé."
+    # Retrait seul : aucune opération lue, ligne fixe (jamais « Agrément de … »).
+    assert _ligne_decision(f"Est prononcé le retrait de l'agrément de la mutuelle Exemple Retirée, {SIEGE}.") \
+        == A_LIRE_C91
+    # Nom agréé écrit seulement dans une phrase de caducité : refusé.
+    assert _ligne_decision(f"La mutuelle Exemple Retirée (SIREN : 5), {SIEGE}, est agréée pour pratiquer les "
+                           "opérations dont la caducité est constatée par la présente décision.") == A_LIRE_C91
+
+
+def test_c7_date_d_effet_seulement_dans_une_phrase_d_effet(identifiants_piste):
+    transfert = _transfert("Exemple Ancienne", "Exemple Santé")
+    assert _ligne_decision(transfert, "La présente décision est applicable à compter du 31 décembre 2026.") == \
+        "Transfert de Exemple Ancienne vers Exemple Santé."
+    assert _ligne_decision(transfert, "Le transfert prend effet le 1er janvier 2027.") == \
+        "Transfert de Exemple Ancienne vers Exemple Santé. Date d'effet : 1er janvier 2027."
+    # Rappel de la date d'un transfert unique (forme de VP-50 et C-47) : pas une opération de plus.
+    rappel = ("Le transfert d'une partie du portefeuille de contrats, avec les droits et obligations qui s'y "
+              "rattachent, est approuvé à la date d'effet du 31 décembre 2026.")
+    assert _ligne_decision(transfert, rappel) == \
+        "Transfert de Exemple Ancienne vers Exemple Santé. Date d'effet : 31 décembre 2026."
+    # Le même rappel avec deux transferts : à quel transfert se rapporte-t-il ? Ligne fixe.
+    assert _ligne_decision(transfert, _transfert("Exemple Tierce", "Exemple Santé", debut="Est également approuvé"),
+                           rappel) == A_LIRE_C91
 
 
 def test_c8_texte_qui_ne_vise_pas_les_intermediaires_va_au_relecteur(identifiants_piste):
@@ -1071,8 +1182,8 @@ def test_semaine_avec_seulement_des_lignes_en_bref(tmp_path, identifiants_piste,
     bref = trier.EnBref(jo(4, date(2026, 11, 16), "Arrêté de catastrophe naturelle"), "Catastrophe naturelle",
                         "Départements des communes reconnues : Aude.")
     edition = rediger.rediger_edition([], LUNDI_10B, en_bref=[bref])
-    assert ("Édition du lundi 23 novembre 2026 : aucun texte de la semaine relevé par la veille ne change les "
-            "obligations du courtier.") in edition
+    assert ("Édition du lundi 23 novembre 2026 : aucun texte retenu cette semaine ne change les obligations du "
+            "courtier.\n") in edition and "autres textes" not in edition
     assert "## En bref" in edition and "## 1." not in edition and edition.rstrip().endswith(rediger.SIGNATURE)
     assert rediger.rediger_edition([], LUNDI_10B, en_bref=[]) is None
     # De bout en bout : un gel (écarté) et un arrêté de catastrophe naturelle (en bref) dans la semaine.
@@ -1093,12 +1204,30 @@ def test_semaine_avec_seulement_des_lignes_en_bref(tmp_path, identifiants_piste,
     assert "écarté (arrêté de gel des avoirs)" in sortie.err
 
 
-def test_notes_jamais_dans_le_dossier_des_editions(tmp_path, capsys):
-    code = principal.main(["--du", "2026-11-09", "--au", "2026-11-15", "--notes", str(tmp_path)],
+@pytest.mark.parametrize("sous", ["editions", "editions/notes", "veille-par-defaut/notes"])
+def test_notes_jamais_dans_le_dossier_des_editions(tmp_path, capsys, sous):
+    code = principal.main(["--du", "2026-11-09", "--au", "2026-11-15", "--notes", str(tmp_path / sous)],
                           aujourdhui=date(2026, 12, 9), client=Interdit(), requeter=Interdit(),
                           collecter=lambda *a: (_ for _ in ()).throw(AssertionError("collecte interdite")),
-                          dossier=tmp_path)
+                          dossier=tmp_path / "editions")
     assert code == 1 and "--notes" in capsys.readouterr().err
+
+
+def test_notes_ecrites_meme_sans_edition(tmp_path, identifiants_piste, capsys):
+    gel = _fixture("legifrance_gel.json")
+    hors = _redaction(a_faire="", pour=False, raison="vise les seuls établissements de crédit")
+    elements = [_element_jo(gel, date(2026, 11, 12)), jo(12, date(2026, 11, 13), "Arrêté à garder sur les dérivés"),
+                jo(13, date(2026, 11, 20), "Avis hors sujet")]
+    code = principal.main(["--du", "2026-11-09", "--au", "2026-11-22", "--sans-acpr",
+                           "--notes", str(tmp_path / "notes")],
+                          aujourdhui=date(2026, 12, 9), client=FauxClient(redaction=hors), requeter=FauxLegifrance(),
+                          collecter=lambda du, au, sans: elements, dossier=tmp_path / "editions")
+    assert code == 0 and capsys.readouterr().out == ""  # aucune édition
+    assert not (tmp_path / "editions").exists()
+    note = (tmp_path / "notes" / "2026-11-16.md").read_text(encoding="utf-8")
+    assert f"[{gel['title']}]" in note and "Raison : vise les seuls établissements de crédit" in note
+    # Semaine sans édition ni texte écarté : pas de note, donc pas de ticket.
+    assert [p.name for p in (tmp_path / "notes").iterdir()] == ["2026-11-16.md"]
 
 
 def test_schemas_conformes_aux_sorties_structurees():
@@ -1113,7 +1242,7 @@ def test_schemas_conformes_aux_sorties_structurees():
             for valeur in schema:
                 yield from objets(valeur)
 
-    for schema in (trier.SCHEMA_TRI, trier.SCHEMA_REDACTION, trier.SCHEMA_DECISION):
+    for schema in (trier.SCHEMA_TRI, trier.SCHEMA_REDACTION):
         for objet in objets(schema):
             assert objet["additionalProperties"] is False
             assert set(objet["required"]) == set(objet["properties"])

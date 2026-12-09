@@ -28,10 +28,7 @@ NOTE_ACPR = "Résumé établi d'après le titre de la publication : lis-la avant
 NOTE_TEXTE_LONG = "Texte long : résumé fait sur le début du texte, à lire en entier."
 TITRE_EN_BREF = "En bref"
 # Semaine sans point principal (décision du contrôleur, 09/12/2026, révisable par Laurent).
-OUVERTURE_SANS_POINT = (
-    "aucun texte de la semaine relevé par la veille ne change les obligations du courtier. "
-    "Pour information, les autres textes de la semaine, chacun avec sa source."
-)
+OUVERTURE_SANS_POINT = "aucun texte retenu cette semaine ne change les obligations du courtier."
 
 
 def semaine_couverte(lundi: date) -> tuple[date, date]:

@@ -14,8 +14,8 @@ Familles traitées par le code (rejeu de 5 semaines, décembre 2026) :
 - arrêtés de reconnaissance de catastrophe naturelle : une ligne « En bref » écrite par le code, avec les
   départements des communes reconnues lus dans le texte intégral (jamais dans l'entrée tronquée du modèle) ;
 - décisions de l'ACPR de transfert de portefeuille ou d'agrément : une ligne « En bref » (cédant,
-  bénéficiaire, date d'effet si le texte l'écrit), écrite par le code quand elle se lit sûrement dans le
-  texte, sinon par le modèle avec un schéma court dont chaque champ est contrôlé dans le texte.
+  bénéficiaire, date d'effet si le texte l'écrit) quand le code la lit sûrement, sinon une ligne fixe qui
+  renvoie au texte, sans nom ni date. Aucun appel à Claude pour ces décisions.
 
 Garde-fous de la rédaction : le modèle n'écrit que ce que dit le texte ; « À faire » n'est gardé que si le
 passage qui l'impose est recopié du texte fourni ; une date n'est gardée que si le passage cité figure dans
@@ -50,13 +50,15 @@ TEXTE_MAX = 40_000  # caractères du texte intégral donnés au modèle
 
 A_VERIFIER = "À vérifier dans le texte"
 RIEN_POUR_LES_INTERMEDIAIRES = "Le texte n'impose rien aux intermédiaires."
-AUCUNE_DATE = "Aucune date limite écrite dans le texte."
+AUCUNE_DATE = "Pas de date fixe dans le texte."
 DEPARTEMENTS_VOIR_ANNEXE = "voir l'annexe du texte"
 A_LIRE_DANS_LE_TEXTE = "opérations à lire dans le texte"
 MOTS_MIN_PASSAGE = 3  # un passage plus court ne peut pas porter une obligation
 
 # Familles reconnues sur le titre officiel (normalisé par _normaliser : minuscules, espaces simples).
-RE_GEL = re.compile(r"portant application (?:des articles|de l'article) l\. ?562-\d")
+# Gels : articles L. 562-… du code monétaire et financier (les L. 562-… du code de l'environnement sont les
+# plans de prévention des risques naturels, liés aux catastrophes naturelles).
+RE_GEL = re.compile(r"portant application (?:des articles|de l'article) l\. ?562-\d.*? du code monétaire et financier")
 RE_CAT_NAT = re.compile(r"portant reconnaissance de l'état de catastrophe naturelle")
 RE_DECISION_ACPR = re.compile(
     r"^décision n[°º] ?\d{4}-(?:c|vp)-\d+\b.*?\bportant (?:approbation du transfert|agrément)")
@@ -128,7 +130,8 @@ date écrite, et donne sa nature dans nature_date :
    - « debut_regle_lecteur » : une règle qui s'applique aux intermédiaires change à cette date (par exemple \
 des seuils qui s'appliquent, à compter de cette date, aux crédits qu'ils présentent) ;
    - « date_d_effet_autre » : toute autre date, comme la date d'effet d'une décision ou l'entrée en vigueur \
-d'un texte qui vise d'autres publics ; écris-la alors dans ce_que_ca_change (« prend effet le … »).
+d'un texte qui vise d'autres publics. Ne l'écris pas dans ce_que_ca_change : le programme l'y ajoute après \
+l'avoir contrôlée dans le texte.
    Ne calcule jamais de date : un délai sans date écrite (« le lendemain de sa publication », « dans un \
 délai de six mois ») donne echeance null, nature_date null et passage_echeance vide ; reprends alors ce délai \
 tel qu'il est écrit dans ce_que_ca_change. Sans date, nature_date est null.
@@ -143,20 +146,6 @@ Champs :
 - ce_qui_sort : une phrase courte, sans point final : la nature du texte, son auteur s'il est indiqué, son objet.
 - ce_que_ca_change : une à trois phrases sur ce que le texte change pour les courtiers ou leurs clients.
 - a_faire : une ou deux phrases si statut_a_faire vaut « le_texte_impose », sinon vide.
-"""
-
-CONSIGNE_DECISION = """\
-Tu relèves, dans une décision de l'Autorité de contrôle prudentiel et de résolution (ACPR) publiée au \
-Journal officiel, les opérations qu'elle approuve ou prononce, à partir du texte fourni et de lui seul.
-
-- operations : une entrée par transfert de portefeuille approuvé et par agrément accordé, dans l'ordre du \
-texte. Pour un transfert, nature « transfert », cedant = l'entreprise qui cède, beneficiaire = celle qui \
-reçoit. Pour un agrément, nature « agrement », cedant vide, beneficiaire = l'entreprise agréée. Recopie chaque \
-nom exactement comme le texte l'écrit, sans numéro d'immatriculation ni adresse. Ne relève pas les caducités.
-- date_effet : au format AAAA-MM-JJ, seulement si le texte écrit lui-même la date d'effet avec le jour, le \
-mois et l'année ; recopie alors dans passage_date_effet, mot pour mot, le court passage qui la contient. \
-Sinon date_effet null et passage_date_effet vide. Ne calcule jamais de date.
-N'écris rien d'autre, aucune adresse web ni aucun lien.
 """
 
 SCHEMA_TRI = {
@@ -200,29 +189,6 @@ SCHEMA_REDACTION = {
     },
     "required": ["pour_les_intermediaires", "publics_vises", "raison", "ce_qui_sort", "ce_que_ca_change",
                  "statut_a_faire", "passage_a_faire", "a_faire", "echeance", "nature_date", "passage_echeance"],
-    "additionalProperties": False,
-}
-
-SCHEMA_DECISION = {
-    "type": "object",
-    "properties": {
-        "operations": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "nature": {"type": "string", "enum": ["transfert", "agrement"]},
-                    "cedant": {"type": "string"},
-                    "beneficiaire": {"type": "string"},
-                },
-                "required": ["nature", "cedant", "beneficiaire"],
-                "additionalProperties": False,
-            },
-        },
-        "date_effet": {"anyOf": [{"type": "string", "format": "date"}, {"type": "null"}]},
-        "passage_date_effet": {"type": "string"},
-    },
-    "required": ["operations", "date_effet", "passage_date_effet"],
     "additionalProperties": False,
 }
 
@@ -528,11 +494,16 @@ def _point(element: Element, donnees: dict, fourni: TexteFourni, quoi: str) -> P
         a_faire = A_VERIFIER
 
     # Date : gardée seulement si le passage cité l'écrit, et seulement si elle compte pour le lecteur.
+    ce_que_ca_change = champs["ce_que_ca_change"]
     proposee = donnees.get("echeance")
     jour = _echeance(proposee, champs["passage_echeance"], fourni)
     if not fourni.integral:
         etat, jour = "a_verifier", None
     elif nature == "date_d_effet_autre":
+        # Pas de bloc date : la date d'effet, contrôlée, est écrite par le code dans « Ce que ça change ».
+        if not ce_que_ca_change.endswith((".", "!", "?", "…")):
+            ce_que_ca_change += "."
+        ce_que_ca_change += f" Prend effet le {date_fr(jour)}." if jour else f" Date d'effet : {A_VERIFIER.lower()}."
         etat, jour = "sans_bloc", None
     elif jour is not None and nature in ("date_limite", "debut_regle_lecteur"):
         etat = nature
@@ -543,7 +514,7 @@ def _point(element: Element, donnees: dict, fourni: TexteFourni, quoi: str) -> P
     return Point(
         element=element,
         ce_qui_sort=champs["ce_qui_sort"].rstrip(" ."),
-        ce_que_ca_change=champs["ce_que_ca_change"],
+        ce_que_ca_change=ce_que_ca_change,
         a_faire=a_faire,
         echeance=jour,
         texte_tronque=fourni.tronque,
@@ -592,7 +563,8 @@ def departements_annexe(texte: str) -> list[str] | None:
     None si la lecture n'est pas sûre : pas de titre « Communes reconnues », pas de tableau, en-tête dont
     la première colonne n'est pas « Département », ligne qui n'a pas le nombre de cellules de l'en-tête
     (cellules fusionnées), ligne de tableau avant tout en-tête, première cellule vide ou qui n'a pas la
-    forme d'un nom de département.
+    forme d'un nom de département, tableau de départements après l'arrêt de la lecture hors bloc
+    « Communes non reconnues » (annexe I coupée).
     """
     lignes = [ligne.strip() for ligne in texte.splitlines()]
     debut = next((i for i, l in enumerate(lignes) if _normaliser(l).startswith("communes reconnues")), None)
@@ -617,6 +589,18 @@ def departements_annexe(texte: str) -> list[str] | None:
             return None
         if nom not in departements:
             departements.append(nom)
+    # Une annexe I coupée en plusieurs morceaux ne doit jamais paraître complète : un tableau de
+    # départements après l'arrêt de la lecture, hors bloc « Communes non reconnues », la rend incertaine.
+    non_reconnues = sous_entete = False
+    for ligne in lignes[fin:]:
+        normal = _normaliser(ligne)
+        if normal.startswith(("annexe", "communes")):
+            non_reconnues, sous_entete = normal.startswith("communes non reconnues"), False
+        elif legifrance.SEPARATEUR_CELLULES.strip() in ligne:
+            if _normaliser(_cellules(ligne)[0]).startswith("département"):
+                sous_entete = True
+            elif sous_entete and not non_reconnues:
+                return None
     return departements or None
 
 
@@ -631,17 +615,36 @@ def _en_bref_cat_nat(element: Element, texte: str) -> EnBref:
 _PREFIXES_NOM = r"(?:la société d'assurance mutuelle |la société d'assurance |la société |la mutuelle |la |l')?"
 _NOM = r"[A-ZÀ-Ý0-9][^,()]*?"
 _IMMATRICULATION = r"(?: \((?:SIREN|LEI|REGISTRE) : [^)]*\))?"
-RE_TRANSFERT_SIMPLE = re.compile(
-    r"Est approuvé le transfert [^.]*? qui s'y rattachent, de " + _PREFIXES_NOM + rf"(?P<cedant>{_NOM})"
-    + _IMMATRICULATION + r", dont le siège social est .+?, (?:à|au profit de) " + _PREFIXES_NOM
+_SIEGE = r", dont le siège social est [^.;]+?"  # adresse : jamais au-delà de la phrase
+# Rôles fixés par la phrase elle-même : le cédant suit « de », le bénéficiaire suit « à » ou
+# « au profit de ». Aucun modèle n'intervient : une inversion des rôles est impossible.
+RE_TRANSFERT = re.compile(
+    r"Est (?:également )?approuvé le transfert [^.;]*? qui s'y rattachent, de " + _PREFIXES_NOM
+    + rf"(?P<cedant>{_NOM})" + _IMMATRICULATION + _SIEGE + r", (?:à|au profit de) " + _PREFIXES_NOM
     + rf"(?P<beneficiaire>{_NOM})" + _IMMATRICULATION + r", dont le siège social"
 )
-RE_DATE_EFFET = re.compile(r"(?:prend|prendra) effet à compter du (1er|\d{1,2}) (\w+) (\d{4})"
+RE_AGREMENT = re.compile(
+    r"\b(?:La|L') ?(?:société d'assurance mutuelle |société d'assurance |société |mutuelle |entreprise )?"
+    + rf"(?P<nom>{_NOM})" + _IMMATRICULATION + _SIEGE + r", est agréée? pour pratiquer"
+)
+RE_APPROUVE = re.compile(r"\bapprouv")  # « est approuvé », « est également approuvé », « sont approuvés »…
+RE_AGREE = re.compile(r"\best agréée?s?\b")
+# Rappel de la date d'un transfert déjà approuvé (VP-50, C-47 de novembre 2026), sans nom : pas une opération.
+RE_RAPPEL_DATE = re.compile(r"\ble transfert [^.;]*? qui s'y rattachent, est approuvé à la date d'effet du ")
+# La date d'effet n'est lue que dans une phrase qui parle d'effet.
+RE_DATE_EFFET = re.compile(r"(?:prend|prendra) effet (?:à compter du|au|le) (1er|\d{1,2}) (\w+) (\d{4})"
                            r"|à la date d'effet du (1er|\d{1,2}) (\w+) (\d{4})")
+RE_TITRE_DECISION = re.compile(r"^Décision n[°º] ?(?P<numero>\S+) du .+? portant (?P<objet>.+)$")
 
 
 def _texte_decision(texte: str) -> str:
-    return re.sub(r"\s+", " ", texte.replace("’", "'").replace(" ", " ").replace(" ", " "))
+    """Corps de la décision sur une ligne, sans le titre (premier paragraphe rendu par textes_jorf)."""
+    corps = texte.split("\n\n", 1)[1] if "\n\n" in texte else ""
+    return re.sub(r"\s+", " ", corps.replace("’", "'").replace(" ", " ").replace(" ", " ")).strip()
+
+
+def _phrases(plat: str) -> list[str]:
+    return [p for p in re.split(r"(?<=[.;])\s+|\s+(?=Article \d)", plat) if p]
 
 
 def _dates_effet(texte: str) -> set[date]:
@@ -658,56 +661,54 @@ def _dates_effet(texte: str) -> set[date]:
 
 
 def _decision_par_le_code(texte: str) -> tuple[list[tuple[str, str, str]], date | None] | None:
-    """Un seul transfert, sans agrément : (opérations, date d'effet écrite) ; None si ce n'est pas sûr."""
+    """(opérations, date d'effet écrite) lues par le code, ou None si la lecture n'est pas sûre.
+
+    Une opération = (« transfert », cédant, bénéficiaire) ou (« agrement », "", entreprise agréée), dans
+    l'ordre du texte. None si : le nombre de transferts lus diffère du nombre d'« approuvé » du texte
+    (hors rappel de la date d'effet d'un transfert unique ; une liste « Sont approuvés… » n'est donc
+    jamais lue), le nombre d'agréments lus diffère du nombre d'« est agréée », un agrément n'est écrit
+    que dans une phrase de caducité ou de retrait, aucune opération n'est lue, ou le texte écrit
+    plusieurs dates d'effet différentes. La date d'effet n'est lue que dans une phrase qui parle d'effet.
+    """
     plat = _texte_decision(texte)
     bas = plat.casefold()
-    if bas.count("est approuvé le transfert") != 1 or "sont approuvés" in bas or "agréé" in bas:
+    transferts = list(RE_TRANSFERT.finditer(plat))
+    agrements = list(RE_AGREMENT.finditer(plat))
+    rappels = len(RE_RAPPEL_DATE.findall(bas))
+    if rappels and len(transferts) != 1:  # à quel transfert la date se rapporte-t-elle ? on ne devine pas
         return None
-    trouves = list(RE_TRANSFERT_SIMPLE.finditer(plat))
+    # Une liste « Sont approuvés les transferts… » compte un « approuvé » sans transfert lu : jamais lue.
+    if len(transferts) != len(RE_APPROUVE.findall(bas)) - rappels \
+            or len(agrements) != len(RE_AGREE.findall(bas)) or not transferts + agrements:
+        return None
+    phrases = _phrases(plat)
+    for trouve in agrements:
+        nom = trouve.group("nom").strip()
+        if not any(nom in p and "agréé" in p.casefold() and "caducité" not in p.casefold()
+                   and "retrait" not in p.casefold() for p in phrases):
+            return None
     dates = _dates_effet(plat)
-    if len(trouves) != 1 or len(dates) > 1:
+    if len(dates) > 1:
         return None
-    cedant, beneficiaire = trouves[0].group("cedant").strip(), trouves[0].group("beneficiaire").strip()
-    return [("transfert", cedant, beneficiaire)], (next(iter(dates)) if dates else None)
+    operations = sorted(
+        [(t.start(), ("transfert", t.group("cedant").strip(), t.group("beneficiaire").strip())) for t in transferts]
+        + [(a.start(), ("agrement", "", a.group("nom").strip())) for a in agrements])
+    return [operation for _, operation in operations], (next(iter(dates)) if dates else None)
 
 
-def _decision_par_le_modele(client, compteur: Compteur, element: Element,
-                            texte: str) -> tuple[list[tuple[str, str, str]], date | None] | None:
-    """Schéma court ; chaque nom doit figurer dans le texte, la date d'effet y être écrite. None sinon."""
-    quoi = f"Lecture de la décision « {_une_ligne(element.titre)[:80]} »"
-    message = (f"Titre officiel : {_une_ligne(element.titre)}\n\n"
-               f"Texte de la décision :\n<texte>\n{texte[:TEXTE_MAX]}\n</texte>")
-    donnees = _appeler(client, compteur, MODELE_REDACTION, EFFORT_REDACTION, CONSIGNE_DECISION, message,
-                       SCHEMA_DECISION, quoi)
-    integral = TexteFourni(texte, integral=True)
-    dans_le_texte = _normaliser(texte)
-    operations = donnees.get("operations")
-    if not isinstance(operations, list) or not operations:
-        return None
-    lues: list[tuple[str, str, str]] = []
-    for operation in operations:
-        if not isinstance(operation, dict):
-            return None
-        nature, cedant, beneficiaire = (operation.get(c) for c in ("nature", "cedant", "beneficiaire"))
-        if nature not in ("transfert", "agrement") or not isinstance(cedant, str) or not isinstance(beneficiaire, str):
-            return None
-        cedant, beneficiaire = _une_ligne(cedant), _une_ligne(beneficiaire)
-        noms = [beneficiaire] + ([cedant] if nature == "transfert" else [])
-        if not all(n and _normaliser(n) in dans_le_texte for n in noms):
-            return None
-        lues.append((nature, cedant if nature == "transfert" else "", beneficiaire))
-    passage = donnees.get("passage_date_effet")
-    jour = _echeance(donnees.get("date_effet"), passage if isinstance(passage, str) else "", integral)
-    return lues, jour
+def _decision_a_lire(element: Element) -> str:
+    """Ligne fixe, sans nom ni date : la décision ne se lit pas sûrement par le code."""
+    trouve = RE_TITRE_DECISION.match(_une_ligne(element.titre))
+    if not trouve:
+        return f"Décision de l'ACPR : {A_LIRE_DANS_LE_TEXTE}."
+    objet = trouve.group("objet").rstrip(" .")
+    return f"Décision n° {trouve.group('numero')} de l'ACPR ({objet}) : {A_LIRE_DANS_LE_TEXTE}."
 
 
-def _en_bref_decision(client, compteur: Compteur, element: Element, texte: str) -> EnBref:
+def _en_bref_decision(element: Element, texte: str) -> EnBref:
     lue = _decision_par_le_code(texte)
     if lue is None:
-        lue = _decision_par_le_modele(client, compteur, element, texte)
-    if lue is None:
-        return EnBref(element, "Décision de l'ACPR",
-                      f"Cédant, bénéficiaire et date d'effet : {A_LIRE_DANS_LE_TEXTE}.")
+        return EnBref(element, "Décision de l'ACPR", _decision_a_lire(element))
     operations, jour = lue
     morceaux = [f"transfert de {cedant} vers {beneficiaire}" if nature == "transfert"
                 else f"agrément de {beneficiaire}" for nature, cedant, beneficiaire in operations]
@@ -746,7 +747,7 @@ def trier(elements: list[Element], *, client=None, requeter: Requeteur | None = 
         if _est_cat_nat(element):
             en_bref.append(_en_bref_cat_nat(element, textes[trouve.group(1)]))
         elif _est_decision_acpr(element):
-            en_bref.append(_en_bref_decision(client, compteur, element, textes[trouve.group(1)]))
+            en_bref.append(_en_bref_decision(element, textes[trouve.group(1)]))
         else:
             resultat = _rediger(client, compteur, element, _texte_fourni(element, textes))
             (points if isinstance(resultat, Point) else ecartes_lecture).append(resultat)
