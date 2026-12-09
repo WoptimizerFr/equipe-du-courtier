@@ -38,7 +38,7 @@ VARIABLE_EXPEDITEUR_EMAIL = "VEILLE_EXPEDITEUR_EMAIL"
 VARIABLE_EXPEDITEUR_NOM = "VEILLE_EXPEDITEUR_NOM"
 LIEN_DESINSCRIPTION = "{{ unsubscribe }}"
 TAILLE_PAGE = 100
-PAGES_MAX = 50  # 5 000 campagnes lues au plus pour la garde anti-doublon
+PAGES_MAX = 50  # pages lues au plus pour la garde anti-doublon
 
 RE_EDITION = re.compile(r"^veille/(\d{4}-\d{2}-\d{2})\.md$")
 RE_NOM_EDITION = re.compile(r"^(\d{4}-\d{2}-\d{2})\.md$")
@@ -98,6 +98,7 @@ def _en_ligne(texte: str) -> str:
         reserves.append(fragment)
         return f"\x00{len(reserves) - 1}\x00"
 
+    texte = texte.replace("\x00", "")  # le NUL sert de repère interne : jamais dans le texte reçu
     texte = RE_ECHAPPE.sub(lambda m: reserver(html.escape(m.group(1))), texte)
     texte = html.escape(texte, quote=True)
     texte = RE_LIEN.sub(lambda m: reserver(f'<a href="{m.group(2)}">{m.group(1)}</a>'), texte)
@@ -244,9 +245,11 @@ def _motif(statut: int, texte: str, cle: str) -> str:
 
 
 def _noms_existants(appeler: Requeteur, entetes: dict[str, str], cle: str) -> set[str]:
+    """Noms de toutes les campagnes du compte, page après page jusqu'au total annoncé (count)."""
     noms: set[str] = set()
-    for page in range(PAGES_MAX):
-        url = f"{URL_CAMPAGNES}?limit={TAILLE_PAGE}&offset={page * TAILLE_PAGE}&sort=desc&excludeHtmlContent=true"
+    lues = 0
+    for _ in range(PAGES_MAX):
+        url = f"{URL_CAMPAGNES}?limit={TAILLE_PAGE}&offset={lues}&sort=desc&excludeHtmlContent=true"
         statut, texte = appeler("GET", url, entetes, None)
         if not 200 <= statut < 300:
             raise ErreurEnvoi(f"Liste des campagnes Brevo refusée ({_motif(statut, texte, cle)}) : rien n'est envoyé.")
@@ -259,10 +262,19 @@ def _noms_existants(appeler: Requeteur, entetes: dict[str, str], cle: str) -> se
                 isinstance(c, dict) and isinstance(c.get("name"), str) for c in campagnes):
             raise ErreurEnvoi("Liste des campagnes Brevo : forme non reconnue ; rien n'est envoyé.")
         noms.update(c["name"] for c in campagnes)
-        if len(campagnes) < TAILLE_PAGE:
+        lues += len(campagnes)
+        total = donnees.get("count")
+        if total is None and not lues:
+            return noms  # compte sans aucune campagne
+        if isinstance(total, bool) or not isinstance(total, int) or total < 0:
+            raise ErreurEnvoi("Liste des campagnes Brevo : total (count) absent ou illisible ; rien n'est envoyé.")
+        if lues >= total:
             return noms
-    raise ErreurEnvoi(f"Plus de {PAGES_MAX * TAILLE_PAGE} campagnes Brevo : garde anti-doublon incomplète, "
-                      "rien n'est envoyé.")
+        if not campagnes:
+            raise ErreurEnvoi(f"Liste des campagnes Brevo incomplète ({lues} lues sur {total} annoncées) : "
+                              "garde anti-doublon impossible, rien n'est envoyé.")
+    raise ErreurEnvoi(f"Liste des campagnes Brevo trop longue ({PAGES_MAX} pages lues) : garde anti-doublon "
+                      "incomplète, rien n'est envoyé.")
 
 
 def envoyer_edition(chemin: Path, liste: Literal["pilotes", "public"], test: bool,

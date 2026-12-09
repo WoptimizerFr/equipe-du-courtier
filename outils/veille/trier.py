@@ -9,8 +9,10 @@
    la veille ne lit qu'une page de l'ACPR par semaine et jamais les pages de publication.
 
 Garde-fous : le modèle n'écrit que ce que dit le texte ; « À vérifier dans le texte » sinon ; une
-échéance n'est gardée que si le passage cité figure dans le texte fourni. Chaque appel est compté
-contre un plafond de coût (Compteur), vérifié avant l'appel (estimation) et après (consommation réelle).
+échéance n'est gardée que si le passage cité figure dans le texte fourni ET y écrit la date (jamais une
+date calculée à partir d'un délai) ; pour l'ACPR (titre seul), « À faire » et échéance sont imposés par le
+code. Chaque appel est compté contre un plafond de coût (Compteur), vérifié avant l'appel (estimation)
+et après (consommation réelle). Une erreur de l'API Claude devient une ErreurTri.
 
 Clé : variable d'environnement ANTHROPIC_API_KEY uniquement.
 """
@@ -25,7 +27,7 @@ from dataclasses import dataclass
 from datetime import date
 
 from . import legifrance
-from .modele import Element, Requeteur
+from .modele import MOIS, Element, Requeteur
 
 MODELE_TRI = "claude-sonnet-5-5"
 MODELE_REDACTION = "claude-opus-5-5"
@@ -82,11 +84,14 @@ connaissances générales : aucun article, aucune date, aucun seuil, aucune obli
 figure pas dans le texte fourni.
 2. a_faire : ce que le texte demande ou permet aux intermédiaires ou à leurs clients, seulement si le texte \
 le dit. Sinon écris exactement « {A_VERIFIER} ».
-3. echeance : une date au format AAAA-MM-JJ seulement si le texte la donne (entrée en vigueur, date limite, \
-délai qu'il fixe). Recopie alors dans passage_echeance, mot pour mot, le court passage du texte qui la \
-donne. Sinon echeance vaut null et passage_echeance est vide.
+3. echeance : une date au format AAAA-MM-JJ seulement si le texte l'écrit lui-même, avec le jour, le mois \
+et l'année (entrée en vigueur, date limite). Recopie alors dans passage_echeance, mot pour mot, le court \
+passage du texte qui contient cette date écrite. Ne calcule jamais de date : un délai sans date écrite \
+(« le lendemain de sa publication », « dans un délai de six mois ») donne echeance null et \
+passage_echeance vide ; reprends alors ce délai tel qu'il est écrit dans a_faire ou ce_que_ca_change.
 4. Écris avec tes mots, au tutoiement, en phrases courtes. Ne recopie pas de longs passages.
 5. Si le texte fourni est tronqué ou se limite à un titre, dis-le dans ce_que_ca_change au lieu de deviner.
+6. N'écris aucune adresse web ni aucun lien : la source est ajoutée par le programme.
 
 Champs :
 - ce_qui_sort : une phrase courte, sans point final : la nature du texte, son auteur s'il est indiqué, son objet.
@@ -148,6 +153,7 @@ class Point:
     ce_que_ca_change: str
     a_faire: str
     echeance: date | None
+    texte_tronque: bool = False  # texte intégral coupé à TEXTE_MAX : l'édition le signale au lecteur
 
 
 class Compteur:
@@ -194,6 +200,25 @@ def _client():
     return anthropic.Anthropic(api_key=cle)
 
 
+def _erreurs_api() -> tuple[type[BaseException], ...]:
+    """Erreurs du SDK Anthropic (importé seulement s'il est installé : l'envoi Brevo n'en a pas besoin)."""
+    try:
+        import anthropic
+    except ImportError:
+        return ()
+    return (anthropic.APIError,)
+
+
+def _motif_api(erreur: BaseException) -> str:
+    """Motif d'une erreur de l'API Claude pour le journal, sans la clé."""
+    statut = getattr(erreur, "status_code", None)
+    motif = type(erreur).__name__ + (f", HTTP {statut}" if statut else "") + f" : {erreur}"
+    cle = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    if cle:
+        motif = motif.replace(cle, "[clé masquée]")
+    return re.sub(r"\s+", " ", motif)[:300]
+
+
 def _plafond_par_defaut() -> int:
     from .__main__ import PLAFOND_JETONS
 
@@ -204,13 +229,16 @@ def _appeler(client, compteur: Compteur, modele: str, effort: str, consigne: str
              schema: dict, quoi: str) -> dict:
     """Un appel en sortie structurée, compté avant et après. Renvoie l'objet JSON lu."""
     compteur.reserver(len(consigne) + len(message) + len(json.dumps(schema)), MAX_TOKENS)
-    reponse = client.messages.create(
-        model=modele,
-        max_tokens=MAX_TOKENS,
-        system=consigne,
-        messages=[{"role": "user", "content": message}],
-        output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}},
-    )
+    try:
+        reponse = client.messages.create(
+            model=modele,
+            max_tokens=MAX_TOKENS,
+            system=consigne,
+            messages=[{"role": "user", "content": message}],
+            output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}},
+        )
+    except _erreurs_api() as erreur:
+        raise ErreurTri(f"{quoi} : appel à Claude impossible ({_motif_api(erreur)}).") from erreur
     compteur.compter(getattr(reponse, "usage", None))
     if reponse.stop_reason == "refusal":
         raise ErreurTri(f"{quoi} : réponse refusée par le modèle (stop_reason « refusal »).")
@@ -267,24 +295,59 @@ def _normaliser(texte: str) -> str:
     return re.sub(r"\s+", " ", texte).strip().casefold()
 
 
-def _texte_fourni(element: Element, textes: dict[str, str]) -> str:
-    """Ce que le modèle reçoit pour rédiger : texte intégral (JO) ou titre et extrait (ACPR)."""
+@dataclass(frozen=True)
+class TexteFourni:
+    """Ce que le modèle reçoit pour rédiger un point."""
+
+    texte: str
+    integral: bool  # texte intégral du JO ; faux pour l'ACPR (titre et catégorie seulement)
+    tronque: bool = False
+
+
+def _texte_fourni(element: Element, textes: dict[str, str]) -> TexteFourni:
+    """Texte intégral (JO), coupé au-delà de TEXTE_MAX, ou titre et extrait (ACPR)."""
     trouve = RE_URL_JORF.match(element.url)
     if trouve:
         texte = textes[trouve.group(1)]
-        if len(texte) > TEXTE_MAX:
-            texte = texte[:TEXTE_MAX] + (
-                f"\n\n[Texte tronqué : seuls les {TEXTE_MAX} premiers caractères sont fournis ; "
-                "la suite n'est pas lue.]"
-            )
-        return texte
+        if len(texte) <= TEXTE_MAX:
+            return TexteFourni(texte, integral=True)
+        return TexteFourni(texte[:TEXTE_MAX] + (
+            f"\n\n[Texte tronqué : seuls les {TEXTE_MAX} premiers caractères sont fournis ; "
+            "la suite n'est pas lue.]"
+        ), integral=True, tronque=True)
     morceaux = [element.titre] + ([element.extrait] if element.extrait else [])
-    return "\n".join(morceaux) + (
+    return TexteFourni("\n".join(morceaux) + (
         "\n\n[Seuls le titre et la catégorie de la publication sont fournis : son contenu n'est pas lu.]"
-    )
+    ), integral=False)
 
 
-def _point(element: Element, donnees: dict, texte: str, quoi: str) -> Point:
+def _formes_ecrites(jour: date) -> list[str]:
+    """Façons d'écrire la date en entier : 2027-03-01, 01/03/2027, 1/3/2027, 1er mars 2027, 1 mars 2027."""
+    jours = ["1er", "1"] if jour.day == 1 else [str(jour.day)]
+    return [jour.isoformat(), f"{jour.day:02d}/{jour.month:02d}/{jour.year}", f"{jour.day}/{jour.month}/{jour.year}"] \
+        + [f"{j} {MOIS[jour.month - 1]} {jour.year}" for j in jours]
+
+
+def _ecrit_la_date(passage: str, jour: date) -> bool:
+    """Le passage (normalisé) écrit-il cette date en entier ? « 1 mars 2027 » ne compte pas dans « 11 mars 2027 »."""
+    return any(re.search(rf"(?<!\d){re.escape(forme)}(?!\d)", passage) for forme in _formes_ecrites(jour))
+
+
+def _echeance(brute, passage_cite: str, fourni: TexteFourni) -> date | None:
+    """Échéance gardée seulement si le passage cité est dans le texte intégral et y écrit la date."""
+    if not fourni.integral or not isinstance(brute, str):
+        return None
+    try:
+        jour = date.fromisoformat(brute)
+    except ValueError:
+        return None
+    passage = _normaliser(passage_cite)
+    if not passage or passage not in _normaliser(fourni.texte) or not _ecrit_la_date(passage, jour):
+        return None
+    return jour
+
+
+def _point(element: Element, donnees: dict, fourni: TexteFourni, quoi: str) -> Point:
     champs = {}
     for champ in ("ce_qui_sort", "ce_que_ca_change", "a_faire", "passage_echeance"):
         valeur = donnees.get(champ)
@@ -293,38 +356,29 @@ def _point(element: Element, donnees: dict, texte: str, quoi: str) -> Point:
         champs[champ] = _une_ligne(valeur)
     if not champs["ce_qui_sort"] or not champs["ce_que_ca_change"]:
         raise ErreurTri(f"{quoi} : « ce_qui_sort » ou « ce_que_ca_change » vide.")
-    echeance = None
-    brute = donnees.get("echeance")
-    if brute is not None:
-        try:
-            echeance = date.fromisoformat(brute) if isinstance(brute, str) else None
-        except ValueError:
-            echeance = None
-        # Une date n'est gardée que si le passage qui la donne est bien dans le texte fourni.
-        passage = _normaliser(champs["passage_echeance"])
-        if not passage or passage not in _normaliser(texte):
-            echeance = None
     return Point(
         element=element,
         ce_qui_sort=champs["ce_qui_sort"].rstrip(" ."),
         ce_que_ca_change=champs["ce_que_ca_change"],
-        a_faire=champs["a_faire"] or A_VERIFIER,
-        echeance=echeance,
+        # Sans texte intégral (ACPR : titre seul), rien ne permet de dire quoi faire : imposé par le code.
+        a_faire=(champs["a_faire"] or A_VERIFIER) if fourni.integral else A_VERIFIER,
+        echeance=_echeance(donnees.get("echeance"), champs["passage_echeance"], fourni),
+        texte_tronque=fourni.tronque,
     )
 
 
-def _rediger(client, compteur: Compteur, element: Element, texte: str) -> Point:
+def _rediger(client, compteur: Compteur, element: Element, fourni: TexteFourni) -> Point:
     """Second temps : les champs du Point, écrits par Opus d'après le texte fourni."""
     message = (
         f"Source : {element.source}\n"
         f"Publié le : {element.date.isoformat()}\n"
         f"Titre officiel : {_une_ligne(element.titre)}\n\n"
-        f"Texte fourni :\n<texte>\n{texte}\n</texte>"
+        f"Texte fourni :\n<texte>\n{fourni.texte}\n</texte>"
     )
     quoi = f"Rédaction du point « {_une_ligne(element.titre)[:80]} »"
     donnees = _appeler(client, compteur, MODELE_REDACTION, EFFORT_REDACTION, CONSIGNE_REDACTION,
                        message, SCHEMA_REDACTION, quoi)
-    return _point(element, donnees, texte, quoi)
+    return _point(element, donnees, fourni, quoi)
 
 
 def trier(elements: list[Element], *, client=None, requeter: Requeteur | None = None,

@@ -10,10 +10,9 @@ import re
 from datetime import date, timedelta
 
 from .legifrance import URL_TEXTE_JORF
+from .modele import date_fr
 from .trier import A_VERIFIER, Point
 
-MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre",
-        "octobre", "novembre", "décembre")
 TITRE = "La veille du courtier"
 MENTION = (
     "Cette veille est un outil d'aide : elle ne fournit pas de conseil juridique et ne remplace ni un "
@@ -22,12 +21,11 @@ MENTION = (
 )
 SIGNATURE = "La veille du courtier, par L'équipe du courtier, logiciel libre sous licence MIT."
 RE_A_ECHAPPER = re.compile(r"([\\`*_\[\]<>])")
-
-
-def date_fr(jour: date, annee: bool = True) -> str:
-    """« 1er mars 2027 », « 3 décembre 2026 »."""
-    texte = f"{'1er' if jour.day == 1 else jour.day} {MOIS[jour.month - 1]}"
-    return f"{texte} {jour.year}" if annee else texte
+# Seule l'adresse de l'Element est un lien : une adresse écrite par le modèle est retirée.
+RE_ADRESSE_WEB = re.compile(r"(?i)\b(?:https?://|www\.)\S+")
+ADRESSE_RETIREE = "adresse retirée"
+NOTE_ACPR = "Résumé établi d'après le titre de la publication : lis-la avant d'agir."
+NOTE_TEXTE_LONG = "Texte long : résumé fait sur le début du texte, à lire en entier."
 
 
 def semaine_couverte(lundi: date) -> tuple[date, date]:
@@ -55,6 +53,21 @@ def _md(texte: str) -> str:
     return RE_A_ECHAPPER.sub(r"\\\1", re.sub(r"\s+", " ", texte).strip())
 
 
+def _sans_adresse(texte: str) -> str:
+    """Retire les adresses web d'un champ écrit par le modèle (la ponctuation finale reste)."""
+    def retirer(trouve: re.Match) -> str:
+        adresse = trouve.group(0)
+        fin = adresse.rstrip(".,;:!?)»")
+        return ADRESSE_RETIREE + adresse[len(fin):]
+
+    return RE_ADRESSE_WEB.sub(retirer, texte)
+
+
+def _modele(texte: str) -> str:
+    """Champ écrit par le modèle : sans adresse web, sur une ligne, Markdown neutralisé."""
+    return _md(_sans_adresse(texte))
+
+
 def _adresse(url: str) -> str:
     """Adresse utilisable dans un lien Markdown : espaces et parenthèses encodés."""
     return url.replace(" ", "%20").replace("(", "%28").replace(")", "%29")
@@ -70,18 +83,20 @@ def _libelle_source(point: Point) -> str:
 def _bloc(numero: int, point: Point) -> list[str]:
     e = point.element
     lignes = [
-        f"## {numero}. {_md(point.ce_qui_sort)}",
+        f"## {numero}. {_modele(point.ce_qui_sort)}",
         "",
-        f"**Ce que ça change.** {_md(point.ce_que_ca_change)}",
+        f"**Ce que ça change.** {_modele(point.ce_que_ca_change)}",
         "",
-        f"**À faire.** {_md(point.a_faire)}",
+        f"**À faire.** {_modele(point.a_faire)}",
         "",
         f"**Échéance.** {date_fr(point.echeance) if point.echeance else A_VERIFIER}",
         "",
         f"**Source.** [{_md(e.titre)}]({_adresse(e.url)}), {_libelle_source(point)}.",
     ]
     if not e.url.startswith(URL_TEXTE_JORF):
-        lignes += ["", "Résumé établi d'après le titre de la publication : lis-la avant d'agir."]
+        lignes += ["", NOTE_ACPR]
+    elif point.texte_tronque:
+        lignes += ["", NOTE_TEXTE_LONG]
     return lignes + [""]
 
 

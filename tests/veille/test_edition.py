@@ -121,6 +121,14 @@ class FauxLegifrance:
         raise AssertionError(f"adresse non prévue : {url}")
 
 
+@pytest.fixture(autouse=True)
+def dossier_par_defaut(tmp_path, monkeypatch):
+    """Aucun test ne peut écrire dans le vrai veille/ du dépôt, même si une option est cassée."""
+    defaut = tmp_path / "veille-par-defaut"
+    monkeypatch.setattr(principal, "DOSSIER_EDITIONS", defaut)
+    return defaut
+
+
 @pytest.fixture
 def identifiants_piste(monkeypatch):
     monkeypatch.setenv("PISTE_CLIENT_ID", "id-de-test")
@@ -314,6 +322,19 @@ def test_texte_long_tronque_et_signale(identifiants_piste):
     assert "tronqué" in message
 
 
+def test_texte_tronque_signale_au_lecteur(identifiants_piste):
+    long = [{"num": str(i), "content": "<p>" + "x" * 1000 + "</p>"} for i in range(100)]
+    [tronque] = trier.trier([jo(11, date(2026, 12, 3), "Arrêté à garder")], client=FauxClient(),
+                            requeter=FauxLegifrance(articles=long), compteur=trier.Compteur(10_000_000))
+    [entier] = trier.trier([jo(12, date(2026, 12, 3), "Arrêté à garder")], client=FauxClient(),
+                           requeter=FauxLegifrance(), compteur=trier.Compteur(10_000_000))
+    assert tronque.texte_tronque and not entier.texte_tronque
+    edition = rediger.rediger_edition([tronque, entier], date(2026, 12, 7))
+    blocs = edition.split("\n## ")[1:]
+    assert rediger.NOTE_TEXTE_LONG in blocs[0] and rediger.NOTE_TEXTE_LONG not in blocs[1]
+    assert rediger.NOTE_TEXTE_LONG == "Texte long : résumé fait sur le début du texte, à lire en entier."
+
+
 # --- Légifrance : texte intégral d'un texte du JO --------------------------------
 
 def test_textes_jorf_reunit_articles_et_sections(identifiants_piste):
@@ -469,9 +490,12 @@ def test_edition_finit_par_la_mention_et_la_signature():
 # --- Envoi Brevo ---------------------------------------------------------------------
 
 class FauxBrevo:
-    def __init__(self, campagnes=(), statut_creation=201, statut_envoi=204, corps_erreur=""):
+    def __init__(self, campagnes=(), statut_creation=201, statut_envoi=204, corps_erreur="", taille_page=100,
+                 total=None):
         self.appels: list[tuple[str, str, dict, bytes | None]] = []
         self.campagnes = list(campagnes)
+        self.taille_page = taille_page  # Brevo peut rendre moins que « limit »
+        self.total = total
         self.statut_creation = statut_creation
         self.statut_envoi = statut_envoi
         self.corps_erreur = corps_erreur
@@ -480,8 +504,9 @@ class FauxBrevo:
         self.appels.append((methode, url, entetes, corps))
         if methode == "GET":
             debut = int(re.search(r"offset=(\d+)", url).group(1))
-            lot = self.campagnes[debut:debut + 100]
-            return 200, json.dumps({"campaigns": lot, "count": len(self.campagnes)})
+            lot = self.campagnes[debut:debut + self.taille_page]
+            total = len(self.campagnes) if self.total is None else self.total
+            return 200, json.dumps({"campaigns": lot, "count": total})
         if url.endswith("/sendNow"):
             return self.statut_envoi, self.corps_erreur
         return self.statut_creation, json.dumps({"id": 42}) if self.statut_creation == 201 else self.corps_erreur
@@ -607,6 +632,10 @@ def test_workflow_veille():
     texte = (RACINE / ".github" / "workflows" / "veille.yml").read_text(encoding="utf-8")
     assert "--semaine-precedente --a-partir-du 2027-01-11" in texte
     assert "vars.VEILLE_RELECTEUR" in texte and "ORIAS" in texte
+    assert "c'est l'objet du mail" not in texte and "ne change que le corps du mail" in texte
+    # Une semaine déjà proposée est repérée avant la rédaction : aucune dépense Claude à la relance.
+    assert texte.index("--lister") < texte.index("git ls-remote") \
+        < texte.index('python -m outils.veille "${args[@]}" > "$sortie"')
     for secret in ("PISTE_CLIENT_ID", "PISTE_CLIENT_SECRET", "ANTHROPIC_API_KEY"):
         assert f"${{{{ secrets.{secret} }}}}" in texte
     assert wf.get("permissions") == {}
@@ -624,6 +653,33 @@ def test_workflow_publier_veille():
     assert job["permissions"] == {"contents": "read"}
     checkout = next(e for e in job["steps"] if str(e.get("uses", "")).startswith("actions/checkout"))
     assert checkout["with"]["fetch-depth"] == 2
+    assert "Rebase and merge" in texte and "squash" in texte
+
+
+def _etape_modifiees() -> str:
+    [job] = _workflow("publier-veille.yml")["jobs"].values()
+    return next(e for e in job["steps"] if e.get("id") == "modifiees")["run"]
+
+
+def test_publier_veille_signale_une_edition_modifiee_sans_ajout(tmp_path):
+    script = _etape_modifiees()
+    edition = tmp_path / "veille" / "2027-01-11.md"
+    edition.parent.mkdir()
+    _git(tmp_path, "init", "-q")
+    _git(tmp_path, "commit", "-q", "--allow-empty", "-m", "base")
+    # Édition ajoutée par le dernier commit (fusion ou squash) : pas d'alerte, elle part normalement.
+    edition.write_text("# Édition\n", encoding="utf-8")
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "commit", "-q", "-m", "ajout")
+    sortie = subprocess.run(["bash", "-c", script], cwd=tmp_path, capture_output=True, text=True)
+    assert sortie.returncode == 0 and "::warning::" not in sortie.stdout
+    # Dernier commit qui ne fait que corriger l'édition (« Rebase and merge » d'une demande à 2 commits) : alerte.
+    edition.write_text("# Édition corrigée\n", encoding="utf-8")
+    _git(tmp_path, "commit", "-q", "-am", "correction")
+    sortie = subprocess.run(["bash", "-c", script], cwd=tmp_path, capture_output=True, text=True)
+    assert sortie.returncode == 0
+    assert "::warning::" in sortie.stdout and "veille/2027-01-11.md" in sortie.stdout
+    assert "pas envoyée" in sortie.stdout
 
 
 def test_adresse_avec_parentheses_reste_un_lien():
@@ -633,7 +689,7 @@ def test_adresse_avec_parentheses_reste_un_lien():
     assert f'href="{URL_ACPR}recommandation-%282027%29%20v2"' in html
 
 
-def test_option_dossier(tmp_path, identifiants_piste):
+def test_option_dossier(tmp_path, identifiants_piste, dossier_par_defaut):
     ailleurs = tmp_path / "rejeu"
     elements = [jo(1, date(2026, 11, 3), "Arrêté à garder")]
     code = principal.main(["--du", "2026-11-02", "--au", "2026-11-08", "--sans-acpr", "--dossier", str(ailleurs)],
@@ -641,3 +697,125 @@ def test_option_dossier(tmp_path, identifiants_piste):
                           requeter=FauxLegifrance(), collecter=lambda du, au, sans: elements)
     assert code == 0
     assert [p.name for p in ailleurs.iterdir()] == ["2026-11-09.md"]
+    assert not dossier_par_defaut.exists()
+
+
+# --- Relecture, tour 1 -------------------------------------------------------------
+
+TEXTE_DELAIS = (
+    "Article 1er : le présent arrêté entre en vigueur le lendemain de sa publication. "
+    "Article 2 : les intermédiaires déclarent leurs données au plus tard le 30/06/2027. "
+    "Article 3 : le barème de l'annexe s'applique à compter du 11 mars 2027. "
+    "Article 4 : un rapport est remis le 2027-09-15. "
+    "Article 5 : les contrats sont adaptés avant le 1 octobre 2027."
+)
+
+
+def _redaction(echeance, passage, a_faire="Déclarer tes données."):
+    return {"ce_qui_sort": "Un arrêté sort.", "ce_que_ca_change": "Les règles changent.", "a_faire": a_faire,
+            "echeance": echeance, "passage_echeance": passage}
+
+
+@pytest.mark.parametrize("echeance, passage, attendue", [
+    ("2027-06-30", "de", None),  # passage présent dans le texte, mais il n'écrit pas la date
+    ("2026-12-04", "le lendemain de sa publication", None),  # date calculée par le modèle
+    ("2027-03-01", "à compter du 11 mars 2027", None),  # « 1 mars 2027 » n'est qu'un morceau de « 11 mars 2027 »
+    ("2027-06-30", "au plus tard le 30/06/2027", date(2027, 6, 30)),
+    ("2027-03-11", "à compter du 11 mars 2027", date(2027, 3, 11)),
+    ("2027-09-15", "un rapport est remis le 2027-09-15", date(2027, 9, 15)),
+    ("2027-10-01", "avant le 1 octobre 2027", date(2027, 10, 1)),
+])
+def test_echeance_gardee_seulement_si_le_passage_ecrit_la_date(identifiants_piste, echeance, passage, attendue):
+    [p] = trier.trier([jo(11, date(2026, 12, 3), "Arrêté à garder")],
+                      client=FauxClient(redaction=_redaction(echeance, passage)),
+                      requeter=FauxLegifrance(articles=[{"num": "1er", "content": f"<p>{TEXTE_DELAIS}</p>"}]),
+                      compteur=trier.Compteur(10_000_000))
+    assert p.echeance == attendue
+
+
+def test_consigne_redaction_sans_calcul_de_date_ni_adresse():
+    consigne = trier.CONSIGNE_REDACTION
+    assert "délai qu'il fixe" not in consigne
+    assert "ne calcule jamais" in consigne.casefold()
+    assert "adresse web" in consigne
+
+
+def test_acpr_a_faire_et_echeance_imposes_par_le_code():
+    publication = acpr(date(2027, 1, 8), "Recommandation à garder du 8 janvier 2027")
+    client = FauxClient(redaction=_redaction("2027-01-08", "du 8 janvier 2027", a_faire="Mets à jour tes documents."))
+    [p] = trier.trier([publication], client=client, requeter=Interdit(), compteur=trier.Compteur(10_000_000))
+    assert p.a_faire == trier.A_VERIFIER and p.echeance is None
+    assert p.ce_que_ca_change == "Les règles changent."
+
+
+def test_nul_isole_ne_bloque_pas_la_conversion():
+    import threading
+
+    resultat = {}
+    fil = threading.Thread(daemon=True, target=lambda: resultat.update(
+        html=envoyer.markdown_en_html("a\x00b et un faux repère \x001\x00 ici")))
+    fil.start()
+    fil.join(5)
+    assert not fil.is_alive(), "markdown_en_html ne rend pas la main sur un caractère NUL"
+    assert "html" in resultat, "markdown_en_html a levé une erreur"
+    assert "\x00" not in resultat["html"] and "<p>ab et un faux repère 1 ici</p>" in resultat["html"]
+
+
+def test_erreur_api_claude_arrete_proprement(tmp_path, monkeypatch, identifiants_piste, capsys):
+    import anthropic
+
+    cle = "cle-anthropic-de-test-0000"
+    monkeypatch.setenv("ANTHROPIC_API_KEY", cle)
+
+    class Panne(FauxClient):
+        def create(self, **demande):
+            raise anthropic.APIConnectionError(message=f"connexion perdue ({cle})", request=None)
+
+    code = principal.main(["--du", "2026-11-02", "--au", "2026-11-08", "--sans-acpr"], aujourdhui=date(2026, 12, 9),
+                          client=Panne(), requeter=FauxLegifrance(),
+                          collecter=lambda du, au, sans: [jo(1, date(2026, 11, 3), "Arrêté à garder")],
+                          dossier=tmp_path)
+    assert code == 1
+    erreurs = capsys.readouterr().err
+    assert "arrêtée." in erreurs and "APIConnectionError" in erreurs
+    assert cle not in erreurs and "Traceback" not in erreurs
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_garde_anti_doublon_suit_le_total_annonce(edition, env_brevo):
+    campagnes = [{"id": i, "name": f"autre-{i}"} for i in range(110)] + [{"id": 999, "name": "veille-2027-01-11-pilotes"}]
+    brevo = FauxBrevo(campagnes=campagnes, taille_page=50)  # pages de 50 alors que limit=100
+    with pytest.raises(envoyer.ErreurEnvoi, match="existe déjà"):
+        envoyer.envoyer_edition(edition, "pilotes", test=False, requeter=brevo)
+    assert [a[0] for a in brevo.appels] == ["GET", "GET", "GET"]
+
+
+def test_liste_des_campagnes_incomplete_refusee(edition, env_brevo):
+    brevo = FauxBrevo(campagnes=[{"id": i, "name": f"autre-{i}"} for i in range(10)], total=20)
+    with pytest.raises(envoyer.ErreurEnvoi, match="incomplète"):
+        envoyer.envoyer_edition(edition, "pilotes", test=False, requeter=brevo)
+    assert all(a[0] == "GET" for a in brevo.appels)
+
+
+def test_lister_les_lundis_sans_rien_faire(tmp_path, capsys):
+    rien = dict(client=Interdit(), requeter=Interdit(), collecter=Interdit(), dossier=tmp_path)
+    assert principal.main(["--semaine-precedente", "--lister"], aujourdhui=date(2027, 1, 13), **rien) == 0
+    assert capsys.readouterr().out.split() == ["2027-01-11"]
+    assert principal.main(["--du", "2026-11-02", "--au", "2026-11-22", "--lister"],
+                          aujourdhui=date(2026, 12, 9), **rien) == 0
+    assert capsys.readouterr().out.split() == ["2026-11-09", "2026-11-16", "2026-11-23"]
+    assert principal.main(["--semaine-precedente", "--a-partir-du", "2027-01-11", "--lister"],
+                          aujourdhui=date(2026, 12, 14), **rien) == 0
+    assert capsys.readouterr().out.split() == []
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_adresses_ecrites_par_le_modele_neutralisees():
+    p = trier.Point(element=jo(1, date(2027, 1, 5), "Arrêté"), ce_qui_sort="Un arrêté sort, voir www.exemple.invalid",
+                    ce_que_ca_change="Détails sur https://exemple.invalid/piege.", a_faire="Lis http://autre.invalid",
+                    echeance=None)
+    edition = rediger.rediger_edition([p], date(2027, 1, 11))
+    assert "exemple.invalid" not in edition and "autre.invalid" not in edition
+    assert edition.count(rediger.ADRESSE_RETIREE) == 3
+    html = envoyer.markdown_en_html(edition)
+    assert re.findall(r'href="([^"]+)"', html) == [f"{URL_JO}JORFTEXT000000000001"]

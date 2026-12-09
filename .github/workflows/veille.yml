@@ -55,13 +55,28 @@ jobs:
         run: |
           set -euo pipefail
           sortie="$RUNNER_TEMP/editions.txt"
+          : > "$sortie"
           if [ -n "$DU" ] || [ -n "$AU" ]; then
-            python -m outils.veille --du "$DU" --au "$AU" > "$sortie"
+            args=(--du "$DU" --au "$AU")
           elif [ "$EVENEMENT" = "schedule" ]; then
-            python -m outils.veille --semaine-precedente --a-partir-du 2027-01-11 > "$sortie"
+            args=(--semaine-precedente --a-partir-du 2027-01-11)
           else
-            python -m outils.veille --semaine-precedente > "$sortie"
+            args=(--semaine-precedente)
           fi
+          # Avant toute dépense : une semaine dont la branche existe déjà n'est pas rédigée à nouveau.
+          python -m outils.veille "${args[@]}" --lister > "$RUNNER_TEMP/lundis.txt"
+          deja=""
+          while IFS= read -r lundi; do
+            [ -n "$lundi" ] || continue
+            if git ls-remote --exit-code --heads origin "veille/$lundi" > /dev/null; then
+              deja="$deja veille/$lundi"
+            fi
+          done < "$RUNNER_TEMP/lundis.txt"
+          if [ -n "$deja" ]; then
+            echo "::warning::Déjà proposée(s) :$deja. Rien n'est rédigé, aucun appel à Claude. Fusionne ou ferme la demande et supprime la branche, puis relance."
+            exit 0
+          fi
+          python -m outils.veille "${args[@]}" > "$sortie"
 
       - name: Proposer chaque édition en demande de modification
         env:
@@ -88,7 +103,7 @@ jobs:
           - [ ] Les « À faire » et les échéances figurent dans le texte ; sinon garde « À vérifier dans le texte ».
           - [ ] Les points ACPR ne sont résumés que d'après leur titre : lis la publication et complète si besoin.
           - [ ] Annonces de l'ORIAS à ajouter à la main s'il y en a (la veille ne collecte rien sur le site de l'ORIAS).
-          - [ ] Relis le titre de l'édition (c'est l'objet du mail) et l'orthographe.
+          - [ ] Relis le titre et l'orthographe. L'objet du mail est calculé à partir de la date (« La veille du courtier – semaine du … ») : modifier le titre ne change que le corps du mail.
 
           Fusionner envoie le mail par Brevo à la liste réglée dans la variable VEILLE_LISTE (pilotes ou public). Pour ne rien envoyer, ferme la demande sans fusionner. Une correction faite après la fusion ne repart pas.
           FIN
@@ -100,7 +115,7 @@ jobs:
             nom="$(basename "$chemin" .md)"
             fichier="veille/$nom.md"
             branche="veille/$nom"
-            if git ls-remote --exit-code --heads origin "$branche" > /dev/null; then
+            if git ls-remote --exit-code --heads origin "$branche" > /dev/null; then  # créée entre-temps
               echo "::warning::La branche $branche existe déjà : édition du $nom non reproposée."
               continue
             fi

@@ -3,6 +3,7 @@
 Usage (depuis la racine du dépôt) :
   python -m outils.veille --semaine-precedente [--a-partir-du AAAA-MM-JJ]
   python -m outils.veille --du AAAA-MM-JJ --au AAAA-MM-JJ [--sans-acpr] [--dossier CHEMIN]
+  ajouter --lister pour afficher les lundis des éditions visées, sans rien collecter ni écrire
 
 Le lundi L est le jour de publication : l'édition `veille/L.md` couvre la semaine de L-7 à L-1.
 `--semaine-precedente` prend pour L le lundi de la semaine en cours. Avec `--du` (un lundi) et `--au`
@@ -101,6 +102,8 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--a-partir-du", help="avant cette date (AAAA-MM-JJ), ne rien faire")
     parser.add_argument("--sans-acpr", action="store_true",
                         help="ne pas lire l'ACPR (rejeu d'une période que sa page ne couvre plus)")
+    parser.add_argument("--lister", action="store_true",
+                        help="afficher les lundis des éditions visées (une ligne chacun), sans rien collecter ni écrire")
     parser.add_argument("--dossier", type=Path,
                         help="dossier où écrire les éditions (défaut : veille/ ; un rejeu s'écrit ailleurs)")
     return parser
@@ -128,6 +131,10 @@ def main(argv: list[str] | None = None, *, aujourdhui: date | None = None, clien
             if not args.au:
                 raise ErreurVeille("--du demande aussi --au.")
             lundis = _lundis(_jour(args.du, "--du"), _jour(args.au, "--au"))
+        if args.lister:  # utilisé par veille.yml pour repérer une semaine déjà proposée, sans dépense
+            for lundi in lundis:
+                print(lundi.isoformat())
+            return 0
         du, au = semaine_couverte(lundis[0])[0], semaine_couverte(lundis[-1])[1]
         existantes = [dossier / f"{lundi.isoformat()}.md" for lundi in lundis
                       if (dossier / f"{lundi.isoformat()}.md").exists()]

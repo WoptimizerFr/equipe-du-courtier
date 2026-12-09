@@ -6,6 +6,10 @@
 #   secrets   BREVO_API_KEY, VEILLE_EXPEDITEUR_EMAIL (en secret pour être masquée dans les journaux)
 #   variables VEILLE_LISTE (pilotes ou public), BREVO_LISTE_PILOTES, BREVO_LISTE_PUBLIC (numéros de
 #             liste Brevo), VEILLE_EXPEDITEUR_NOM
+#
+# Fusion : par commit de fusion ou par squash uniquement. Désactiver « Rebase and merge » dans
+# Settings > General > Pull Requests : seul le dernier commit du push est lu (HEAD^..HEAD), et une
+# demande rebasée dont le dernier commit corrige l'édition ne l'enverrait pas (un avertissement le signale).
 name: Envoi de la veille
 
 on:
@@ -34,6 +38,19 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+
+      - name: Signaler une édition modifiée sans ajout
+        id: modifiees
+        run: |
+          set -euo pipefail
+          motif='^veille/[0-9]{4}-[0-9]{2}-[0-9]{2}[.]md$'
+          ajoutees="$(git diff --diff-filter=A --name-only HEAD^ HEAD | grep -E "$motif" || true)"
+          modifiees="$(git diff --diff-filter=M --name-only HEAD^ HEAD | grep -E "$motif" || true)"
+          if [ -z "$ajoutees" ] && [ -n "$modifiees" ]; then
+            for fichier in $modifiees; do
+              echo "::warning::$fichier est modifiée par ce push sans qu'aucune édition soit ajoutée : elle n'est pas envoyée. Cause probable : fusion par « Rebase and merge » (seul le dernier commit est lu) ou correction d'une édition déjà partie. Si elle n'est jamais partie (pas de campagne veille-<date>-<liste> dans Brevo), envoie-la avec python -m outils.veille.envoyer --liste <liste> --ajoutes <fichier contenant son chemin> ; sinon il n'y a rien à faire."
+            done
+          fi
 
       - name: Vérifier la liste visée
         env:

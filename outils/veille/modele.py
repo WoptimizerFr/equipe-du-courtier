@@ -24,6 +24,16 @@ class Element:
     extrait: str  # court passage utile au tri, éventuellement vide
 
 
+MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre",
+        "octobre", "novembre", "décembre")
+
+
+def date_fr(jour: date, annee: bool = True) -> str:
+    """« 1er mars 2027 », « 3 décembre 2026 »."""
+    texte = f"{'1er' if jour.day == 1 else jour.day} {MOIS[jour.month - 1]}"
+    return f"{texte} {jour.year}" if annee else texte
+
+
 class ErreurSource(Exception):
     """Une source n'a pas pu être lue ou ne ressemble plus à ce qu'on attend.
 
