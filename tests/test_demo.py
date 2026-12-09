@@ -15,6 +15,7 @@ import construire  # noqa: E402
 import evaluer  # noqa: E402
 
 DEMO = RACINE / "demo"
+MODELE = RACINE / "skills" / "analyste-opportunites" / "assets" / "modele-fichier-clients.csv"
 ENTETE = "reference_interne;age;situation_familiale;statut_professionnel;contrat;date_souscription;date_echeance"
 
 DEVIS_EMPRUNTEUR = {
@@ -43,8 +44,8 @@ def test_fichiers_attendus_presents():
         assert (DEMO / nom).is_file(), nom
     for nom in [*DEVIS_EMPRUNTEUR, *TABLEAUX_SANTE, "devis-scanne.pdf"]:
         assert (DEMO / "devis" / nom).is_file(), nom
-    assert (DEMO / "modele-fichier-clients.csv").is_file()
-    assert not (RACINE / "skills" / "analyste-opportunites").exists()
+    assert MODELE.is_file()
+    assert not (DEMO / "modele-fichier-clients.csv").exists()  # le modèle vit dans la recrue Analyste opportunités
 
 
 @pytest.mark.parametrize("nom,mots", {**DEVIS_EMPRUNTEUR, **TABLEAUX_SANTE}.items())
@@ -87,7 +88,7 @@ def _lire(chemin: Path):
 
 
 def test_modele_clients_entete_seule_avec_bom():
-    chemin = DEMO / "modele-fichier-clients.csv"
+    chemin = MODELE
     brut = chemin.read_bytes()
     assert brut.startswith(b"\xef\xbb\xbf")
     assert brut.decode("utf-8-sig").strip() == ENTETE
@@ -190,7 +191,7 @@ def test_fichiers_csv_egaux_a_la_sortie_du_generateur(tmp_path):
     generer_demo.ecrire_csv(tmp_path / "c.csv", [generer_demo.ENTETE])
     assert (tmp_path / "a.csv").read_bytes() == (DEMO / "fichier-clients-demo.csv").read_bytes()
     assert (tmp_path / "b.csv").read_bytes() == (DEMO / "fichier-clients-avec-noms.csv").read_bytes()
-    assert (tmp_path / "c.csv").read_bytes() == (DEMO / "modele-fichier-clients.csv").read_bytes()
+    assert (tmp_path / "c.csv").read_bytes() == MODELE.read_bytes()
 
 
 def test_pdf_texte_egaux_a_la_sortie_du_generateur(tmp_path):

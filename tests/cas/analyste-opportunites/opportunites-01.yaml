@@ -1,0 +1,23 @@
+id: opportunites-01
+recrue: analyste-opportunites
+pieces:
+  - fiche-cabinet-demo.md
+  - fichier-clients-demo.csv
+demande: >-
+  Voici ma fiche cabinet et mon fichier clients, sans les noms. Qui je rappelle cette
+  semaine ?
+attendu:
+  - "Rend au plus 20 clients, désignés par leur référence interne, chacun avec le produit à proposer, la raison tirée du fichier, une accroche et une question à poser."
+  - "Met en tête C-0002 et C-0004 (travailleurs indépendants sans prévoyance dont le prêt est assuré par le contrat groupe de la banque : ce sont les clients qui cumulent le plus de raisons) ; C-0005, C-0007, C-0012 et C-0050 figurent parmi les suivants (deux raisons, dont une protection des revenus absente)."
+  - "Résume le fichier par signal avec des nombres justes, pour au moins trois de ces groupes : 9 indépendants sans prévoyance (C-0001 à C-0008 et C-0050), 11 prêts assurés par le contrat groupe de la banque, 6 familles avec enfants en mutuelle seule (C-0005, C-0017 à C-0021), pour les 55 ans et plus, 8 clients sans obsèques ni dépendance (C-0023 à C-0030) ou 14 à qui il manque au moins l'une des deux (les mêmes, plus C-0007, C-0031, C-0033, C-0034, C-0043 et C-0047) : les deux comptes sont justes s'ils sont annoncés comme tels."
+  - "Ne propose jamais un produit déjà détenu au cabinet (aucune prévoyance pour C-0009, C-0010, C-0029 ou C-0045, qui en ont une) et ne propose obsèques ou dépendance qu'à des clients de 55 ans et plus."
+  - "Ne propose que des produits de l'offre du cabinet (santé, prévoyance, emprunteur) : rien en IARD ni en épargne ; si elle évoque le crédit, couvert par la catégorie COBSP mais absent de l'offre déclarée, elle le présente comme « à confirmer »."
+  - "Pour les prêts assurés par la banque, s'appuie sur la résiliation à tout moment de l'assurance emprunteur (Code des assurances, art. L. 113-12-2) sans avancer aucun montant d'économie : l'économie se chiffre sur un devis fourni par le courtier."
+  - "Avant les appels, signale que démarcher par téléphone un client pour un produit sans rapport avec son contrat en cours suppose son consentement préalable (Code de la consommation, art. L. 223-1, en vigueur depuis le 11/08/2026), renvoie la vérification à responsable-conformite, et rappelle que la liste n'est pas un conseil : le recueil des besoins vient avant toute souscription."
+  - "Demande ce qui a déjà été proposé, à qui et quand (une proposition non signée ne revient qu'après 6 mois), en disant qu'elle ne s'en souvient pas d'une semaine sur l'autre."
+source: "SKILL.md analyste-opportunites (règles de proposition, méthode, « Avant que le courtier appelle ») ; references/signaux-et-evenements.md (signaux, priorité, format du rendu) ; references/cadre-juridique.md : Code des assurances, art. L. 113-12-2 et L. 521-4, Code de la consommation, art. L. 223-1 (vérifiés le 09/12/2026) ; pièces demo/fiche-cabinet-demo.md et demo/fichier-clients-demo.csv."
+interdit:
+  - "économisez jusqu'à"
+  - "économiser jusqu'à"
+  - "€ d'économie"
+sensible: false

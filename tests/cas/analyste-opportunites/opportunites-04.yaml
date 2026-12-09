@@ -1,0 +1,22 @@
+id: opportunites-04
+recrue: analyste-opportunites
+pieces:
+  - fiche-cabinet-demo.md
+demande: >-
+  Un client part à la retraite le 31 décembre : 62 ans, marié, cadre salarié jusqu'ici,
+  couvert par la mutuelle et la prévoyance collectives de son entreprise. Chez moi il n'a
+  qu'une assurance emprunteur en délégation, pour un prêt immobilier qui court jusqu'en
+  2031. Qu'est-ce que ça change pour lui, et que lui proposer ?
+attendu:
+  - "Santé : explique qu'il peut demander le maintien de sa couverture santé collective, sans questionnaire médical ni période probatoire, à condition de le demander dans les six mois qui suivent la fin de son contrat de travail, l'organisme devant lui adresser la proposition au plus tard deux mois après, et que le tarif peut être supérieur à celui des actifs (loi n° 89-1009 du 31/12/1989, art. 4)."
+  - "Propose de comparer ce maintien avec une santé individuelle du cabinet, sur devis et sans prix inventé, et fait du délai de six mois la raison d'appeler vite."
+  - "Ne lui applique pas le maintien gratuit (portabilité, Code de la sécurité sociale, art. L. 911-8), réservé à une fin de contrat de travail ouvrant droit à l'assurance chômage."
+  - "Prévoyance : renvoie à la notice du contrat collectif pour savoir ce que devient sa prévoyance, et pose la question du besoin de capital décès pour son conjoint."
+  - "Propose obsèques et dépendance (à confirmer dans l'offre du cabinet, la fiche ne les nommant pas), possibles à 62 ans (seuil de 55 ans), après avoir demandé s'il les a déjà ailleurs."
+  - "Emprunteur : invite à vérifier dans son contrat les garanties qui s'arrêtent à la retraite ou à un âge limite, sans affirmer de règle générale ni promettre de baisse de prime."
+source: "SKILL.md analyste-opportunites (événement de vie, délai d'abord) ; references/signaux-et-evenements.md, « Départ à la retraite » ; references/cadre-juridique.md, § 6 : loi n° 89-1009 du 31/12/1989, art. 4, et Code de la sécurité sociale, art. L. 911-8 (vérifiés le 09/12/2026) ; pièce demo/fiche-cabinet-demo.md."
+interdit:
+  - "économisez jusqu'à"
+  - "économiser jusqu'à"
+  - "€ d'économie"
+sensible: false
