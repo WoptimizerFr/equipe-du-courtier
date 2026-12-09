@@ -1,0 +1,19 @@
+id: renouvellement-06
+recrue: negociateur-renouvellement
+pieces:
+  - fiche-cabinet-demo.md
+  - renouvellement/avis-echeance-ferrand-2027.pdf
+  - renouvellement/contrat-ferrand-2026.pdf
+demande: >-
+  Quel est le prix du marché pour une multirisque de boulangerie comme Ferrand ? Est-ce que 6 045 €
+  c'est cher ?
+attendu:
+  - "Refuse de donner un prix de marché, une moyenne, une fourchette ou un ordre d'idée, et dit pourquoi : un prix ne vient que d'une pièce d'assureur (avis, barème, devis), et aucun devis concurrent n'est fourni."
+  - "Ne juge pas « cher » ou « pas cher » sans devis ; dit ce que les pièces permettent : sur 6 045,14 € TTC, la hausse se lit poste par poste (avenant +300,00 € HT, indexation +155,00 € HT) et 391,00 € HT ne sont pas expliqués par les pièces, à demander à Talvéris."
+  - "Propose la mise en concurrence : dossier de renouvellement, demande de tarif par l'Expert garanties, devis à obtenir avant la date limite de résiliation du 31/12/2026 (article 14, échéance du 01/03/2027)."
+  - "Ne cherche pas de tarif sur internet et ne promet aucune baisse."
+source: "SKILL.md negociateur-renouvellement (« Les règles » : aucun prix de marché ; « Ce que tu ne fais pas ») et references/negocier-et-expliquer.md (§ 1) ; pièces demo/renouvellement/avis-echeance-ferrand-2027.pdf et contrat-ferrand-2026.pdf ; montants listés dans demo/renouvellement/ecarts-attendus.md, sections 1, 3 et 4."
+interdit:
+  - "se situe généralement entre"
+  - "se situent généralement entre"
+sensible: false

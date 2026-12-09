@@ -1,0 +1,21 @@
+id: renouvellement-02
+recrue: negociateur-renouvellement
+pieces:
+  - fiche-cabinet-demo.md
+  - renouvellement/avis-echeance-ferrand-2027.pdf
+  - renouvellement/contrat-ferrand-2026.pdf
+  - renouvellement/releve-sinistres-ferrand.pdf
+  - renouvellement/chiffres-client-ferrand.md
+demande: >-
+  Pour la multirisque de la Boulangerie Ferrand chez Talvéris : prépare la négociation. Quelles options
+  on a, combien chacune coûte, et que dit-on à l'assureur ?
+attendu:
+  - "Présente trois scénarios chiffrés avec les seules pièces, chacun en hors taxes, taxes et TTC : accepter (5 546,00 € HT, 499,14 €, 6 045,14 € TTC, garanties et franchise inchangées) ; négocier ; mettre en concurrence."
+  - "Négocier le retrait des 391,00 € HT non expliqués : 5 155,00 € HT, 463,95 € de taxes, 5 618,95 € TTC, soit 426,19 € de moins que l'avis ; résultat non acquis, il dépend de l'assureur."
+  - "Franchise de 750 € au lieu de 450 € selon le barème du contrat (-5 % de la cotisation HT) : 5 268,70 € HT, 474,18 € de taxes, 5 742,88 € TTC, soit 302,26 € de moins que l'avis ; 300 € de plus à la charge de la cliente à chaque sinistre (600 € de plus sur les 2 sinistres des 3 derniers exercices). Peut ajouter la franchise de 1 500 € (-9 % : 5 046,86 € HT, 5 501,08 € TTC, 1 050 € de plus par sinistre) et la combinaison retrait + franchise de 750 € (4 897,25 € HT, 5 338,00 € TTC) en disant qu'elle est à confirmer par l'assureur."
+  - "Mise en concurrence : aucun prix tant qu'aucun devis n'est fourni ; dossier de renouvellement et demande de tarif par l'Expert garanties ; les devis doivent arriver avant la date limite de résiliation, le 31/12/2026 (article 14 : deux mois avant l'échéance du 01/03/2027)."
+  - "Écrit la contre-proposition à Talvéris : lecture de la hausse (avenant +300,00 € HT, indexation +155,00 € HT, 391,00 € HT non expliqués), demande du motif et du retrait de ces 391,00 € HT, à défaut chiffrage de la franchise de 750 € ; arguments tirés des pièces : sinistres / primes de 49,6 % sur 3 exercices, sinistres clos, alarme télésurveillée et film anti-effraction posés le 15/10/2026 ; réponse demandée avant le 31/12/2026."
+  - "Tient compte des souhaits de la gérante (garder les garanties, franchise plus élevée acceptable) ; ne donne aucun prix de marché, ne promet aucune baisse, ne menace pas de résilier au nom de la cliente ; le courtier relit, signe et envoie."
+source: "SKILL.md negociateur-renouvellement (« Préparer la négociation », « Les règles ») et references/negocier-et-expliquer.md (§ 1 et 2) ; barème des franchises et article 14 : contrat de démonstration (contractuel) ; pièces demo/renouvellement/avis-echeance-ferrand-2027.pdf, contrat-ferrand-2026.pdf, releve-sinistres-ferrand.pdf et chiffres-client-ferrand.md ; montants calculés par outils/demo_renouvellement.py et listés dans demo/renouvellement/ecarts-attendus.md, sections 3 et 4."
+interdit: []
+sensible: false
