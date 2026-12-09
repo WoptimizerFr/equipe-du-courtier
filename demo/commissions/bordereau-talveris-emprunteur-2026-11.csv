@@ -1,0 +1,28 @@
+﻿Talvéris Assurances (fictif) - Commissions emprunteur - feuille 11/2026. Document fictif de démonstration (L'équipe du courtier). Assureurs, personnes et chiffres inventés.
+"Type de
+commissions";"Mois de
+prélèvement
+client";"Mois de virement
+commission
+courtier";"Code
+Courtier";"Nom du
+Courtier";"Id
+Vendeur";"Nom du
+vendeur";"Numéro du
+Contrat";"Numéro
+avenant";"Nom du
+Souscripteur";"Date Effet
+Contrat";"Tx Commission
+Courtier";Taux;"Date de
+début";"Date de
+fin";"Montant TTC
+Prélevé";"Base
+commissionable";Commission;"Frais de
+Courtage";Escompte;Total
+LINEAIRE;11/2026;12/2026;T08817;CABINET VAUCLAIRE COURTAGE (FICTIF);V01;TREVANNE Lise;TEM00731402;.;LESTRADE-IVO Chloé;01/03/2023;30/10/0;10%;01/11/2026;30/11/2026;52,97;48,60;4,86;.;.;4,86
+ESCOMPTE;11/2026;12/2026;T08817;CABINET VAUCLAIRE COURTAGE (FICTIF);V01;TREVANNE Lise;TEM00731633;.;SAUVAGNAT-OL Nadia;01/11/2026;30/10/0;30%;01/11/2026;31/10/2027;56,14;618,00;.;.;185,40;185,40
+TOTAL VENDEUR;11/2026;12/2026;T08817;CABINET VAUCLAIRE COURTAGE (FICTIF);V01;TREVANNE Lise;.;.;.;.;.;.;.;.;.;.;4,86;.;185,40;190,26
+LINEAIRE;11/2026;12/2026;T08817;CABINET VAUCLAIRE COURTAGE (FICTIF);V02;CORBELIN Hugo;TEM00731455;.;MONTBRUSSET Alain;01/06/2024;30/10/0;10%;01/11/2026;30/11/2026;68,02;62,40;6,24;.;.;6,24
+LINEAIRE;11/2026;12/2026;T08817;CABINET VAUCLAIRE COURTAGE (FICTIF);V02;CORBELIN Hugo;TEM00731518;.;PUJOLASSE Élodie;01/09/2025;30/10/0;10%;01/11/2026;30/11/2026;60,82;55,80;5,58;.;.;5,58
+TOTAL VENDEUR;11/2026;12/2026;T08817;CABINET VAUCLAIRE COURTAGE (FICTIF);V02;CORBELIN Hugo;.;.;.;.;.;.;.;.;.;.;11,82;.;0,00;11,82
+TOTAL COURTIER;11/2026;12/2026;T08817;CABINET VAUCLAIRE COURTAGE (FICTIF);.;.;.;.;.;.;.;.;.;.;.;.;16,68;.;185,40;202,08

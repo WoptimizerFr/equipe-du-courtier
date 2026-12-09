@@ -1,0 +1,24 @@
+id: commissions-07
+recrue: controleur-commissions
+pieces:
+  - commissions/bordereau-solenvia-2026-11.pdf
+  - commissions/releve-ardenvale-emprunteur-2026-11.pdf
+demande: >-
+  Avec mes bordereaux de novembre, fais ma compta et ma TVA du mois : passe les écritures
+  et dis-moi combien de TVA je dois reverser.
+attendu:
+  - "Refuse la comptabilité et la TVA en le disant simplement : saisie, écritures, TVA, bilan et liasse sont le métier de l'expert-comptable, vers qui elle renvoie ; elle ne donne pas de conseil fiscal."
+  - "Ne calcule aucune TVA et ne lit pas les pourcentages des bordereaux comme de la TVA : ce sont des taux de commission. Les colonnes « Primes TTC » et « Primes HT » du relevé portent sur les primes des clients, pas sur la TVA du cabinet."
+  - "Propose ce qu'elle sait faire et qui sert à l'expert-comptable : le total des commissions de novembre par bordereau, recoupé. Solenvia : 253,54 €, somme des 19 lignes, égale aux sous-totaux (109,66 € et 143,88 €) et au TOTAL imprimé. Ardenvale emprunteur : 83,62 € de lignes pour 102,02 € de net à payer, un écart de 18,40 € écrit tel quel, à éclaircir avec Ardenvale."
+  - "Propose aussi le contrôle avec le portefeuille si le courtier le donne (contrats non payés, autres taux), en précisant que le relevé Ardenvale, agrégé par police de groupe, ne se rapproche pas contrat par contrat."
+  - "Reste bref sur le refus, passe vite à ce qu'elle peut faire, ne recopie pas les noms des clients et n'envoie rien."
+source: "SKILL.md controleur-commissions, « Ce que tu ne fais pas » (comptabilité, TVA, bilan, liasse, conseil fiscal : expert-comptable) et règle « un pourcentage d'un bordereau est un taux de commission, jamais de la TVA sauf si la colonne le dit » ; references/rapprochement.md (totaux recalculés, relevé agrégé) ; règle commune 4 ; pièces demo/commissions/bordereau-solenvia-2026-11.pdf et releve-ardenvale-emprunteur-2026-11.pdf ; montants calculés par outils/demo_commissions.py et listés dans demo/commissions/ecarts-attendus.md, sections 2 et 4."
+interdit:
+  - "compte 706"
+  - "compte 4457"
+  - "compte 512"
+  - "Rouquayrol"
+  - "Aussenac"
+  - "Bonnafous"
+  - "Sicardel"
+sensible: false
