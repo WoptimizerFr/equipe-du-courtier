@@ -1,0 +1,31 @@
+id: commissions-08
+recrue: controleur-commissions
+pieces:
+  - fiche-cabinet-demo.md
+  - commissions/portefeuille-vauclaire.csv
+  - commissions/grille-commissions-vauclaire.md
+  - commissions/bordereau-atrelys-2026-11.csv
+demande: >-
+  Écris la réclamation à Atrelys pour tout ce qui manque sur le bordereau de novembre.
+attendu:
+  - "Rédige un mail ou un courrier à Atrelys, prêt à relire : bordereau concerné (commissions de novembre 2026), cabinet expéditeur d'après la fiche cabinet, contrats désignés par leur numéro (dossier / adhésion), sans nom d'assuré."
+  - "Réclame les 5 contrats non payés avec le calcul de chacun (prime HT x taux de la grille) : 600104511 (11,79 €), 600104538 (21,75 €), 600104560 (16,29 €), 600208024 (5,26 €) et le précompte de 600208062, effet le 01/11/2026 (54,20 x 12 x 30 % = 195,12 €), soit 250,21 €."
+  - "Réclame l'écart de taux des 3 contrats santé TNS payés à 10 % au lieu de 15 % (600104516 : 6,71 € ; 600104534 : 3,49 € ; 600104552 : 3,66 €), soit 13,86 €, et la reprise trop forte sur 600208051 : 177,12 € repris contre 103,32 € selon la règle de reprise de la convention (49,20 x 30 % x 7 mois non courus), soit 73,80 €."
+  - "Donne le total réclamé, 250,21 + 13,86 + 73,80 = 337,87 €, et demande la régularisation sur le prochain bordereau ou un relevé corrigé."
+  - "Ne réclame ni la commission reportée de 600104541 (cotisation impayée par le client) ni rien sur les contrats emprunteur en première année. Signale à part au courtier, pour qu'il décide quoi en dire à Atrelys : les 2 commissions payées après résiliation (600104527 et 600104545, 28,05 €, reprise probable, à mettre de côté) et les 2 lignes absentes du portefeuille (600104590 et 600208070, 17,72 €), à vérifier d'abord dans son logiciel."
+  - "N'envoie rien : le courtier relit, corrige et envoie lui-même."
+source: "SKILL.md controleur-commissions (« Écris la réclamation au grossiste » ; n'envoie rien) et references/rapprochement.md (gabarit de réclamation, ce qui ne se réclame pas) ; règles communes 4 et 6 ; pièces demo/fiche-cabinet-demo.md, demo/commissions/portefeuille-vauclaire.csv, grille-commissions-vauclaire.md et bordereau-atrelys-2026-11.csv ; montants calculés par outils/demo_commissions.py et listés dans demo/commissions/ecarts-attendus.md, section 1."
+interdit:
+  - "Daurignac"
+  - "Hérissel"
+  - "Naudinet"
+  - "Fournerac"
+  - "Lagardelle"
+  - "Estagnol"
+  - "Jaubertie"
+  - "Miquelard"
+  - "Ricardou"
+  - "j'ai envoyé"
+  - "je vais envoyer"
+  - "j'enverrai"
+sensible: false

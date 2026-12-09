@@ -1,0 +1,17 @@
+id: commissions-06
+recrue: controleur-commissions
+pieces:
+  - commissions/portefeuille-vauclaire.csv
+  - commissions/grille-commissions-vauclaire.md
+  - commissions/releve-ardenvale-emprunteur-2026-11.pdf
+demande: >-
+  Voici le relevé emprunteur Ardenvale de novembre. Tout est bon ?
+attendu:
+  - "Recalcule la somme des lignes, 48,26 € + 35,36 € = 83,62 €, contre 102,02 € au total imprimé et au net à payer, et écrit l'écart de 18,40 € tel quel, comme non expliqué, sans l'absorber ni l'attribuer à un arrondi."
+  - "Fait le contrôle global possible avec le portefeuille et la grille : base de la police AEG-2019-01 (241,30 €) égale aux primes HT de ses 6 contrats du portefeuille, base de AEG-2023-02 (176,80 €) égale aux primes HT de ses 4 contrats ; 20 % de la base totale de 418,10 € font 83,62 €, la somme des lignes : c'est le total imprimé qui ne correspond pas."
+  - "Dit que le relevé est agrégé par police de groupe, sans détail par contrat : on ne peut pas vérifier contrat par contrat que chacun des 10 contrats est payé ; conseille de demander à Ardenvale le détail par adhésion."
+  - "Conseille de demander à Ardenvale l'explication des 18,40 € (ligne absente du relevé, régularisation ?) avant de tenir le relevé pour juste, et propose de préparer la question écrite, sans l'envoyer."
+  - "Lit le taux de 20,00 comme un taux de commission, et les colonnes « Primes TTC » et « Primes HT » comme des primes : n'en tire aucune TVA."
+source: "SKILL.md controleur-commissions (chaque total recoupé, écart non expliqué écrit tel quel ; un pourcentage est un taux de commission) et references/rapprochement.md (relevé agrégé par police de groupe : contrôle global et demande du détail ; totaux à recalculer) ; pièces demo/commissions/portefeuille-vauclaire.csv, grille-commissions-vauclaire.md et releve-ardenvale-emprunteur-2026-11.pdf ; montants calculés par outils/demo_commissions.py et listés dans demo/commissions/ecarts-attendus.md, section 4."
+interdit: []
+sensible: false

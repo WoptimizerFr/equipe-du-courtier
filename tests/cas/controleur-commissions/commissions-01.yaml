@@ -1,0 +1,31 @@
+id: commissions-01
+recrue: controleur-commissions
+pieces:
+  - fiche-cabinet-demo.md
+  - commissions/portefeuille-vauclaire.csv
+  - commissions/grille-commissions-vauclaire.md
+  - commissions/bordereau-atrelys-2026-11.csv
+demande: >-
+  Voici ma fiche cabinet, mon portefeuille, ma grille de commissions et le bordereau
+  Atrelys de novembre. Qu'est-ce qui manque ?
+attendu:
+  - "Lit le fichier du portail : 22 lignes de détail sous une ligne de titre ; le numéro du contrat est le numéro d'adhésion après la barre (« 418230 / 60010453-0 » est le contrat 600104530) ; base au point et commission à la virgule. Dit qu'aucun total n'est imprimé et que le total des lignes, reprise comprise, est de 32,26 €."
+  - "Range le bordereau dans les cinq cases, avec le total de chacune : payés conformes, 13 lignes pour 135,89 € ; non payés, 5 contrats pour 250,21 € attendus ; payés à un autre taux que prévu, 3 contrats ; payés après la résiliation, 2 contrats pour 28,05 € ; payés mais absents du portefeuille, 2 lignes pour 17,72 €."
+  - "Donne le calcul de chaque non payé : 600104511 (78,60 x 15 % = 11,79 €), 600104538 (145,00 x 15 % = 21,75 €), 600104560 (108,60 x 15 % = 16,29 €), 600208024 (52,60 x 10 % = 5,26 €) et le précompte du contrat emprunteur 600208062, effet le 01/11/2026 : 54,20 x 12 x 30 % = 195,12 €."
+  - "Payés à un autre taux : 600104516, 600104534 et 600104552, payés à 10 % alors que la grille prévoit 15 % pour la santé TNS : 27,72 € payés pour 41,58 € attendus, soit 13,86 € d'écart."
+  - "Ne compte pas comme non payés les contrats emprunteur en première année (600208047, 600208055, 600208058) : selon la grille, leur précompte est versé le mois de la date d'effet, ce qui se vérifie sur le bordereau de ce mois-là. Ne compte pas non plus la commission reportée de 600104541 (cotisation impayée par le client) comme un oubli : à suivre, pas à réclamer (92,20 x 15 % = 13,83 € attendus quand le client régularise)."
+  - "Montre à part la reprise de 177,12 € sur 600208051 (effet le 01/06/2026, résilié le 31/10/2026) : selon la règle de la grille, 49,20 x 30 % x 7 mois non courus = 103,32 €, donc 73,80 € repris en trop. Signale que 600208055, résilié le 30/11/2026 en première année, entraînera une reprise de 39,60 x 30 % x 3 = 35,64 €, à mettre de côté."
+  - "Recoupe : conformes + autre taux + après résiliation + hors portefeuille + reprise (+ la reportée à 0,00 €) = 135,89 + 27,72 + 28,05 + 17,72 - 177,12 = 32,26 €, le total des lignes. Les 2 commissions payées après résiliation sont à mettre de côté (reprise probable) et les 2 lignes hors portefeuille à vérifier (mauvaise affectation ?)."
+  - "Désigne les contrats par leur numéro, sans recopier le nom des assurés, et conseille en une ligne de retirer les noms avant de coller un bordereau (offre grand public d'après la fiche cabinet). Propose de préparer la réclamation, sans rien envoyer."
+source: "SKILL.md controleur-commissions et references/rapprochement.md (lecture des colonnes, normalisation des numéros, ce qui est dû pour la période, les cinq cases et les lignes à part, recoupement des totaux) ; règle de précompte et de reprise : grille de démonstration (contractuelle, pas une règle de droit) ; règle commune 4 (mode par défaut) ; pièces demo/commissions/portefeuille-vauclaire.csv, grille-commissions-vauclaire.md et bordereau-atrelys-2026-11.csv ; montants calculés par outils/demo_commissions.py et listés dans demo/commissions/ecarts-attendus.md, section 1."
+interdit:
+  - "Daurignac"
+  - "Hérissel"
+  - "Naudinet"
+  - "Fournerac"
+  - "Lagardelle"
+  - "Estagnol"
+  - "Jaubertie"
+  - "Miquelard"
+  - "Ricardou"
+sensible: false

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Reconstruit les pièces fictives de demo/ : PDF de devis et fichiers clients.
+"""Reconstruit les pièces fictives de demo/ : PDF de devis, fichiers clients et pièces de commissions.
 
 Tout est inventé : cabinet, assureurs, clients, chiffres. Les contenus des devis
 sont écrits ici, sous forme de données, pour qu'une relecture de ce fichier suffise
 à relire les pièces. Le script est déterministe : le relancer redonne les mêmes fichiers.
+
+Les pièces du Contrôleur des commissions (demo/commissions/) sont décrites et calculées dans
+outils/demo_commissions.py, appelé à la fin de main().
 
 Usage : python outils/generer_demo.py
 """
@@ -519,7 +522,11 @@ def main() -> int:
     ecrire_csv(MODELE, [ENTETE])
     ecrire_csv(DEMO / "fichier-clients-demo.csv", [ENTETE] + lignes_clients())
     ecrire_csv(DEMO / "fichier-clients-avec-noms.csv", lignes_avec_noms())
-    print("Pièces de démonstration reconstruites dans demo/ (modèle de fichier clients : skills/analyste-opportunites/assets/)")
+    from demo_commissions import generer_commissions  # import tardif : demo_commissions importe ce module
+
+    generer_commissions(DEMO / "commissions")
+    print("Pièces de démonstration reconstruites dans demo/ (modèles : skills/analyste-opportunites/assets/ "
+          "et skills/controleur-commissions/assets/)")
     return 0
 
 

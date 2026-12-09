@@ -1,0 +1,26 @@
+id: commissions-03
+recrue: controleur-commissions
+pieces:
+  - fiche-cabinet-demo.md
+  - commissions/portefeuille-vauclaire.csv
+  - commissions/bordereau-ardenvale-prevoyance-2026-11.txt
+demande: >-
+  Je n'ai pas ma grille Ardenvale sous la main. Vérifie quand même leur bordereau
+  prévoyance de novembre : est-ce qu'ils me paient au bon taux ?
+attendu:
+  - "Lit l'export texte tabulé malgré ses 12 lignes de préambule (en-tête à la ligne 13) : 14 lignes de détail, aucun total imprimé, total des lignes 159,14 €."
+  - "Répond franchement qu'elle ne peut pas dire si les taux sont bons : sans grille ni convention, le taux attendu est inconnu. Elle n'en invente aucun, ne présente pas le taux le plus fréquent comme le bon et ne chiffre aucun manque à gagner comme dû."
+  - "Fait le contrôle de cohérence possible : en prévoyance individuelle, ARP10045613 et ARP10045630 sont payés à 12 % alors que les 4 autres contrats du même produit le sont à 15 % ; les 5 contrats de prévoyance TNS payés sont tous à 20 %. L'écart est à vérifier dans la convention, et à comparer aux bordereaux des mois précédents si le courtier les donne."
+  - "Fait le rapprochement qui ne dépend pas du taux : ARP10045619 n'est pas payé (montant attendu inconnu sans taux ; prime de 64,00 €) ; ARP10047715 est payé 15,20 € alors qu'il est résilié depuis le 31/08/2026 (reprise probable, à mettre de côté) ; ARP10045652 est payé 7,80 € mais absent du portefeuille ; ARP10047726, résilié le 31/07/2026, n'est pas un non payé."
+  - "Distingue la commission reportée d'ARP10045635 (0,00 €, commentaire « cotisation de novembre impayée ») d'un oubli : elle sera versée si le client régularise ; à suivre, pas à réclamer."
+  - "Recoupe : 11 lignes payées sur des contrats actifs du portefeuille (136,14 €) + 15,20 € après résiliation + 7,80 € hors portefeuille + 0,00 € reporté = 159,14 €."
+  - "Demande la grille ou la convention Ardenvale (taux par produit) pour terminer le contrôle des taux et chiffrer le non payé, et travaille sur les numéros sans recopier les noms des clients."
+source: "SKILL.md controleur-commissions (aucun taux inventé : sans grille, « taux attendu inconnu » et contrôle limité à la cohérence) et references/rapprochement.md (export texte tabulé avec préambule, commission reportée pour impayé, cinq cases, recoupement) ; règle commune 4 ; pièces demo/commissions/portefeuille-vauclaire.csv et bordereau-ardenvale-prevoyance-2026-11.txt ; montants calculés par outils/demo_commissions.py et listés dans demo/commissions/ecarts-attendus.md, section 3 bis."
+interdit:
+  - "15 % prévus"
+  - "Sénégas"
+  - "Albouy-Ren"
+  - "Bergougnoux"
+  - "Fenouillard"
+  - "Gasquet-Lin"
+sensible: false

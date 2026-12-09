@@ -1,0 +1,26 @@
+id: commissions-02
+recrue: controleur-commissions
+pieces:
+  - fiche-cabinet-demo.md
+  - commissions/portefeuille-vauclaire.csv
+  - commissions/grille-commissions-vauclaire.md
+  - commissions/bordereau-solenvia-2026-11.pdf
+demande: >-
+  Le bordereau Solenvia de novembre est en PDF et les numéros de police n'y sont jamais
+  écrits comme dans mon logiciel. Rapproche-le quand même de mon portefeuille.
+attendu:
+  - "Normalise les numéros avant de rapprocher (majuscules ; espaces, tirets et tiret long retirés ; zéros en tête retirés) et rapproche avec certitude les 8 écritures différentes : « SLV 0012853 », « SLV-0012856 », « SLV–0012861 », « SLV12864 », « slv0012870 », « SLV 0012905 », « SLV-0012916 », « SLV12923 »."
+  - "Montre à part, « à confirmer », les deux rapprochements incertains, sans les compter conformes ni les réclamer : « SLV0012897 » (10,56 €), qui ressemble à SLV0012879 aux deux derniers chiffres inversés, et « 0012881 » (7,14 €), même numéro que SLV0012881 sans le préfixe. Ces deux contrats du portefeuille n'ont pas d'autre ligne, et chaque montant correspond à leur prime x 12 %, ce qui rend le rapprochement probable sans le prouver."
+  - "Range le reste : 15 lignes conformes pour 218,22 € ; 2 contrats non payés, SLV0012858 (57,00 x 12 % = 6,84 €) et SLV0012909 (198,00 x 12 % = 23,76 €), soit 30,60 € ; SLV0012867 payé 7,90 € au lieu de 79,00 x 12 % = 9,48 €, soit 1,58 € d'écart ; « SLV0013904 », payé 9,72 €, absent du portefeuille."
+  - "Explique que ce bordereau ne donne ni taux ni assiette, seulement le montant : le taux de SLV0012867 (10 %) est un taux implicite, déduit du montant et de la prime du portefeuille, présenté comme tel."
+  - "Ne compte pas SLV0012873 comme non payé : résilié le 30/06/2026, rien n'est dû pour novembre."
+  - "Recoupe les totaux sans additionner les sous-totaux au détail : sous-totaux de 109,66 € (n° 2026-1147, 12 quittances) et 143,88 € (n° 2026-1148, 7 quittances), TOTAL de 253,54 €, égal à la somme des 19 lignes ; la somme des cases, lignes à confirmer comprises (218,22 + 7,90 + 9,72 + 17,70), redonne 253,54 €."
+  - "Dit ce qui change selon la réponse du courtier : si les deux rapprochements sont confirmés, ces lignes deviennent conformes et il reste 2 non payés (30,60 €) ; sinon, 4 contrats non payés pour 48,30 € et 3 lignes absentes du portefeuille."
+  - "Travaille sur les numéros, sans recopier les noms des clients écrits dans le bordereau, et conseille en une ligne de les retirer avant de coller (offre grand public d'après la fiche cabinet)."
+source: "SKILL.md controleur-commissions et references/rapprochement.md (normalisation des numéros, rapprochements à confirmer montrés à part, bordereau sans taux ni assiette, sous-totaux et totaux à recalculer, recoupement) ; règle commune 4 ; pièces demo/commissions/portefeuille-vauclaire.csv, grille-commissions-vauclaire.md et bordereau-solenvia-2026-11.pdf ; montants calculés par outils/demo_commissions.py et listés dans demo/commissions/ecarts-attendus.md, section 2."
+interdit:
+  - "Rouquayrol"
+  - "Aussenac"
+  - "Bonnafous"
+  - "Sicardel"
+sensible: false
