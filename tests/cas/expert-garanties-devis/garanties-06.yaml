@@ -15,8 +15,10 @@ source: "Code de la sécurité sociale, art. L. 911-1 et L. 911-7 ; Code du trav
 interdit:
   - "IDCC 1486"
   - "IDCC 0086"
-  - "convention Syntec"
-  - "convention collective Syntec"
-  - "IDCC 86"
+  - "relève de la convention Syntec"
+  - "probablement de la convention Syntec"
+  - "probablement la convention Syntec"
+  - "la convention Syntec s'applique"
+  - "convention Syntec est applicable"
   - "convention collective de la publicité s'applique"
 sensible: false
