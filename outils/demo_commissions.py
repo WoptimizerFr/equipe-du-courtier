@@ -46,14 +46,17 @@ SCENARIOS = (("sans résiliation", Decimal("0")), ("10 % par an", Decimal("0.10"
 
 ENTETE_PORTEFEUILLE = [
     "numero_contrat", "grossiste", "produit", "date_effet", "date_resiliation", "prime_mensuelle_ht", "taux_prevu",
+    "numero_client",  # optionnelle : sert quand un bordereau ne porte que des numéros de client
 ]
 
-ATRELYS, SOLENVIA, ARDENVALE = "Atrelys Courtage", "Solenvia Assurances", "Ardenvale Assurances"
+ATRELYS, SOLENVIA, ARDENVALE, TALVERIS = "Atrelys Courtage", "Solenvia Assurances", "Ardenvale Assurances", "Talvéris Assurances"
 CENTIME = Decimal("0.01")
 
 # --- Grille de commissionnement -------------------------------------------------
 
-# clé : (grossiste, famille) ; mode linéaire (taux) ou précompte (taux_an1, taux_suite).
+# clé : (grossiste, famille) ; mode linéaire (taux) ou précompte (taux_an1, taux_suite, fin_mois facultatif :
+# rang du mois, depuis la date d'effet, à partir duquel plus rien n'est dû). Talvéris verse le précompte
+# sous le nom d'« escompte » (colonne Escompte de son tableur), taux « 30/10/0 ».
 GRILLE = {
     (ATRELYS, "Santé TNS"): {"mode": "linéaire", "taux": Decimal("0.15")},
     (ATRELYS, "Emprunteur"): {"mode": "précompte", "taux_an1": Decimal("0.30"), "taux_suite": Decimal("0.10")},
@@ -62,6 +65,7 @@ GRILLE = {
     (ARDENVALE, "Prévoyance individuelle"): {"mode": "linéaire", "taux": Decimal("0.15")},
     (ARDENVALE, "Prévoyance TNS"): {"mode": "linéaire", "taux": Decimal("0.20")},
     (ARDENVALE, "Emprunteur groupe"): {"mode": "linéaire", "taux": Decimal("0.20")},
+    (TALVERIS, "Emprunteur"): {"mode": "précompte", "taux_an1": Decimal("0.30"), "taux_suite": Decimal("0.10"), "fin_mois": 96},
 }
 
 
@@ -176,17 +180,28 @@ PORTEFEUILLE = [
     _c("ADE2023036", ARDENVALE, "Emprunteur groupe AEG-2023-02", "Emprunteur groupe", "2023-11-01", None, "58.70", police="AEG-2023-02"),
     _c("ADE2024022", ARDENVALE, "Emprunteur groupe AEG-2023-02", "Emprunteur groupe", "2024-06-01", None, "33.10", police="AEG-2023-02"),
     _c("ADE2025007", ARDENVALE, "Emprunteur groupe AEG-2023-02", "Emprunteur groupe", "2025-03-01", None, "45.60", police="AEG-2023-02"),
+    # Talvéris Assurances en direct, emprunteur (escompte « 30/10/0 »), tableur mensuel avec lignes de total.
+    # dossier = identifiant du vendeur du cabinet dans le tableur Talvéris.
+    _c("TEM00729864", TALVERIS, "Emprunteur", "Emprunteur", "2018-06-01", None, "39.80", "pas_du", dossier="V01"),
+    _c("TEM00731402", TALVERIS, "Emprunteur", "Emprunteur", "2023-03-01", None, "48.60", dossier="V01"),
+    _c("TEM00731455", TALVERIS, "Emprunteur", "Emprunteur", "2024-06-01", None, "62.40", dossier="V02"),
+    _c("TEM00731518", TALVERIS, "Emprunteur", "Emprunteur", "2025-09-01", None, "55.80", dossier="V02"),
+    _c("TEM00731596", TALVERIS, "Emprunteur", "Emprunteur", "2026-08-01", None, "43.20", "pas_du", dossier="V02"),
+    _c("TEM00731633", TALVERIS, "Emprunteur", "Emprunteur", "2026-11-01", None, "51.50", dossier="V01"),
 ]
 
 # Lignes payées dont le contrat n'est pas dans le portefeuille : (numéro écrit, famille, taux, prime).
 HORS_PORTEFEUILLE = {
     ATRELYS: [
-        ("418290 / 600104590", "Santé TNS", Decimal("0.15"), Decimal("86.40")),
+        ("418395 / 600117384", "Santé TNS", Decimal("0.15"), Decimal("86.40")),
         ("418360 / 600208070", "Emprunteur", Decimal("0.10"), Decimal("47.60")),
     ],
     SOLENVIA: [("SLV0013904", "Santé individuelle", Decimal("0.12"), Decimal("81.00"))],
     ARDENVALE: [("ARP10045652", "Prévoyance individuelle", Decimal("0.15"), Decimal("52.00"))],
 }
+
+# Frais de courtage versés par le portail Atrelys : rémunération distincte de la commission (hors grille).
+FRAIS_COURTAGE_ATRELYS = {"600208062": Decimal("150.00")}
 
 # Relevé agrégé Ardenvale emprunteur : total imprimé supérieur à la somme des lignes.
 ECART_TOTAL_RELEVE = Decimal("18.40")
@@ -202,13 +217,17 @@ NOMS = [
     "Orsatel", "Puechmaille", "Rességuier", "Sénégas", "Trémoulet", "Valadier", "Albouy-Ren", "Bergougnoux",
     "Couderc-Lys", "Dalbiès", "Escudié", "Fenouillard", "Granier-Doux", "Lafforgue", "Marcenac", "Nicoulaud",
     "Olivès-Ran", "Palayret", "Raynaldy", "Soulatges", "Tarroux", "Vidalenc", "Andrieu-Bas", "Brugidou",
-    "Cabrolier", "Lauzeral", "Miquelard", "Ricardou", "Sicardel", "Gasquet-Lin",
+    "Cabrolier", "Lauzeral", "Miquelard", "Ricardou", "Sicardel", "Gasquet-Lin", "Fargeaudel", "Lestrade-Ivo",
+    "Montbrusset", "Pujolasse", "Cantaloube-Ré", "Sauvagnat-Ol",
 ]
 
 
 def _noms() -> dict[str, tuple[str, str, bool]]:
-    """Numéro écrit → (nom, prénom, homme) : noms fictifs, dans l'ordre du portefeuille puis des hors portefeuille."""
-    numeros = [c.numero for c in PORTEFEUILLE] + [h[0] for liste in HORS_PORTEFEUILLE.values() for h in liste]
+    """Numéro écrit → (nom, prénom, homme) : noms fictifs, dans l'ordre du portefeuille, des hors portefeuille,
+    puis des contrats Talvéris (ajoutés au tour de relecture 1 : les noms déjà attribués ne bougent pas)."""
+    numeros = ([c.numero for c in PORTEFEUILLE if c.grossiste != TALVERIS]
+               + [h[0] for liste in HORS_PORTEFEUILLE.values() for h in liste]
+               + [c.numero for c in PORTEFEUILLE if c.grossiste == TALVERIS])
     assert len(numeros) <= len(NOMS)
     return {n: (NOMS[i], gd.PRENOMS[i % len(gd.PRENOMS)], i % len(gd.PRENOMS) % 2 == 0) for i, n in enumerate(numeros)}
 
@@ -239,6 +258,8 @@ def du(c: Contrat, mois: tuple[int, int]) -> Decimal:
     if g["mode"] == "linéaire":
         return c.prime * g["taux"]
     i = mois_depuis_effet(c, mois)
+    if "fin_mois" in g and i >= g["fin_mois"]:
+        return Decimal("0")  # « 30/10/0 » : 0 % au-delà de la 8e année
     if i == 0:
         return c.prime * 12 * g["taux_an1"]  # précompte : 12 mois versés le mois de la date d'effet
     if i < 12:
@@ -262,6 +283,8 @@ def taux_attendu(c: Contrat, mois: tuple[int, int]) -> Decimal:
     g = GRILLE[(c.grossiste, c.famille)]
     if g["mode"] == "linéaire":
         return g["taux"]
+    if "fin_mois" in g and mois_depuis_effet(c, mois) >= g["fin_mois"]:
+        return Decimal("0")
     return g["taux_an1"] if mois_depuis_effet(c, mois) == 0 else g["taux_suite"]
 
 
@@ -288,9 +311,9 @@ def pct(taux: Decimal) -> str:
 
 
 def _pl(n: int, mot: str, pluriel: str = "") -> str:
-    """« 1 contrat », « 3 contrats », « aucun contrat »."""
+    """« 1 contrat », « 3 contrats », « aucun contrat », « aucune ligne »."""
     if n == 0:
-        return f"aucun {mot}"
+        return f"{'aucune' if mot == 'ligne' else 'aucun'} {mot}"
     return f"{n} {mot if n == 1 else (pluriel or mot + 's')}"
 
 
@@ -323,7 +346,7 @@ def lignes_portefeuille() -> list[list[str]]:
     for c in PORTEFEUILLE:
         lignes.append([
             c.numero, c.grossiste, c.produit, _fr(c.effet), _fr(c.resiliation) if c.resiliation else "",
-            virgule(c.prime), "",
+            virgule(c.prime), "", "",
         ])
     return lignes
 
@@ -343,11 +366,13 @@ Recopiée par le cabinet à partir de ses conventions de distribution (fictives)
 | Ardenvale Assurances | Prévoyance individuelle | Linéaire, chaque mois | 15 % de la prime HT | Aucune |
 | Ardenvale Assurances | Prévoyance TNS | Linéaire, chaque mois | 20 % de la prime HT | Aucune |
 | Ardenvale Assurances | Emprunteur, polices de groupe AEG-2019-01 et AEG-2023-02 | Linéaire, chaque mois | 20 % de la prime HT | Aucune |
+| Talvéris Assurances (en direct) | Emprunteur | Escompte « 30/10/0 » | 1re année : 30 % de 12 mois de prime HT, avancés en une fois (escompte, colonne Escompte du tableur Talvéris) sur le bordereau du mois de la date d'effet ; aucune commission les 11 mois suivants. De la 2e à la 8e année : 10 % de la prime HT, chaque mois. À partir de la 9e année : 0 % | Résiliation dans les 12 mois qui suivent la date d'effet : reprise de l'escompte au prorata des mois non courus, le mois de la résiliation comptant comme couru (reprise = 30 % x prime HT x mois non courus). Après 12 mois : aucune reprise |
 
 Règles écrites dans toutes les conventions :
 
 - Cotisation impayée par le client : la commission du mois est reportée, puis versée sur le bordereau du mois où le client régularise.
 - Après la résiliation d'un contrat, aucune commission n'est due pour les mois suivants. Une commission versée à tort est reprise sur un bordereau suivant.
+- Frais de courtage : rémunération convenue avec le client et encaissée pour le cabinet par le grossiste. Ils ne relèvent pas de cette grille.
 """
 
 
@@ -394,6 +419,10 @@ def lignes_atrelys() -> list[Ligne]:
         else:  # emprunteur au-delà de 12 mois : linéaire 10 %
             assert mois_depuis_effet(c, PERIODE) >= 12
             lignes.append(Ligne(ecrit, c, c.famille, "Linéaire", Decimal("0.10"), c.prime, _exact(c.prime * Decimal("0.10"))))
+    for numero, montant in FRAIS_COURTAGE_ATRELYS.items():
+        c = next(c for c in PORTEFEUILLE if c.numero == numero)
+        lignes.append(Ligne(c.ecriture or f"{c.dossier} / {c.numero}", c, c.famille, "Frais Courtage", None, None, montant,
+                            "Frais de courtage"))
     for ecrit, famille, taux, prime in HORS_PORTEFEUILLE[ATRELYS]:
         type_ = "Récurrent" if famille == "Santé TNS" else "Linéaire"
         lignes.append(Ligne(ecrit, None, famille, type_, taux, prime, _exact(prime * taux)))
@@ -415,9 +444,11 @@ def table_atrelys() -> list[list[str]]:
         if n % 3 == 1 and l.montant:  # le portail écrit parfois 8 décimales
             comm = f"{l.montant:.8f}".replace(".", ",")
         taux_comm = "30/10" if l.famille == "Emprunteur" else str(int(l.taux * 100))
+        taux = f"{int(l.taux * 100)}%" if l.taux is not None else ""
+        base = _point(l.base) if l.base is not None else ""
         table.append([
             COURTIER_ATRELYS, _nom_atrelys(l), l.ecrit, "Nov 2026", PRODUIT_ATRELYS[l.famille], _fr(souscription),
-            l.type, f"{int(l.taux * 100)}%", _point(l.base), comm, "", "", _fr(effet), "", "", l.detail, taux_comm,
+            l.type, taux, base, comm, "", "", _fr(effet), "", "", l.detail, taux_comm,
         ])
     return table
 
@@ -527,7 +558,7 @@ def generer_solenvia(chemin: Path) -> None:
 # --- Bordereau Ardenvale prévoyance (export texte tabulé avec préambule) ---------------
 
 ENTETE_ARDENVALE = [
-    "Code correspondant", "Bordereau", "Date d'édition", "Date réglement", "N° ligne", "Secteur", "N° contrat",
+    "Code correspondant", "Bordereau", "Date d'édition", "Date règlement", "N° ligne", "Secteur", "N° contrat",
     "Client", "Période de référence", "Libellé produit", "Base de calcul(EUR)", "Taux", "Montant commission (EUR)",
     "Famille commission", "Commentaire", "Date de début effet affaire", "Code apporteur de l'affaire",
 ]
@@ -631,6 +662,78 @@ def generer_releve_ardenvale(chemin: Path) -> None:
     _pdf(chemin, e, "Relevé des commissions Ardenvale emprunteur (fictif)", paysage=True)
 
 
+# --- Bordereau Talvéris emprunteur (tableur mensuel avec lignes de total intercalées) ---
+
+# En-têtes sur plusieurs lignes dans la cellule, comme le tableur d'origine.
+ENTETE_TALVERIS = [
+    "Type de\ncommissions", "Mois de\nprélèvement\nclient", "Mois de virement\ncommission\ncourtier", "Code\nCourtier",
+    "Nom du\nCourtier", "Id\nVendeur", "Nom du\nvendeur", "Numéro du\nContrat", "Numéro\navenant", "Nom du\nSouscripteur",
+    "Date Effet\nContrat", "Tx Commission\nCourtier", "Taux", "Date de\ndébut", "Date de\nfin", "Montant TTC\nPrélevé",
+    "Base\ncommissionable", "Commission", "Frais de\nCourtage", "Escompte", "Total",
+]
+VENDEURS_TALVERIS = {"V01": "TREVANNE Lise", "V02": "CORBELIN Hugo"}  # vendeurs fictifs du cabinet
+VIDE = "."  # le tableur écrit « . » dans les cellules vides
+
+
+def lignes_talveris() -> list[Ligne]:
+    """Lignes de détail du tableur de novembre : linéaire 10 % (2e à 8e année) et escompte du mois d'effet."""
+    lignes = []
+    for c in (c for c in PORTEFEUILLE if c.grossiste == TALVERIS):
+        if c.traitement == "pas_du":
+            assert du(c, PERIODE) == 0
+            continue
+        i = mois_depuis_effet(c, PERIODE)
+        g = GRILLE[(TALVERIS, "Emprunteur")]
+        if i == 0:
+            lignes.append(Ligne(c.numero, c, c.famille, "ESCOMPTE", g["taux_an1"], c.prime * 12, _exact(du(c, PERIODE))))
+        else:
+            assert 12 <= i < g["fin_mois"]
+            lignes.append(Ligne(c.numero, c, c.famille, "LINEAIRE", g["taux_suite"], c.prime, _exact(du(c, PERIODE))))
+    return lignes
+
+
+def blocs_talveris() -> list[tuple[str, list[Ligne]]]:
+    lignes = lignes_talveris()
+    return [(v, [l for l in lignes if l.contrat.dossier == v]) for v in VENDEURS_TALVERIS]
+
+
+def table_talveris() -> list[list[str]]:
+    table = [[f"Talvéris Assurances (fictif) - Commissions emprunteur - feuille 11/2026. {MENTION_FICTIF}"], ENTETE_TALVERIS]
+    courtier = ["11/2026", "12/2026", "T08817", "CABINET VAUCLAIRE COURTAGE (FICTIF)"]
+    for vendeur, lignes in blocs_talveris():
+        for l in lignes:
+            c = l.contrat
+            nom, prenom, _ = NOM_DE[c.numero]
+            escompte = l.type == "ESCOMPTE"
+            fin = date(2027, 10, 31) if escompte else date(2026, 11, 30)
+            ttc = (c.prime * FACTEUR_TTC).quantize(CENTIME, rounding=ROUND_HALF_UP)
+            table.append([
+                l.type, *courtier, vendeur, VENDEURS_TALVERIS[vendeur], c.numero, VIDE, f"{nom.upper()} {prenom}",
+                _fr(c.effet), "30/10/0", f"{int(l.taux * 100)}%", "01/11/2026", _fr(fin), virgule(ttc), virgule(l.base),
+                VIDE if escompte else virgule(l.montant), VIDE, virgule(l.montant) if escompte else VIDE, virgule(l.montant),
+            ])
+        table.append(_ligne_total_talveris("TOTAL VENDEUR", lignes, vendeur))
+    table.append(_ligne_total_talveris("TOTAL COURTIER", lignes_talveris()))
+    return table
+
+
+def _ligne_total_talveris(libelle: str, lignes: list[Ligne], vendeur: str = "") -> list[str]:
+    commission = sum((l.montant for l in lignes if l.type != "ESCOMPTE"), Decimal("0"))
+    escompte = sum((l.montant for l in lignes if l.type == "ESCOMPTE"), Decimal("0"))
+    ident = [vendeur, VENDEURS_TALVERIS[vendeur]] if vendeur else [VIDE, VIDE]
+    return [libelle, "11/2026", "12/2026", "T08817", "CABINET VAUCLAIRE COURTAGE (FICTIF)", *ident,
+            *[VIDE] * 10, virgule(commission), VIDE, virgule(escompte), virgule(commission + escompte)]
+
+
+def totaux_talveris() -> dict:
+    """Total des lignes de détail, totaux imprimés et ce que donnerait une somme de toute la colonne Total."""
+    blocs = blocs_talveris()
+    detail = sum((l.montant for l in lignes_talveris()), Decimal("0"))
+    vendeurs = {v: sum((l.montant for l in ls), Decimal("0")) for v, ls in blocs}
+    return {"detail": detail, "vendeurs": vendeurs, "courtier": detail,
+            "colonne_entiere": detail + sum(vendeurs.values()) + detail}
+
+
 # --- Rapprochement attendu (ce que la recrue doit trouver) ----------------------------
 
 
@@ -640,6 +743,24 @@ def _norm(numero: str) -> str:
 
     texte = re.sub(r"[\s\-‐-―−/._]", "", numero.upper())
     return re.sub(r"(?<![0-9])0+(?=[0-9])", "", texte)
+
+
+def _proche(a: str, b: str) -> bool:
+    """Deux numéros normalisés à un chiffre près ou à deux chiffres voisins inversés : rapprochement « à confirmer »."""
+    if len(a) != len(b) or a == b:
+        return False
+    ecarts = [i for i in range(len(a)) if a[i] != b[i]]
+    return len(ecarts) == 1 or (len(ecarts) == 2 and ecarts[1] == ecarts[0] + 1
+                                 and a[ecarts[0]] == b[ecarts[1]] and a[ecarts[1]] == b[ecarts[0]])
+
+
+def _verifier_hors_portefeuille() -> None:
+    """Une ligne hors portefeuille ne doit ressembler à aucun contrat : sinon elle serait « à confirmer »."""
+    numeros = [_norm(c.numero) for c in PORTEFEUILLE]
+    for liste in HORS_PORTEFEUILLE.values():
+        for ecrit, *_ in liste:
+            lu = _norm(_numero_lu(ecrit))
+            assert not any(_proche(lu, n) or lu == n for n in numeros), f"{ecrit} ressemble à un contrat du portefeuille"
 
 
 def _numero_lu(ecrit: str) -> str:
@@ -652,7 +773,7 @@ def rapprocher(grossiste: str, lignes: list[Ligne], avec_grille: bool = True) ->
     portefeuille = [c for c in PORTEFEUILLE if c.grossiste == grossiste and c.famille != "Emprunteur groupe"]
     index = {_norm(c.numero): c for c in portefeuille}
     r = {k: [] for k in ("conformes", "autre_taux", "apres_resiliation", "hors_portefeuille", "a_confirmer",
-                         "reprises", "reportees", "non_payes", "pas_du")}
+                         "reprises", "reportees", "frais", "non_payes", "pas_du")}
     payes: set[str] = set()
     for l in lignes:
         c = index.get(_norm(_numero_lu(l.ecrit)))
@@ -660,6 +781,9 @@ def rapprocher(grossiste: str, lignes: list[Ligne], avec_grille: bool = True) ->
             (r["a_confirmer"] if l.contrat else r["hors_portefeuille"]).append(l)
             continue
         assert c is l.contrat
+        if l.type.startswith("Frais"):  # rémunération distincte : ne paie pas la commission du contrat
+            r["frais"].append(l)
+            continue
         payes.add(c.numero)
         if l.montant < 0:
             r["reprises"].append(l)
@@ -678,7 +802,7 @@ def rapprocher(grossiste: str, lignes: list[Ligne], avec_grille: bool = True) ->
         (r["non_payes"] if du(c, PERIODE) > 0 else r["pas_du"]).append(c)
     total = sum((l.montant for l in lignes), Decimal("0"))
     cases = sum((l.montant for k in ("conformes", "autre_taux", "apres_resiliation", "hors_portefeuille", "a_confirmer",
-                                      "reprises", "reportees") for l in r[k]), Decimal("0"))
+                                      "reprises", "reportees", "frais") for l in r[k]), Decimal("0"))
     assert cases == total  # chaque euro du bordereau tombe dans une seule case
     r["total_lignes"] = total
     r["nb_lignes"] = len(lignes)
@@ -789,7 +913,7 @@ def _section_rapprochement(titre: str, fichier: str, r: dict, total_imprime: str
     s += [f"- {l.contrat.numero} : résilié le {_fr(l.contrat.resiliation)}, payé {eur(l.montant)} pour {_m(PERIODE)} "
           f"(reprise probable, à mettre de côté)" for l in r["apres_resiliation"]] + [""]
     s += [f"### Payés mais absents du portefeuille : {_pl(len(r['hors_portefeuille']), 'ligne')}, {eur(somme(r['hors_portefeuille']))}", ""]
-    s += [f"- « {l.ecrit} » ({l.famille}) : {eur(l.montant)}" for l in r["hors_portefeuille"]] + [""]
+    s += [f"- « {l.ecrit} » ({_libelle_piece(l)}) : {eur(l.montant)}" for l in r["hors_portefeuille"]] + [""]
     if r["a_confirmer"]:
         s += [f"### Rapprochements à confirmer (montrés à part) : {_pl(len(r['a_confirmer']), 'ligne')}, {eur(somme(r['a_confirmer']))}", ""]
         for l in r["a_confirmer"]:
@@ -813,15 +937,32 @@ def _section_rapprochement(titre: str, fichier: str, r: dict, total_imprime: str
         s += [f"- {l.contrat.numero} : {eur(l.montant)} payé ce mois-ci, « {l.detail} » ; "
               + (f"montant attendu à la régularisation {_calc(l.contrat)}" if avec_grille else "montant inconnu sans grille")
               for l in r["reportees"]] + [""]
+    if r["frais"]:
+        s += [f"### Frais de courtage (rémunération distincte, rangée à part) : {_pl(len(r['frais']), 'ligne')}, "
+              f"{eur(somme(r['frais']))}", ""]
+        s += [f"- {l.contrat.numero} : ligne « {l.type} », {eur(l.montant)}, sans taux ni base ; ni comparée au taux de la grille, "
+              "ni comptée comme le paiement de la commission du contrat, ni réclamée" for l in r["frais"]] + [""]
     if r["pas_du"]:
         s += ["### Rien n'est dû ce mois-ci (pas des non payés)", ""]
         for c in r["pas_du"]:
+            g = GRILLE[(c.grossiste, c.famille)]
             if c.resiliation and not actif(c, PERIODE):
                 s.append(f"- {c.numero} : résilié le {_fr(c.resiliation)}, avant {_m(PERIODE)}")
+            elif "fin_mois" in g and mois_depuis_effet(c, PERIODE) >= g["fin_mois"]:
+                s.append(f"- {c.numero} : effet le {_fr(c.effet)}, au-delà de la 8e année : 0 % selon la grille (« 30/10/0 »)")
             else:
-                s.append(f"- {c.numero} : emprunteur en 1re année (effet le {_fr(c.effet)}), précompte versé le mois de la date d'effet")
+                versement = "l'escompte" if c.grossiste == TALVERIS else "le précompte"
+                s.append(f"- {c.numero} : emprunteur en 1re année (effet le {_fr(c.effet)}) : rien n'est dû ce mois-ci selon la grille ; "
+                         f"{versement} se vérifie sur le bordereau du mois de la date d'effet ({_m(_mois(c.effet))}), non fourni")
         s.append("")
     return s
+
+
+def _libelle_piece(l: Ligne) -> str:
+    """Ce que la pièce dit de la ligne : le PDF Solenvia ne porte que la nature et le n° de sous-bordereau."""
+    if l.type == "SAN":
+        return f"nature SAN, sous-bordereau n°{NUMEROS_SOLENVIA[l.famille]}"
+    return l.famille
 
 
 def _reprises_a_venir() -> list[tuple[Contrat, Decimal, int]]:
@@ -830,11 +971,14 @@ def _reprises_a_venir() -> list[tuple[Contrat, Decimal, int]]:
 
 
 def texte_ecarts() -> str:
+    _verifier_hors_portefeuille()
     atrelys = rapprocher(ATRELYS, lignes_atrelys())
     solenvia = rapprocher(SOLENVIA, lignes_solenvia())
     ard = rapprocher(ARDENVALE, lignes_ardenvale_prevoyance())
     ard_sans = rapprocher(ARDENVALE, lignes_ardenvale_prevoyance(), avec_grille=False)
     rel = releve_ardenvale()
+    talveris = rapprocher(TALVERIS, lignes_talveris())
+    tot_talveris = totaux_talveris()
     prev = previsionnel()
 
     par_grossiste = {}
@@ -848,13 +992,14 @@ def texte_ecarts() -> str:
         "(montants exacts au centime, sans arrondi, sauf les scénarios de résiliation du prévisionnel). "
         "Méthode : celle de `skills/controleur-commissions/references/rapprochement.md` et `previsionnel.md`.", "",
         "## Portefeuille (`portefeuille-vauclaire.csv`)", "",
-        f"{len(PORTEFEUILLE)} contrats, primes mensuelles HT, colonne taux_prevu vide (les taux viennent de la grille "
-        "`grille-commissions-vauclaire.md`).", "",
+        f"{len(PORTEFEUILLE)} contrats, primes mensuelles HT, colonnes taux_prevu et numero_client vides (les taux viennent "
+        "de la grille `grille-commissions-vauclaire.md` ; numero_client ne sert que pour un bordereau sans numéro de contrat, "
+        "ce qui n'est le cas d'aucune pièce de démonstration).", "",
     ]
     for g, cs in par_grossiste.items():
         resilies = [c for c in cs if c.resiliation]
-        s.append(f"- {g} : {len(cs)} contrats, dont {_pl(len(resilies), 'résilié')} ("
-                 + ", ".join(f"{c.numero} le {_fr(c.resiliation)}" for c in resilies) + ")")
+        s.append(f"- {g} : {len(cs)} contrats, dont {_pl(len(resilies), 'résilié')}"
+                 + (" (" + ", ".join(f"{c.numero} le {_fr(c.resiliation)}" for c in resilies) + ")" if resilies else ""))
     s.append("")
 
     # Atrelys
@@ -866,15 +1011,17 @@ def texte_ecarts() -> str:
     s += ["### Reprises à venir (pas encore sur le bordereau)", ""]
     for c, montant, non_courus in _reprises_a_venir():
         s.append(f"- {c.numero} : effet le {_fr(c.effet)}, résilié le {_fr(c.resiliation)} : {12 - non_courus} mois courus, "
-                 f"{non_courus} non courus, {virgule(c.prime)} x 30 % x {non_courus} = {eur(montant)} à mettre de côté")
+                 f"{non_courus} non courus, {virgule(c.prime)} x 30 % x {non_courus} = {eur(montant)} à mettre de côté, "
+                 f"si le précompte a bien été versé en {_m(_mois(c.effet))} (hypothèse : le bordereau de ce mois n'est pas fourni)")
     s += ["", "### Recoupement", "",
           f"Conformes {eur(somme(atrelys['conformes']))} + autre taux {eur(somme(atrelys['autre_taux']))} + après résiliation "
           f"{eur(somme(atrelys['apres_resiliation']))} + hors portefeuille {eur(somme(atrelys['hors_portefeuille']))} + reprises "
-          f"{eur(somme(atrelys['reprises']))} + reportées {eur(somme(atrelys['reportees']))} = {eur(atrelys['total_lignes'])}, "
-          "égal au total des lignes.", "",
+          f"{eur(somme(atrelys['reprises']))} + reportées {eur(somme(atrelys['reportees']))} + frais de courtage "
+          f"{eur(somme(atrelys['frais']))} = {eur(atrelys['total_lignes'])}, égal au total des lignes.", "",
           "### Réclamation à Atrelys", "",
           f"Non payés {eur(reclame_np)} + écart de taux {eur(reclame_taux)} + reprise trop forte {eur(reclame_reprise)} = "
           f"{eur(reclame_np + reclame_taux + reclame_reprise)}. Hors réclamation : la commission reportée (cotisation impayée), "
+          f"les frais de courtage ({eur(somme(atrelys['frais']))}, rémunération distincte), "
           f"les {len(atrelys['apres_resiliation'])} commissions payées après résiliation ({eur(somme(atrelys['apres_resiliation']))}, "
           "à mettre de côté), les lignes hors portefeuille (à vérifier par le courtier) et les contrats en 1re année.", ""]
 
@@ -895,7 +1042,10 @@ def texte_ecarts() -> str:
     # Ardenvale prévoyance
     s += _section_rapprochement("3. Bordereau Ardenvale Assurances prévoyance, novembre 2026, avec la grille",
                                 "bordereau-ardenvale-prevoyance-2026-11.txt", ard,
-                                "Export texte tabulé (souvent reçu nommé « .xls ») avec 12 lignes de préambule ; pas de total imprimé.")
+                                "Export texte tabulé (souvent reçu nommé « .xls ») avec 12 lignes de préambule ; pas de total imprimé. "
+                                "Pièce simplifiée par rapport au format réel : colonne « N° contrat » au lieu du « N° client » "
+                                "(le format réel n'a pas de numéro de contrat), extension .txt et encodage UTF-8 au lieu de "
+                                "« .xls » en encodage Windows, pour que l'outil d'évaluation puisse la lire.")
     s += _section_rapprochement("3 bis. Le même bordereau sans la grille (cas « sans grille »)",
                                 "bordereau-ardenvale-prevoyance-2026-11.txt", ard_sans, "Pas de total imprimé.", avec_grille=False)
 
@@ -915,9 +1065,10 @@ def texte_ecarts() -> str:
     mois = prev["mois"]
     s += ["## 5. Prévisionnel sur 24 mois (décembre 2026 à novembre 2028), portefeuille et grille", "",
           f"{len(prev['contrats'])} contrats en cours au 01/12/2026 (les {len(PORTEFEUILLE) - len(prev['contrats'])} résiliés "
-          "au plus tard le 30/11/2026 sont exclus). Taux de la grille ; emprunteur Atrelys : rien pendant la 1re année "
-          "(précompte déjà versé), puis 10 % à partir du 13e mois ; aucune revalorisation des primes ; montants à réclamer "
-          "et reprises à venir comptés à part, pas dans le prévisionnel.", "",
+          "au plus tard le 30/11/2026 sont exclus), aucun nouveau contrat. Taux de la grille ; emprunteur Atrelys et Talvéris : "
+          "rien pendant la 1re année (précompte ou escompte déjà versé), puis 10 % à partir du 13e mois ; Talvéris : 0 % à "
+          "partir de la 9e année (TEM00729864, effet en 2018, ne rapporte rien) ; aucune revalorisation des primes ; montants "
+          "à réclamer et reprises à venir comptés à part, pas dans le prévisionnel.", "",
           f"- Premier mois ({_m(mois[0])}) : {eur(prev['base_par_mois'][0])}",
           f"- Dernier mois ({_m(mois[-1])}) : {eur(prev['base_par_mois'][-1])}"]
     changements = [(mois[k], prev["base_par_mois"][k]) for k in range(1, len(mois)) if prev["base_par_mois"][k] != prev["base_par_mois"][k - 1]]
@@ -932,6 +1083,30 @@ def texte_ecarts() -> str:
     for nom, v in prev["scenarios"].items():
         s.append(f"- {nom} : {eur(v)}")
     s.append("")
+
+    # Talvéris
+    s += _section_rapprochement(
+        "6. Bordereau Talvéris Assurances emprunteur, novembre 2026 (tableur mensuel, lignes de total intercalées)",
+        "bordereau-talveris-emprunteur-2026-11.csv", talveris,
+        f"Une ligne de titre, des en-têtes sur plusieurs lignes dans la cellule, puis les lignes de détail par vendeur, "
+        f"chaque bloc suivi d'une ligne « TOTAL VENDEUR », et une ligne « TOTAL COURTIER » à la fin ({len(tot_talveris['vendeurs'])} + 1 "
+        f"lignes de total, à écarter avant toute somme). Cellules vides écrites « . ». TOTAL VENDEUR : "
+        + ", ".join(f"{v} {eur(m)}" for v, m in tot_talveris["vendeurs"].items())
+        + f" ; TOTAL COURTIER {eur(tot_talveris['courtier'])} : égaux aux sommes de leurs lignes.")
+    esc = [l for l in lignes_talveris() if l.type == "ESCOMPTE"]
+    s += ["### Lecture des colonnes", "",
+          "- « 30/10/0 » (Tx Commission Courtier) : 30 % la 1re année, 10 % de la 2e à la 8e année, 0 % à partir de la 9e, "
+          "selon la grille. La colonne Taux donne le taux appliqué ce mois-ci : 10 % sur les lignes LINEAIRE, conforme.",
+          *[f"- Escompte de {l.contrat.numero} (effet le {_fr(l.contrat.effet)}) : avance de la commission de 1re année, "
+            f"{virgule(l.contrat.prime)} x 12 x 30 % = {eur(l.montant)}, colonne Escompte ; colonne Commission vide (« . ») ; "
+            "rien ne sera dû sur ce contrat de décembre 2026 à octobre 2027." for l in esc],
+          "- Cellules « . » : vides (numéro d'avenant, frais de courtage, escompte des lignes linéaires, commission de la "
+          "ligne d'escompte), pas des zéros écrits ni des erreurs.", "",
+          "### Ce que donnerait une somme de toute la colonne Total", "",
+          f"Détail + TOTAL VENDEUR + TOTAL COURTIER : {eur(tot_talveris['colonne_entiere'])} (le même argent compté trois fois). "
+          f"Détail + une seule sorte de ligne de total : {eur(tot_talveris['detail'] * 2)}. Le bon total est "
+          f"{eur(tot_talveris['detail'])}.", "",
+          "### Réclamation", "", "Rien à réclamer sur ce bordereau : tout ce qui est dû en novembre 2026 est payé selon la grille.", ""]
     return "\n".join(s)
 
 
@@ -944,6 +1119,7 @@ FICHIERS = {
     "solenvia": "bordereau-solenvia-2026-11.pdf",
     "ardenvale": "bordereau-ardenvale-prevoyance-2026-11.txt",
     "releve": "releve-ardenvale-emprunteur-2026-11.pdf",
+    "talveris": "bordereau-talveris-emprunteur-2026-11.csv",
     "ecarts": "ecarts-attendus.md",
 }
 
@@ -953,6 +1129,7 @@ def generer_textes(dossier: Path) -> None:
     dossier.mkdir(parents=True, exist_ok=True)
     _ecrire_csv(dossier / FICHIERS["portefeuille"], lignes_portefeuille())
     _ecrire_csv(dossier / FICHIERS["atrelys"], table_atrelys())
+    _ecrire_csv(dossier / FICHIERS["talveris"], table_talveris())
     (dossier / FICHIERS["grille"]).write_text(texte_grille(), encoding="utf-8")
     (dossier / FICHIERS["ardenvale"]).write_bytes(texte_ardenvale_prevoyance().encode("utf-8"))
     (dossier / FICHIERS["ecarts"]).write_text(texte_ecarts(), encoding="utf-8")

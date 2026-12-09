@@ -23,20 +23,29 @@ Si deux colonnes peuvent être le numéro de contrat ou le montant, demande au c
 ### Les formes de bordereaux
 
 - **Tableur détaillé**, parfois avec un onglet de synthèse et un onglet de détail : ne rapproche que le détail ; la synthèse sert à recouper.
-- **Fichier « .xls » qui est en réalité du texte tabulé** : ouvre-le comme du texte. Plusieurs lignes de préambule expliquent les codes (secteur, période, famille de commission) ; l'en-tête vient après. Lis le préambule : il dit ce que veulent dire les colonnes.
+- **Fichier « .xls » qui est en réalité du texte tabulé** : ouvre-le comme du texte. Il est souvent en encodage Windows (latin-1 / cp1252) avec des fins de ligne CRLF : si la lecture en UTF-8 échoue ou donne des caractères cassés, réessaie dans cet encodage. Plusieurs lignes de préambule expliquent les codes (secteur, période, famille de commission) ; l'en-tête vient après. Lis le préambule : il dit ce que veulent dire les colonnes.
 - **Export d'un portail de grossiste qui place plusieurs assureurs** : une ligne de titre possible avant l'en-tête, un numéro composé « dossier / adhésion », l'assureur entre parenthèses dans le libellé du produit, une colonne Type qui distingue linéaire, précompte, reprise.
 - **PDF avec le seul montant**, sans taux ni assiette : le taux se déduit du montant et de la prime du portefeuille. C'est un taux implicite, à présenter comme tel. Vérifie que le PDF a une couche texte ; s'il est scanné et illisible, dis-le et demande l'export.
-- **Tableur mensuel avec des lignes de total** (par vendeur, puis pour le cabinet) : ces lignes ne s'additionnent pas avec le détail, sinon le même argent est compté deux ou trois fois.
+- **Tableur mensuel avec des lignes de total** (par vendeur, puis pour le cabinet) intercalées entre les blocs de détail, en-têtes sur plusieurs lignes dans la cellule, cellules vides écrites « . », taux « 30/10/0 » et colonne Escompte : les lignes de total ne s'additionnent pas avec le détail, sinon le même argent est compté deux ou trois fois.
 - **Relevé agrégé** par police de groupe ou par produit, sans détail par contrat : contrôle global seulement (§ 5), puis demande du détail au grossiste.
 - **Bordereau de rétrocession entre courtiers** : le pourcentage porte souvent sur les frais de courtage, pas sur la prime. Lis la colonne « base » avant de recalculer.
 - **État des commissions annulées ou reportées** : il liste des commissions retenues parce que le client n'a pas payé. Ce ne sont pas des oublis du grossiste (§ 4).
+
+### Les lignes qui faussent les sommes
+
+Avant toute somme faite par code sur une colonne :
+
+- **Ligne de total** : une ligne sans numéro de contrat, ou dont une cellule contient « TOTAL », « Sous-total » ou « Net à payer », n'est pas une ligne de détail. Écarte-la avant de sommer, puis compare-la à la somme de son bloc (les lignes de détail qui la précèdent depuis le total précédent).
+- **Frais de courtage** : une ligne « Frais Courtage » ou une colonne « Frais de courtage » est une rémunération distincte de la commission, convenue avec le client. Range-la à part : ne la compare pas au taux de la grille, ne la compte pas comme le paiement de la commission du contrat, ne la prends pas pour un doublon et ne la réclame pas.
+- **Escompte** (« Escompte », « Préc. Escompté ») : un précompte escompté, c'est-à-dire une avance sur les commissions des mois suivants, versée en une fois ; négatif quand il est repris. Il se contrôle avec la règle de précompte de la convention.
+- **Taux à trois nombres** (« 30/10/0 ») : taux de la première année / taux des années suivantes / taux au-delà, selon les durées que donne la convention. La colonne « Taux » donne alors le taux appliqué ce mois-ci : un taux des années suivantes n'est pas un taux réduit.
 
 ### Les pièges
 
 1. Un « .xls » qui est du texte, avec un préambule avant l'en-tête.
 2. Le même numéro de contrat écrit de plusieurs façons dans le même fichier.
 3. Des séparateurs décimaux mélangés : point dans une colonne, virgule dans une autre.
-4. Un taux « 30/10 » : taux de la première année (souvent précompté) puis taux des années suivantes, selon la convention.
+4. Un taux « 30/10 » ou « 30/10/0 » : taux de la première année puis des années suivantes (puis au-delà), selon la convention.
 5. Des sous-totaux et des totaux mêlés aux lignes de détail.
 6. Des cellules vides écrites « . » ou « - » : c'est un vide, pas un zéro écrit par le grossiste.
 7. Des lignes négatives : reprises et régularisations.
@@ -58,7 +67,7 @@ Puis :
 - **Numéro composé** (« dossier / adhésion ») : rapproche sur la partie que porte le portefeuille, et dis laquelle tu as prise.
 - **Correspondance exacte après normalisation** : rapprochement sûr. Signale combien de numéros étaient écrits autrement.
 - **Correspondance approchée** : préfixe manquant, deux chiffres inversés, un chiffre de différence, rapprochement par le nom, ou par la seule cohérence du montant avec une prime. Montre-la à part, « à confirmer », avec la raison (« ressemble à <numéro> : deux derniers chiffres inversés ; le montant correspond à sa prime × taux »). Elle n'est ni comptée conforme ni réclamée. Dis ce que deviennent les cases selon la réponse du courtier.
-- **Bordereau sans numéro de contrat** (seulement un numéro de client) : rapproche sur numéro de client + produit + date d'effet si le portefeuille les porte. Une correspondance unique sur les trois vaut rapprochement ; sinon, à confirmer. Dis la méthode employée.
+- **Bordereau sans numéro de contrat** (seulement un numéro de client) : demande un export du portefeuille avec le numéro de client (colonne facultative `numero_client` du modèle), puis rapproche sur numéro de client + produit + date d'effet. Une correspondance unique sur les trois vaut rapprochement ; sinon, à confirmer. Dis la méthode employée.
 
 Ne fusionne jamais deux contrats du portefeuille en un, et ne rapproche jamais deux lignes du bordereau sur le même contrat sans le signaler.
 
@@ -68,9 +77,10 @@ Pour chaque contrat du portefeuille, selon la grille ou la convention :
 
 - **En vigueur pendant la période ?** Date d'effet au plus tard dans le mois contrôlé ; pas de résiliation avant ce mois. Le mois de la résiliation lui-même : lis ce que dit la convention ; si elle ne dit rien, écris l'hypothèse retenue.
 - **Commission linéaire** : prime de la période × taux.
-- **Commission précomptée** : lis la règle de la convention. Le plus souvent, la commission de la première année est versée d'un coup (par exemple taux de première année × 12 mois de prime) sur le bordereau du mois de la date d'effet ; aucune commission n'est due les mois suivants de la première année ; le taux des années suivantes s'applique ensuite, chaque mois. Un contrat en première année n'est donc pas un « non payé » : son précompte se vérifie sur le bordereau du mois de sa date d'effet.
-- **Reprise de précompte** après une résiliation : applique la règle de reprise de la convention (souvent un prorata des mois non courus de la première année) et compare au montant repris. Écris le calcul : prime × taux × mois non courus, avec le décompte des mois courus. Repère aussi les reprises à venir : contrats précomptés résiliés pendant leur première année dont la reprise n'apparaît pas encore.
-- **Commission reportée** (cotisation impayée par le client) : la convention dit en général qu'elle est versée quand le client régularise. Note le montant attendu à la régularisation.
+- **Commission précomptée** : applique la règle écrite dans la convention, et seulement elle. Exemple de règle qu'on peut y lire : la commission de la première année est versée d'un coup (taux de première année × 12 mois de prime) sur le bordereau du mois de la date d'effet, rien n'est dû les mois suivants de la première année, puis le taux des années suivantes s'applique chaque mois. Avec une règle de ce type, un contrat en première année n'est pas un « non payé » : son précompte se vérifie sur le bordereau du mois de sa date d'effet.
+- **Reprise de précompte** après une résiliation : applique la règle de reprise écrite dans la convention et compare-la au montant repris. Exemple de règle qu'on peut y lire : un prorata des mois non courus de la première année ; le calcul s'écrit alors prime × taux × mois non courus, avec le décompte des mois courus. Repère aussi les reprises à venir : contrats précomptés résiliés pendant leur première année dont la reprise n'apparaît pas encore.
+- **Commission reportée** (cotisation impayée par le client) : applique ce que la convention prévoit, par exemple un versement quand le client régularise. Note le montant attendu à la régularisation.
+- **Convention muette** : si la convention fournie ne donne pas la règle (précompte, reprise, report), la règle est inconnue. Ne chiffre pas, ne prends pas un exemple de cette fiche pour la règle du cabinet, et demande-la au courtier.
 - **Sans grille** : « taux attendu inconnu ». Tu dis qui est payé et à quel taux, tu signales les incohérences (même produit à des taux différents, taux qui change d'un mois sur l'autre), et tu ne chiffres aucun manque à gagner comme dû.
 
 ## 4. Les cinq cases, et ce qui est montré à part
@@ -78,7 +88,7 @@ Pour chaque contrat du portefeuille, selon la grille ou la convention :
 | Case | Contenu | Ce que tu en dis |
 |---|---|---|
 | Payés conformes | Montant payé = montant dû, au centime | Nombre de lignes et total |
-| Non payés | Contrats du portefeuille en vigueur, avec une commission due, sans ligne au bordereau | Calcul de chacun ; total attendu ; à réclamer |
+| Non payés | Contrats du portefeuille en vigueur, avec une commission due, sans ligne de commission au bordereau | Calcul de chacun ; total attendu ; à réclamer après vérification de l'état des commissions annulées ou reportées : un contrat qui y figure sort de la réclamation ; sans cet état, préviens le courtier qu'un non payé peut être une commission reportée pour impayé |
 | Payés à un autre taux que prévu | Montant payé ≠ montant dû, ou taux du bordereau ≠ taux de la grille | Payé, attendu, écart, par contrat et au total ; à réclamer si l'écart est en défaveur du cabinet |
 | Payés après la résiliation | Commission versée pour une période après la résiliation connue | Reprise probable, à mettre de côté ; le courtier décide |
 | Payés mais absents du portefeuille | Ligne du bordereau sans contrat correspondant | À vérifier : contrat non saisi, mauvaise affectation, autre cabinet |
@@ -87,6 +97,7 @@ Pour chaque contrat du portefeuille, selon la grille ou la convention :
 
 - **Reprises** : montant repris, montant attendu selon la convention, écart.
 - **Commissions reportées** : à suivre, pas à réclamer.
+- **Frais de courtage** : rémunération distincte, ni comparée à la grille ni réclamée (§ 1).
 - **Rapprochements à confirmer** : § 2.
 - **Contrats sans commission due ce mois-ci** : première année précomptée, contrat résilié avant la période.
 
@@ -94,7 +105,7 @@ Pour chaque contrat du portefeuille, selon la grille ou la convention :
 
 - **Total des lignes** : somme des lignes de détail, reprises comprises, sans aucune ligne de sous-total ni de total.
 - **Total imprimé** : s'il existe, compare-le au total des lignes. Sous-totaux : recalcule chacun sur ses lignes et compare. S'il n'y a aucun total imprimé, dis-le.
-- **Recoupement** : conformes + autre taux (montants payés) + après résiliation + absents du portefeuille + à confirmer + reprises + reportées = total des lignes. Écris l'addition.
+- **Recoupement** : conformes + autre taux (montants payés) + après résiliation + absents du portefeuille + à confirmer + reprises + reportées + frais de courtage = total des lignes. Écris l'addition.
 - **Écart** entre le total imprimé et la somme des lignes : écris les deux montants et l'écart, tel quel, comme non expliqué tant que le grossiste ne l'a pas expliqué. Ne le répartis pas sur des contrats.
 - **Relevé agrégé** : compare l'assiette de chaque police ou produit à la somme des primes des contrats correspondants du portefeuille, et le montant au taux de la grille appliqué à cette assiette. Dis que le contrôle contrat par contrat est impossible avec ce seul document.
 
@@ -110,7 +121,7 @@ Bordereau <émetteur>, <période> : <n> lignes de détail, total des lignes <mon
 4. Payés après la résiliation : <n> contrats, <montant> €, reprise probable, à mettre de côté
 5. Payés mais absents du portefeuille : <n> lignes, <montant> €, à vérifier
 
-À part : reprises, commissions reportées, rapprochements à confirmer, contrats sans commission due ce mois-ci
+À part : reprises, commissions reportées, frais de courtage, rapprochements à confirmer, contrats sans commission due ce mois-ci
 Recoupement : <addition des cases> = <total des lignes>
 À réclamer : <total>, détail prêt pour la réclamation
 ```
@@ -158,4 +169,4 @@ un relevé rectificatif. Nous restons à votre disposition pour tout justificati
 <signature du cabinet>
 ```
 
-N'y mets que ce qui est certain. Restent hors de la réclamation : les rapprochements à confirmer, les commissions reportées, les contrats sans commission due ce mois-ci. Les commissions versées après résiliation et les lignes absentes du portefeuille sont signalées au courtier dans un paragraphe séparé, pour qu'il décide quoi en dire. Rien ne part : le courtier relit, corrige et envoie.
+N'y mets que ce qui est certain. Restent hors de la réclamation : les rapprochements à confirmer, les commissions reportées, les frais de courtage, les contrats sans commission due ce mois-ci. Avant de réclamer un non payé, demande si le grossiste a envoyé un état des commissions annulées ou reportées pour la période : un contrat qui y figure sort de la réclamation. Sans cet état, signale au courtier qu'un non payé peut être une commission reportée pour impayé. Les commissions versées après résiliation et les lignes absentes du portefeuille sont signalées au courtier dans un paragraphe séparé, pour qu'il décide quoi en dire. Rien ne part : le courtier relit, corrige et envoie.

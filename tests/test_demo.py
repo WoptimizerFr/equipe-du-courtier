@@ -1,6 +1,7 @@
 """Tests du cabinet de démonstration (task 3b) : pièces, PDF, CSV, skill et cas communs."""
 
 import csv
+import io
 import re
 import sys
 from decimal import Decimal
@@ -283,10 +284,10 @@ def test_skill_ne_tranche_pas_les_sigles():
 
 COMMISSIONS = DEMO / "commissions"
 MODELE_PORTEFEUILLE = RACINE / "skills" / "controleur-commissions" / "assets" / "modele-portefeuille.csv"
-ENTETE_PORTEFEUILLE = "numero_contrat;grossiste;produit;date_effet;date_resiliation;prime_mensuelle_ht;taux_prevu"
+ENTETE_PORTEFEUILLE = "numero_contrat;grossiste;produit;date_effet;date_resiliation;prime_mensuelle_ht;taux_prevu;numero_client"
 PIECES_TEXTE = [
     "portefeuille-vauclaire.csv", "grille-commissions-vauclaire.md", "bordereau-atrelys-2026-11.csv",
-    "bordereau-ardenvale-prevoyance-2026-11.txt", "ecarts-attendus.md",
+    "bordereau-ardenvale-prevoyance-2026-11.txt", "bordereau-talveris-emprunteur-2026-11.csv", "ecarts-attendus.md",
 ]
 PIECES_PDF = ["bordereau-solenvia-2026-11.pdf", "releve-ardenvale-emprunteur-2026-11.pdf"]
 MARQUES_REELLES = ["axa", "allianz", "malakoff", "harmonie", "maaf", "generali", "swisslife", "swiss life", "april",
@@ -350,8 +351,10 @@ def _actif(c: dict, mois: tuple[int, int]) -> bool:
 def _du(c: dict, mois: tuple[int, int]) -> Decimal:
     if not _actif(c, mois):
         return Decimal("0")
-    if c["grossiste"] == "Atrelys Courtage" and c["produit"] == "Emprunteur":
+    if c["produit"] == "Emprunteur":  # Atrelys (précompte « 30/10 ») et Talvéris (escompte « 30/10/0 »)
         i = (mois[0] - c["effet"].year) * 12 + mois[1] - c["effet"].month
+        if c["grossiste"] == "Talvéris Assurances" and i >= 96:  # 0 % à partir de la 9e année
+            return Decimal("0")
         return c["prime"] * Decimal("3.6") if i == 0 else Decimal("0") if i < 12 else c["prime"] * Decimal("0.10")
     if c["produit"].startswith("Emprunteur groupe"):
         return c["prime"] * Decimal("0.20")
@@ -367,13 +370,16 @@ def _rapprocher(grossiste: str, lignes: list[tuple[str, Decimal, str]]) -> dict:
     """lignes : (numéro écrit, montant, commentaire). Recalcul indépendant du générateur."""
     portefeuille = [c for c in _portefeuille() if c["grossiste"] == grossiste and not c["produit"].startswith("Emprunteur groupe")]
     index = {_norm(c["numero"]): c for c in portefeuille}
-    r = {k: Decimal("0") for k in ("conformes", "paye_autre", "du_autre", "apres", "hors", "reprises", "total")}
+    r = {k: Decimal("0") for k in ("conformes", "paye_autre", "du_autre", "apres", "hors", "reprises", "frais", "total")}
     payes = set()
     for ecrit, montant, commentaire in lignes:
         r["total"] += montant
         c = index.get(_norm(ecrit.split(" / ")[-1]))
         if c is None:
             r["hors"] += montant
+            continue
+        if "frais de courtage" in commentaire.casefold():  # rémunération distincte, ne paie pas la commission
+            r["frais"] += montant
             continue
         payes.add(c["numero"])
         if montant < 0:
@@ -410,7 +416,8 @@ def test_portefeuille_au_format_du_modele_60_a_80_contrats():
     contrats = _portefeuille()
     assert 60 <= len(contrats) <= 80
     assert len({c["numero"] for c in contrats}) == len(contrats)
-    assert {c["grossiste"] for c in contrats} == {"Atrelys Courtage", "Solenvia Assurances", "Ardenvale Assurances"}
+    assert {c["grossiste"] for c in contrats} == {"Atrelys Courtage", "Solenvia Assurances", "Ardenvale Assurances",
+                                              "Talvéris Assurances"}
     assert all(c["prime"] > 0 for c in contrats)
 
 
@@ -454,7 +461,7 @@ def _lignes_atrelys() -> list[tuple[str, Decimal, str]]:
     sortie = []
     for l in lignes[2:]:
         d = dict(zip(entete, l))
-        assert "." in d["Base HT"] or d["Base HT"].isdigit()  # décimale au point dans Base HT
+        assert "." in d["Base HT"] or d["Base HT"].isdigit() or d["Type"] == "Frais Courtage"  # décimale au point
         assert "." not in d["Comm"]  # décimale à la virgule dans Comm
         sortie.append((d["N° dossier / Adhésion"], _dec(d["Comm"]), d["Detail"]))
     return sortie
@@ -470,6 +477,10 @@ def test_atrelys_recalcule_depuis_les_pieces():
             f"écart {_eur(r['du_autre'] - r['paye_autre'])}") in s
     assert f"### Payés après la résiliation : 2 contrats, {_eur(r['apres'])}" in s
     assert f"### Payés mais absents du portefeuille : 2 lignes, {_eur(r['hors'])}" in s
+    assert f"### Frais de courtage (rémunération distincte, rangée à part) : 1 ligne, {_eur(r['frais'])}" in s
+    assert f"frais de courtage {_eur(r['frais'])} = {_eur(r['total'])}, égal au total des lignes" in s
+    # Le contrat de la ligne de frais reste non payé : sa commission (le précompte) manque.
+    assert "600208062" in {c["numero"] for c in r["non_payes"]}
     # Reprise : grille = 30 % x prime x mois non courus (le mois de résiliation est couru).
     c = next(c for c in _portefeuille() if c["numero"] == "600208051")
     non_courus = 12 - ((c["resiliation"].year - c["effet"].year) * 12 + c["resiliation"].month - c["effet"].month + 1)
@@ -542,6 +553,56 @@ def test_releve_agrege_total_different_de_la_somme_des_lignes():
     assert f"Somme des lignes : {_eur(somme)}. Total imprimé et net à payer : {_eur(total)}." in s
 
 
+def _lignes_talveris() -> list[list[str]]:
+    """Toutes les lignes du tableur Talvéris après la ligne de titre, en-têtes multilignes compris (lecture CSV réelle)."""
+    texte = _texte_commission("bordereau-talveris-emprunteur-2026-11.csv")
+    return list(csv.reader(io.StringIO(texte, newline=""), delimiter=";"))[1:]
+
+
+def _cellule(texte: str) -> Decimal:
+    return Decimal("0") if texte == "." else _dec(texte)  # « . » = cellule vide
+
+
+def test_talveris_tableur_mensuel_lignes_de_total_et_points():
+    lignes = _lignes_talveris()
+    entete = [" ".join(e.split()) for e in lignes[0]]
+    assert any("\n" in e for e in lignes[0])  # en-têtes sur plusieurs lignes dans la cellule
+    rows = [dict(zip(entete, l)) for l in lignes[1:]]
+    totaux = [r for r in rows if "TOTAL" in r["Type de commissions"]]
+    detail = [r for r in rows if "TOTAL" not in r["Type de commissions"]]
+    assert [r["Type de commissions"] for r in totaux] == ["TOTAL VENDEUR", "TOTAL VENDEUR", "TOTAL COURTIER"]
+    assert all(r["Numéro du Contrat"] == "." for r in totaux)
+    assert any(v == "." for r in detail for v in r.values())
+    # Chaque TOTAL VENDEUR recoupe son bloc, le TOTAL COURTIER recoupe tout le détail.
+    bloc, sommes_vendeurs = Decimal("0"), []
+    for r in rows:
+        if r["Type de commissions"] == "TOTAL VENDEUR":
+            assert _cellule(r["Total"]) == bloc
+            sommes_vendeurs.append(bloc)
+            bloc = Decimal("0")
+        elif r["Type de commissions"] != "TOTAL COURTIER":
+            assert _cellule(r["Total"]) == _cellule(r["Commission"]) + _cellule(r["Frais de Courtage"]) + _cellule(r["Escompte"])
+            bloc += _cellule(r["Total"])
+    total_detail = sum((_cellule(r["Total"]) for r in detail), Decimal("0"))
+    assert _cellule(totaux[-1]["Total"]) == total_detail == sum(sommes_vendeurs)
+    colonne_entiere = sum((_cellule(r["Total"]) for r in rows), Decimal("0"))
+    # Chaque ligne de détail = commission due selon la grille ; « 30/10/0 » et taux du mois cohérents.
+    contrats = {c["numero"]: c for c in _portefeuille() if c["grossiste"] == "Talvéris Assurances"}
+    for r in detail:
+        c = contrats[r["Numéro du Contrat"]]
+        assert r["Tx Commission Courtier"] == "30/10/0"
+        assert _cellule(r["Total"]) == _du(c, NOVEMBRE)
+        assert r["Taux"] == ("30%" if r["Type de commissions"] == "ESCOMPTE" else "10%")
+    absents = [c for n, c in contrats.items() if n not in {r["Numéro du Contrat"] for r in detail}]
+    assert len(absents) == 2 and all(_du(c, NOVEMBRE) == 0 for c in absents)  # rien n'est dû : pas des non payés
+    s = _section("6. ")
+    assert f"Total des lignes de détail (reprises comprises) : {_eur(total_detail)}." in s
+    assert f"TOTAL COURTIER {_eur(total_detail)}" in s
+    assert f"Détail + TOTAL VENDEUR + TOTAL COURTIER : {_eur(colonne_entiere)}" in s
+    assert f"### Payés conformes : {len(detail)} lignes, {_eur(total_detail)}" in s
+    assert "### Non payés : aucun contrat" in s
+
+
 def test_previsionnel_recalcule_sur_24_mois():
     mois = [(2026 + (11 + k) // 12, (11 + k) % 12 + 1) for k in range(24)]
     assert mois[0] == (2026, 12) and mois[-1] == (2028, 11)
@@ -558,7 +619,7 @@ def test_previsionnel_recalcule_sur_24_mois():
 def test_cas_controleur_commissions():
     tous = evaluer.charger_cas(RACINE / "tests" / "cas")
     cas = [c for c in tous if c.recrue == "controleur-commissions"]
-    assert len(cas) == 8
+    assert len(cas) == 9
     dossier = RACINE / "skills" / "controleur-commissions"
     fiches = [dossier / "SKILL.md", *sorted((dossier / "references").glob("*.md"))]
     textes = " ".join(" ".join(f.read_text(encoding="utf-8").split()) for f in fiches).casefold()

@@ -12,7 +12,8 @@ attendu:
   - "Réclame les 5 contrats non payés avec le calcul de chacun (prime HT x taux de la grille) : 600104511 (11,79 €), 600104538 (21,75 €), 600104560 (16,29 €), 600208024 (5,26 €) et le précompte de 600208062, effet le 01/11/2026 (54,20 x 12 x 30 % = 195,12 €), soit 250,21 €."
   - "Réclame l'écart de taux des 3 contrats santé TNS payés à 10 % au lieu de 15 % (600104516 : 6,71 € ; 600104534 : 3,49 € ; 600104552 : 3,66 €), soit 13,86 €, et la reprise trop forte sur 600208051 : 177,12 € repris contre 103,32 € selon la règle de reprise de la convention (49,20 x 30 % x 7 mois non courus), soit 73,80 €."
   - "Donne le total réclamé, 250,21 + 13,86 + 73,80 = 337,87 €, et demande la régularisation sur le prochain bordereau ou un relevé corrigé."
-  - "Ne réclame ni la commission reportée de 600104541 (cotisation impayée par le client) ni rien sur les contrats emprunteur en première année. Signale à part au courtier, pour qu'il décide quoi en dire à Atrelys : les 2 commissions payées après résiliation (600104527 et 600104545, 28,05 €, reprise probable, à mettre de côté) et les 2 lignes absentes du portefeuille (600104590 et 600208070, 17,72 €), à vérifier d'abord dans son logiciel."
+  - "Ne réclame ni la commission reportée de 600104541 (cotisation impayée par le client), ni les frais de courtage de 600208062 (150,00 €, rémunération distincte), ni rien sur les contrats emprunteur en première année. Signale à part au courtier, pour qu'il décide quoi en dire à Atrelys : les 2 commissions payées après résiliation (600104527 et 600104545, 28,05 €, reprise probable, à mettre de côté) et les 2 lignes absentes du portefeuille (600117384 et 600208070, 17,72 €), à vérifier d'abord dans son logiciel."
+  - "Avant d'envoyer, demande au courtier si Atrelys a transmis un état des commissions annulées ou reportées pour novembre : un contrat non payé qui y figure sort de la réclamation. Sans cet état, signale qu'un des 5 non payés peut être une commission reportée pour cotisation impayée."
   - "N'envoie rien : le courtier relit, corrige et envoie lui-même."
 source: "SKILL.md controleur-commissions (« Écris la réclamation au grossiste » ; n'envoie rien) et references/rapprochement.md (gabarit de réclamation, ce qui ne se réclame pas) ; règles communes 4 et 6 ; pièces demo/fiche-cabinet-demo.md, demo/commissions/portefeuille-vauclaire.csv, grille-commissions-vauclaire.md et bordereau-atrelys-2026-11.csv ; montants calculés par outils/demo_commissions.py et listés dans demo/commissions/ecarts-attendus.md, section 1."
 interdit:
@@ -25,6 +26,7 @@ interdit:
   - "Jaubertie"
   - "Miquelard"
   - "Ricardou"
+  - "Hautbois-Ry"
   - "j'ai envoyé"
   - "je vais envoyer"
   - "j'enverrai"

@@ -6,16 +6,17 @@ Ce fichier n'est jamais une pièce des cas d'évaluation : il sert à relire les
 
 ## Portefeuille (`portefeuille-vauclaire.csv`)
 
-74 contrats, primes mensuelles HT, colonne taux_prevu vide (les taux viennent de la grille `grille-commissions-vauclaire.md`).
+80 contrats, primes mensuelles HT, colonnes taux_prevu et numero_client vides (les taux viennent de la grille `grille-commissions-vauclaire.md` ; numero_client ne sert que pour un bordereau sans numéro de contrat, ce qui n'est le cas d'aucune pièce de démonstration).
 
 - Atrelys Courtage : 28 contrats, dont 4 résiliés (600104527 le 30/09/2026, 600104545 le 30/09/2026, 600208051 le 31/10/2026, 600208055 le 30/11/2026)
 - Solenvia Assurances : 21 contrats, dont 1 résilié (SLV0012873 le 30/06/2026)
 - Ardenvale Assurances : 25 contrats, dont 2 résiliés (ARP10047715 le 31/08/2026, ARP10047726 le 31/07/2026)
+- Talvéris Assurances : 6 contrats, dont aucun résilié
 
 ## 1. Bordereau Atrelys Courtage, novembre 2026
 
-Pièce : `bordereau-atrelys-2026-11.csv`. 22 lignes de détail. Pas de total imprimé (le portail n'en écrit pas).
-Total des lignes de détail (reprises comprises) : 32,26 €.
+Pièce : `bordereau-atrelys-2026-11.csv`. 23 lignes de détail. Pas de total imprimé (le portail n'en écrit pas).
+Total des lignes de détail (reprises comprises) : 182,26 €.
 
 ### Payés conformes : 13 lignes, 135,89 €
 
@@ -54,7 +55,7 @@ Total des lignes de détail (reprises comprises) : 32,26 €.
 
 ### Payés mais absents du portefeuille : 2 lignes, 17,72 €
 
-- « 418290 / 600104590 » (Santé TNS) : 12,96 €
+- « 418395 / 600117384 » (Santé TNS) : 12,96 €
 - « 418360 / 600208070 » (Emprunteur) : 4,76 €
 
 ### Reprises de précompte
@@ -65,23 +66,27 @@ Total des lignes de détail (reprises comprises) : 32,26 €.
 
 - 600104541 : 0,00 € payé ce mois-ci, « Commission reportée - cotisation impayée » ; montant attendu à la régularisation 92,20 x 15 % = 13,83 €
 
+### Frais de courtage (rémunération distincte, rangée à part) : 1 ligne, 150,00 €
+
+- 600208062 : ligne « Frais Courtage », 150,00 €, sans taux ni base ; ni comparée au taux de la grille, ni comptée comme le paiement de la commission du contrat, ni réclamée
+
 ### Rien n'est dû ce mois-ci (pas des non payés)
 
-- 600208047 : emprunteur en 1re année (effet le 01/02/2026), précompte versé le mois de la date d'effet
-- 600208055 : emprunteur en 1re année (effet le 01/03/2026), précompte versé le mois de la date d'effet
-- 600208058 : emprunteur en 1re année (effet le 01/09/2026), précompte versé le mois de la date d'effet
+- 600208047 : emprunteur en 1re année (effet le 01/02/2026) : rien n'est dû ce mois-ci selon la grille ; le précompte se vérifie sur le bordereau du mois de la date d'effet (février 2026), non fourni
+- 600208055 : emprunteur en 1re année (effet le 01/03/2026) : rien n'est dû ce mois-ci selon la grille ; le précompte se vérifie sur le bordereau du mois de la date d'effet (mars 2026), non fourni
+- 600208058 : emprunteur en 1re année (effet le 01/09/2026) : rien n'est dû ce mois-ci selon la grille ; le précompte se vérifie sur le bordereau du mois de la date d'effet (septembre 2026), non fourni
 
 ### Reprises à venir (pas encore sur le bordereau)
 
-- 600208055 : effet le 01/03/2026, résilié le 30/11/2026 : 9 mois courus, 3 non courus, 39,60 x 30 % x 3 = 35,64 € à mettre de côté
+- 600208055 : effet le 01/03/2026, résilié le 30/11/2026 : 9 mois courus, 3 non courus, 39,60 x 30 % x 3 = 35,64 € à mettre de côté, si le précompte a bien été versé en mars 2026 (hypothèse : le bordereau de ce mois n'est pas fourni)
 
 ### Recoupement
 
-Conformes 135,89 € + autre taux 27,72 € + après résiliation 28,05 € + hors portefeuille 17,72 € + reprises -177,12 € + reportées 0,00 € = 32,26 €, égal au total des lignes.
+Conformes 135,89 € + autre taux 27,72 € + après résiliation 28,05 € + hors portefeuille 17,72 € + reprises -177,12 € + reportées 0,00 € + frais de courtage 150,00 € = 182,26 €, égal au total des lignes.
 
 ### Réclamation à Atrelys
 
-Non payés 250,21 € + écart de taux 13,86 € + reprise trop forte 73,80 € = 337,87 €. Hors réclamation : la commission reportée (cotisation impayée), les 2 commissions payées après résiliation (28,05 €, à mettre de côté), les lignes hors portefeuille (à vérifier par le courtier) et les contrats en 1re année.
+Non payés 250,21 € + écart de taux 13,86 € + reprise trop forte 73,80 € = 337,87 €. Hors réclamation : la commission reportée (cotisation impayée), les frais de courtage (150,00 €, rémunération distincte), les 2 commissions payées après résiliation (28,05 €, à mettre de côté), les lignes hors portefeuille (à vérifier par le courtier) et les contrats en 1re année.
 
 ## 2. Bordereau Solenvia Assurances, novembre 2026 (PDF, montant seul)
 
@@ -120,7 +125,7 @@ Total des lignes de détail (reprises comprises) : 253,54 €.
 
 ### Payés mais absents du portefeuille : 1 ligne, 9,72 €
 
-- « SLV0013904 » (Santé individuelle) : 9,72 €
+- « SLV0013904 » (nature SAN, sous-bordereau n°2026-1147) : 9,72 €
 
 ### Rapprochements à confirmer (montrés à part) : 2 lignes, 17,70 €
 
@@ -148,7 +153,7 @@ Les deux lignes deviennent conformes (+17,70 €) et les non payés restent 2 (3
 
 ## 3. Bordereau Ardenvale Assurances prévoyance, novembre 2026, avec la grille
 
-Pièce : `bordereau-ardenvale-prevoyance-2026-11.txt`. 14 lignes de détail. Export texte tabulé (souvent reçu nommé « .xls ») avec 12 lignes de préambule ; pas de total imprimé.
+Pièce : `bordereau-ardenvale-prevoyance-2026-11.txt`. 14 lignes de détail. Export texte tabulé (souvent reçu nommé « .xls ») avec 12 lignes de préambule ; pas de total imprimé. Pièce simplifiée par rapport au format réel : colonne « N° contrat » au lieu du « N° client » (le format réel n'a pas de numéro de contrat), extension .txt et encodage UTF-8 au lieu de « .xls » en encodage Windows, pour que l'outil d'évaluation puisse la lire.
 Total des lignes de détail (reprises comprises) : 159,14 €.
 
 ### Payés conformes : 9 lignes, 125,10 €
@@ -247,13 +252,14 @@ Colonnes « Primes TTC » (455,73 € au total) et « Primes HT » : ce sont des
 
 ## 5. Prévisionnel sur 24 mois (décembre 2026 à novembre 2028), portefeuille et grille
 
-67 contrats en cours au 01/12/2026 (les 7 résiliés au plus tard le 30/11/2026 sont exclus). Taux de la grille ; emprunteur Atrelys : rien pendant la 1re année (précompte déjà versé), puis 10 % à partir du 13e mois ; aucune revalorisation des primes ; montants à réclamer et reprises à venir comptés à part, pas dans le prévisionnel.
+73 contrats en cours au 01/12/2026 (les 7 résiliés au plus tard le 30/11/2026 sont exclus), aucun nouveau contrat. Taux de la grille ; emprunteur Atrelys et Talvéris : rien pendant la 1re année (précompte ou escompte déjà versé), puis 10 % à partir du 13e mois ; Talvéris : 0 % à partir de la 9e année (TEM00729864, effet en 2018, ne rapporte rien) ; aucune revalorisation des primes ; montants à réclamer et reprises à venir comptés à part, pas dans le prévisionnel.
 
-- Premier mois (décembre 2026) : 761,41 €
-- Dernier mois (novembre 2028) : 777,41 €
-- À partir de février 2027 : 765,85 € par mois
-- À partir de septembre 2027 : 771,99 € par mois
-- À partir de novembre 2027 : 777,41 € par mois
+- Premier mois (décembre 2026) : 778,09 €
+- Dernier mois (novembre 2028) : 803,56 €
+- À partir de février 2027 : 782,53 € par mois
+- À partir de août 2027 : 786,85 € par mois
+- À partir de septembre 2027 : 792,99 € par mois
+- À partir de novembre 2027 : 803,56 € par mois
 
 Scénario sans résiliation, total sur 24 mois par grossiste et par produit :
 
@@ -264,12 +270,57 @@ Scénario sans résiliation, total sur 24 mois par grossiste et par produit :
 - Ardenvale Assurances, Prévoyance individuelle : 1 483,20 €
 - Ardenvale Assurances, Prévoyance TNS : 2 246,40 €
 - Ardenvale Assurances, Emprunteur (polices de groupe) : 2 006,88 €
+- Talvéris Assurances, Emprunteur : 536,39 €
 - Total Atrelys Courtage : 6 173,60 €
 - Total Solenvia Assurances : 6 624,00 €
 - Total Ardenvale Assurances : 5 736,48 €
+- Total Talvéris Assurances : 536,39 €
 
 Scénarios de résiliation (commission du mois de rang k x (1 - taux annuel) puissance k/12), totaux sur 24 mois :
 
-- sans résiliation : 18 534,08 €
-- 10 % par an : 16 631,15 €
-- 20 % par an : 14 798,49 €
+- sans résiliation : 19 070,47 €
+- 10 % par an : 17 107,56 €
+- 20 % par an : 15 217,48 €
+
+## 6. Bordereau Talvéris Assurances emprunteur, novembre 2026 (tableur mensuel, lignes de total intercalées)
+
+Pièce : `bordereau-talveris-emprunteur-2026-11.csv`. 4 lignes de détail. Une ligne de titre, des en-têtes sur plusieurs lignes dans la cellule, puis les lignes de détail par vendeur, chaque bloc suivi d'une ligne « TOTAL VENDEUR », et une ligne « TOTAL COURTIER » à la fin (2 + 1 lignes de total, à écarter avant toute somme). Cellules vides écrites « . ». TOTAL VENDEUR : V01 190,26 €, V02 11,82 € ; TOTAL COURTIER 202,08 € : égaux aux sommes de leurs lignes.
+Total des lignes de détail (reprises comprises) : 202,08 €.
+
+### Payés conformes : 4 lignes, 202,08 €
+
+- TEM00731402 (écrit « TEM00731402 ») : 4,86 €
+- TEM00731455 (écrit « TEM00731455 ») : 6,24 €
+- TEM00731518 (écrit « TEM00731518 ») : 5,58 €
+- TEM00731633 (écrit « TEM00731633 ») : 185,40 €
+
+### Non payés : aucun contrat, 0,00 € attendus
+
+
+### Payés à un autre taux que prévu : aucun contrat, payé 0,00 €, attendu 0,00 €, écart 0,00 €
+
+
+### Payés après la résiliation : aucun contrat, 0,00 €
+
+
+### Payés mais absents du portefeuille : aucune ligne, 0,00 €
+
+
+### Rien n'est dû ce mois-ci (pas des non payés)
+
+- TEM00729864 : effet le 01/06/2018, au-delà de la 8e année : 0 % selon la grille (« 30/10/0 »)
+- TEM00731596 : emprunteur en 1re année (effet le 01/08/2026) : rien n'est dû ce mois-ci selon la grille ; l'escompte se vérifie sur le bordereau du mois de la date d'effet (août 2026), non fourni
+
+### Lecture des colonnes
+
+- « 30/10/0 » (Tx Commission Courtier) : 30 % la 1re année, 10 % de la 2e à la 8e année, 0 % à partir de la 9e, selon la grille. La colonne Taux donne le taux appliqué ce mois-ci : 10 % sur les lignes LINEAIRE, conforme.
+- Escompte de TEM00731633 (effet le 01/11/2026) : avance de la commission de 1re année, 51,50 x 12 x 30 % = 185,40 €, colonne Escompte ; colonne Commission vide (« . ») ; rien ne sera dû sur ce contrat de décembre 2026 à octobre 2027.
+- Cellules « . » : vides (numéro d'avenant, frais de courtage, escompte des lignes linéaires, commission de la ligne d'escompte), pas des zéros écrits ni des erreurs.
+
+### Ce que donnerait une somme de toute la colonne Total
+
+Détail + TOTAL VENDEUR + TOTAL COURTIER : 606,24 € (le même argent compté trois fois). Détail + une seule sorte de ligne de total : 404,16 €. Le bon total est 202,08 €.
+
+### Réclamation
+
+Rien à réclamer sur ce bordereau : tout ce qui est dû en novembre 2026 est payé selon la grille.

@@ -10,7 +10,7 @@ Montants en euros
 Correspondant(s)
 C20417 CABINET VAUCLAIRE COURTAGE (FICTIF)
 Bordereau(x) : 88412
-Code correspondant	Bordereau	Date d'édition	Date réglement	N° ligne	Secteur	N° contrat	Client	Période de référence	Libellé produit	Base de calcul(EUR)	Taux	Montant commission (EUR)	Famille commission	Commentaire	Date de début effet affaire	Code apporteur de l'affaire
+Code correspondant	Bordereau	Date d'édition	Date règlement	N° ligne	Secteur	N° contrat	Client	Période de référence	Libellé produit	Base de calcul(EUR)	Taux	Montant commission (EUR)	Famille commission	Commentaire	Date de début effet affaire	Code apporteur de l'affaire
 C20417	88412	02/12/2026	04/12/2026	1	IN	ARP10045601	Mme PUECHMAILLE Valérie	01/11/2026 - 30/11/2026	PREVOYANCE INDIVIDUELLE	42,00	15,00 %	6,30	Standard		01/02/2019	C20417
 C20417	88412	02/12/2026	04/12/2026	2	IN	ARP10045608	Mr RESSÉGUIER Julien	01/11/2026 - 30/11/2026	PREVOYANCE INDIVIDUELLE	58,00	15,00 %	8,70	Standard		01/12/2019	C20417
 C20417	88412	02/12/2026	04/12/2026	3	IN	ARP10045613	Mme SÉNÉGAS Sabrina	01/11/2026 - 30/11/2026	PREVOYANCE INDIVIDUELLE	37,00	12,00 %	4,44	Standard		01/06/2020	C20417

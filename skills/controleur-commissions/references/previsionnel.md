@@ -8,7 +8,7 @@ Un prévisionnel est une projection, pas une promesse. Il se calcule seulement s
 
 Commence le rendu par cette liste, remplie :
 
-- **Période** : premier et dernier mois (par défaut, le mois qui suit la date du jour, sur la durée demandée).
+- **Période** : premier et dernier mois. Si le courtier ne les donne pas, la période commence au premier mois dont les commissions ne sont pas encore versées (en général le mois en cours, payé le mois suivant), sur la durée demandée ; écris-le comme une hypothèse.
 - **Contrats retenus** : ceux en vigueur au premier jour de la période. Les contrats résiliés avant sont exclus ; dis combien. Aucun nouveau contrat, sauf si le courtier donne un rythme de souscription.
 - **Taux et modes** : ceux de la grille, produit par produit : taux de première année et des années suivantes, commission linéaire ou précomptée. Produit sans taux connu : tu ne l'inventes pas ; soit tu l'exclus en le disant, soit tu projettes le montant de son dernier bordereau fourni, présenté comme tel.
 - **Primes** : constantes, sans revalorisation, sauf si le courtier donne un taux de revalorisation.
@@ -20,7 +20,7 @@ Commence le rendu par cette liste, remplie :
 - Les mois sont numérotés k = 1 pour le premier mois de la période, puis 2, 3…
 - Commission du mois = somme, sur les contrats retenus, de la commission due ce mois-là selon la grille.
 - **Commission linéaire** : prime × taux, chaque mois.
-- **Commission précomptée** : pendant la première année d'un contrat déjà précompté, rien n'est dû (le précompte est déjà versé) ; le taux des années suivantes s'applique à partir du 13e mois depuis la date d'effet, selon la convention. Écris le mois où chaque contrat bascule.
+- **Commission précomptée ou escomptée** : applique la règle de la convention. Avec une règle de précompte sur la première année, rien n'est dû pendant la première année d'un contrat déjà précompté, et le taux des années suivantes s'applique à partir du 13e mois depuis la date d'effet. Avec un taux à trois nombres (« 30/10/0 »), le troisième s'applique au-delà de la durée que fixe la convention. Écris le mois où chaque contrat bascule.
 - Le prévisionnel change par paliers : donne le montant du premier mois, puis chaque mois où il change, avec la raison (contrat qui sort de sa première année, par exemple).
 - Rends le détail par grossiste et par produit, puis le total.
 

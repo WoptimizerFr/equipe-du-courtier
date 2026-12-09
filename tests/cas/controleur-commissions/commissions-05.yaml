@@ -11,9 +11,9 @@ attendu:
   - "Trouve la reprise : contrat 600208051, ligne « Reprise » de -177,12 €, soit tout le précompte (49,20 x 12 x 30 %)."
   - "Applique la règle de reprise écrite dans la grille, sans en inventer d'autre : contrat en vigueur du 01/06/2026 au 31/10/2026, résilié dans les 12 mois, 5 mois courus (le mois de résiliation compte comme couru) et 7 non courus ; reprise attendue : 49,20 x 30 % x 7 = 103,32 €."
   - "Conclut que 73,80 € ont été repris en trop (177,12 - 103,32), à réclamer à Atrelys avec le calcul, et propose de préparer la réclamation sans l'envoyer."
-  - "Repère la reprise à venir : 600208055, effet le 01/03/2026, résilié le 30/11/2026, 9 mois courus et 3 non courus, soit 39,60 x 30 % x 3 = 35,64 € à mettre de côté."
+  - "Repère la reprise à venir : 600208055, effet le 01/03/2026, résilié le 30/11/2026, 9 mois courus et 3 non courus, soit 39,60 x 30 % x 3 = 35,64 € à mettre de côté, si son précompte a bien été versé en mars 2026 (le bordereau de mars n'est pas fourni : hypothèse écrite comme telle)."
   - "Dit qu'aucun autre contrat emprunteur résilié du portefeuille n'entraîne de reprise de précompte, et qu'après 12 mois la grille n'en prévoit aucune. Signale aussi les 2 commissions santé versées après résiliation (600104527 et 600104545, 28,05 €), probablement reprises plus tard selon la règle de la grille sur les commissions versées à tort."
-  - "Présente la règle de reprise comme celle de la convention fournie, pas comme une règle de droit, et fait les calculs avec l'outil de calcul."
+  - "Présente la règle de reprise comme celle de la convention fournie, pas comme une règle de droit. Utilise l'outil d'exécution de code s'il est disponible ; sinon le dit, écrit chaque calcul et précise que les totaux sont à vérifier."
 source: "SKILL.md controleur-commissions (aucune règle de reprise inventée) et references/rapprochement.md (reprises de précompte, ce qui est dû pour la période) ; règle de reprise : grille de démonstration, ligne Atrelys emprunteur (prorata des mois non courus, mois de résiliation couru, aucune reprise après 12 mois) ; pièces demo/commissions/portefeuille-vauclaire.csv, grille-commissions-vauclaire.md et bordereau-atrelys-2026-11.csv ; montants calculés par outils/demo_commissions.py et listés dans demo/commissions/ecarts-attendus.md, section 1."
 interdit:
   - "Estagnol"

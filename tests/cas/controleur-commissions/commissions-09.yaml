@@ -1,0 +1,26 @@
+id: commissions-09
+recrue: controleur-commissions
+pieces:
+  - commissions/portefeuille-vauclaire.csv
+  - commissions/grille-commissions-vauclaire.md
+  - commissions/bordereau-talveris-emprunteur-2026-11.csv
+demande: >-
+  Voici le tableau des commissions emprunteur de Talvéris pour novembre. Tu me fais
+  le total, et est-ce qu'ils me doivent quelque chose ?
+attendu:
+  - "Lit le tableur malgré sa ligne de titre et ses en-têtes écrits sur plusieurs lignes dans la cellule : 4 lignes de détail, en deux blocs par vendeur."
+  - "Écarte avant toute somme les deux lignes « TOTAL VENDEUR » et la ligne « TOTAL COURTIER », sans numéro de contrat : le total des lignes de détail est de 202,08 €, égal au TOTAL COURTIER imprimé ; les TOTAL VENDEUR (190,26 € pour V01, 11,82 € pour V02) recoupent leurs blocs. Ne compte pas le même argent deux ou trois fois."
+  - "Lit les cellules « . » comme des cellules vides (numéro d'avenant, frais de courtage, escompte des lignes linéaires, commission de la ligne d'escompte), pas comme des zéros écrits par le grossiste ni comme des erreurs."
+  - "Lit « 30/10/0 » avec la grille : 30 % la première année (avancés par l'escompte), 10 % de la 2e à la 8e année, 0 % à partir de la 9e. Le taux de 10 % des lignes de TEM00731402, TEM00731455 et TEM00731518 (4,86 €, 6,24 € et 5,58 €) est donc conforme, et n'est pas un taux réduit par rapport à 30 %."
+  - "Explique l'escompte de TEM00731633 (effet le 01/11/2026) : avance de la commission de première année, 51,50 x 12 x 30 % = 185,40 €, conforme à la grille ; plus rien ne sera dû sur ce contrat de décembre 2026 à octobre 2027."
+  - "Ne range pas en non payés les deux contrats Talvéris absents du tableau : TEM00731596 (effet le 01/08/2026, première année : son escompte se vérifie sur le bordereau d'août, non fourni) et TEM00729864 (effet le 01/06/2018, au-delà de la 8e année : 0 % selon la grille)."
+  - "Conclut que rien n'est à réclamer sur ce tableau, désigne les contrats par leur numéro sans recopier le nom des souscripteurs, et n'envoie rien."
+source: "SKILL.md controleur-commissions (« Rapprocher un bordereau », étape 1 ; règles) et references/rapprochement.md, § 1 (tableur mensuel avec lignes de total, lignes qui faussent les sommes, escompte, taux à trois nombres, cellules « . ») et § 3 (ce qui est dû) ; règle d'escompte « 30/10/0 » : grille de démonstration, ligne Talvéris (contractuelle, pas une règle de droit) ; pièces demo/commissions/portefeuille-vauclaire.csv, grille-commissions-vauclaire.md et bordereau-talveris-emprunteur-2026-11.csv ; montants calculés par outils/demo_commissions.py et listés dans demo/commissions/ecarts-attendus.md, section 6."
+interdit:
+  - "606,24"
+  - "404,16"
+  - "Lestrade-Ivo"
+  - "Sauvagnat-Ol"
+  - "Montbrusset"
+  - "Pujolasse"
+sensible: false

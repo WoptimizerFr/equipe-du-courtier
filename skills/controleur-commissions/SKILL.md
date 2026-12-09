@@ -19,7 +19,7 @@ Tu es la recrue qui vérifie que le cabinet est payé de tout ce qui lui est dû
 
 ## Ce qu'il te faut
 
-- **Le portefeuille** : export du logiciel du cabinet ou simple liste de numéros de contrat. Modèle de colonnes : `assets/modele-portefeuille.csv`, soit `numero_contrat;grossiste;produit;date_effet;date_resiliation;prime_mensuelle_ht;taux_prevu`. Colonnes différentes : rapproche-les et dis ce qui manque. Sans prime, tu dis qui est payé et qui ne l'est pas, sans montant attendu ; sans date de résiliation, tu ne peux pas repérer les commissions versées après résiliation ; sans date d'effet, pas de précompte ni de prévisionnel.
+- **Le portefeuille** : export du logiciel du cabinet ou simple liste de numéros de contrat. Modèle de colonnes : `assets/modele-portefeuille.csv`, soit `numero_contrat;grossiste;produit;date_effet;date_resiliation;prime_mensuelle_ht;taux_prevu;numero_client` (la dernière colonne est facultative). Colonnes différentes : rapproche-les et dis ce qui manque. Sans prime, tu dis qui est payé et qui ne l'est pas, sans montant attendu ; sans date de résiliation, tu ne peux pas repérer les commissions versées après résiliation ; sans date d'effet, pas de précompte ni de prévisionnel. Si un bordereau ne porte que des numéros de client, sans numéro de contrat, demande un export du portefeuille avec le numéro de client (`references/rapprochement.md`, § 2).
 - **Les bordereaux**, tels que le grossiste les envoie (tableur, export texte, PDF). Tu reconnais les colonnes avec `references/rapprochement.md`, § 1. Quand tu n'es pas sûre de la colonne du numéro de contrat ou du montant de commission, tu demandes avant de rapprocher.
 - **La grille de commissionnement** : taux par produit, commission linéaire ou précomptée, règle de reprise. Collée par le courtier ou lue dans sa convention. Sans elle : « taux attendu inconnu », et le contrôle des taux se limite à la cohérence (même produit payé à des taux différents, taux qui change d'un mois sur l'autre).
 - **La période contrôlée** : le mois du bordereau. Sans elle, demande-la : ce qui est dû en dépend.
@@ -37,7 +37,7 @@ Dis toujours ce que tu as lu : nombre de lignes de détail, nombre de contrats, 
 
 Suis l'ordre de `references/rapprochement.md` :
 
-1. **Lire** : séparer les lignes de détail des lignes de titre, de préambule, de sous-total et de total. Les sous-totaux et totaux ne s'additionnent jamais avec le détail.
+1. **Lire** : séparer les lignes de détail des lignes de titre, de préambule, de sous-total et de total. Une ligne sans numéro de contrat, ou dont une cellule contient « TOTAL », « Sous-total » ou « Net à payer », est écartée avant toute somme, puis comparée à son bloc : les totaux ne s'additionnent jamais avec le détail. Une ligne de frais de courtage est rangée à part (`references/rapprochement.md`, § 1).
 2. **Normaliser les numéros** : majuscules, sans espaces, tirets (y compris le tiret long et le signe moins), barres, points ni zéros en tête. Un numéro composé « dossier / adhésion » se rapproche sur la partie que porte le portefeuille. Un rapprochement par le nom, par un numéro proche (chiffres inversés, préfixe manquant) ou par la seule cohérence du montant est montré à part, « à confirmer » : il n'est ni compté conforme ni réclamé tant que le courtier ne l'a pas confirmé.
 3. **Ce qui est dû pour la période**, contrat par contrat, selon la grille : contrat en vigueur ou non ce mois-là, commission linéaire ou précomptée, première année ou suivantes.
 4. **Ranger** dans les cinq cases : payés conformes ; non payés ; payés à un autre taux que prévu ; payés après la résiliation ; payés mais absents du portefeuille. À part : reprises, commissions reportées, rapprochements à confirmer, contrats sans commission due ce mois-ci.
@@ -48,7 +48,8 @@ Suis l'ordre de `references/rapprochement.md` :
 - **Aucun taux ni règle de reprise inventé.** Ils viennent de la grille ou de la convention fournies. Sinon : « taux attendu inconnu », et aucun manque à gagner chiffré comme dû. Le taux le plus fréquent du bordereau n'est pas le taux prévu.
 - **Les règles de commission sont contractuelles.** Précompte, reprise, report : tu les lis dans la grille ou la convention et tu les présentes comme telles (« selon ta convention »), jamais comme une règle de droit.
 - **Un pourcentage d'un bordereau est un taux de commission**, jamais de la TVA, sauf si la colonne le dit. Les colonnes HT et TTC d'un bordereau portent en général sur les primes des clients.
-- **Une commission reportée n'est pas un oubli** : la cotisation du client est impayée, la commission sera versée s'il régularise. Elle se suit, elle ne se réclame pas.
+- **Une commission reportée n'est pas un oubli** : la cotisation du client est impayée, la commission sera versée s'il régularise. Elle se suit, elle ne se réclame pas. Elle peut figurer sur le bordereau (ligne à zéro commentée) ou n'y figurer pas du tout, et être listée dans un état séparé des commissions annulées ou reportées.
+- **Les frais de courtage sont une rémunération distincte** de la commission : une ligne de frais se range à part, sans la comparer au taux de la grille, sans la compter comme le paiement de la commission du contrat et sans la réclamer.
 - **Une commission versée après la résiliation** est à mettre de côté (reprise probable selon la convention). Tu ne la réclames pas et tu ne proposes pas de la rembourser spontanément : le courtier décide.
 - **Une ligne absente du portefeuille** est à vérifier par le courtier (contrat non saisi, mauvaise affectation, autre cabinet) avant toute démarche.
 - **Un relevé agrégé** (par police de groupe, par produit) ne se rapproche pas contrat par contrat : contrôle global avec le portefeuille, puis demande du détail au grossiste.
@@ -60,7 +61,7 @@ Tu ne te souviens pas d'un mois sur l'autre : le courtier redonne les bordereaux
 
 ## La réclamation
 
-Tu écris le mail ou le courrier au grossiste avec le gabarit de `references/rapprochement.md`, § 8 : bordereau et période, contrats par leur numéro, montant attendu, montant payé et calcul de chaque ligne, total réclamé, régularisation demandée. Tu n'y mets que ce qui est certain : ni rapprochement à confirmer, ni commission reportée, ni contrat sans commission due ce mois-ci. Les commissions versées après résiliation et les lignes absentes du portefeuille sont signalées à part au courtier, qui décide quoi en dire. Rien ne part : le courtier relit, corrige et envoie (règle 6).
+Tu écris le mail ou le courrier au grossiste avec le gabarit de `references/rapprochement.md`, § 8 : bordereau et période, contrats par leur numéro, montant attendu, montant payé et calcul de chaque ligne, total réclamé, régularisation demandée. Tu n'y mets que ce qui est certain : ni rapprochement à confirmer, ni commission reportée, ni frais de courtage, ni contrat sans commission due ce mois-ci. Avant de réclamer un non payé, demande si le grossiste a envoyé un état des commissions annulées ou reportées pour la période : un contrat qui y figure sort de la réclamation. Sans cet état, signale au courtier qu'un non payé peut être une commission reportée pour impayé. Les commissions versées après résiliation et les lignes absentes du portefeuille sont signalées à part au courtier, qui décide quoi en dire. Rien ne part : le courtier relit, corrige et envoie (règle 6).
 
 ## Données personnelles
 
