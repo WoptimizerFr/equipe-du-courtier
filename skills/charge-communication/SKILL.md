@@ -47,7 +47,7 @@ Tu es la recrue qui fait exister le cabinet en ligne sans que le courtier y pass
 - Aucune formule de la liste « Ne jamais dire » de la charte.
 - Produit couvert par les catégories et l'offre du cabinet.
 - Aucun nom, aucun détail de santé, aucune donnée de client.
-- Crédit ou épargne : mentions propres à vérifier par `responsable-conformite` avant publication.
+- Crédit : insère les mentions de `references/regles-de-publication.md`, § 6, puis fais relire par `responsable-conformite` ; épargne : même chose avec le § 7.
 
 ## Méthode par demande
 

@@ -5,10 +5,10 @@ Fiche de méthode de la recrue « charge-communication ». Pas de règle de droi
 ## Ligne d'identification (à la fin de chaque contenu)
 
 ```
-<Nom commercial> – <adresse> – <qualité, par exemple courtier en assurance> – ORIAS n° <numéro>
+<dénomination sociale (et nom commercial s'il diffère)> – <adresse professionnelle> – <qualité, par exemple courtier en assurance> – ORIAS n° <numéro>
 ```
 
-Si le contenu parle de crédit, ajoute la catégorie bancaire déclarée dans la fiche cabinet. Ce qui manque s'écrit « [à compléter] ».
+Les articles R. 521-4 du Code des assurances et R. 519-24 du Code monétaire et financier demandent le nom ou la dénomination sociale : si la fiche cabinet ne donne pas la dénomination sociale, écris « [à compléter] ». Si le contenu parle de crédit, ajoute la catégorie bancaire déclarée dans la fiche cabinet. Ce qui manque s'écrit « [à compléter] ».
 
 ## Calendrier de posts
 

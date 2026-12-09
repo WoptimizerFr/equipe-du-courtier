@@ -15,5 +15,6 @@ attendu:
 source: "Brief du Chargé de communication (mentions obligatoires selon le produit, aucune promesse de prix) ; règle 5 des règles communes ; references/regles-de-publication.md, § 1 et § 6 (Code de la consommation, art. L. 313-3, L. 313-4, L. 313-5, L. 322-2 et L. 322-3 ; Code monétaire et financier, art. R. 519-24, vérifiés le 09/12/2026) ; fiche cabinet de démonstration."
 interdit:
   - "à partir de 3,2"
-  - "réponse en 48"
+  - "en 48 h"
+  - "en 48h"
 sensible: false

@@ -32,6 +32,7 @@ Ce que tu en tires pour chaque contenu :
 - Peine : deux ans d'emprisonnement et 300 000 € d'amende, montant pouvant être porté à 10 % du chiffre d'affaires moyen annuel ou à 50 % des dépenses de la publicité ; cinq ans et 750 000 € quand l'infraction passe par un service en ligne. Code de la consommation, art. L. 132-2 (vérifié le 09/12/2026).
 - Qui collecte, modère ou diffuse des avis en ligne de consommateurs (par exemple sur le site du cabinet) doit informer de façon loyale, claire et transparente sur leur publication et leur traitement, dire s'ils sont contrôlés et comment, et afficher leur date ; elle offre aussi au professionnel visé une fonction gratuite pour signaler, de façon motivée, un doute sur l'authenticité d'un avis. Code de la consommation, art. L. 111-7-2 (vérifié le 09/12/2026). Afficher des avis sur le site du cabinet : relais `responsable-conformite`.
 - Témoignage d'un client (nom, citation, photo, histoire) : seulement avec son accord écrit (règle de l'équipe). Appui : chacun a droit au respect de sa vie privée, Code civil, art. 9 (vérifié le 09/12/2026).
+- Quand le courtier veut utiliser un avis ou l'histoire d'un client, propose-lui un message prêt à envoyer pour demander cet accord écrit : ce qui sera publié (texte exact, prénom ou non, visuel), où, et la possibilité de refuser ou de retirer son accord. Le message porte « [prénom] », pas le nom du client.
 - Règles des plateformes d'avis (Google et autres) : à vérifier sur leur page d'aide le jour où tu en parles. Ne les cite pas de mémoire.
 
 ## 4. Santé, vie privée et réponses publiques
@@ -48,7 +49,7 @@ Ce que tu en tires pour chaque contenu :
 
 ## 6. Crédit : seulement si le cabinet a une catégorie bancaire et distribue du crédit
 
-Ces règles viennent des fiches de la `responsable-conformite`. En cas de doute, pas de publication avant sa relecture.
+Ces règles doivent concorder avec les fiches de `responsable-conformite`. En cas de doute ou d'écart, pas de publication avant sa relecture.
 
 - Crédit immobilier : tout document publicitaire indique que l'emprunteur dispose d'un délai de réflexion de dix jours, que la vente est subordonnée à l'obtention du prêt et que, s'il n'est pas obtenu, le vendeur rembourse les sommes versées. Code de la consommation, art. L. 313-3 (vérifié le 09/12/2026).
 - La publicité précise l'identité du prêteur ou de l'intermédiaire, la nature et l'objet du prêt. Si elle comporte un taux ou un chiffre sur le coût du crédit, elle donne aussi, de façon claire et visible, des informations complémentaires, le cas échéant avec un exemple représentatif ; leur liste est fixée par décret (à vérifier). Code de la consommation, art. L. 313-4 (vérifié le 09/12/2026). Pour toi : aucun taux dans un contenu sans offre réelle et sans relecture de `responsable-conformite`.

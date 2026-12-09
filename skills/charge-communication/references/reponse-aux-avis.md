@@ -55,6 +55,7 @@ Deux ou trois phrases : merci, ce que ce retour représente pour l'équipe, une 
 À faire :
 - demander un avis à tous les clients dont l'accompagnement vient de se terminer (signature, dossier réglé), sans trier ceux qui sont contents ;
 - un message court envoyé par le courtier lui-même, avec le lien direct vers la fiche du cabinet ;
+- le message ne conditionne jamais l'avis à la satisfaction : pas de « si vous êtes satisfait », on demande un avis sincère, quel qu'il soit ;
 - aucune contrepartie (règle de l'équipe ; règles des plateformes à vérifier) ;
 - répondre à chaque avis, positif ou négatif, avec les gabarits ci-dessus.
 
