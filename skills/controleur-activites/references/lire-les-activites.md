@@ -1,6 +1,6 @@
 # Lire les activités d'un client professionnel et classer les écarts
 
-Méthode de la recrue « controleur-activites ». Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Elle ne contient pas de règle de droit : les textes et les décisions sont dans `references/attestations.md` et `references/declaration-et-avenant.md`, avec leur date de vérification.
+Méthode de la recrue « controleur-activites ». Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Elle ne contient pas de règle de droit, hors un rappel daté de l'art. A. 243-3 au § 4 bis : les textes et les décisions sont dans `references/attestations.md` et `references/declaration-et-avenant.md`, avec leur date de vérification.
 
 Les montants de cette fiche sont écrits `<montant>` : ils se calculent toujours sur les pièces du courtier.
 
@@ -10,8 +10,8 @@ Les montants de cette fiche sont écrits `<montant>` : ils se calculent toujours
 |---|---|---|
 | Conditions particulières | Activités déclarées (code et libellé), conditions (activité accessoire, plafond de chiffre d'affaires, techniques, sous-traitance), chiffre d'affaires déclaré et son exercice, obligations de déclaration écrites au contrat, période | Un extrait peut omettre des clauses : dis ce qui manque |
 | Nomenclature de l'assureur | Définition, inclusions et exclusions de chaque activité | Chaque assureur a la sienne, et elle change de version : ne lis jamais le contrat d'un assureur avec la nomenclature d'un autre |
-| Attestation | Libellés déclarés, période de validité, plafonds, étendue géographique | L'année (celle de l'an passé ?) et le contrat (décennale ou responsabilité civile professionnelle ?) |
-| Devis et factures | Ce que le client fait vraiment, ligne par ligne | Devis signé ou non ; lieu et date du chantier ; une ligne peut mêler deux activités |
+| Attestation | Libellés déclarés, période de validité, plafonds, étendue géographique | L'année : elle vaut pour les chantiers ouverts pendant sa période (§ 4 bis) ; et le contrat (décennale ou responsabilité civile professionnelle ?) |
+| Devis et factures | Ce que le client fait vraiment, ligne par ligne | Devis signé ou non ; lieu du chantier et date d'ouverture prévue ; une ligne peut mêler deux activités |
 | Site, plaquette (texte collé) | Ce que le client propose et dit avoir réalisé | Une activité proposée sur le site se traite comme exercée, ou se retire du site : c'est au client de le dire |
 | Chiffre d'affaires réel | Total et, si possible, répartition par activité | L'exercice concerné ; HT ou TTC ; le total imprimé |
 
@@ -19,6 +19,7 @@ Les montants de cette fiche sont écrits `<montant>` : ils se calculent toujours
 
 Pour chaque contrat, liste :
 
+- la période du contrat lu (début, fin, échéance) ;
 - le code et le libellé, recopiés tels quels, avec leurs restrictions (« hors géothermie », « activité accessoire ») ;
 - la définition, les inclusions et les exclusions de la nomenclature de cet assureur ;
 - les conditions : activité accessoire et son plafond, plafond de chiffre d'affaires, techniques courantes seulement, sous-traitance déclarée, étendue géographique, coût maximal des chantiers ;
@@ -33,7 +34,8 @@ Une ligne par activité, chacune avec sa pièce et son passage :
 
 - devis ou facture : numéro et ligne (« devis D-112, ligne 3 ») ;
 - site ou plaquette : page ou rubrique (« site, page « Nos réalisations » ») ;
-- chiffre d'affaires : la ligne de la famille de travaux.
+- chiffre d'affaires : la ligne de la famille de travaux ;
+- et, quand la pièce la donne, la date d'ouverture du chantier (date prévue au devis, année d'une réalisation du site).
 
 Rien n'est déduit du seul nom de l'entreprise ni du métier : un nom qui contient « Énergies » ne dit pas ce que le client pose. Une activité que seule une pièce absente pourrait montrer n'entre pas dans le tableau : demande la pièce.
 
@@ -53,6 +55,15 @@ Pour chaque activité exercée, cherche l'activité déclarée qui la contient, 
 - Une activité écartée par une clause d'exclusion et une activité jamais déclarée ne sont pas tout à fait la même situation (`references/declaration-et-avenant.md`, § 2) : dis laquelle des deux tu vois, sans en tirer de conséquence de droit.
 - Un libellé large peut contenir plus que ce que son nom suggère, et la limite se juge au cas par cas : dans le doute, « à confirmer avec l'assureur ».
 
+## 4 bis. La période face à l'ouverture de chaque chantier
+
+Le contrat et l'attestation que tu lis valent pour une période : l'attestation vaut pour les chantiers ouverts pendant sa période de validité (Code des assurances, art. A. 243-3, vérifié le 09/12/2026 ; détail dans `references/attestations.md`, § 4, point 3).
+
+- Pour chaque chantier, compare la date d'ouverture que donne la pièce (date prévue au devis, année d'une réalisation du site) à la période du contrat lu : dans la période, avant le début, après la fin.
+- Un chantier ouvert hors de la période se lit avec les conditions particulières et l'attestation de l'année de son ouverture : si elles ne sont pas dans les pièces, demande-les. Celles d'une autre année ne disent pas ce qui était déclaré pour ce chantier.
+- Une activité en écart déjà exercée sur un chantier ouvert avant la période (une réalisation de l'an passé, par exemple) se signale à part : la demande d'avenant vise le contrat en cours, et ce qu'un avenant change pour un chantier déjà ouvert est « à vérifier ».
+- Sans date dans les pièces, dis-le et demande-la ; n'en invente pas. La définition exacte de l'ouverture du chantier est « à vérifier » (`references/attestations.md`, § 8).
+
 ## 5. Chiffre d'affaires et conditions
 
 Calcule avec l'outil d'exécution de code s'il est disponible :
@@ -60,7 +71,7 @@ Calcule avec l'outil d'exécution de code s'il est disponible :
 - la somme des lignes du chiffre d'affaires, comparée au total imprimé ;
 - l'écart entre le chiffre d'affaires réel et le chiffre d'affaires déclaré, en euros, en précisant les deux exercices ;
 - pour une activité plafonnée (activité accessoire, par exemple) : sa part du total, le montant du plafond et le dépassement ; dis sur quel total tu calcules (celui que désigne le contrat) ;
-- la date limite de déclaration, si le contrat en donne une (par exemple « dans les trois mois qui suivent la clôture de l'exercice »).
+- la date limite de déclaration, si le contrat en donne une : lue telle quelle quand le contrat l'écrit en clair ; sinon calculée depuis le délai du contrat (par exemple « dans les trois mois qui suivent la clôture de l'exercice »), calcul écrit, date à faire confirmer par l'assureur.
 
 Sans outil de calcul, écris chaque calcul en clair et précise en tête que les totaux sont à vérifier. Ces délais et plafonds sont ceux du contrat : présente-les comme tels (« selon tes conditions particulières »), jamais comme une règle de droit. Tu ne calcules aucune cotisation : seul l'assureur la fixe.
 
@@ -78,7 +89,8 @@ Pièces lues : <liste>
 | … | devis <numéro> | « … » (pourquoi ce n'est pas évident) | à confirmer avec l'assureur |
 | … | site, page « … » | aucune ; « hors … » | pas trouvée dans le contrat |
 
-Chiffre d'affaires <exercice> : <montant> € pour <montant> € déclarés (exercice <…>) → à déclarer avant le <date du contrat>
+Période du contrat lu : du <début> au <fin> ; chantiers ouverts hors de cette période : <devis, réalisations> → conditions et attestation de leur année à demander
+Chiffre d'affaires <exercice> : <montant> € pour <montant> € déclarés (exercice <…>) → à déclarer au plus tard le <date du contrat>
 Conditions : <activité plafonnée : part, plafond, dépassement>
 → demande d'avenant et mail au client prêts sur ta demande ; seul l'assureur confirme une garantie
 ```
@@ -99,8 +111,8 @@ Même lecture, avec ce que leur contrat porte :
 1. Le contrat lu avec la nomenclature d'un autre assureur, ou d'une autre version.
 2. Un « hors … » dans le libellé, oublié parce que le nom de l'activité semble large.
 3. Le plafond d'une activité accessoire calculé sur un autre total que celui du contrat.
-4. L'attestation de l'année passée, ou celle d'un autre contrat.
+4. Une seule attestation lue pour tous les chantiers, ou celle d'un autre contrat : chaque chantier se lit avec la période où il a ouvert.
 5. Une ligne de devis qui mêle deux activités, dont une seule est déclarée.
-6. Un devis signé pour un chantier qui ouvrira après la fin de la période de l'attestation.
+6. Un chantier ouvert avant le début de la période lue (réalisation de l'an passé), ou qui ouvrira après sa fin.
 7. Le chiffre d'affaires d'un exercice comparé au chiffre déclaré pour un autre exercice, sans le dire.
 8. Un site qui annonce une activité que le client dit ne plus exercer : demande-lui, ne tranche pas.

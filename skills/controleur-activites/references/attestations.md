@@ -6,12 +6,12 @@ Fiche de référence de la recrue « controleur-activites ». Vérifiée le 09/1
 
 - Toute personne dont la responsabilité décennale peut être engagée sur le fondement des articles 1792 et suivants du Code civil doit être assurée. Elle justifie de ce contrat à l'ouverture de tout chantier ; le candidat à un marché public doit pouvoir le justifier. Le contrat est réputé maintenir la garantie pendant toute la durée de la responsabilité décennale : Code des assurances, art. L. 241-1 (version en vigueur depuis le 08/08/2015, vérifiée le 09/12/2026).
 - Celui qui fait construire pour autrui, ou en vue de la vente, doit lui-même être assuré pour les dommages des articles 1792 et 1792-2 du Code civil dus à son fait : art. L. 241-2 (version en vigueur depuis le 09/06/2005, vérifiée le 09/12/2026). Il vise les constructeurs-vendeurs et les promoteurs, pas l'artisan.
-- Certains ouvrages ne sont pas soumis à l'obligation d'assurance (notamment des ouvrages d'infrastructure, des voiries, des réseaux, des ouvrages sportifs non couverts, sauf s'ils sont accessoires à un ouvrage soumis), et les ouvrages existants avant l'ouverture du chantier en sont exclus, sauf ceux qui, totalement incorporés dans l'ouvrage neuf, en deviennent techniquement indivisibles : art. L. 243-1-1 (version en vigueur depuis le 30/07/2008, vérifiée le 09/12/2026). Savoir si un chantier donné relève de l'assurance obligatoire : à vérifier, tu ne le tranches pas.
+- Certains ouvrages ne sont pas soumis à l'obligation d'assurance (ouvrages d'infrastructure, voiries, réseaux, ouvrages sportifs non couverts, etc., sauf s'ils sont accessoires à un ouvrage soumis), et les ouvrages existants en sont exclus, sauf ceux totalement incorporés à l'ouvrage neuf et devenus indivisibles : art. L. 243-1-1 (version en vigueur depuis le 30/07/2008, vérifiée le 09/12/2026). Savoir si un chantier donné relève de l'assurance obligatoire : à vérifier, tu ne le tranches pas.
 
 ## 2. L'attestation d'assurance
 
 - La justification de l'assurance prend la forme d'attestations d'assurance jointes aux devis et aux factures du professionnel ; un arrêté du ministre chargé de l'économie fixe un modèle comprenant des mentions minimales. Lors d'un transfert de propriété ou de jouissance dans les dix ans (hors baux à loyer), l'acte mentionne l'existence ou l'absence des assurances et l'attestation y est annexée : art. L. 243-2 (version en vigueur depuis le 08/08/2015, vérifiée le 09/12/2026). L'attestation accompagne donc les devis : c'est sur les devis que se lit l'activité exercée.
-- Le modèle est fixé par l'arrêté du 5 janvier 2016 (NOR FCPT1502194A, JORF du 13/01/2016) ; son contenu est inséré dans le Code des assurances, aux art. A. 243-2 à A. 243-5. Le texte intégral de l'arrêté n'a pas été relu : cette fiche s'appuie sur les articles du Code. D'après l'extrait de recherche de Légifrance, ses dispositions s'appliquent aux attestations émises après le 1er juillet 2016 et visant des chantiers ouverts après cette date.
+- Le modèle est fixé par l'arrêté du 5 janvier 2016 (NOR FCPT1502194A, JORF du 13/01/2016 ; intitulé, NOR et date vérifiés le 09/12/2026 sur Légifrance, notice seule) ; son contenu est inséré dans le Code des assurances, aux art. A. 243-2 à A. 243-5. Le texte intégral de l'arrêté (articles 1 à 3) n'a pas été lu : cette fiche s'appuie sur les articles du Code. Date d'application, d'après un extrait de recherche Légifrance (vérifié le 09/12/2026), et non d'après le texte de l'arrêté : ses dispositions s'appliquent aux attestations émises après le 1er juillet 2016 et visant des chantiers ouverts après cette date.
 - Qui signe : le document justificatif est signé par un assureur qui peut pratiquer l'assurance directe en France au sens de l'art. L. 310-2, ou par une personne identifiée qu'il a dûment mandatée : art. A. 243-2 (version en vigueur depuis le 01/07/2016, vérifiée le 09/12/2026).
 - Les mentions de l'attestation d'un contrat individuel : art. A. 243-3 (version en vigueur depuis le 01/07/2016, vérifiée le 09/12/2026), détaillées au § 3.
 - L'attestation d'un contrat collectif relève de l'art. A. 243-4, non relu sur Légifrance : à vérifier avant de t'en servir.
@@ -39,9 +39,9 @@ Le même article prévoit que, si les travaux ne répondent pas aux caractérist
 
 ## 4. Contrôler une attestation (celle du client ou celle d'un tiers)
 
-1. **Quel document** : décennale, responsabilité civile professionnelle, ou les deux mêlés ? Les mentions du § 3 valent pour la garantie décennale obligatoire.
+1. **Quel document** : décennale, responsabilité civile professionnelle, ou les deux mêlés ? Les mentions du § 3 valent pour la garantie décennale obligatoire ; pour l'attestation d'un sous-traitant, lis d'abord le § 6.
 2. **Mentions présentes et absentes**, une par une, avec le tableau du § 3. Pour les formules, vérifie leur présence ; leur texte mot à mot se compare à l'art. A. 243-3 sur Légifrance.
-3. **Période de validité** face à la date d'ouverture du chantier et aux dates d'intervention. La définition de l'ouverture du chantier est dans les annexes de l'art. A. 243-1, non relues : en cas de doute, à vérifier.
+3. **Période de validité** face à la date d'ouverture de chaque chantier et aux dates d'intervention : la garantie de l'attestation s'applique aux chantiers ouverts pendant sa période de validité (art. A. 243-3, vérifié le 09/12/2026). Un chantier ouvert avant le début ou après la fin de la période se lit avec l'attestation et les conditions particulières de l'année de son ouverture : demande-les. La définition exacte de l'ouverture du chantier (annexes de l'art. A. 243-1, non relues) et ce qu'un avenant change pour un chantier déjà ouvert : à vérifier.
 4. **Activités** de l'attestation face aux travaux réalisés ou confiés, avec le classement de `references/lire-les-activites.md`, § 4.
 5. **Plafonds et limites** : coût maximal des chantiers, étendue géographique, techniques.
 6. **Signaux d'alerte** :
@@ -49,7 +49,7 @@ Le même article prévoit que, si les travaux ne répondent pas aux caractérist
    - un signataire qui n'est pas l'assureur, sans mention d'un mandat : art. A. 243-2 ; demande une attestation signée par l'assureur, ou la preuve du mandat ;
    - un assureur sans adresse ni coordonnées, ou que le courtier ne connaît pas : vérifier son droit d'exercer en France (§ 7) ;
    - une date d'établissement absente, une période qui ne correspond pas au chantier, un numéro d'identification absent.
-7. **Ta conclusion** : « porte les mentions de l'art. A. 243-3 d'après ma lecture », ou la liste de ce qui manque, avec la demande à faire. Tu ne dis pas qu'une attestation est fausse ni qu'un sinistre serait pris en charge.
+7. **Ta conclusion** : « porte les mentions du modèle de l'art. A. 243-3 d'après ma lecture », ou la liste de ce qui manque, avec la demande à faire. Tu ne dis pas qu'une attestation est fausse ni qu'un sinistre serait pris en charge.
 
 ## 5. L'attestation pour un chantier
 
@@ -61,7 +61,8 @@ Le même article prévoit que, si les travaux ne répondent pas aux caractérist
 
 ## 6. L'attestation d'un sous-traitant
 
-- C'est un document de la même forme (art. L. 243-2, vérifié le 09/12/2026) : contrôle-la avec le § 4.
+- Le modèle de l'art. A. 243-3 (§ 3) sert de grille de contrôle : passe l'attestation au § 4 et parle de mentions « du modèle » présentes ou absentes. Savoir si ce modèle s'impose à l'attestation d'un sous-traitant n'est pas tranché par les textes lus pour cette fiche : à vérifier. N'écris donc pas qu'il lui manque des mentions obligatoires.
+- Les signaux d'alerte du § 4 (renvoi à des dispositions non reproduites, signataire sans mandat, période qui ne couvre pas le chantier) se signalent tels quels, avec leur article, comme écarts au modèle.
 - Ce que le droit impose en plus au donneur d'ordre qui fait appel à un sous-traitant n'est pas dans les textes lus pour cette fiche : à vérifier. Si les conditions particulières de ton client imposent quelque chose (une attestation en cours de validité qui couvre les travaux confiés, par exemple), cite-les comme une règle du contrat.
 - Compare les activités de l'attestation aux travaux confiés (commande, contrat de sous-traitance) et la période de validité aux dates d'ouverture et d'intervention.
 
@@ -80,5 +81,6 @@ Le même article prévoit que, si les travaux ne répondent pas aux caractérist
 - L'effet exact des limites d'une attestation (coût des chantiers, techniques non courantes) : il dépend des annexes de l'art. A. 243-1, non relues.
 - La définition de l'ouverture du chantier (mêmes annexes).
 - L'articulation entre une attestation et des conditions particulières qui se contredisent.
-- Ce que le droit impose au donneur d'ordre qui fait appel à un sous-traitant.
+- Ce que le droit impose au donneur d'ordre qui fait appel à un sous-traitant, et si le modèle de l'art. A. 243-3 s'impose à l'attestation d'un sous-traitant.
+- Ce qu'un avenant change pour un chantier déjà ouvert.
 - Le contenu de l'art. A. 243-4 (attestation d'un contrat collectif).

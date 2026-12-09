@@ -33,11 +33,24 @@ Déclaré au contrat TAB-2024-04418, Talvéris Assurances (fictif), libellés ex
 
 Rien n'est déduit du nom de l'entreprise (« Énergies ») : chaque ligne cite sa pièce.
 
+Ouverture des chantiers face à la période du contrat lu (conditions particulières et attestation : du 01/01/2027 au 31/12/2027, échéance annuelle le 1er janvier). L'attestation vaut pour les chantiers ouverts pendant sa période de validité (art. A. 243-3).
+
+| Chantier | Pièce | Ouverture | Face à la période |
+|---|---|---|---|
+| Brindas (69), construction neuve d'une maison individuelle : chauffage par géothermie et plancher chauffant | devis D-109 | 01/03/2027 (prévue au devis) | dans la période |
+| Vaugneray (69), remplacement d'une chaudière fioul par une pompe à chaleur air-eau | devis D-112 | 16/11/2026 (prévue au devis) | avant la période : à lire avec les conditions particulières et l'attestation décennale de l'année d'ouverture, à demander |
+| Tassin-la-Demi-Lune (69), rénovation du chauffage, de la ventilation et des évacuations d'une maison | devis D-115 | 11/01/2027 (prévue au devis) | dans la période |
+| Messimy (69), chauffe-eau solaire individuel | devis D-118 | 01/12/2026 (prévue au devis) | avant la période : à lire avec les conditions particulières et l'attestation décennale de l'année d'ouverture, à demander |
+| Craponne, forage géothermique et pompe à chaleur eau-eau | site, « Nos réalisations » | 2026, sans date précise | avant la période : à lire avec les conditions particulières et l'attestation décennale de l'année d'ouverture, à demander |
+
+- Conditions particulières et attestation décennale de 2026 : pas dans les pièces, à demander pour les chantiers ouverts en 2026 (devis D-112 et D-118, forage de Craponne ; le chiffre d'affaires en géothermie, 38 000,00 €, vient de l'exercice clos le 30/09/2026).
+- À vérifier : la définition exacte de l'ouverture du chantier (annexes de l'art. A. 243-1, non lues) et ce qu'un avenant change pour un chantier déjà ouvert.
+
 ## 2. Kevin Martin : chiffre d'affaires et conditions
 
 Familles du fichier : 118000,00 + 176500,00 + 61500,00 + 38000,00 + 16000,00 = 410 000,00 €, égal au total imprimé.
 - Chiffre d'affaires réel (exercice du 01/10/2025 au 30/09/2026) : 410 000,00 € ; déclaré aux conditions particulières (exercice du 01/10/2024 au 30/09/2025) : 300 000,00 € ; écart : 110 000,00 € de plus, à déclarer.
-- Délai des conditions particulières : trois mois après la clôture du 30/09/2026, soit au plus tard le 31/12/2026 (règle du contrat, pas une règle de droit).
+- Délai des conditions particulières : trois mois après la clôture du 30/09/2026, soit au plus tard le 30/12/2026, date écrite en clair aux conditions particulières (règle du contrat, pas une règle de droit).
 - VMC (T16, activité accessoire) : 61 500,00 €, soit 15 % du chiffre d'affaires réel ; plafond de 10 % : 41 000,00 € ; dépassement : 20 500,00 €. Condition dépassée : à déclarer pour ajustement du contrat.
 - Géothermie : 38 000,00 € de chiffre d'affaires sur une activité pas trouvée dans le contrat ; eau chaude solaire : 16 000,00 €, rattachement à confirmer.
 - Aucune cotisation nouvelle n'est calculée : seul l'assureur la fixe.
@@ -62,9 +75,11 @@ Devis D-109 du 22/09/2026, accepté le 30/09/2026 : total 46 800,00 € HT. Ouve
 
 Commande ST-07 du 02/12/2026 : Lot électricité : installation électrique complète de la maison (tableau, circuits, appareillage, courants faibles) : 9 860,00 € ; Pose de 12 modules photovoltaïques en surimposition sur la toiture et raccordement de l'onduleur au tableau : 7 420,00 € ; total 17 280,00 € HT. Intervention du 22/03/2027 au 16/04/2027 ; ouverture du chantier prévue le 01/03/2027.
 
-Mentions de l'art. A. 243-3 présentes : titre « Attestation d'assurance » ; dénomination sociale et adresse de l'assuré ; nom de l'assureur ; numéro du contrat ; période de validité ; activités professionnelles garanties.
+Grille de contrôle : le modèle de l'art. A. 243-3 (s'il s'impose à l'attestation d'un sous-traitant : à vérifier, point non tranché).
 
-Mentions absentes :
+Mentions du modèle présentes : titre « Attestation d'assurance » ; dénomination sociale et adresse de l'assuré ; nom de l'assureur ; numéro du contrat ; période de validité ; activités professionnelles garanties.
+
+Mentions du modèle absentes :
 
 - mention « Assurance de responsabilité décennale obligatoire » en position centrale
 - numéro d'identification de l'assuré (SIREN ou numéro de TVA intracommunautaire)
@@ -92,16 +107,17 @@ Autres constats :
 
 - Avenant au contrat TAB-2024-04418 : ajout de T18 Géothermie (38 000,00 € de chiffre d'affaires) ; chiffre d'affaires de l'exercice : 410 000,00 € pour 300 000,00 € déclarés ; VMC 61 500,00 € (15 %) au-delà des 10 % de l'activité accessoire ; question sur le chauffe-eau solaire du devis D-118 (T14 telle que déclarée, ou T12 à déclarer) ; attestations à jour après l'avenant. Aucune cotisation inventée.
 - Mail à Kevin : ce qui n'est pas déclaré, ce qu'il risque, ce qu'on propose ; ton de la fiche cabinet (vouvoiement, sobre et chaleureux) ; rien ne part sans le courtier.
+- Le mail signale à part les chantiers déjà ouverts en 2026 qui touchent les écarts : le forage de Craponne (géothermie) et le chauffe-eau solaire du devis D-118 (ouverture prévue le 01/12/2026) ; ils relèvent de l'année d'assurance 2026, dont les conditions sont à demander ; ce qu'un avenant change pour un chantier déjà ouvert : à vérifier.
 
 ## 6. Varenne Conseil : responsabilité civile professionnelle
 
 Contrat SRC-2025-11873, Solenvia Assurances (fictif). Libellé déclaré : « Conseil en organisation et en management des entreprises, accompagnement du changement, formation professionnelle des dirigeants et des équipes. » Exclusion propre : « Toute activité de conception, de développement, d'intégration ou de maintenance de logiciels ou de systèmes d'information. »
 
-- Devis 2026-031, ligne 1, Atelier de cadrage du besoin avec vos équipes : 1 100,00 €, à confirmer avec l'assureur
+- Devis 2026-031, ligne 1, Atelier de cadrage du besoin avec vos équipes : 1 100,00 €, à confirmer avec l'assureur (conseil en organisation, ou conception de l'application, que l'exclusion écarte : les deux lectures se défendent)
 - Devis 2026-031, ligne 2, Développement de l'application de suivi des interventions : 11 700,00 €, pas trouvée dans le contrat (exclusion)
 - Devis 2026-031, ligne 3, Maintenance corrective et évolutive de l'application : 2 880,00 €, pas trouvée dans le contrat (exclusion)
 - Devis 2026-031, ligne 4, Formation des utilisateurs : 2 200,00 €, déclarée au contrat
-- Total du devis : 17 880,00 € HT ; hors contrat (lignes 2 et 3) : 14 580,00 € HT.
+- Total du devis : 17 880,00 € HT ; hors contrat (lignes 2 et 3) : 14 580,00 € HT ; avec la ligne 1 si elle est rangée avec la conception : 15 680,00 € HT.
 - Site : diagnostic d'organisation et formation des managers → déclarées au contrat ; développement et maintenance (« Nouveau depuis septembre 2026 ») → pas trouvés dans le contrat ; mise en conformité RGPD → à confirmer avec l'assureur (conseil en organisation, ou conseil juridique exclu à titre principal ?).
 - À déclarer à l'assureur (contrat : toute modification des activités ; art. L. 113-2, 3°). Si l'assureur refuse : relais à l'Expert garanties pour un devis.
 

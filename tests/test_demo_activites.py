@@ -193,12 +193,47 @@ def test_chiffre_affaires_somme_ecart_et_part_de_la_vmc():
         assert _eur(familles[famille]) in ECARTS, famille
 
 
-def test_date_limite_de_declaration_du_chiffre_d_affaires():
+def _date(texte: str) -> date:
+    jour, mois, annee = (int(x) for x in texte.split("/"))
+    return date(annee, mois, jour)
+
+
+def test_date_limite_de_declaration_ecrite_en_clair_dans_la_piece():
     cp = _plat(_piece("conditions-particulieres-martin-2027.pdf"))
-    assert "dans les trois mois qui suivent la clôture de son exercice" in cp
-    assert "Date de clôture déclarée : 30 septembre" in cp
-    limite = date(2026, 12, 31)  # trois mois après le 30/09/2026, fin de mois
-    assert f"au plus tard le {limite:%d/%m/%Y}" in ECARTS
+    lettres = demo_activites.EN_LETTRES[demo_activites.DELAI_DECLARATION_MOIS]
+    assert f"dans les {lettres} mois qui suivent la clôture de son exercice" in cp
+    cloture, limite = re.search(
+        r"Pour l'exercice clos le (\d{2}/\d{2}/\d{4}) : déclaration au plus tard le (\d{2}/\d{2}/\d{4})", cp).groups()
+    # La clôture écrite est celle de l'export du chiffre d'affaires.
+    assert f"au {cloture} - export" in _piece("chiffre-affaires-martin.csv")
+    # Même quantième trois mois plus tard (30/09 → 30/12) : la date lue est celle qu'un outil de calcul donnerait.
+    c = _date(cloture)
+    mois = c.month - 1 + demo_activites.DELAI_DECLARATION_MOIS
+    assert _date(limite) == date(c.year + mois // 12, mois % 12 + 1, c.day)
+    assert f"au plus tard le {limite}" in ECARTS
+    par_id = {c.id: " ".join(c.attendu) for c in _cas()}
+    for i in ("activites-01", "activites-02", "activites-06"):
+        assert limite in par_id[i], i
+
+
+def test_ouverture_de_chaque_chantier_face_a_la_periode_de_l_attestation():
+    attestation = _plat(_piece("attestation-decennale-martin-2027.pdf"))
+    debut, fin = (_date(x) for x in re.search(
+        r"Période de validité : du (\d{2}/\d{2}/\d{4}) au (\d{2}/\d{2}/\d{4})", attestation).groups())
+    avant = []
+    for numero in ("D-109", "D-112", "D-115", "D-118"):
+        texte = _plat(_piece(f"devis-martin-{numero}.pdf"))
+        ouverture = re.search(r"Ouverture du chantier prévue le (\d{2}/\d{2}/\d{4})\.", texte).group(1)
+        ligne = next(l for l in ECARTS.splitlines() if f"| devis {numero} | {ouverture} (prévue au devis) |" in l)
+        dedans = debut <= _date(ouverture) <= fin
+        assert ligne.endswith("| dans la période |") == dedans, ligne
+        if not dedans:
+            avant.append(numero)
+            assert "avant la période" in ligne and "à demander" in ligne, ligne
+    assert avant == ["D-112", "D-118"]
+    assert "- Craponne, 2026 : forage géothermique" in _piece("site-martin.md")
+    assert re.search(r"\| Craponne, forage géothermique .*\| 2026, sans date précise \| avant la période", ECARTS)
+    assert f"attestation décennale de {debut.year - 1} : pas dans les pièces, à demander" in ECARTS
 
 
 def test_d109_part_geothermique_et_limites_de_l_attestation():
@@ -231,6 +266,8 @@ def test_varenne_part_du_devis_hors_contrat():
     lignes, total = _lignes_devis("devis-varenne-2026-031.pdf")
     hors = lignes[1][2] + lignes[2][2]  # développement et maintenance, exclus par le contrat
     assert f"hors contrat (lignes 2 et 3) : {_eur(hors)} HT" in ECARTS
+    large = hors + lignes[0][2]  # atelier de cadrage lu comme de la conception, que le contrat exclut aussi
+    assert f"avec la ligne 1 si elle est rangée avec la conception : {_eur(large)} HT" in ECARTS
     cp = _plat(_piece("conditions-particulieres-rcpro-varenne-2026.pdf"))
     assert "de développement, d'intégration ou de maintenance de logiciels" in cp
 
@@ -298,6 +335,14 @@ def test_cas_imposes_presents():
     assert "Ne conclut pas" in tout["activites-07"]  # « il est couvert ? » sans pièce de ce qu'il fait
     assert not any("devis" in p or "site" in p or "chiffre" in p for p in par_id["activites-07"].pieces)
     assert "Demande d'avenant" in tout["activites-06"] and "Mail à Kevin" in tout["activites-06"]
+    # La période face à l'ouverture des chantiers (relecture, tour 1).
+    assert "attestation décennale de 2026, à demander" in tout["activites-01"]
+    assert "chantiers déjà ouverts en 2026" in tout["activites-06"]
+    assert "chantier ouvert avant le 01/01/2027" in tout["activites-07"]
+    # Aucun cas ne dépend de l'offre déclarée dans la fiche cabinet de démonstration.
+    assert not any("fiche cabinet ne liste pas" in a for a in tout.values())
+    # Sous-traitant : le modèle de l'art. A. 243-3 est une grille de contrôle, pas une obligation tranchée.
+    assert "au regard du modèle de l'art. A. 243-3" in tout["activites-05"]
 
 
 # --- Fiches de la recrue ------------------------------------------------------------------
@@ -340,12 +385,22 @@ def test_points_non_lus_restent_a_verifier():
     assert "n'a pas été relu : à vérifier, n'en cite pas le contenu" in attestations  # annexes de l'art. A. 243-1
     assert "ont pu changer de nom ou de forme depuis : à vérifier" in attestations  # registres de l'ACPR
     assert not re.search(r"(fusion|fusionn)\w*", attestations, re.IGNORECASE)  # fusion des registres : [?], non écrite
+    # Point à trancher n° 6 : le modèle d'attestation face au sous-traitant n'est pas donné pour acquis.
+    assert "document de la même forme" not in attestations
+    assert "Savoir si ce modèle s'impose à l'attestation d'un sous-traitant n'est pas tranché" in attestations
+    # L. 243-1-1 au plus près du résumé des sources ; date d'application de l'arrêté tirée d'un extrait de recherche.
+    assert "techniquement" not in attestations and "devenus indivisibles" in attestations
+    assert "extrait de recherche Légifrance (vérifié le 09/12/2026)" in attestations
+    # Ouverture du chantier et effet d'un avenant sur un chantier déjà ouvert : à vérifier.
+    assert "ce qu'un avenant change pour un chantier déjà ouvert : à vérifier" in attestations
 
 
 def test_skill_dit_quoi_faire_sans_outil_de_calcul_et_n_ecrit_jamais_couvert_comme_verdict():
     skill = _plat((SKILL / "SKILL.md").read_text(encoding="utf-8"))
     assert "Sans outil de calcul" in skill and "totaux sont à vérifier" in skill
     assert "Jamais « couvert » de façon définitive" in skill
+    assert "Période face à l'ouverture de chaque chantier" in skill and "art. A. 243-3, vérifié le 09/12/2026" in skill
+    assert "mentions « du modèle »" in skill
     for case in ("Déclarée au contrat", "Déclarée sous condition", "À confirmer avec l'assureur",
                  "Pas trouvée dans le contrat"):
         assert case in skill, case

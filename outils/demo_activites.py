@@ -15,6 +15,7 @@ Usage : python outils/demo_activites.py (reconstruit demo/activites/). Fonction 
 
 from __future__ import annotations
 
+import calendar
 import csv
 import io
 from dataclasses import dataclass
@@ -65,12 +66,11 @@ def fr(d: date) -> str:
     return d.strftime("%d/%m/%Y")
 
 
-def _fin_de_mois_plus(d: date, mois: int) -> date:
-    """Dernier jour du mois situé `mois` mois après celui de d (d est une fin de mois)."""
-    m = d.month + mois
-    annee, m = d.year + (m - 1) // 12, (m - 1) % 12 + 1
-    suivant = date(annee + m // 12, m % 12 + 1, 1)
-    return date.fromordinal(suivant.toordinal() - 1)
+def _plus_mois(d: date, mois: int) -> date:
+    """Même quantième `mois` mois plus tard (dernier jour du mois s'il n'existe pas) : 30/09 + 3 mois = 30/12."""
+    m = d.month - 1 + mois
+    annee, m = d.year + m // 12, m % 12 + 1
+    return date(annee, m, min(d.day, calendar.monthrange(annee, m)[1]))
 
 
 # --- La nomenclature fictive de Talvéris --------------------------------------------------
@@ -166,6 +166,7 @@ CA_DECLARE = Decimal("300000")
 EXERCICE_DECLARE = (date(2024, 10, 1), date(2025, 9, 30))
 EXERCICE_REEL = (date(2025, 10, 1), date(2026, 9, 30))
 DELAI_DECLARATION_MOIS = 3  # conditions particulières : déclaration dans les trois mois de la clôture
+EN_LETTRES = {1: "un", 2: "deux", 3: "trois", 6: "six"}
 PLAFOND_ACCESSOIRE = Decimal("0.10")  # T16, activité accessoire : au plus 10 % du chiffre d'affaires HT total
 
 # Chiffre d'affaires HT de l'exercice réel, par famille de travaux (export du logiciel de facturation).
@@ -190,7 +191,8 @@ def ca_famille(nom: str) -> Decimal:
 
 
 def date_limite_declaration() -> date:
-    return _fin_de_mois_plus(EXERCICE_REEL[1], DELAI_DECLARATION_MOIS)
+    """Écrite en clair aux conditions particulières (lue, pas calculée par la recrue)."""
+    return _plus_mois(EXERCICE_REEL[1], DELAI_DECLARATION_MOIS)
 
 
 def plafond_vmc() -> Decimal:
@@ -223,6 +225,7 @@ class Devis:
     lignes: tuple[LigneDevis, ...]
     notes: tuple[str, ...] = ()
     accord: date | None = None
+    ouverture: date | None = None  # imprimée : « Ouverture du chantier prévue le … »
 
     @property
     def total(self) -> Decimal:
@@ -233,6 +236,9 @@ def _l(designation: str, quantite: str, unite: str, prix: str, activite: str = "
     return LigneDevis(designation, Decimal(quantite), unite, Decimal(prix), activite)
 
 
+COUT_OPERATION_D109 = Decimal("385000")
+OUVERTURE_D109 = date(2027, 3, 1)
+
 DEVIS_MARTIN = (
     Devis("D-109", date(2026, 9, 22), "M. Hugo Darricarrère (fictif)", "Brindas (69)",
           "Construction neuve d'une maison individuelle : chauffage par géothermie et plancher chauffant",
@@ -242,23 +248,25 @@ DEVIS_MARTIN = (
               "mise en service", "1", "forfait", "19800", "géothermie"),
            _l("Plancher chauffant hydraulique, 140 m², collecteurs et régulation pièce par pièce", "1", "forfait", "9100", "T15"),
            _l("Équilibrage du plancher chauffant et réglage de la régulation", "1", "forfait", "1700", "T15")),
-          ("Ouverture du chantier prévue le 01/03/2027 (date annoncée par le maître d'ouvrage).",
-           "Coût total de la construction annoncé par le maître d'ouvrage : 385 000,00 € HT."),
-          accord=date(2026, 9, 30)),
+          ("Date d'ouverture annoncée par le maître d'ouvrage.",
+           f"Coût total de la construction annoncé par le maître d'ouvrage : {eur(COUT_OPERATION_D109)} HT."),
+          accord=date(2026, 9, 30), ouverture=OUVERTURE_D109),
     Devis("D-112", date(2026, 10, 14), "Mme Odile Lascombère (fictive)", "Vaugneray (69)",
           "Remplacement d'une chaudière fioul par une pompe à chaleur air-eau",
           (_l("Dépose de la chaudière fioul existante et évacuation", "1", "forfait", "980", "T15"),
            _l("Désembouage du réseau de radiateurs et pose d'un filtre magnétique", "1", "forfait", "520", "T15"),
            _l("Fourniture et pose d'une pompe à chaleur air-eau 11 kW (unité extérieure et module hydraulique), "
               "raccordement aux radiateurs existants", "1", "forfait", "10400", "T15"),
-           _l("Mise en service, réglages et prise en main par l'occupant", "1", "forfait", "360", "T15"))),
+           _l("Mise en service, réglages et prise en main par l'occupant", "1", "forfait", "360", "T15")),
+          ouverture=date(2026, 11, 16)),
     Devis("D-115", date(2026, 11, 5), "M. Gaspard Pélissou (fictif)", "Tassin-la-Demi-Lune (69)",
           "Rénovation du chauffage, de la ventilation et des évacuations d'une maison",
           (_l("Remplacement d'une chaudière gaz murale par une chaudière gaz à condensation 24 kW", "1", "forfait", "4350", "T15"),
            _l("Fourniture et pose d'une VMC double flux : caisson, réseau de gaines isolées, 6 bouches", "1", "forfait", "5680", "T16"),
            _l("Remplacement de la colonne d'évacuation des eaux usées et des eaux vannes en PVC, sur deux niveaux",
               "1", "forfait", "1240", "T14"),
-           _l("Fourniture et pose d'un meuble vasque et d'un WC suspendu", "1", "forfait", "1890", "T14"))),
+           _l("Fourniture et pose d'un meuble vasque et d'un WC suspendu", "1", "forfait", "1890", "T14")),
+          ouverture=date(2027, 1, 11)),
     Devis("D-118", date(2026, 11, 24), "M. et Mme Ternaudet (fictifs)", "Messimy (69)",
           "Chauffe-eau solaire individuel",
           (_l("Fourniture de capteurs solaires thermiques plans (surface totale 4,6 m²)", "2", "u", "1180", "solaire"),
@@ -266,12 +274,26 @@ DEVIS_MARTIN = (
               "1", "forfait", "2140", "solaire"),
            _l("Ballon solaire 300 L à double échangeur raccordé à la chaudière existante, groupe de transfert et "
               "régulation", "1", "forfait", "2780", "solaire"),
-           _l("Liaisons hydrauliques isolées, fluide caloporteur et mise en service", "1", "forfait", "820", "solaire"))),
+           _l("Liaisons hydrauliques isolées, fluide caloporteur et mise en service", "1", "forfait", "820", "solaire")),
+          ouverture=date(2026, 12, 1)),
 )
 DEVIS = {d.numero: d for d in DEVIS_MARTIN}
-COUT_OPERATION_D109 = Decimal("385000")
-OUVERTURE_D109 = date(2027, 3, 1)
 TROIS_DERNIERS = ("D-112", "D-115", "D-118")
+
+
+# Chantier du site sans devis : seule l'année de réalisation est connue (« Nos réalisations »).
+REALISATION_CRAPONNE = ("Craponne, forage géothermique et pompe à chaleur eau-eau", "site, « Nos réalisations »", 2026)
+
+
+def lecture_periode(annee_ou_date: date | int) -> str:
+    """Ouverture d'un chantier face à la période du contrat lu (conditions particulières et attestation 2027)."""
+    debut, fin = PERIODE_2027
+    avant = annee_ou_date < debut.year if isinstance(annee_ou_date, int) else annee_ou_date < debut
+    apres = annee_ou_date > fin.year if isinstance(annee_ou_date, int) else annee_ou_date > fin
+    if avant or apres:
+        return (f"{'avant' if avant else 'après'} la période : à lire avec les conditions particulières et "
+                "l'attestation décennale de l'année d'ouverture, à demander")
+    return "dans la période"
 
 
 def part_geothermie_d109() -> Decimal:
@@ -355,6 +377,11 @@ DEVIS_VARENNE = Devis(
 
 def hors_contrat_varenne() -> Decimal:
     return sum((l.total for l in DEVIS_VARENNE.lignes if l.activite == "exclu"), ZERO)
+
+
+def hors_contrat_varenne_large() -> Decimal:
+    """Même part si l'atelier de cadrage (ligne 1) est lu comme de la conception, que le contrat exclut."""
+    return sum((l.total for l in DEVIS_VARENNE.lignes if l.activite in ("exclu", "à confirmer")), ZERO)
 
 
 # --- Comptoir Sauvaget (multirisque des commerçants) ---------------------------------------------
@@ -518,6 +545,8 @@ def _devis_pdf(chemin: Path, d: Devis, emetteur: list[str], mentions_bas: list[s
     table.append(["", "Total HT", "", "", "", eur(d.total)])
     e.append(_table(table, [1.4, 7.4, 1.4, 1.6, 2.8, 2.8], gras=frozenset({len(table) - 1})))
     e.append(Spacer(1, 6))
+    if d.ouverture:
+        e.append(_p(f"Ouverture du chantier prévue le {fr(d.ouverture)}."))
     e += [_p(x) for x in d.notes]
     e += [_p(x) for x in mentions_bas]
     if d.accord:
@@ -570,8 +599,10 @@ def generer_cp_martin(chemin: Path) -> None:
         _liste([
             f"Chiffre d'affaires HT déclaré : {eur(CA_DECLARE)} (exercice du {fr(EXERCICE_DECLARE[0])} au "
             f"{fr(EXERCICE_DECLARE[1])}).",
-            "L'assuré déclare chaque année, dans les trois mois qui suivent la clôture de son exercice, le chiffre "
-            "d'affaires HT de cet exercice. Date de clôture déclarée : 30 septembre.",
+            f"L'assuré déclare chaque année, dans les {EN_LETTRES[DELAI_DECLARATION_MOIS]} mois qui suivent la "
+            "clôture de son exercice, le chiffre d'affaires HT de cet exercice. Date de clôture déclarée : "
+            f"{EXERCICE_REEL[1].day} septembre. Pour l'exercice clos le {fr(EXERCICE_REEL[1])} : déclaration au plus "
+            f"tard le {fr(date_limite_declaration())}.",
         ]),
         _p("4. Déclarations en cours de contrat", gd.SOUS_TITRE),
         _p("Toute activité nouvelle ou toute modification des activités exercées est déclarée à l'assureur avant le "
@@ -798,14 +829,31 @@ def texte_ecarts() -> str:
         f"« {LIBELLE['T15']} » écarte la géothermie ; la nomenclature la range en T18 Géothermie, non déclarée | "
         "pas trouvée dans le contrat |", "",
         "Rien n'est déduit du nom de l'entreprise (« Énergies ») : chaque ligne cite sa pièce.", "",
+        "Ouverture des chantiers face à la période du contrat lu (conditions particulières et attestation : du "
+        f"{fr(debut)} au {fr(fin)}, échéance annuelle le 1er janvier). L'attestation vaut pour les chantiers ouverts "
+        "pendant sa période de validité (art. A. 243-3).", "",
+        "| Chantier | Pièce | Ouverture | Face à la période |",
+        "|---|---|---|---|",
+    ] + [
+        f"| {d.lieu}, {d.objet[0].lower()}{d.objet[1:]} | devis {d.numero} | {fr(d.ouverture)} (prévue au devis) | "
+        f"{lecture_periode(d.ouverture)} |" for d in DEVIS_MARTIN
+    ] + [
+        f"| {REALISATION_CRAPONNE[0]} | {REALISATION_CRAPONNE[1]} | {REALISATION_CRAPONNE[2]}, sans date précise | "
+        f"{lecture_periode(REALISATION_CRAPONNE[2])} |", "",
+        f"- Conditions particulières et attestation décennale de {debut.year - 1} : pas dans les pièces, à demander "
+        f"pour les chantiers ouverts en {debut.year - 1} (devis D-112 et D-118, forage de Craponne ; le chiffre "
+        f"d'affaires en géothermie, {eur(geo)}, vient de l'exercice clos le {fr(EXERCICE_REEL[1])}).",
+        "- À vérifier : la définition exacte de l'ouverture du chantier (annexes de l'art. A. 243-1, non lues) et ce "
+        "qu'un avenant change pour un chantier déjà ouvert.", "",
         "## 2. Kevin Martin : chiffre d'affaires et conditions", "",
         f"Familles du fichier : " + " + ".join(brut(m) for _, m in CA_FAMILLES) + f" = {eur(ca_reel())}, égal au "
         "total imprimé.",
         f"- Chiffre d'affaires réel (exercice du {fr(EXERCICE_REEL[0])} au {fr(EXERCICE_REEL[1])}) : {eur(ca_reel())} ; "
         f"déclaré aux conditions particulières (exercice du {fr(EXERCICE_DECLARE[0])} au {fr(EXERCICE_DECLARE[1])}) : "
         f"{eur(CA_DECLARE)} ; écart : {eur(ca_reel() - CA_DECLARE)} de plus, à déclarer.",
-        f"- Délai des conditions particulières : trois mois après la clôture du {fr(EXERCICE_REEL[1])}, soit au plus "
-        f"tard le {fr(date_limite_declaration())} (règle du contrat, pas une règle de droit).",
+        f"- Délai des conditions particulières : {EN_LETTRES[DELAI_DECLARATION_MOIS]} mois après la clôture du "
+        f"{fr(EXERCICE_REEL[1])}, soit au plus tard le {fr(date_limite_declaration())}, date écrite en clair aux "
+        "conditions particulières (règle du contrat, pas une règle de droit).",
         f"- VMC (T16, activité accessoire) : {eur(vmc)}, soit {pct(vmc, ca_reel())} du chiffre d'affaires réel ; "
         f"plafond de {int(PLAFOND_ACCESSOIRE * 100)} % : {eur(plafond_vmc())} ; dépassement : "
         f"{eur(vmc - plafond_vmc())}. Condition dépassée : à déclarer pour ajustement du contrat.",
@@ -837,8 +885,10 @@ def texte_ecarts() -> str:
         f"Commande {COMMANDE} du {fr(COMMANDE_LE)} : " + " ; ".join(f"{t} : {eur(m)}" for t, m, _ in TRAVAUX_CONFIES)
         + f" ; total {eur(total_commande())} HT. Intervention du {fr(INTERVENTION[0])} au {fr(INTERVENTION[1])} ; "
         f"ouverture du chantier prévue le {fr(OUVERTURE_D109)}.", "",
-        "Mentions de l'art. A. 243-3 présentes : " + " ; ".join(PRESENTES_SOUS_TRAITANT) + ".", "",
-        "Mentions absentes :", "",
+        "Grille de contrôle : le modèle de l'art. A. 243-3 (s'il s'impose à l'attestation d'un sous-traitant : à "
+        "vérifier, point non tranché).", "",
+        "Mentions du modèle présentes : " + " ; ".join(PRESENTES_SOUS_TRAITANT) + ".", "",
+        "Mentions du modèle absentes :", "",
     ]
     s += [f"- {m}" for m in mentions_absentes_sous_traitant()]
     s += [
@@ -864,18 +914,25 @@ def texte_ecarts() -> str:
         f"sur le chauffe-eau solaire du devis D-118 (T14 telle que déclarée, ou T12 à déclarer) ; attestations à jour "
         "après l'avenant. Aucune cotisation inventée.",
         "- Mail à Kevin : ce qui n'est pas déclaré, ce qu'il risque, ce qu'on propose ; ton de la fiche cabinet "
-        "(vouvoiement, sobre et chaleureux) ; rien ne part sans le courtier.", "",
+        "(vouvoiement, sobre et chaleureux) ; rien ne part sans le courtier.",
+        f"- Le mail signale à part les chantiers déjà ouverts en {debut.year - 1} qui touchent les écarts : le forage "
+        f"de Craponne (géothermie) et le chauffe-eau solaire du devis D-118 (ouverture prévue le "
+        f"{fr(d118.ouverture)}) ; ils relèvent de l'année d'assurance {debut.year - 1}, dont les conditions sont à "
+        "demander ; ce qu'un avenant change pour un chantier déjà ouvert : à vérifier.", "",
         "## 6. Varenne Conseil : responsabilité civile professionnelle", "",
         f"Contrat {CONTRAT_VARENNE}, {SOLENVIA}. Libellé déclaré : « {LIBELLE_VARENNE} » Exclusion propre : "
         f"« {EXCLUSION_VARENNE} »", "",
     ]
-    lecture_varenne = {"à confirmer": "à confirmer avec l'assureur", "exclu": "pas trouvée dans le contrat (exclusion)",
+    lecture_varenne = {"à confirmer": "à confirmer avec l'assureur (conseil en organisation, ou conception de "
+                                      "l'application, que l'exclusion écarte : les deux lectures se défendent)",
+                       "exclu": "pas trouvée dans le contrat (exclusion)",
                        "déclarée": "déclarée au contrat"}
     for i, l in enumerate(DEVIS_VARENNE.lignes, start=1):
         s.append(f"- Devis {DEVIS_VARENNE.numero}, ligne {i}, {l.designation} : {eur(l.total)}, "
                  f"{lecture_varenne[l.activite]}")
     s += [
-        f"- Total du devis : {eur(DEVIS_VARENNE.total)} HT ; hors contrat (lignes 2 et 3) : {eur(hors_contrat_varenne())} HT.",
+        f"- Total du devis : {eur(DEVIS_VARENNE.total)} HT ; hors contrat (lignes 2 et 3) : {eur(hors_contrat_varenne())} HT ; "
+        f"avec la ligne 1 si elle est rangée avec la conception : {eur(hors_contrat_varenne_large())} HT.",
         "- Site : diagnostic d'organisation et formation des managers → déclarées au contrat ; développement et "
         "maintenance (« Nouveau depuis septembre 2026 ») → pas trouvés dans le contrat ; mise en conformité RGPD → "
         "à confirmer avec l'assureur (conseil en organisation, ou conseil juridique exclu à titre principal ?).",

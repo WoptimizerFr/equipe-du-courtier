@@ -25,6 +25,7 @@ Cour de cassation, 3e chambre civile, décisions publiées au Bulletin, lues sur
 
 - **Activité non déclarée : absence de garantie, ou réduction proportionnelle (art. L. 113-9) ?** Les décisions du § 2 aboutissent au même résultat pratique sans régler la qualification pour tous les contrats ; une décision appliquant l'art. L. 113-9 à un entrepreneur assuré en décennale n'a pas été lue. Tu écris « pas trouvée dans le contrat » et tu laisses la qualification au courtier.
 - **Jusqu'où s'étend un libellé** en pratique : au cas par cas, par l'assureur.
+- **Chantier déjà ouvert** quand l'avenant prend effet : ce que l'avenant change pour lui n'est pas dans les textes lus. Il se lit avec le contrat de l'année où il a ouvert (`references/attestations.md`, § 4) ; tu le signales à part, sans conclure.
 - **Changement d'activité non déclaré pendant le contrat** : l'effet combiné des art. L. 113-2, L. 113-4 et L. 113-9 selon que l'assureur a été informé ou non reste au courtier ou au juriste ; tu prépares seulement la demande d'avenant.
 
 ## 4. Gabarit : demande d'avenant à l'assureur
@@ -49,6 +50,8 @@ Chiffre d'affaires à déclarer :
 
 Questions :
 - <activité ou ligne de devis> : relève-t-elle de « <libellé déclaré> », ou faut-il déclarer <autre activité> ?
+- chantiers déjà ouverts avant le <début de la période> sur <activité> (<pièces>) : quelles étaient les activités
+  déclarées au contrat pour <année> ? Merci de nous adresser les conditions particulières et l'attestation de <année>.
 
 Merci de nous indiquer les conditions de cet avenant et de nous adresser, après sa prise d'effet,
 les attestations d'assurance à jour.
@@ -78,6 +81,10 @@ Ce qui n'est pas déclaré aujourd'hui :
 Ce qui reste à confirmer avec votre assureur :
 - <activité> : <pourquoi>
 
+Chantiers déjà ouverts avant le <début de la période du contrat> :
+- <chantier> (<pièce>, ouverture <date>) : il relève de votre contrat <année>, dont nous vérifions les conditions
+  avec <assureur>
+
 Ce que vous risquez : un dommage causé par une activité qui n'est pas déclarée au contrat peut ne pas être
 garanti par votre assureur <référence d'une décision, si utile>. Seul l'assureur peut confirmer ce qu'il garantit.
 
@@ -87,7 +94,7 @@ Merci de nous confirmer par retour votre accord, ou de nous dire si certaines ac
 <signature du cabinet>
 ```
 
-Ne promets rien sur l'issue d'un sinistre, ne dis pas au client qu'il est couvert, et ne lui dis pas qu'une omission est sans importance. Le mail, sa date et la réponse du client vont au dossier : la Responsable conformité (`responsable-conformite`) vérifie la trace du conseil ; le Chargé de gestion (`charge-gestion`) suit l'envoi et les relances.
+Ne promets rien sur l'issue d'un sinistre, ne dis pas au client qu'il est couvert, et ne lui dis pas qu'une omission est sans importance. Ce qu'un avenant change pour un chantier déjà ouvert est à vérifier : ne l'écris pas comme réglé. Le mail, sa date et la réponse du client vont au dossier : la Responsable conformité (`responsable-conformite`) vérifie la trace du conseil ; le Chargé de gestion (`charge-gestion`) suit l'envoi et les relances.
 
 ## 6. Gabarit : question à l'assureur ou demande d'attestation pour un chantier
 
