@@ -180,7 +180,7 @@ def main(argv: list[str] | None = None, *, aujourdhui: date | None = None, clien
             # écartés : veille.yml en fait un ticket, pour qu'ils ne restent pas dans le seul journal.
             if args.notes and (edition is not None or semaine.ecartes_code or semaine.ecartes_lecture):
                 notes.append((args.notes / f"{lundi.isoformat()}.md",
-                              notes_relecture(semaine.ecartes_code, semaine.ecartes_lecture)))
+                              notes_relecture(semaine.ecartes_code, semaine.ecartes_lecture, semaine.points)))
     except (ErreurVeille, ErreurSource, ErreurTri) as erreur:
         _journal(f"arrêtée. {erreur}")
         return 1

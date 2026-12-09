@@ -11,7 +11,7 @@ from datetime import date, timedelta
 
 from .legifrance import URL_TEXTE_JORF
 from .modele import date_fr
-from .trier import A_VERIFIER, AUCUNE_DATE, Ecarte, EnBref, Point
+from .trier import A_VERIFIER, AUCUNE_DATE, DATE_A_VERIFIER, Ecarte, EnBref, Point
 
 TITRE = "La veille du courtier"
 MENTION = (
@@ -156,8 +156,9 @@ def rediger_edition(points: list[Point], lundi: date, en_bref: list[EnBref] = ()
     return "\n".join(lignes)
 
 
-def notes_relecture(ecartes_code: list[Ecarte], ecartes_lecture: list[Ecarte]) -> str:
-    """Pour le corps de la demande de modification : les textes absents de l'édition, à revoir."""
+def notes_relecture(ecartes_code: list[Ecarte], ecartes_lecture: list[Ecarte], points: list[Point] = ()) -> str:
+    """Pour le corps de la demande de modification : les textes absents de l'édition, à revoir, et les
+    dates écrites par Claude que le programme n'a pas retrouvées dans le texte."""
     lignes = ["## Écartés par le code", "",
               "Arrêtés de gel des avoirs : écartés avant le tri, sans appel à Claude, et absents de "
               "l'édition.", ""]
@@ -166,4 +167,9 @@ def notes_relecture(ecartes_code: list[Ecarte], ecartes_lecture: list[Ecarte]) -
                "Textes lus en entier par Claude et jugés sans effet pour les intermédiaires : absents de "
                "l'édition. Ajoute à la main ceux qui comptent.", ""]
     lignes += [f"- {_lien(e)}. Raison : {_modele(e.raison)}" for e in ecartes_lecture] or ["Aucun."]
+    lignes += ["", "## Dates non retrouvées dans le texte", "",
+               f"Dates écrites par Claude que le programme n'a pas retrouvées dans le texte : l'édition les "
+               f"remplace par « {DATE_A_VERIFIER} ». Vérifie-les sur la source et corrige l'édition.", ""]
+    lignes += [f"- {_lien(p)} : {_modele(', '.join(p.dates_non_retrouvees))}." for p in points
+               if p.dates_non_retrouvees] or ["Aucune."]
     return "\n".join(lignes) + "\n"

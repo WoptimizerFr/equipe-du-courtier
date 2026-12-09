@@ -53,6 +53,7 @@ RIEN_POUR_LES_INTERMEDIAIRES = "Le texte n'impose rien aux intermédiaires."
 AUCUNE_DATE = "Pas de date fixe dans le texte."
 DEPARTEMENTS_VOIR_ANNEXE = "voir l'annexe du texte"
 A_LIRE_DANS_LE_TEXTE = "opérations à lire dans le texte"
+DATE_A_VERIFIER = "[date à vérifier dans le texte]"  # date écrite par le modèle, absente du texte
 MOTS_MIN_PASSAGE = 3  # un passage plus court ne peut pas porter une obligation
 
 # Familles reconnues sur le titre officiel (normalisé par _normaliser : minuscules, espaces simples).
@@ -129,12 +130,15 @@ date écrite, et donne sa nature dans nature_date :
    - « date_limite » : les intermédiaires ou leurs clients doivent agir avant cette date ;
    - « debut_regle_lecteur » : une règle qui s'applique aux intermédiaires change à cette date (par exemple \
 des seuils qui s'appliquent, à compter de cette date, aux crédits qu'ils présentent) ;
-   - « date_d_effet_autre » : toute autre date, comme la date d'effet d'une décision ou l'entrée en vigueur \
-d'un texte qui vise d'autres publics. Ne l'écris pas dans ce_que_ca_change : le programme l'y ajoute après \
-l'avoir contrôlée dans le texte.
+   - « date_d_effet_ou_vigueur » : seulement la date d'effet ou d'entrée en vigueur d'un texte ou d'une \
+décision qui vise d'autres publics ; passage_echeance contient alors le mot « effet » ou « vigueur » du \
+texte. Ne l'écris pas dans ce_que_ca_change : le programme l'y ajoute après l'avoir contrôlée dans le texte.
+   Toute autre date écrite (une date limite qui ne s'impose qu'à d'autres publics, par exemple) : donne-la \
+dans echeance avec son passage et laisse nature_date null ; le programme renvoie le lecteur au texte.
    Ne calcule jamais de date : un délai sans date écrite (« le lendemain de sa publication », « dans un \
 délai de six mois ») donne echeance null, nature_date null et passage_echeance vide ; reprends alors ce délai \
-tel qu'il est écrit dans ce_que_ca_change. Sans date, nature_date est null.
+tel qu'il est écrit dans ce_que_ca_change. Sans date, nature_date est null. N'écris nulle part une date que \
+le texte n'écrit pas : le programme la remplace par « {DATE_A_VERIFIER} ».
 5. Écris avec tes mots, au tutoiement, en phrases courtes. Ne recopie pas de longs passages : seuls \
 passage_a_faire et passage_echeance sont recopiés, courts et mot pour mot.
 6. Si le texte fourni est tronqué ou se limite à un titre, dis-le dans ce_que_ca_change au lieu de deviner. \
@@ -170,7 +174,7 @@ SCHEMA_TRI = {
 }
 
 STATUTS_A_FAIRE = ("le_texte_impose", "rien_pour_les_intermediaires", "incertain")
-NATURES_DATE = ("date_limite", "debut_regle_lecteur", "date_d_effet_autre")
+NATURES_DATE = ("date_limite", "debut_regle_lecteur", "date_d_effet_ou_vigueur")
 
 SCHEMA_REDACTION = {
     "type": "object",
@@ -218,6 +222,9 @@ class Point:
     # publics). None : « date_limite » si echeance, sinon « a_verifier ».
     etat_date: str | None = None
     impose: bool = False  # « À faire » appuyé sur un passage recopié du texte : le point passe en tête
+    # Dates écrites par le modèle et absentes du texte, telles qu'il les a écrites : remplacées par
+    # DATE_A_VERIFIER dans les champs, listées dans les notes de relecture.
+    dates_non_retrouvees: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -452,6 +459,41 @@ def _passage_dans_le_texte(passage_cite: str, fourni: TexteFourni) -> bool:
     return fourni.integral and len(passage.split()) >= MOTS_MIN_PASSAGE and passage in _normaliser(fourni.texte)
 
 
+_MOIS_ECRITS = {**{m: i for i, m in enumerate(MOIS, 1)}, "fevrier": 2, "aout": 8, "decembre": 12}
+RE_DATE_ECRITE = re.compile(
+    r"(?<![\d/])(?P<j>1er|\d{1,2})\s+(?P<m>" + "|".join(_MOIS_ECRITS) + r")\s+(?P<a>\d{4})(?!\d)"
+    r"|(?<![\d/])(?P<jn>\d{1,2})/(?P<mn>\d{1,2})/(?P<an>\d{4})(?![\d/])"
+    r"|(?<![\d-])(?P<ai>\d{4})-(?P<mi>\d{2})-(?P<ji>\d{2})(?![\d-])",
+    re.IGNORECASE)
+
+
+def _date_ecrite(trouve: re.Match) -> date | None:
+    """La date d'une mention « 1er mars 2027 », « 01/03/2027 » ou « 2027-03-01 » ; None si elle n'existe pas."""
+    if trouve.group("j"):
+        jour, mois, annee = trouve.group("j"), _MOIS_ECRITS[trouve.group("m").casefold()], trouve.group("a")
+    elif trouve.group("jn"):
+        jour, mois, annee = trouve.group("jn"), int(trouve.group("mn")), trouve.group("an")
+    else:
+        jour, mois, annee = trouve.group("ji"), int(trouve.group("mi")), trouve.group("ai")
+    try:
+        return date(int(annee), mois, 1 if jour.casefold() == "1er" else int(jour))
+    except ValueError:
+        return None
+
+
+def _dates_controlees(champ: str, connues: set[date]) -> tuple[str, list[str]]:
+    """Remplace par DATE_A_VERIFIER chaque date du champ absente de `connues` ; renvoie aussi ces mentions."""
+    absentes: list[str] = []
+
+    def controler(trouve: re.Match) -> str:
+        if _date_ecrite(trouve) in connues:
+            return trouve.group(0)
+        absentes.append(trouve.group(0))
+        return DATE_A_VERIFIER
+
+    return RE_DATE_ECRITE.sub(controler, champ), absentes
+
+
 def _champ_texte(donnees: dict, champ: str, quoi: str) -> str:
     valeur = donnees.get(champ)
     if not isinstance(valeur, str):
@@ -493,17 +535,28 @@ def _point(element: Element, donnees: dict, fourni: TexteFourni, quoi: str) -> P
     else:  # incertain, passage absent du texte, texte tronqué ou titre seul (ACPR)
         a_faire = A_VERIFIER
 
+    # Dates libres écrites par le modèle : gardées seulement si le texte fourni les écrit (ou si c'est la
+    # date de publication, donnée au modèle avec le texte).
+    connues = {d for d in map(_date_ecrite, RE_DATE_ECRITE.finditer(_normaliser(fourni.texte))) if d}
+    connues.add(element.date)
+    ce_qui_sort, absentes_titre = _dates_controlees(champs["ce_qui_sort"], connues)
+    ce_que_ca_change, absentes_change = _dates_controlees(champs["ce_que_ca_change"], connues)
+    absentes_faire: list[str] = []
+    if impose:
+        a_faire, absentes_faire = _dates_controlees(a_faire, connues)
+
     # Date : gardée seulement si le passage cité l'écrit, et seulement si elle compte pour le lecteur.
-    ce_que_ca_change = champs["ce_que_ca_change"]
     proposee = donnees.get("echeance")
     jour = _echeance(proposee, champs["passage_echeance"], fourni)
     if not fourni.integral:
         etat, jour = "a_verifier", None
-    elif nature == "date_d_effet_autre":
-        # Pas de bloc date : la date d'effet, contrôlée, est écrite par le code dans « Ce que ça change ».
+    elif nature == "date_d_effet_ou_vigueur":
+        # Pas de bloc date : la date d'effet, contrôlée, est écrite par le code dans « Ce que ça change »,
+        # seulement si le passage recopié parle d'effet ou d'entrée en vigueur.
         if not ce_que_ca_change.endswith((".", "!", "?", "…")):
             ce_que_ca_change += "."
-        ce_que_ca_change += f" Prend effet le {date_fr(jour)}." if jour else f" Date d'effet : {A_VERIFIER.lower()}."
+        effet = jour is not None and re.search(r"\beffets?\b|\bvigueur\b", _normaliser(champs["passage_echeance"]))
+        ce_que_ca_change += f" Prend effet le {date_fr(jour)}." if effet else f" Date d'effet : {A_VERIFIER.lower()}."
         etat, jour = "sans_bloc", None
     elif jour is not None and nature in ("date_limite", "debut_regle_lecteur"):
         etat = nature
@@ -513,13 +566,14 @@ def _point(element: Element, donnees: dict, fourni: TexteFourni, quoi: str) -> P
         etat, jour = "a_verifier", None
     return Point(
         element=element,
-        ce_qui_sort=champs["ce_qui_sort"].rstrip(" ."),
+        ce_qui_sort=ce_qui_sort.rstrip(" ."),
         ce_que_ca_change=ce_que_ca_change,
         a_faire=a_faire,
         echeance=jour,
         texte_tronque=fourni.tronque,
         etat_date=etat,
         impose=impose,
+        dates_non_retrouvees=tuple(absentes_titre + absentes_change + absentes_faire),
     )
 
 
@@ -563,7 +617,7 @@ def departements_annexe(texte: str) -> list[str] | None:
     None si la lecture n'est pas sûre : pas de titre « Communes reconnues », pas de tableau, en-tête dont
     la première colonne n'est pas « Département », ligne qui n'a pas le nombre de cellules de l'en-tête
     (cellules fusionnées), ligne de tableau avant tout en-tête, première cellule vide ou qui n'a pas la
-    forme d'un nom de département, tableau de départements après l'arrêt de la lecture hors bloc
+    forme d'un nom de département, ligne de tableau après l'arrêt de la lecture hors bloc
     « Communes non reconnues » (annexe I coupée).
     """
     lignes = [ligne.strip() for ligne in texte.splitlines()]
@@ -589,18 +643,15 @@ def departements_annexe(texte: str) -> list[str] | None:
             return None
         if nom not in departements:
             departements.append(nom)
-    # Une annexe I coupée en plusieurs morceaux ne doit jamais paraître complète : un tableau de
-    # départements après l'arrêt de la lecture, hors bloc « Communes non reconnues », la rend incertaine.
-    non_reconnues = sous_entete = False
+    # Une annexe I coupée en plusieurs morceaux ne doit jamais paraître complète : toute ligne de tableau
+    # après l'arrêt de la lecture, hors bloc « Communes non reconnues », rend la lecture incertaine.
+    non_reconnues = False
     for ligne in lignes[fin:]:
         normal = _normaliser(ligne)
         if normal.startswith(("annexe", "communes")):
-            non_reconnues, sous_entete = normal.startswith("communes non reconnues"), False
-        elif legifrance.SEPARATEUR_CELLULES.strip() in ligne:
-            if _normaliser(_cellules(ligne)[0]).startswith("département"):
-                sous_entete = True
-            elif sous_entete and not non_reconnues:
-                return None
+            non_reconnues = normal.startswith("communes non reconnues")
+        elif legifrance.SEPARATEUR_CELLULES.strip() in ligne and not non_reconnues:
+            return None
     return departements or None
 
 
@@ -615,7 +666,9 @@ def _en_bref_cat_nat(element: Element, texte: str) -> EnBref:
 _PREFIXES_NOM = r"(?:la société d'assurance mutuelle |la société d'assurance |la société |la mutuelle |la |l')?"
 _NOM = r"[A-ZÀ-Ý0-9][^,()]*?"
 _IMMATRICULATION = r"(?: \((?:SIREN|LEI|REGISTRE) : [^)]*\))?"
-_SIEGE = r", dont le siège social est [^.;]+?"  # adresse : jamais au-delà de la phrase
+# Adresse : jamais au-delà de la phrase, ni par-dessus une autre partie (immatriculation, autre siège,
+# « à … » ou « et à … » qui introduirait un autre bénéficiaire).
+_SIEGE = r", dont le siège social est (?:(?!\((?:SIREN|LEI|REGISTRE)|siège social|au profit de|, à | et à )[^.;])+?"
 # Rôles fixés par la phrase elle-même : le cédant suit « de », le bénéficiaire suit « à » ou
 # « au profit de ». Aucun modèle n'intervient : une inversion des rôles est impossible.
 RE_TRANSFERT = re.compile(
@@ -627,10 +680,15 @@ RE_AGREMENT = re.compile(
     r"\b(?:La|L') ?(?:société d'assurance mutuelle |société d'assurance |société |mutuelle |entreprise )?"
     + rf"(?P<nom>{_NOM})" + _IMMATRICULATION + _SIEGE + r", est agréée? pour pratiquer"
 )
-RE_APPROUVE = re.compile(r"\bapprouv")  # « est approuvé », « est également approuvé », « sont approuvés »…
-RE_AGREE = re.compile(r"\best agréée?s?\b")
-# Rappel de la date d'un transfert déjà approuvé (VP-50, C-47 de novembre 2026), sans nom : pas une opération.
-RE_RAPPEL_DATE = re.compile(r"\ble transfert [^.;]*? qui s'y rattachent, est approuvé à la date d'effet du ")
+# Un nom lu ne contient jamais un autre lien entre parties.
+RE_LIEN_DANS_UN_NOM = re.compile(r" (?:à|au profit de|et à|et de|ainsi qu)\b")
+# Rappel de la date d'un transfert unique, sans aucun nom (VP-50, C-47 de novembre 2026).
+RE_RAPPEL_DATE = re.compile(r"Le transfert [^,]*,? avec les droits et obligations qui s'y rattachent, est approuvé à "
+                            r"la date d'effet du (?:1er|\d{1,2}) [a-zéû]+ \d{4}\.")
+RE_RETRAIT = re.compile(r"\bretraits?\b")  # mot entier : « retraite » ne compte pas
+RE_CADUCITE = re.compile(r"\bcaducités?\b")
+RE_AGREEE = re.compile(r"\bagréée?s?\b")
+RE_UNE_DATE = re.compile(r"(?<!\d)(?:1er|\d{1,2}) (?:" + "|".join(MOIS) + r") \d{4}|(?<!\d)\d{1,2}/\d{1,2}/\d{4}")
 # La date d'effet n'est lue que dans une phrase qui parle d'effet.
 RE_DATE_EFFET = re.compile(r"(?:prend|prendra) effet (?:à compter du|au|le) (1er|\d{1,2}) (\w+) (\d{4})"
                            r"|à la date d'effet du (1er|\d{1,2}) (\w+) (\d{4})")
@@ -664,36 +722,56 @@ def _decision_par_le_code(texte: str) -> tuple[list[tuple[str, str, str]], date 
     """(opérations, date d'effet écrite) lues par le code, ou None si la lecture n'est pas sûre.
 
     Une opération = (« transfert », cédant, bénéficiaire) ou (« agrement », "", entreprise agréée), dans
-    l'ordre du texte. None si : le nombre de transferts lus diffère du nombre d'« approuvé » du texte
-    (hors rappel de la date d'effet d'un transfert unique ; une liste « Sont approuvés… » n'est donc
-    jamais lue), le nombre d'agréments lus diffère du nombre d'« est agréée », un agrément n'est écrit
-    que dans une phrase de caducité ou de retrait, aucune opération n'est lue, ou le texte écrit
-    plusieurs dates d'effet différentes. La date d'effet n'est lue que dans une phrase qui parle d'effet.
+    l'ordre du texte. Contrôle phrase par phrase ; une seule phrase qui échoue rend la décision illisible :
+    - phrase avec « approuv » (hors rappel de date sans aucun nom) : exactement un transfert lu et deux
+      « siège social » (le cédant et le bénéficiaire, aucune autre partie), sans « agré » ;
+    - phrase avec « agré » (hors constat de caducité) : exactement un agrément lu et un « siège social » ;
+    - rappel de date sans nom : accepté seulement avec un transfert unique ;
+    - phrase de retrait : illisible (une opération que la ligne ne dirait pas) ; le constat de caducité
+      qui accompagne une fusion est ignoré, mais une phrase de caducité qui écrit « agréé » est illisible ;
+    - toute autre phrase qui nomme une partie (« siège social ») : illisible ;
+    - phrase qui parle d'effet : une date au plus ; plusieurs dates d'effet différentes : illisible.
+    Un nom lu qui contient un autre lien entre parties (« et à », « au profit de »…) : illisible.
     """
     plat = _texte_decision(texte)
-    bas = plat.casefold()
-    transferts = list(RE_TRANSFERT.finditer(plat))
-    agrements = list(RE_AGREMENT.finditer(plat))
-    rappels = len(RE_RAPPEL_DATE.findall(bas))
-    if rappels and len(transferts) != 1:  # à quel transfert la date se rapporte-t-elle ? on ne devine pas
-        return None
-    # Une liste « Sont approuvés les transferts… » compte un « approuvé » sans transfert lu : jamais lue.
-    if len(transferts) != len(RE_APPROUVE.findall(bas)) - rappels \
-            or len(agrements) != len(RE_AGREE.findall(bas)) or not transferts + agrements:
-        return None
-    phrases = _phrases(plat)
-    for trouve in agrements:
-        nom = trouve.group("nom").strip()
-        if not any(nom in p and "agréé" in p.casefold() and "caducité" not in p.casefold()
-                   and "retrait" not in p.casefold() for p in phrases):
+    operations: list[tuple[str, str, str]] = []
+    rappels = 0
+    for phrase in _phrases(plat):
+        bas = phrase.casefold()
+        if "effet" in bas and len(RE_UNE_DATE.findall(bas)) > 1:
             return None
+        corps = re.sub(r"^Article \d+(?:er)? ", "", phrase)
+        if RE_RAPPEL_DATE.fullmatch(corps) and not re.search(r"[A-ZÀ-Ý]", corps[1:]):
+            rappels += 1
+            continue
+        if RE_RETRAIT.search(bas):
+            return None
+        sieges = bas.count("siège social")
+        if "approuv" in bas:
+            lus = list(RE_TRANSFERT.finditer(phrase))
+            if len(lus) != 1 or sieges != 2 or "agré" in bas:
+                return None
+            operations.append(("transfert", lus[0].group("cedant"), lus[0].group("beneficiaire")))
+        elif RE_CADUCITE.search(bas):
+            if RE_AGREEE.search(bas):  # « est agréée » et caducité dans la même phrase : on ne devine pas
+                return None
+            continue  # agrément devenu caduc (fusion) : ni opération à écrire, ni partie à lire
+        elif "agré" in bas:
+            lus = list(RE_AGREMENT.finditer(phrase))
+            if len(lus) != 1 or sieges != 1:
+                return None
+            operations.append(("agrement", "", lus[0].group("nom")))
+        elif sieges:
+            return None
+    transferts = sum(1 for nature, _, _ in operations if nature == "transfert")
+    if not operations or (rappels and transferts != 1):
+        return None
+    if any(RE_LIEN_DANS_UN_NOM.search(nom) for _, cedant, beneficiaire in operations for nom in (cedant, beneficiaire)):
+        return None
     dates = _dates_effet(plat)
     if len(dates) > 1:
         return None
-    operations = sorted(
-        [(t.start(), ("transfert", t.group("cedant").strip(), t.group("beneficiaire").strip())) for t in transferts]
-        + [(a.start(), ("agrement", "", a.group("nom").strip())) for a in agrements])
-    return [operation for _, operation in operations], (next(iter(dates)) if dates else None)
+    return [(n, c.strip(), b.strip()) for n, c, b in operations], (next(iter(dates)) if dates else None)
 
 
 def _decision_a_lire(element: Element) -> str:
