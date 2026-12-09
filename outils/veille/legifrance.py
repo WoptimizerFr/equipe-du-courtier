@@ -64,7 +64,10 @@ MOTS_CLES = (
     "démarchage téléphonique",        # prospection : loi du 24 juillet 2020 et suites
 )
 
-NATURES_CODES = ("LOI", "ORDONNANCE", "DECRET", "ARRETE")  # écarte avis, décisions, nominations
+# Natures gardées pour les lectures des codes. DECISION : décisions publiées au JO qui citent le code
+# (agrément d'une entreprise d'assurance, transfert de portefeuille prononcés par l'ACPR), vues au premier
+# vrai appel du 09/12/2026 ; AVIS et DELIBERATION n'en ramenaient aucune. Écarte avis et nominations.
+NATURES_CODES = ("LOI", "ORDONNANCE", "DECRET", "ARRETE", "DECISION")
 SOURCE_JO = "Légifrance : Journal officiel"
 TAILLE_PAGE = 50
 PAGES_MAX = 10  # 500 textes par expression : au-delà, la fenêtre est trop large, on le dit

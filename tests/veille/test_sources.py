@@ -343,7 +343,10 @@ def test_legifrance_les_lectures_de_codes_filtrent_les_natures(identifiants):
     mots = [c for c in corps if c not in codes]
     assert len(codes) == 3 and mots
     for c in codes:
-        assert {"facette": "NATURE", "valeurs": ["LOI", "ORDONNANCE", "DECRET", "ARRETE"]} in c["recherche"]["filtres"]
+        # DECISION : décisions publiées au JO qui citent le code (agréments, transferts de portefeuille
+        # prononcés par l'ACPR), vues au premier vrai appel du 09/12/2026 ; AVIS et DELIBERATION en ramenaient 0.
+        assert {"facette": "NATURE", "valeurs": ["LOI", "ORDONNANCE", "DECRET", "ARRETE", "DECISION"]} \
+            in c["recherche"]["filtres"]
     assert all(len(c["recherche"]["filtres"]) == 1 for c in mots)  # mots-clés : toutes natures
 
 
