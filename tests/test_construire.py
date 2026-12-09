@@ -318,3 +318,20 @@ def test_chercher_secrets_dans_une_archive(tmp_path):
         z.writestr("skill/references/x.md", "xkeysib-" + "Q7" * 15)
     trouves = c.chercher_secrets(tmp_path)
     assert len(trouves) == 1 and "paquet.zip" in trouves[0] and "x.md" in trouves[0]
+
+
+def test_reecriture_liens_ponctuation_finale():
+    commun = {"regles-communes.md": b"", "mention-legale.md": b""}
+    entree = (
+        "Lis references/regles-communes.md. Puis references/fiche.md, ok\n"
+        "Voir `references/regles-communes.md` et `references/fiche.md`.\n"
+        "Voir [x](references/fiche.md) et [y](references/mention-legale.md).\n"
+        "(references/fiche.md) puis references/veille/2026-01-05.md;\n"
+    )
+    attendu = (
+        "Lis references/regles-communes.md. Puis references/s/fiche.md, ok\n"
+        "Voir `references/regles-communes.md` et `references/s/fiche.md`.\n"
+        "Voir [x](references/s/fiche.md) et [y](references/mention-legale.md).\n"
+        "(references/s/fiche.md) puis references/s/veille/2026-01-05.md;\n"
+    )
+    assert c._reecrire_liens(entree, "s", commun) == attendu

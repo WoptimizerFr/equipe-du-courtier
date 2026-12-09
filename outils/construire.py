@@ -38,7 +38,7 @@ FICHIERS_IGNORES = {".DS_Store"}
 
 RE_NOM = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 RE_AGENT = re.compile(r"\bagents?\b(?!\s+(?:général|généraux))", re.IGNORECASE)
-RE_LIEN_REF = re.compile(r"(?<![\w/.\-])references/([^\s)\]\"'`>]+)")
+RE_LIEN_REF = re.compile(r"(?<![\w/.\-])references/([\w./\-]*[\w/\-])")
 RE_EDITION = re.compile(r"^\d{4}-\d{2}-\d{2}\.md$")
 RE_SECRET_CLE = re.compile(r"(?:sk-ant-|sk-proj-|xkeysib-|ghp_|github_pat_)[A-Za-z0-9_\-]{20,}")
 RE_SECRET_PISTE = re.compile(r"PISTE_CLIENT_SECRET[ \t]*=[\"']?[^\s\"']")
