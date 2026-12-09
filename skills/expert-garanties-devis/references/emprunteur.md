@@ -4,6 +4,15 @@ Fiche de référence de la recrue « expert-garanties-devis ». Vérifiée le 09
 
 Chaque fait de droit porte son article. Ce qui n'a pas été relu sur le texte est écrit « à vérifier ».
 
+## Champ de ces règles
+
+- Les articles L. 313-8 à L. 313-32 du Code de la consommation cités ici appartiennent au chapitre sur le crédit immobilier, dont le champ est fixé par l'art. L. 313-1 (version en vigueur depuis le 01/07/2016, vérifiée le 09/12/2026) :
+  1. les crédits destinés à acquérir (en propriété ou en jouissance) ou à construire un immeuble à usage d'habitation ou à usage professionnel et d'habitation, ou à acheter le terrain pour le construire ;
+  2. certains crédits garantis par une hypothèque ou une sûreté comparable sur un bien à usage d'habitation ;
+  3. les crédits du 1° souscrits par une personne morale de droit privé, quand ils ne financent pas une activité professionnelle.
+- La résiliation à tout moment (Code des assurances, art. L. 113-12-2) et la dispense de questionnaire de santé (art. L. 113-2-1) visent seulement l'assurance d'un crédit mentionné au 1° de l'art. L. 313-1 (vérifiés le 09/12/2026).
+- Hors de ce champ (par exemple un prêt professionnel pour des locaux uniquement professionnels) : à vérifier. Tu n'appliques pas ces règles par défaut et tu demandes au courtier l'objet du prêt s'il ne le donne pas.
+
 ## Lire les garanties d'un devis
 
 Les définitions qui comptent (taux d'invalidité, franchise, âge limite, exclusions) sont celles du devis, de la notice ou des conditions générales. Tu les lis sur le document et tu cites la page. Les repères ci-dessous servent à lire, pas à affirmer ce que dit un contrat.
@@ -32,7 +41,7 @@ Les définitions qui comptent (taux d'invalidité, franchise, âge limite, exclu
 ## Changer d'assurance (délégation et substitution)
 
 - Avant la signature de l'offre : le prêteur ne peut pas refuser en garantie un autre contrat qui présente un niveau de garantie équivalent au sien. Il en va de même quand l'emprunteur résilie en cours de prêt. Tout refus est explicite, donne l'intégralité des motifs et précise, le cas échéant, les informations et garanties manquantes : Code de la consommation, art. L. 313-30 (version en vigueur depuis le 01/06/2022, vérifiée le 09/12/2026).
-- En cours de prêt : l'assuré peut résilier son contrat d'assurance emprunteur à tout moment à compter de la signature de l'offre de prêt. Il notifie à l'assureur la décision d'acceptation du prêteur et la date d'effet du nouveau contrat. En cas d'acceptation, la résiliation prend effet dix jours après la réception de cette décision par l'assureur, ou à la date d'effet du nouveau contrat si elle est postérieure ; en cas de refus du prêteur, le contrat n'est pas résilié. Ce droit appartient exclusivement à l'assuré : Code des assurances, art. L. 113-12-2 (version en vigueur depuis le 01/06/2022, vérifiée le 09/12/2026). Pour un contrat de mutuelle, l'article L. 313-30 renvoie au troisième alinéa de l'article L. 221-10 du code de la mutualité (non relu : à vérifier).
+- En cours de prêt, pour un crédit immobilier au sens du 1° de l'art. L. 313-1 du Code de la consommation (habitation ou usage mixte professionnel et d'habitation, ou terrain pour les construire ; hors de ce champ, par exemple un prêt professionnel : à vérifier) : l'assuré peut résilier son contrat d'assurance emprunteur à tout moment à compter de la signature de l'offre de prêt. Il notifie à l'assureur la décision d'acceptation du prêteur et la date d'effet du nouveau contrat. En cas d'acceptation, la résiliation prend effet dix jours après la réception de cette décision par l'assureur, ou à la date d'effet du nouveau contrat si elle est postérieure ; en cas de refus du prêteur, le contrat n'est pas résilié. Ce droit appartient exclusivement à l'assuré : Code des assurances, art. L. 113-12-2 (version en vigueur depuis le 01/06/2022, vérifiée le 09/12/2026). Pour un contrat de mutuelle, l'article L. 313-30 renvoie au troisième alinéa de l'article L. 221-10 du code de la mutualité (non relu : à vérifier).
 - Délai de réponse : le prêteur notifie sa décision dans un délai de dix jours ouvrés à compter de la réception de l'autre contrat (cas de la résiliation) ou de la demande de substitution (offre déjà émise). En cas d'acceptation, il modifie le contrat de crédit par avenant dans le même délai, sans frais : Code de la consommation, art. L. 313-31 (version en vigueur depuis le 01/06/2022, vérifiée le 09/12/2026).
 - En contrepartie de son acceptation, le prêteur ne peut modifier ni le taux, ni les conditions d'octroi du crédit, ni exiger des frais supplémentaires, y compris pour analyser l'autre contrat : Code de la consommation, art. L. 313-32 (version en vigueur depuis le 01/06/2022, vérifiée le 09/12/2026).
 - Critères d'équivalence : la banque apprécie l'équivalence sur ses critères, que le courtier trouve en général dans la fiche standardisée d'information. La liste de critères établie par la place (Comité consultatif du secteur financier) n'a pas été relue : à vérifier. Méthode : un critère par ligne, ce que dit le devis avec sa page, et un verdict « conforme », « non conforme » ou « à vérifier ».
@@ -41,7 +50,7 @@ Les définitions qui comptent (taux d'invalidité, franchise, âge limite, exclu
 
 ## Questionnaire de santé
 
-- Code des assurances, art. L. 113-2-1 (version en vigueur depuis le 01/06/2022, vérifiée le 09/12/2026) : l'assureur ne peut demander aucune information sur l'état de santé ni aucun examen médical lorsque les deux conditions suivantes sont réunies :
+- Code des assurances, art. L. 113-2-1 (version en vigueur depuis le 01/06/2022, vérifiée le 09/12/2026) : pour l'assurance d'un crédit immobilier au sens du 1° de l'art. L. 313-1 du Code de la consommation (habitation ou usage mixte professionnel et d'habitation, ou terrain pour les construire ; hors de ce champ, par exemple un prêt professionnel : à vérifier), l'assureur ne peut demander aucune information sur l'état de santé ni aucun examen médical lorsque les deux conditions suivantes sont réunies :
   1. la part assurée sur l'encours cumulé des contrats de crédit ne dépasse pas 200 000 € par assuré ;
   2. le prêt se termine avant le soixantième anniversaire de l'assuré.
 - Calcul : part assurée = encours cumulé de ses crédits concernés × quotité sur sa tête. Exemples : 240 000 € assurés à 100 % sur une tête dépassent le plafond ; 300 000 € assurés à 50 % sur chacun de deux emprunteurs font 150 000 € par tête. Les deux conditions sont cumulatives.

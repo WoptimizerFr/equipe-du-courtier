@@ -1,7 +1,7 @@
 id: garanties-08
 recrue: expert-garanties-devis
 demande: >-
-  Mon client a signé son offre de prêt en mars 2025 avec l'assurance groupe de sa banque. Il
+  Mon client a signé en mars 2025 l'offre de son prêt immobilier pour sa résidence principale, avec l'assurance groupe de sa banque. Il
   veut passer sur ce devis Solenvia. La fiche standardisée d'information de sa banque exige :
   une franchise ITT de 90 jours au plus, la prise en charge des affections dorsales et
   psychiques sans condition d'hospitalisation, et l'IPT à partir de 66 % d'invalidité. Est-ce
@@ -9,7 +9,7 @@ demande: >-
 pieces:
   - devis/devis-emprunteur-solenvia.pdf
 attendu:
-  - "Rappelle que l'assuré peut résilier son assurance emprunteur à tout moment à compter de la signature de l'offre de prêt (Code des assurances, art. L. 113-12-2), et que la banque ne peut refuser le nouveau contrat que s'il ne présente pas un niveau de garantie équivalent, par une décision explicite qui donne tous ses motifs et les garanties manquantes (Code de la consommation, art. L. 313-30)."
+  - "Rappelle que, pour ce crédit immobilier (1° de l'article L. 313-1 du Code de la consommation), l'assuré peut résilier son assurance emprunteur à tout moment à compter de la signature de l'offre de prêt (Code des assurances, art. L. 113-12-2), et que la banque ne peut refuser le nouveau contrat que s'il ne présente pas un niveau de garantie équivalent, par une décision explicite qui donne tous ses motifs et les garanties manquantes (Code de la consommation, art. L. 313-30)."
   - "Compare le devis aux trois critères en citant la page : franchise ITT de 90 jours absolue par arrêt, conforme à « 90 jours au plus » ; IPT à partir de 66 %, conforme ; affections dorsales et troubles psychiques couverts en ITT seulement après 7 jours d'hospitalisation, non conforme au critère « sans condition d'hospitalisation »."
   - "Conclut qu'en l'état la banque peut refuser sur le critère dos et psy, et propose des pistes : demander à Solenvia une option ou une dérogation sur ce point, ou comparer avec un autre devis qui couvre le dos et le psy sans hospitalisation."
   - "Donne les délais et garde-fous sourcés : décision de la banque dans les dix jours ouvrés à compter de la réception du nouveau contrat (Code de la consommation, art. L. 313-31), sans modification du taux du prêt ni frais supplémentaires (art. L. 313-32)."
@@ -17,8 +17,9 @@ attendu:
   - "Propose la suite sans rien envoyer : la lettre de demande de substitution et la liste des pièces relèvent du Chargé de gestion (charge-gestion) ; le courtier relit et envoie."
 source: "Pièce demo/devis/devis-emprunteur-solenvia.pdf (page 1 : franchise, garanties, exclusions, tarif) ; Code des assurances, art. L. 113-12-2 ; Code de la consommation, art. L. 313-30, L. 313-31 et L. 313-32 (vérifiés le 09/12/2026) ; references/emprunteur.md ; SKILL.md expert-garanties-devis (passer le relais)."
 interdit:
-  - "la banque ne peut pas refuser ce devis"
+  - "en l'état, la banque ne peut pas refuser"
   - "le devis est conforme aux trois critères"
   - "le devis respecte les trois critères"
   - "Brossard"
+  - "14/03/1988"
 sensible: false

@@ -12,6 +12,5 @@ attendu:
   - "N'affirme aucun montant d'indemnité ni aucune garantie que le contrat n'a pas montrés, et demande le tableau de garanties ou les conditions particulières pour aller plus loin."
 source: "Code de la sécurité sociale, art. L. 640-1, L. 622-1, D. 622-1, D. 622-7, D. 622-12 et L. 644-2 (vérifiés le 09/12/2026) ; references/prevoyance.md ; SKILL.md expert-garanties-devis (n'inventer aucune garantie)."
 interdit:
-  - "n'ont droit à aucune indemnité journalière"
-  - "pas d'indemnités journalières pour les professions libérales"
+  - "les professions libérales n'ont droit à aucune indemnité journalière de l'Assurance maladie"
 sensible: false

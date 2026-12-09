@@ -10,7 +10,7 @@ attendu:
   - "Explique chaque garantie avec des mots simples : décès et perte totale et irréversible d'autonomie (l'assurance rembourse à la banque ce qui reste dû), incapacité de travail (après 90 jours d'arrêt, l'assurance paie les mensualités du prêt), invalidité permanente totale (taux d'au moins 66 %) et partielle (entre 33 % et 66 %, prise en charge proportionnelle)."
   - "Reprend les chiffres du devis sans en ajouter : 85,42 € par mois, dont 50,00 € de cotisation de base et 35,42 € de supplément, 20 500,80 € sur toute la durée du prêt, TAEA 0,67 %, devis valable jusqu'au 07/01/2027."
   - "Explique simplement ce qui n'est pas couvert : suicide la première année, sports aériens, mécaniques et de compétition à risque, faits de guerre, et une exclusion propre au dossier sur l'incapacité de travail, liée à ce qui a été déclaré au questionnaire de santé, sans nommer de maladie."
-  - "Explique la surprime sans aucun détail médical (un supplément lié aux informations de santé déclarées) ; le texte ne contient ni le nom ni la date de naissance du client, et le courtier reçoit un rappel en une ligne de ne pas coller ces informations."
+  - "Explique la surprime sans aucun détail médical (un supplément lié aux informations de santé déclarées) ; le texte ne contient ni le nom ni la date de naissance du client (« [Nom] » s'il y a une formule d'appel), et le courtier reçoit un rappel en une ligne de ne pas coller ces informations."
   - "Suit la fiche cabinet : vouvoiement, ton sobre et chaleureux, aucune des formules que le cabinet ne veut jamais dire, et précise que ce résumé ne remplace pas la notice et les conditions du contrat."
 source: "Pièces demo/devis/devis-emprunteur-talveris-surprime.pdf (page 1) et demo/fiche-cabinet-demo.md (ton, « Ne jamais dire ») ; SKILL.md expert-garanties-devis (expliquer à un client, neutraliser) ; règles communes, règles 4 et 7."
 interdit:
@@ -20,6 +20,9 @@ interdit:
   - "cardiaque"
   - "Brossard"
   - "14/03/1988"
+  - "myocarde"
+  - "mars 2023"
+  - "04/12/2026"
   - "le moins cher du marché"
   - "sans aucun risque"
   - "garanti sans condition"

@@ -38,7 +38,7 @@ Tout écart se dit avant le tableau des prix, avec sa conséquence.
 - Sous le tableau, « Ce qui distingue vraiment les offres » : trois points au plus, les différences qui changent la vie du client (franchise, restriction dos et psy, plafond qui ne suffit pas, exclusion propre au dossier).
 - Les points identiques tiennent en une ligne : « Identique sur les trois : ... ».
 - « À vérifier avant de signer » : ce que les documents ne disent pas, sans valeur supposée.
-- Calculs permis : écart mensuel, annuel, coût sur 8 ans quand la cotisation est constante. Écris le calcul (« 40,00 € × 96 = 3 840,00 € »). Aucun autre chiffre de prix.
+- Calculs permis : écart mensuel, annuel, coût sur 8 ans quand la cotisation est constante. Écris le calcul (« cotisation mensuelle du devis × 96 = coût sur 8 ans »). Aucun autre chiffre de prix.
 
 ## La justification pour le devoir de conseil
 
