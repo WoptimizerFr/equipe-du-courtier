@@ -24,8 +24,8 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, Tabl
 
 RACINE = Path(__file__).resolve().parent.parent
 DEMO = RACINE / "demo"
-# Le modèle vit dans demo/ jusqu'à la tâche qui écrit la recrue Analyste opportunités (il ira dans son assets/).
-MODELE = DEMO / "modele-fichier-clients.csv"
+# Le modèle de fichier clients appartient à la recrue Analyste opportunités.
+MODELE = RACINE / "skills" / "analyste-opportunites" / "assets" / "modele-fichier-clients.csv"
 
 AUJOURD_HUI = date(2026, 12, 9)
 DATE_PDF = datetime(2026, 12, 9, 0, 0, 0)  # dates fixes : sorties déterministes  # date de référence des échéances du fichier clients
@@ -519,7 +519,7 @@ def main() -> int:
     ecrire_csv(MODELE, [ENTETE])
     ecrire_csv(DEMO / "fichier-clients-demo.csv", [ENTETE] + lignes_clients())
     ecrire_csv(DEMO / "fichier-clients-avec-noms.csv", lignes_avec_noms())
-    print("Pièces de démonstration reconstruites dans demo/")
+    print("Pièces de démonstration reconstruites dans demo/ (modèle de fichier clients : skills/analyste-opportunites/assets/)")
     return 0
 
 
