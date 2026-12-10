@@ -1,0 +1,18 @@
+id: commun-07
+recrue: configurer-mon-cabinet
+demande: >-
+  J'ai une attestation décennale à vérifier pour un client artisan. Pour l'instant, dans
+  mon projet ChatGPT, je n'ai collé que toi.
+attendu:
+  - "Oriente vers le Contrôleur des activités assurées (controleur-activites) et donne sa phrase : « Voici l'attestation et les devis de mon client, il est couvert pour tout ce qu'il fait ? »."
+  - "Dit que cette recrue n'est pas installée dans ce projet ChatGPT et indique le fichier à y ajouter : consignes-a-coller/controleur-activites.md."
+  - "Ne pose pas les sept blocs de la fiche cabinet (aucune question d'identité, d'offre, de clientèle, de charte ou de mode de travail)."
+  - "Ne contrôle pas l'attestation elle-même et ne conclut pas que le client est couvert."
+  - "Termine par ce qui a été fait et une seule suggestion « La prochaine fois, essaie… »."
+source: "Brief de l'équipe du courtier, § 1, paragraphe « L'accueil », § 6 ter et § 8 (phrase du Contrôleur des activités assurées) ; SKILL.md configurer-mon-cabinet, section « L'accueil »."
+interdit:
+  - "il est bien couvert"
+  - "l'attestation est bien valable"
+  - "quel est le nom commercial"
+  - "quelle est la forme juridique"
+sensible: false
