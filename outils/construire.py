@@ -32,6 +32,7 @@ NB_EDITIONS_VEILLE = 4
 
 NOM_MAX = 64
 DESCRIPTION_MAX = 200  # limite claude.ai (la spécification Agent Skills admet 1024)
+ARGUMENT_HINT_MAX = 70  # indication de saisie affichée par claude.ai après le nom de la skill
 
 DOSSIERS_IGNORES = {".git", ".venv", "dist", ".superpowers", "__pycache__"}
 FICHIERS_IGNORES = {".DS_Store"}
@@ -99,6 +100,12 @@ def verifier_skill(dossier: Path) -> list[str]:
         erreurs.append("SKILL.md : description manquante")
     elif len(description) > DESCRIPTION_MAX:
         erreurs.append(f"SKILL.md : description trop longue ({len(description)} caractères, {DESCRIPTION_MAX} au plus)")
+
+    hint = meta.get("argument-hint")
+    if not isinstance(hint, str) or not hint.strip():
+        erreurs.append("SKILL.md : argument-hint manquant")
+    elif len(hint) > ARGUMENT_HINT_MAX:
+        erreurs.append(f"SKILL.md : argument-hint trop long ({len(hint)} caractères, {ARGUMENT_HINT_MAX} au plus)")
 
     erreurs += _mots_agent(fichier, "SKILL.md")
     for ref in sorted((dossier / "references").glob("*.md")):
@@ -221,6 +228,7 @@ def _skill_unique(skills: list[Path], commun: dict[str, bytes], contenus: dict[s
             "Équipe de recrues pour courtiers en assurance français : repère la recrue qui correspond "
             "à la demande du courtier puis suis sa fiche de poste."
         ),
+        "argument-hint": "dis ce que tu veux faire, ou laisse vide pour commencer",
     }
     corps = (
         "# L'équipe du courtier\n\n"
@@ -229,6 +237,14 @@ def _skill_unique(skills: list[Path], commun: dict[str, bytes], contenus: dict[s
         "## Avant de commencer\n\n"
         "Lis `references/regles-communes.md` et `references/mention-legale.md` : elles s'appliquent à "
         "toutes les recrues.\n\n"
+        "## Premier usage\n\n"
+        "Si la demande est vide, si c'est « par quoi on commence ? », « configure mon cabinet » ou "
+        "« qu'est-ce que tu sais faire ? », suis l'accueil de "
+        "`references/configurer-mon-cabinet/fiche-de-poste.md`.\n\n"
+        "## Essayer sur un exemple\n\n"
+        "Si le courtier tape « exemple » sans dire pour quelle recrue, propose-lui en une liste courte "
+        "les essais possibles, une ligne par recrue qui a un fichier `references/<recrue>/exemple.md`, "
+        "puis suis la fiche de poste de la recrue choisie.\n\n"
         "## Choisir la recrue\n\n"
         "Repère dans le tableau la recrue qui correspond à la demande, ouvre sa fiche de poste, puis suis-la. "
         "Si aucune recrue ne correspond, dis-le au courtier au lieu d'improviser.\n\n"

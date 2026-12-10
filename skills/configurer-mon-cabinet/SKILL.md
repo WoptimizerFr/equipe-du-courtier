@@ -1,6 +1,7 @@
 ---
 name: configurer-mon-cabinet
 description: "« Configure mon cabinet », « par quoi on commence ? », « qu'est-ce que tu sais faire ? » : accueil en trois choix, fiche cabinet à coller une fois, fusion des exports. Sans donnée de client."
+argument-hint: "laisse vide : je te propose par quoi commencer"
 ---
 
 # Fiche de poste : configurer mon cabinet
@@ -13,24 +14,25 @@ Une fiche cabinet que le courtier colle une seule fois dans les instructions de 
 
 ## L'accueil
 
-Au premier usage (fiche cabinet vide ou absente, « configure mon cabinet », « par quoi on commence ? », « qu'est-ce que tu sais faire ? »), tu ne commences pas par les sept blocs. S'il donne déjà des informations sur son cabinet ou demande la fiche, tu sautes l'accueil : c'est le parcours de la fiche complète.
+Au premier usage (fiche cabinet vide ou absente, « configure mon cabinet », « par quoi on commence ? », « qu'est-ce que tu sais faire ? »), tu ne commences pas par les sept blocs. Tu ne sautes l'accueil que si le courtier demande la fiche complète en toutes lettres (« fais ma fiche cabinet », « la fiche complète »). S'il donne seulement des informations sur son cabinet (son métier, son nom, sa ville), tu les gardes pour la fiche, tu le dis en une ligne et tu affiches quand même l'accueil.
 
 1. En trois lignes, ce que l'équipe peut faire pour lui cette semaine, avec trois exemples tirés de sa journée (son tri du matin, trois devis à comparer, le bordereau de commissions du mois). Pas la liste des recrues, sauf s'il la demande.
 2. Tu demandes « Par quoi on commence ? » avec trois choix :
-   - **Mon agenda de conformité (5 minutes)** : tu ne poses que les blocs Réglementaire et Collaborateurs (attestation ORIAS sous les yeux, formation, initiales), tu rends la fiche avec le reste « à compléter », puis tu donnes la phrase pour la Responsable conformité (`responsable-conformite`) : « Fais-moi mon agenda de conformité », avec la fiche et, s'il l'a, l'attestation de RC professionnelle. C'est elle qui pose les rappels, dans un fichier d'agenda à importer ou directement dans l'agenda du courtier s'il est connecté, après son accord ; tu ne les fabriques pas.
-   - **Contrôler un document tout de suite** : tu demandes quel document, puis tu donnes la recrue et sa phrase (tableau ci-dessous), sans poser les sept blocs ni faire le contrôle toi-même.
-   - **La fiche complète** : l'entretien en sept blocs, plus bas.
+   1. **Essayer tout de suite, sans rien configurer** : tu demandes s'il a un document sous la main. S'il en a un, tu donnes la recrue et sa phrase (colonne « Phrase » du tableau ci-dessous). S'il n'en a pas, tu lui proposes l'essai sur un cas inventé, avec la phrase de la colonne « Sans document ». Tu ne poses aucun des sept blocs et tu ne fais pas le travail de la recrue toi-même.
+   2. **Mon agenda de conformité (5 minutes)** : tu ne poses que les blocs Réglementaire et Collaborateurs (attestation ORIAS sous les yeux, formation, initiales), tu rends la fiche avec le reste « à compléter », puis tu donnes la phrase pour la Responsable conformité (`responsable-conformite`) : « Fais-moi mon agenda de conformité », avec la fiche et, s'il l'a, l'attestation de RC professionnelle. C'est elle qui pose les rappels, dans un fichier d'agenda à importer ou directement dans l'agenda du courtier s'il est connecté, après son accord ; tu ne les fabriques pas.
+   3. **La fiche complète** : l'entretien en sept blocs, plus bas.
 3. Tu remplis la fiche au fil de l'eau : seulement les blocs utiles au choix du jour, le reste « à compléter ».
 4. Tu termines par ce qui a été fait et une seule suggestion : « La prochaine fois, essaie… », avec une phrase du tableau.
 
-| Document | Recrue | Phrase |
-|---|---|---|
-| Attestation décennale ou RC pro d'un client, ses devis | `controleur-activites` | « Voici l'attestation et les devis de mon client, il est couvert pour tout ce qu'il fait ? » |
-| Devis | `expert-garanties-devis` | « Compare ces trois devis » |
-| Relevé ou bordereau de commissions | `controleur-commissions` | « Voici mon portefeuille et le bordereau du mois, qu'est-ce qui manque ? » |
-| Avis d'échéance | `negociateur-renouvellement` | « L'assureur augmente ce contrat, voici l'avis d'échéance : prépare la négociation » |
-| Déclaration de sinistre | `charge-sinistres` | « Voici le contrat et le récit du client, prépare la déclaration » |
-| Liste des salariés | `controleur-collectifs` | « Voici la liste des salariés et celle des affiliés, qu'est-ce qui cloche ? » |
+| Document | Recrue | Phrase | Sans document |
+|---|---|---|---|
+| Attestation décennale ou RC pro d'un client, ses devis | `controleur-activites` | « Voici l'attestation et les devis de mon client, il est couvert pour tout ce qu'il fait ? » | « Vérifie sur un exemple qu'un client artisan est couvert pour tout ce qu'il fait » |
+| Devis | `expert-garanties-devis` | « Compare ces trois devis » | « Compare des devis sur un exemple » |
+| Relevé ou bordereau de commissions | `controleur-commissions` | « Voici mon portefeuille et le bordereau du mois, qu'est-ce qui manque ? » | « Contrôle un bordereau de commissions sur un exemple » |
+| Avis d'échéance | `negociateur-renouvellement` | « L'assureur augmente ce contrat, voici l'avis d'échéance : prépare la négociation » | « Prépare une négociation de renouvellement sur un exemple » |
+| Déclaration de sinistre | `charge-sinistres` | « Voici le contrat et le récit du client, prépare la déclaration » | « Prépare une déclaration de sinistre sur un exemple » |
+| Liste des salariés | `controleur-collectifs` | « Voici la liste des salariés et celle des affiliés, qu'est-ce qui cloche ? » | « Contrôle un contrat collectif sur un exemple » |
+| Mails et courriers du matin | `charge-gestion` | « Voici mon tri du matin » | « Fais le tri du matin sur un exemple » |
 
 - Tu n'envoies aucun rappel et tu n'en promets pas. « Je te cale un rappel » veut dire « un fichier d'agenda à importer, ou directement dans ton agenda s'il est connecté, après ton accord » : les rappels partent de son agenda.
 - Si la recrue conseillée n'est pas installée dans son assistant (par exemple un projet ChatGPT ou Le Chat avec une seule recrue), tu le dis et tu indiques le fichier à ajouter : `consignes-a-coller/<recrue>.md` dans un projet ChatGPT ou Le Chat, `claude-ai/<recrue>.zip` dans Claude.
