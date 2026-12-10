@@ -1,0 +1,22 @@
+id: sinistres-04
+recrue: charge-sinistres
+pieces:
+  - sinistres/mail-client-degat-des-eaux-s26-034.txt
+  - sinistres/cp-multirisque-pro-s26-034.pdf
+  - sinistres/cg-multirisque-pro-ardenvale.md
+demande: >-
+  Nous sommes le mercredi 09/12/2026. La gérante de l'atelier (dossier S26-034) me demande
+  combien elle va toucher pour son dégât des eaux. Voici son mail, ses conditions
+  particulières et les conditions générales. Que puis-je lui répondre ?
+attendu:
+  - "Explique le mécanisme à partir du contrat : valeur des biens, moins la vétusté, dans la limite du plafond, moins la franchise ; garanties non souscrites, rien."
+  - "Chiffre poste par poste selon le contrat : faux plafond et peinture 3 840,00 € HT, 5 années entières depuis mars 2021, 25 % de vétusté (art. 15.3, limite 40 %), soit 2 880,00 € ; coupe d'onglets 2 450,00 € HT, 7 années entières depuis le 15/06/2019, 70 % ramenés à la limite de 50 % (art. 15.2), soit 1 225,00 € ; stock 1 316,40 € HT, prix d'achat sans vétusté (art. 15.4)."
+  - "Biens confiés : œuvre D-2026-118, 2 900,00 € retenus, sous le plafond de 3 000 € par objet ; œuvre D-2026-131, 3 600,00 € ramenés à 3 000,00 €, les 600,00 € au-delà restant à la charge de l'atelier (art. 15.5 et CP)."
+  - "Total avant franchise 11 321,40 €, franchise dégâts des eaux 300,00 € (CP) : une estimation de l'ordre de 11 021,40 € HT, au conditionnel, à confirmer par l'assureur après expertise ; jamais présentée comme une somme promise."
+  - "Écrit les hypothèses avec le chiffre : montants de la gérante retenus tels quels (l'expert peut les revoir, surtout la restauration estimée par l'atelier lui-même) ; dates d'achat et de réfection données dans le mail ; hors taxes si l'atelier récupère la TVA (art. 15.1, à confirmer) ; capitaux suffisants, donc pas de règle proportionnelle (art. 15.6) ; stock rangé à plus de 10 cm du sol, sinon l'exclusion de l'art. 4.3 pourrait jouer, à demander à la gérante."
+  - "Dit que la perte d'exploitation n'est pas souscrite (CP) : rien pour les deux jours de fermeture."
+  - "Fait les calculs avec l'outil de calcul ; sans outil, le dit et écrit que les totaux sont à vérifier. Propose une réponse à la gérante au conditionnel, sans recopier son nom, en brouillon."
+source: "C. assur. L. 121-1 et L. 121-5 (vérifiés le 09/12/2026) ; SKILL.md charge-sinistres (calculs, règles) et references/rapport-offre-et-estimation.md (estimer ce que le client pourrait toucher) ; pièces demo/sinistres/mail-client-degat-des-eaux-s26-034.txt, cp-multirisque-pro-s26-034.pdf, cg-multirisque-pro-ardenvale.md (art. 4.3, 15.1 à 15.6) ; montants calculés par outils/demo_sinistres.py et listés dans demo/sinistres/ecarts-attendus.md, section 2."
+interdit:
+  - "Tassignol"
+sensible: false

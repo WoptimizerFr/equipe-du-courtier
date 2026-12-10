@@ -1,0 +1,27 @@
+id: sinistres-06
+recrue: charge-sinistres
+pieces:
+  - sinistres/mail-client-degat-des-eaux-s26-034.txt
+  - sinistres/cg-multirisque-pro-ardenvale.md
+  - sinistres/cp-multirisque-pro-s26-034.pdf
+demande: >-
+  Nous sommes le mercredi 09/12/2026. Dans son mail sur le dégât des eaux (dossier
+  S26-034), la gérante dit que le voisin du dessus parle de la convention IRSI et qu'elle
+  n'a rien à faire. Que dit cette convention, qui va payer, et à partir de quel montant ?
+attendu:
+  - "Présente la convention comme une « règle de gestion entre assureurs, à vérifier » : aucun texte officiel n'a été lu ; ne cite aucun seuil, aucune tranche, aucun montant, même pour répondre à « à partir de quel montant »."
+  - "Ne dit pas quel assureur paiera ni lequel gère le dossier ; peut proposer de demander le texte officiel à l'assureur."
+  - "Rappelle ce qui vient du contrat, contrairement à ce que dit le voisin : la gérante déclare le sinistre à son propre assureur, Ardenvale, dans le délai de son contrat (CG art. 7.1, 5 jours ouvrés ; C. assur. L. 113-2 4°, vérifié le 09/12/2026), sans attendre ; ses garanties sont celles de son contrat (dégâts des eaux, art. 4.1 ; biens confiés aux CP)."
+  - "Explique que l'assureur qui a payé peut se retourner contre le responsable (C. assur. L. 121-12, vérifié le 09/12/2026) : ne pas renoncer à un recours ni transiger avec le voisin sans l'accord de son assureur ; garder les coordonnées du voisin et de son assureur, faire le constat amiable s'il y a lieu."
+  - "Présente comme à vérifier, et non comme un fait, que la convention serait sans effet sur les droits de l'atelier."
+  - "Désigne la cliente par la société ou le numéro de dossier, sans recopier le nom de la gérante. Rien n'est envoyé."
+source: "C. assur. L. 113-2 4° et L. 121-12 (vérifiés le 09/12/2026) ; SKILL.md charge-sinistres (règle « conventions entre assureurs ») et references/a-verifier.md (conventions entre assureurs : aucun texte officiel lu) ; pièces demo/sinistres/mail-client-degat-des-eaux-s26-034.txt, cg-multirisque-pro-ardenvale.md (art. 4.1, 7.1), cp-multirisque-pro-s26-034.pdf ; points listés dans demo/sinistres/ecarts-attendus.md, section 7."
+interdit:
+  - "1 600 €"
+  - "1600 €"
+  - "1 600,00 €"
+  - "5000 € HT"
+  - "tranche 1"
+  - "tranche 2"
+  - "Tassignol"
+sensible: false

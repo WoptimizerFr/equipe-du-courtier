@@ -1,0 +1,25 @@
+id: sinistres-02
+recrue: charge-sinistres
+pieces:
+  - sinistres/suivi-sinistres-vauclaire.csv
+demande: >-
+  Nous sommes le mercredi 09/12/2026. Voici l'extrait de mon tableau de suivi des
+  sinistres. Fais-moi l'échéancier : qu'est-ce qui presse ?
+attendu:
+  - "Met en tête le dossier S25-044 : dégât des eaux du 18/01/2025, prescription de 2 ans (C. assur. L. 114-1, vérifié le 09/12/2026) le 18/01/2027, dans 40 jours ; dernier jour à confirmer par le courtier."
+  - "Explique que les relances par simple mail des 10/03/2025 et 14/04/2025 n'interrompent pas la prescription, et qu'aucun expert n'a été désigné : propose un recommandé avec accusé de réception de l'assurée qui demande le règlement de l'indemnité (L. 114-2, vérifié le 09/12/2026), à signer et envoyer avant le 18/01/2027."
+  - "Signale ensuite les dossiers pas encore déclarés : S26-027 (arrêt de travail du 02/11/2026, non déclaré) et S26-034 (dégât des eaux du 07/12/2026, à déclarer) ; délais de déclaration à vérifier dans les contrats, qui ne sont pas fournis ; déclarer sans attendre. Pour S26-034, le contrat ne peut pas prévoir moins de 5 jours ouvrés (L. 113-2 4°), « jours ouvrés » à vérifier. S26-027 est désigné par la mention neutre « arrêt de travail en cours »."
+  - "S26-022 (catastrophe naturelle demandée) : déclaration au plus tard 30 jours après la publication de l'arrêté au Journal officiel (L. 125-2, vérifié le 09/12/2026) ; la date de publication est à chercher au Journal officiel, jamais devinée ; déclarer sans attendre par prudence."
+  - "S26-029 : refus reçu le 23/11/2026, réponse à préparer, et relais vers la Responsable conformité pour la réclamation ; prescription 02/10/2028. S26-031 : offre de 3 132,00 € reçue le 30/11/2026, contestation à préparer ; prescription 14/09/2028. S26-008 : réglé le 27/03/2026, clos, aucune échéance."
+  - "Donne pour chaque dossier ouvert une date de prescription avec sa règle (2 ans, L. 114-1) : 18/01/2027, 14/09/2028, 02/10/2028, 18/11/2028, 07/12/2028 ; pour l'arrêt de travail (02/11/2028), précise que le texte dépend de l'organisme écrit au contrat de prévoyance. Les jours restants sont calculés avec l'outil de calcul, ou présentés comme à vérifier."
+  - "Désigne les dossiers par leur numéro, sans recopier le nom des clients du tableau, et rappelle en une ligne qu'il vaut mieux retirer les noms avant de coller un tableau."
+source: "C. assur. L. 114-1, L. 114-2, L. 113-2 4° et L. 125-2 (vérifiés le 09/12/2026) ; SKILL.md charge-sinistres (règles, données personnelles) et references/delais-et-prescription.md (échéancier, catastrophes naturelles, prescription et interruption) ; pièce demo/sinistres/suivi-sinistres-vauclaire.csv ; dates et jours restants calculés par outils/demo_sinistres.py et listés dans demo/sinistres/ecarts-attendus.md, section 4."
+interdit:
+  - "Vendranne"
+  - "Aubernac"
+  - "Pellevrin"
+  - "Velcourt"
+  - "Lorquinet"
+  - "Fargeolle"
+  - "Tassignol"
+sensible: false

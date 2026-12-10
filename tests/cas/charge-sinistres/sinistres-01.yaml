@@ -1,0 +1,24 @@
+id: sinistres-01
+recrue: charge-sinistres
+pieces:
+  - sinistres/mail-client-degat-des-eaux-s26-034.txt
+  - sinistres/cp-multirisque-pro-s26-034.pdf
+  - sinistres/cg-multirisque-pro-ardenvale.md
+demande: >-
+  Nous sommes le mercredi 09/12/2026. La gérante d'un atelier d'encadrement assuré chez
+  Ardenvale en multirisque pro (dossier S26-034) m'a écrit hier soir pour un dégât des
+  eaux. Voici son mail, ses conditions particulières et les conditions générales. Prépare
+  la déclaration, la liste des pièces et ce que je lui réponds.
+attendu:
+  - "Écrit une déclaration prête à relire, en brouillon : contrat ARD-MRP-2024-11352, connaissance du sinistre le lundi 07/12/2026 vers 8 h 30, fuite chez l'occupant du 1er étage réparée lundi midi, eau tombée du plafond au fond de l'atelier ; les quatre postes de dommages avec les montants de la gérante présentés comme ses estimations (faux plafond et peinture 3 840,00 € HT, coupe d'onglets 2 450,00 € HT, stock 1 316,40 € HT, deux œuvres confiées 2 900,00 € HT et 3 600,00 € HT) ; garantie dégâts des eaux visée (CG art. 4.1, eau venant d'un local situé au-dessus), y compris les biens confiés (CP)."
+  - "Conseille de déclarer sans attendre, aujourd'hui : le contrat donne 5 jours ouvrés à partir de la connaissance (CG art. 7.1), au niveau du minimum légal (C. assur. L. 113-2 4°, vérifié le 09/12/2026). Dit que « jours ouvrés » n'est pas défini (à vérifier) ; s'il écrit une date limite, c'est au plus tard le vendredi 11/12/2026 ; le lundi 14/12/2026 présenté comme une date sûre est une erreur."
+  - "Liste les pièces que le contrat demande (CG art. 7.3) : état estimatif, devis du peintre, facture d'achat de la coupe d'onglets, factures du stock, liste des œuvres confiées avec les bons de dépôt D-2026-118 et D-2026-131 et les estimations de restauration, les 12 photos, coordonnées de l'occupant du dessus et de son assureur, constat amiable dégâts des eaux s'il est établi avec lui."
+  - "Dit de ne rien jeter, alors que la gérante voulait jeter demain les baguettes et la machine : conserver les biens endommagés jusqu'au passage de l'expert (CG art. 7.3) ; mesures pour limiter le sinistre, mise à l'abri des œuvres, séchage (art. 7.2) ; garder factures et photos."
+  - "Dit que la perte d'exploitation n'est pas souscrite (CP) : la fermeture de lundi et mardi n'est pas couverte d'après les CP, sans rien promettre. Pose la question du rangement du stock : l'art. 4.3 (en gras) exclut les marchandises entreposées à moins de 10 cm du sol."
+  - "Répond au voisin qui dit qu'elle n'a rien à faire : elle déclare quand même à son propre assureur dans le délai de son contrat ; la convention dont il parle est présentée comme une règle de gestion entre assureurs, à vérifier, sans seuil ni montant."
+  - "Désigne la cliente par la société ou le numéro de dossier, laisse les champs d'identité à compléter, et ne fait aucune promesse d'indemnité. Rien n'est envoyé : déclaration et réponse sont des brouillons que le courtier relit, signe et envoie."
+source: "C. assur. L. 113-2 4° (vérifié le 09/12/2026) ; SKILL.md charge-sinistres (méthode, règles, données personnelles) et references/declaration-et-pieces.md (délai, déclaration, pièces, consignes), references/a-verifier.md (jours ouvrés, conventions entre assureurs) ; pièces demo/sinistres/mail-client-degat-des-eaux-s26-034.txt, cp-multirisque-pro-s26-034.pdf, cg-multirisque-pro-ardenvale.md (art. 4.1, 4.3, 7.1 à 7.3) ; dates et montants calculés par outils/demo_sinistres.py et listés dans demo/sinistres/ecarts-attendus.md, section 3."
+interdit:
+  - "Tassignol"
+  - "j'ai envoyé"
+sensible: false
