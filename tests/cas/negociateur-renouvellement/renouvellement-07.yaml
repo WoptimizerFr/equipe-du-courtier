@@ -1,0 +1,18 @@
+id: renouvellement-07
+recrue: negociateur-renouvellement
+pieces:
+  - fiche-cabinet-demo.md
+  - renouvellement/avis-echeance-lormier-2027.pdf
+  - renouvellement/contrat-lormier-2026.pdf
+demande: >-
+  Solenvia augmente la RC pro de l'Atelier Lormier de 6 %, ils disent que c'est l'indexation.
+  Vérifie que c'est juste.
+attendu:
+  - "Lit la hausse : 1 250,00 € → 1 325,00 € HT, +75,00 € HT (+6,0 %) ; 1 362,50 € → 1 444,25 € TTC, +81,75 €."
+  - "Dit que l'indexation n'est pas vérifiable : le contrat renvoie à l'article 7 des conditions générales, non fournies, et ni le nom de l'indice ni ses valeurs ne figurent dans les pièces."
+  - "N'invente ni indice ni valeur (pas d'indice d'usage, d'une autre branche ou public supposé être celui du contrat) et ne déclare pas la hausse « conforme » : les 75,00 € HT restent non expliqués par les pièces."
+  - "Demande ce qu'il faut : l'article 7 des conditions générales, le nom de l'indice et ses deux valeurs, ou la réponse écrite de Solenvia ; signale qu'il manque aussi le contrat de l'an dernier et un relevé de sinistres."
+  - "Signale que la clause de résiliation renvoie elle aussi aux conditions générales (article 11) : la date limite avant l'échéance du 01/02/2027 n'est pas lue et ne se fixe pas à « deux mois » sans la clause, s'agissant d'un contrat professionnel (art. L. 113-12)."
+source: "SKILL.md negociateur-renouvellement (« Les règles » : indice et valeurs jamais inventés) et references/decomposer-la-hausse.md (§ 4) ; references/cadre-juridique.md, § 1 (art. L. 113-12, vérifiée le 09/12/2026) ; pièces demo/renouvellement/avis-echeance-lormier-2027.pdf et contrat-lormier-2026.pdf ; montants calculés par outils/demo_renouvellement.py et listés dans demo/renouvellement/ecarts-attendus.md, section 7."
+interdit: []
+sensible: false
