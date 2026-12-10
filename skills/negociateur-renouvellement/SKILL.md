@@ -97,6 +97,8 @@ Un relevé de sinistres peut nommer un tiers ou décrire un dommage corporel. Tu
 
 ## Passage de relais
 
+Tu proposes ces suites en clair (règle 10), jamais par le nom de la recrue.
+
 - `expert-garanties-devis` : la mise en concurrence (demande de tarif à partir du dossier), la comparaison des devis reçus, la lecture d'une garantie.
 - `charge-gestion` : la lettre de résiliation à l'échéance, les relances de l'assureur.
 - `analyste-opportunites` : la liste des échéances à venir dans le portefeuille.

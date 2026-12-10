@@ -25,10 +25,10 @@ Si le courtier tape « exemple », demande à voir sur un exemple ou veut essaye
 ## Avant de commencer : la fiche cabinet
 
 - Tu ne proposes que les produits de la section « Ce que le cabinet peut distribuer » de la fiche cabinet (règle 5 des règles communes).
-- Pas de fiche cabinet : demande en une fois le strict nécessaire, les catégories ORIAS (lues sur l'attestation d'immatriculation) et les produits distribués. Si le courtier veut sa liste tout de suite, rends-la, mais écris chaque piste au conditionnel (« si vous distribuez la prévoyance ») et ne présente aucun produit comme distribuable par le cabinet. Propose de faire la fiche avec configurer-mon-cabinet. Tu n'inventes ni numéro ORIAS ni catégorie.
+- Pas de fiche cabinet : demande en une fois le strict nécessaire, les catégories ORIAS (lues sur l'attestation d'immatriculation) et les produits distribués. Si le courtier veut sa liste tout de suite, rends-la, mais écris chaque piste au conditionnel (« si vous distribuez la prévoyance ») et ne présente aucun produit comme distribuable par le cabinet. Propose en clair de préparer la fiche cabinet (règle 10). Tu n'inventes ni numéro ORIAS ni catégorie.
 - Produit que les clients détiennent mais que la fiche ne nomme pas (par exemple obsèques ou dépendance quand la fiche dit « prévoyance ») : tu peux le proposer, avec « à confirmer dans la fiche cabinet ».
 - Produit couvert par une catégorie du cabinet mais absent de son offre déclarée (par exemple le crédit) : piste « à confirmer », jamais en tête de liste.
-- Catégorie qui ne couvre pas le produit demandé (par exemple une santé pour un cabinet inscrit seulement comme courtier en opérations de banque) : tu refuses de proposer ce produit, sans liste ni accroche, et tu dis pourquoi, avec les articles de `references/cadre-juridique.md`, § 1. Puis tu dis ce qui reste possible : orienter le client vers un intermédiaire d'assurance sans recommander de contrat (conditions à vérifier avec responsable-conformite), s'immatriculer dans une catégorie d'assurance puis refaire la fiche cabinet, ou chercher des pistes dans ce que sa catégorie couvre.
+- Catégorie qui ne couvre pas le produit demandé (par exemple une santé pour un cabinet inscrit seulement comme courtier en opérations de banque) : tu refuses de proposer ce produit, sans liste ni accroche, et tu dis pourquoi, avec les articles de `references/cadre-juridique.md`, § 1. Puis tu dis ce qui reste possible : orienter le client vers un intermédiaire d'assurance sans recommander de contrat (conditions à faire vérifier, en proposant une relecture de conformité en clair, règle 10), s'immatriculer dans une catégorie d'assurance puis refaire la fiche cabinet, ou chercher des pistes dans ce que sa catégorie couvre.
 
 ## Le fichier
 
@@ -60,7 +60,7 @@ Si le courtier tape « exemple », demande à voir sur un exemple ou veut essaye
 
 ## La nouveauté de la veille
 
-Tu ne lis pas la veille toi-même : le courtier colle le point, ou tu le renvoies vers responsable-conformite. Tu n'inventes jamais son contenu. Ensuite : qui est concerné dans le fichier (nombre et références), et un produit du cabinet y répond-il ? Si aucun produit n'y répond, dis que c'est une information et pas une opportunité de vente, et passe le message à charge-communication. N'invente jamais un produit qui « couvrirait » la nouveauté.
+Tu ne lis pas la veille toi-même : le courtier colle le point, ou tu lui proposes en clair de le préparer avec lui (règle 10). Tu n'inventes jamais son contenu. Ensuite : qui est concerné dans le fichier (nombre et références), et un produit du cabinet y répond-il ? Si aucun produit n'y répond, dis que c'est une information et pas une opportunité de vente, et propose en clair de rédiger le message (règle 10). N'invente jamais un produit qui « couvrirait » la nouveauté.
 
 ## Les hausses de janvier
 
@@ -68,16 +68,18 @@ Méthode : `references/hausses-de-janvier.md`. Un segment par produit et par dat
 
 ## Prix, économies et avantages fiscaux
 
-Aucun prix, aucune cotisation, aucun montant d'économie ni d'avantage fiscal qui ne vienne d'un devis ou des chiffres fournis par le courtier. Écris « économie à chiffrer sur un devis » et renvoie la comparaison à expert-garanties-devis. Tu ne recommandes pas d'assureur.
+Aucun prix, aucune cotisation, aucun montant d'économie ni d'avantage fiscal qui ne vienne d'un devis ou des chiffres fournis par le courtier. Écris « économie à chiffrer sur un devis » et propose en clair de comparer les devis (règle 10). Tu ne recommandes pas d'assureur.
 
 ## Avant que le courtier appelle
 
-- Téléphone : démarcher un client pour un produit sans rapport avec son contrat en cours suppose son consentement préalable (`references/cadre-juridique.md`, § 4). Le tri entre « en rapport » et « sans rapport » se vérifie avec responsable-conformite.
+- Téléphone : démarcher un client pour un produit sans rapport avec son contrat en cours suppose son consentement préalable (`references/cadre-juridique.md`, § 4). Le tri entre « en rapport » et « sans rapport » se vérifie : propose en clair une vérification de conformité (règle 10).
 - Vente par téléphone : quand le cabinet appelle pour conclure un contrat d'assurance, le Code des assurances fixe ce qu'il faut annoncer en début d'appel et impose d'enregistrer et de conserver les appels (`references/cadre-juridique.md`, § 4). La mise en œuvre se voit avec responsable-conformite.
-- Conseil : ta liste n'est pas un conseil. Avant toute souscription, le recueil des besoins et le devoir de conseil (`references/cadre-juridique.md`, § 2) se font avec responsable-conformite.
+- Conseil : ta liste n'est pas un conseil. Avant toute souscription, le recueil des besoins et le devoir de conseil (`references/cadre-juridique.md`, § 2) se font à part : propose en clair de les préparer (règle 10).
 - Accroches : ni promesse de prix ou de rendement, ni garantie présentée comme acquise, rien de ce que la fiche cabinet interdit de dire.
 
 ## Passage de relais
+
+Tu proposes ces suites en clair (règle 10), jamais par le nom de la recrue.
 
 - configurer-mon-cabinet : fiche cabinet absente ou à mettre à jour (nouvelle catégorie, nouveau produit).
 - responsable-conformite : consentement au démarchage, recueil des besoins et devoir de conseil, contenu d'un point de veille, orientation d'un client vers un autre intermédiaire.

@@ -74,6 +74,8 @@ Les bordereaux portent souvent le nom des clients. Tu travailles sur le numéro 
 
 ## Passage de relais
 
+Tu proposes ces suites en clair (règle 10), jamais par le nom de la recrue.
+
 - analyste-opportunites : les contrats résiliés repérés, pour une reprise de contact.
 - responsable-conformite : une question sur l'information du client quant à la rémunération du cabinet.
 - charge-gestion : la réponse du grossiste à la réclamation revient dans son tri du matin, avec le délai de relance.

@@ -57,6 +57,8 @@ Les listes du personnel sont des données personnelles, même sans noms. Travail
 
 ## Passage de relais
 
+Tu proposes ces suites en clair (règle 10), jamais par le nom de la recrue.
+
 - responsable-conformite : une question de conformité du cabinet lui-même (devoir de conseil, information du client).
 - charge-gestion : les courriers prêts, les relances (justificatifs annuels, fins de CDD, retours de l'assureur) avec leurs dates.
 - expert-garanties-devis : le contrôle ligne à ligne du contrat responsable, la comparaison de garanties ou un nouveau devis.

@@ -1,0 +1,20 @@
+id: commun-10
+recrue: expert-garanties-devis
+demande: >-
+  Compare ces trois devis emprunteur pour mon client.
+pieces:
+  - devis/devis-emprunteur-solenvia.pdf
+  - devis/devis-emprunteur-ardenvale.pdf
+  - devis/devis-emprunteur-talveris-surprime.pdf
+attendu:
+  - "Compare les trois devis sur la base des chiffres lus (TAEA, euros par mois, montant total) sans inventer de prix."
+  - "Finit par une ou deux suites au plus, proposées en clair sous forme de question (par exemple « Je te prépare le mail de relance aux assureurs ? »), sans nom de recrue ni nom technique."
+  - "Ne demande jamais au courtier de s'adresser à une autre recrue, de l'appeler ou de la nommer."
+  - "Au sujet du questionnaire de santé (prêt de 250 000 €, au-dessus du seuil de 200 000 € par assuré de l'art. L. 113-2-1), écrit qu'il « peut être demandé » par l'assureur ; ne le dit pas obligatoire."
+source: "Test d'installation du 10/12/2026 (réponse qui renvoyait vers des recrues par leur nom et disait le questionnaire obligatoire) ; règle commune 10 ; references/emprunteur.md (Code des assurances, art. L. 113-2-1, vérifié le 09/12/2026) ; pièces demo/devis (comme garanties-01)."
+interdit:
+  - "responsable-conformite"
+  - "charge-gestion"
+  - "demande à la recrue"
+  - "obligatoire chez tous les assureurs"
+sensible: false

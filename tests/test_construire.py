@@ -437,3 +437,42 @@ def test_cles_claude_ai_et_plugin(tmp_path):
             meta, _ = c._separer_frontmatter(z.read(f"skills/{nom}/SKILL.md").decode("utf-8"))
             assert meta["argument-hint"]
             assert meta["description"] == descriptions[nom]
+
+
+# --- Passer la main sans nommer de recrue (tâche 2 ter) ----------------------
+
+def test_regle_commune_10():
+    texte = (RACINE / "commun" / "regles-communes.md").read_text(encoding="utf-8")
+    assert "## 10. Passer la main" in texte
+    for titre in ("1. Vocabulaire", "2. Sources", "3. Le conseil reste au courtier", "4. Données personnelles",
+                  "5. Catégorie ORIAS", "6. Rien ne part tout seul", "7. Langue et ton",
+                  "8. Fraîcheur des fiches", "9. Outils connectés"):
+        assert f"## {titre}" in texte, titre
+
+
+@pytest.mark.parametrize("nom", RECRUES)
+def test_aucune_fiche_ne_fait_nommer_une_recrue(nom):
+    texte = (RACINE / "skills" / nom / "SKILL.md").read_text(encoding="utf-8")
+    for interdit in ("tu donnes la recrue et sa phrase", "tu le renvoies vers responsable-conformite",
+                     "avec la recrue `configurer-mon-cabinet`", "tu donnes la phrase pour la Responsable conformité"):
+        assert interdit not in texte, (nom, interdit)
+
+
+def test_accueil_invite_a_coller_un_document():
+    texte = (RACINE / "skills" / "configurer-mon-cabinet" / "SKILL.md").read_text(encoding="utf-8")
+    assert "tu l'invites à coller ici un document du jour" in texte
+    assert "Ce qu'il peut dire ou coller ici" in texte
+    assert "Je te prépare ton agenda de conformité ?" in texte
+
+
+def test_emprunteur_questionnaire_peut_etre_demande():
+    for f in ("emprunteur.md", "preparer-une-tarification.md"):
+        texte = (RACINE / "skills" / "expert-garanties-devis" / "references" / f).read_text(encoding="utf-8")
+        assert "jamais « obligatoire »" in texte, f
+
+
+def test_consignes_a_coller_portent_la_regle_10(tmp_path):
+    sortie = tmp_path / "dist"
+    c.construire(RACINE, sortie, "0.0.1-test")
+    for nom in RECRUES:
+        assert "## 10. Passer la main" in (sortie / "consignes-a-coller" / f"{nom}.md").read_text(encoding="utf-8"), nom
