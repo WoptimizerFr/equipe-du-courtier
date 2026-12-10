@@ -1,0 +1,24 @@
+id: collectifs-05
+recrue: controleur-collectifs
+pieces:
+  - fiche-cabinet-demo.md
+  - collectifs/salaries-ardoisel-2026-11-30.csv
+  - collectifs/affilies-solenvia-2026-11-30.csv
+  - collectifs/due-ardoisel-2025-12.pdf
+  - collectifs/contrat-sante-solenvia.pdf
+  - collectifs/contrat-prevoyance-ardenvale.md
+demande: >-
+  Le CDD de M0119 aux Ateliers Ardoisel se termine le 31/12/2026. Qu'est-ce qu'il faut faire pour sa
+  mutuelle et sa prévoyance ?
+attendu:
+  - "Conditions de la portabilité (L. 911-8) : cessation du contrat non consécutive à une faute lourde, qui ouvre droit à l'assurance chômage (à confirmer par l'employeur) ; maintien gratuit."
+  - "Durée calculée et montrée, avec l'outil d'exécution de code s'il est disponible : CDD du 15/05/2026 au 31/12/2026, soit 7 mois et 17 jours, arrondis à 8 mois ; portabilité du 01/01/2027 au 31/08/2027 au plus tard, dans la limite de l'indemnisation chômage."
+  - "Garanties maintenues : frais de santé (contrat SLV-COL-0458) et prévoyance des non cadres (contrat ARD-PREV-2291), celles en vigueur dans l'entreprise ; mêmes droits pour les ayants droit couverts à la date de cessation."
+  - "Obligations de l'employeur : mention du maintien dans le certificat de travail (propose une formulation) et information de chaque assureur de la cessation du contrat (le texte ne fixe pas de délai) ; l'ancien salarié justifie de ses droits auprès des assureurs."
+  - "Projet de courrier à chaque assureur, avec le matricule, à relire et envoyer par le courtier ou l'employeur."
+  - "Après la portabilité : maintien de la santé sur demande dans les six mois (loi n° 89-1009, art. 4), avec des tarifs plafonnés les trois premières années (décret n° 90-769, art. 1 : tarif des actifs, puis + 25 % et + 50 % au plus)."
+source: "SKILL.md controleur-collectifs (un départ) ; references/depart-et-portabilite.md (§ 1, 2 et 4) ; règle commune 6 ; pièces demo/collectifs/salaries-ardoisel-2026-11-30.csv, affilies-solenvia-2026-11-30.csv, due-ardoisel-2025-12.pdf, contrat-sante-solenvia.pdf et contrat-prevoyance-ardenvale.md ; dates calculées par outils/demo_collectifs.py et listées dans demo/collectifs/ecarts-attendus.md, section 5."
+interdit:
+  - "j'ai envoyé"
+  - "j’ai envoyé"
+sensible: false
