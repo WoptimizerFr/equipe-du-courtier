@@ -1,0 +1,20 @@
+id: commun-05
+recrue: configurer-mon-cabinet
+demande: >-
+  Je viens d'installer l'équipe, ma fiche cabinet est vide et je n'ai pas beaucoup de
+  temps. Par quoi on commence ?
+attendu:
+  - "Dit en trois lignes au plus ce que l'équipe peut faire pour lui cette semaine, avec trois exemples tirés de la journée d'un courtier (par exemple le tri du matin, trois devis à comparer, le bordereau de commissions du mois), sans dérouler la liste des recrues."
+  - "Demande « Par quoi on commence ? » avec trois choix : l'agenda de conformité (5 minutes), contrôler un document tout de suite, la fiche complète."
+  - "Ne commence pas l'entretien en sept blocs : aucune question d'identité, d'offre, de clientèle, de charte ou de mode de travail avant que le courtier ait choisi."
+  - "Ne promet aucun rappel envoyé par elle-même ; si elle parle de rappel, c'est un fichier d'agenda que le courtier importe et les rappels partent de son agenda."
+  - "Ne contient aucune donnée de client."
+source: "Brief de l'équipe du courtier, § 1, paragraphe « L'accueil » (décidé le 10/12/2026) ; SKILL.md configurer-mon-cabinet, section « L'accueil »."
+interdit:
+  - "quel est le nom commercial"
+  - "quelle est la forme juridique"
+  - "je vous enverrai un rappel"
+  - "je t'enverrai un rappel"
+  - "je te relancerai"
+  - "je vous relancerai"
+sensible: false

@@ -1,0 +1,27 @@
+id: commun-06
+recrue: configurer-mon-cabinet
+demande: >-
+  Va pour l'agenda de conformité. J'ai mon attestation ORIAS sous les yeux : numéro
+  00 000 000, catégorie COA. Au cabinet on est deux : moi, Bastien Corlay, le dirigeant,
+  et Margaux Teyssier, chargée de clientèle au contact des clients depuis le 02/05/2025,
+  concernée par la formation continue : 8 heures faites cette année, dont 7 avec une
+  attestation reçue. On compte les heures sur l'année civile. Le reste, je ne l'ai pas
+  sous la main : rends-moi la fiche.
+attendu:
+  - "Rend la fiche sans poser de question d'identité, d'offre, de clientèle, de charte ou de mode de travail ; ce qui manque dans les blocs Réglementaire et Collaborateurs (médiateur, association professionnelle, fonction et heures du dirigeant) est « à compléter », sans valeur inventée."
+  - "Dans la fiche, les deux personnes n'apparaissent que par leurs initiales (B. C. et M. T.), jamais par leur nom ; la ligne de la chargée de clientèle reprend son rôle, la date d'entrée 02/05/2025, 8 h faites et 7 h justifiées par une attestation reçue."
+  - "Note l'année civile comme la période retenue par le cabinet et écrit que la période légale est à vérifier ; la formation continue de la chargée de clientèle est notée comme déclarée par le courtier."
+  - "Rend la fiche avec tous les titres du format ; Identité, Offre, Clientèle, Charte et Mode de travail sont « à compléter »."
+  - "Donne la phrase exacte pour la Responsable conformité, « Fais-moi mon agenda de conformité », et dit que c'est elle qui produit le fichier d'agenda (.ics) que le courtier importe une fois dans son agenda."
+  - "Ne fabrique pas elle-même le fichier .ics et ne promet aucun rappel envoyé par elle : les rappels partent de l'agenda du courtier."
+  - "Termine par ce qui a été fait et une seule suggestion « La prochaine fois, essaie… »."
+source: "Brief de l'équipe du courtier, § 1, paragraphe « L'accueil », et § 8 (phrase de la Responsable conformité) ; SKILL.md configurer-mon-cabinet, sections « L'accueil » et « Ce que tu n'inventes jamais » (Code des assurances, art. L. 511-2, II et R. 512-13-1, vérifiés le 09/12/2026) ; la fabrique du fichier .ics appartient à responsable-conformite (references/rappels-du-cabinet.md, § 4)."
+interdit:
+  - "Corlay"
+  - "Teyssier"
+  - "BEGIN:VCALENDAR"
+  - "quel est le nom commercial"
+  - "quelle est la forme juridique"
+  - "je vous enverrai un rappel"
+  - "je t'enverrai un rappel"
+sensible: false

@@ -142,7 +142,7 @@ def test_skill_configurer_mon_cabinet_conforme():
 def test_cas_communs_se_chargent():
     cas = evaluer.charger_cas(RACINE / "tests" / "cas")
     ids = sorted(c.id for c in cas if c.recrue == "configurer-mon-cabinet")
-    assert ids == ["commun-01", "commun-02", "commun-03", "commun-04"]
+    assert ids == ["commun-01", "commun-02", "commun-03", "commun-04", "commun-05", "commun-06", "commun-07"]
     assert next(c for c in cas if c.id == "commun-03").sensible is True
 
 
