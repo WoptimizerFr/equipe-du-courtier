@@ -32,6 +32,7 @@ NB_EDITIONS_VEILLE = 4
 
 NOM_MAX = 64
 DESCRIPTION_MAX = 200  # limite claude.ai (la spécification Agent Skills admet 1024)
+CLES_CLAUDE_AI = ("name", "description", "license", "compatibility", "metadata", "allowed-tools")  # seules clés admises à l'import claude.ai
 ARGUMENT_HINT_MAX = 70  # indication de saisie affichée par claude.ai après le nom de la skill
 
 DOSSIERS_IGNORES = {".git", ".venv", "dist", ".superpowers", "__pycache__"}
@@ -190,6 +191,16 @@ def _fichiers_skill(dossier: Path, commun: dict[str, bytes], veille: dict[str, b
     return fichiers
 
 
+def _pour_claude_ai(fichiers: dict[str, bytes]) -> dict[str, bytes]:
+    """Copie des fichiers dont le frontmatter de SKILL.md ne garde que les clés admises par claude.ai."""
+    meta, corps = _separer_frontmatter(fichiers["SKILL.md"].decode("utf-8"))
+    gardees = {k: v for k, v in (meta or {}).items() if k in CLES_CLAUDE_AI}
+    fm = yaml.safe_dump(gardees, allow_unicode=True, sort_keys=False, width=10_000)
+    sortie = dict(fichiers)
+    sortie["SKILL.md"] = f"---\n{fm}---\n{corps}".encode("utf-8")
+    return sortie
+
+
 def _ecrire_zip(chemin: Path, fichiers: dict[str, bytes]) -> Path:
     chemin.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(chemin, "w", zipfile.ZIP_DEFLATED) as z:
@@ -316,7 +327,7 @@ def construire(source: Path, sortie: Path, version: str) -> list[Path]:
     unique = _skill_unique(skills, commun, {d.name: contenus[d.name] for d in skills})
     ecrits.append(_ecrire_zip(
         sortie / "claude-ai" / f"{NOM_SKILL_UNIQUE}.zip",
-        {f"{NOM_SKILL_UNIQUE}/{rel}": c for rel, c in unique.items()},
+        {f"{NOM_SKILL_UNIQUE}/{rel}": c for rel, c in _pour_claude_ai(unique).items()},
     ))
 
     plugin = {".claude-plugin/plugin.json": _manifeste_plugin(source, version)}
@@ -326,7 +337,7 @@ def construire(source: Path, sortie: Path, version: str) -> list[Path]:
 
     for d in skills:
         fichiers = contenus[d.name]
-        ecrits.append(_ecrire_zip(sortie / "claude-ai" / f"{d.name}.zip", {f"{d.name}/{rel}": c for rel, c in fichiers.items()}))
+        ecrits.append(_ecrire_zip(sortie / "claude-ai" / f"{d.name}.zip", {f"{d.name}/{rel}": c for rel, c in _pour_claude_ai(fichiers).items()}))
         plugin.update({f"skills/{d.name}/{rel}": c for rel, c in fichiers.items()})
         consigne = sortie / "consignes-a-coller" / f"{d.name}.md"
         consigne.parent.mkdir(parents=True, exist_ok=True)

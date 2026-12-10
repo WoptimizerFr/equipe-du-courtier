@@ -168,7 +168,8 @@ def test_zip_unique(tmp_path):
     with zipfile.ZipFile(chemin) as z:
         z.extractall(tmp_path / "ex")
     racine = tmp_path / "ex" / "equipe-du-courtier"
-    assert c.verifier_skill(racine) == []
+    # argument-hint est retiré des ZIP claude-ai (clé refusée à l'import)
+    assert c.verifier_skill(racine) == ["SKILL.md : argument-hint manquant"]
     texte = (racine / "SKILL.md").read_text(encoding="utf-8")
     for skill in ("responsable-conformite", "assistant-devis"):
         assert f"references/{skill}/fiche-de-poste.md" in texte
@@ -403,7 +404,7 @@ def test_paquets_du_depot(tmp_path):
         z.extractall(tmp_path / "ex")
     racine = tmp_path / "ex" / "equipe-du-courtier"
     meta, corps = c._separer_frontmatter((racine / "SKILL.md").read_text(encoding="utf-8"))
-    assert meta["argument-hint"] and len(meta["argument-hint"]) <= c.ARGUMENT_HINT_MAX
+    assert "argument-hint" not in meta
     assert "references/configurer-mon-cabinet/fiche-de-poste.md" in corps
     assert "## Premier usage" in corps and "## Essayer sur un exemple" in corps
     assert (racine / "SKILL.md").is_file()
@@ -417,3 +418,22 @@ def test_paquets_du_depot(tmp_path):
         assert f"references/{nom}/exemple.md" in fiche
         consigne = (sortie / "consignes-a-coller" / f"{nom}.md").read_text(encoding="utf-8")
         assert "Cas inventé pour essayer la recrue" in consigne
+
+
+def test_cles_claude_ai_et_plugin(tmp_path):
+    sortie = tmp_path / "dist"
+    c.construire(RACINE, sortie, "0.0.1-test")
+    descriptions = {}
+    for zip_claude in sorted((sortie / "claude-ai").glob("*.zip")):
+        with zipfile.ZipFile(zip_claude) as z:
+            nom_skill = [n for n in z.namelist() if n.endswith("/SKILL.md") and n.count("/") == 1]
+            assert len(nom_skill) == 1, zip_claude.name
+            meta, _ = c._separer_frontmatter(z.read(nom_skill[0]).decode("utf-8"))
+        assert set(meta) <= set(c.CLES_CLAUDE_AI), (zip_claude.name, set(meta))
+        descriptions[zip_claude.stem] = meta["description"]
+    assert len(descriptions) == 12
+    with zipfile.ZipFile(sortie / "plugin" / "equipe-courtier-0.0.1-test.zip") as z:
+        for nom in RECRUES:
+            meta, _ = c._separer_frontmatter(z.read(f"skills/{nom}/SKILL.md").decode("utf-8"))
+            assert meta["argument-hint"]
+            assert meta["description"] == descriptions[nom]
