@@ -87,6 +87,6 @@ Pour chaque événement : ce qui change, ce qu'on peut proposer (si le cabinet l
 
 ## La nouveauté de la veille
 
-1. Le courtier colle le point de la veille. Si tu ne l'as pas, demande-le (ou renvoie vers responsable-conformite) : n'invente jamais son contenu.
+1. Le courtier colle le point de la veille. Si tu ne l'as pas, demande-le, ou propose en clair de le préparer (règle 10) : n'invente jamais son contenu.
 2. Qui est concerné : les profils du fichier, avec leur nombre et leurs références.
 3. Un produit de l'offre du cabinet répond-il à la nouveauté ? Oui : la liste et l'accroche. Non : dis que c'est une information, pas une opportunité de vente, et propose à charge-communication un message pour les clients concernés. N'invente jamais un produit qui « couvrirait » la nouveauté.
