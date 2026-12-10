@@ -18,10 +18,10 @@ import construire as c  # noqa: E402
 DESCRIPTION = "Prépare les contrôles de conformité du cabinet. À utiliser avant un rendez-vous."
 
 
-def ecrire_skill(dossier: Path, name: str, description: str = DESCRIPTION, corps: str = "Corps.\n") -> Path:
+def ecrire_skill(dossier: Path, name: str, description: str = DESCRIPTION, corps: str = "Corps.\n", hint: str = "colle ton document") -> Path:
     dossier.mkdir(parents=True, exist_ok=True)
     (dossier / "SKILL.md").write_text(
-        f"---\nname: {name}\ndescription: {description}\n---\n\n{corps}", encoding="utf-8"
+        f"---\nname: {name}\ndescription: {description}\nargument-hint: {hint}\n---\n\n{corps}", encoding="utf-8"
     )
     return dossier
 
@@ -63,9 +63,10 @@ def test_skill_sans_frontmatter_refusee(tmp_path):
     dossier.mkdir()
     (dossier / "SKILL.md").write_text("# Titre\n\nTexte sans en-tête.\n", encoding="utf-8")
     erreurs = c.verifier_skill(dossier)
-    assert len(erreurs) == 2
+    assert len(erreurs) == 3
     assert any("name" in e for e in erreurs)
     assert any("description" in e for e in erreurs)
+    assert any("argument-hint" in e for e in erreurs)
 
 
 def test_skill_sans_fichier_skill_md(tmp_path):
@@ -335,3 +336,84 @@ def test_reecriture_liens_ponctuation_finale():
         "(references/s/fiche.md) puis references/s/veille/2026-01-05.md;\n"
     )
     assert c._reecrire_liens(entree, "s", commun) == attendu
+
+
+# --- Essayer sans rien configurer (tâche 2 bis) ------------------------------
+
+RECRUES = sorted(p.name for p in (RACINE / "skills").iterdir() if (p / "SKILL.md").is_file())
+RECRUES_AVEC_EXEMPLE = [r for r in RECRUES if r != "configurer-mon-cabinet"]
+RE_MAIL = __import__("re").compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+
+
+def test_argument_hint_obligatoire(tmp_path):
+    dossier = tmp_path / "x"
+    dossier.mkdir()
+    (dossier / "SKILL.md").write_text(
+        f"---\nname: x\ndescription: {DESCRIPTION}\n---\n\nCorps.\n", encoding="utf-8"
+    )
+    assert c.verifier_skill(dossier) == ["SKILL.md : argument-hint manquant"]
+
+
+def test_argument_hint_longueur(tmp_path):
+    assert c.verifier_skill(ecrire_skill(tmp_path / "a", "a", hint="d" * 70)) == []
+    erreurs = c.verifier_skill(ecrire_skill(tmp_path / "b", "b", hint="d" * 71))
+    assert erreurs == ["SKILL.md : argument-hint trop long (71 caractères, 70 au plus)"]
+
+
+def test_recrues_du_depot_ont_un_argument_hint():
+    assert len(RECRUES) == 11
+    for nom in RECRUES:
+        assert c.verifier_skill(RACINE / "skills" / nom) == [], nom
+
+
+@pytest.mark.parametrize("nom", RECRUES_AVEC_EXEMPLE)
+def test_exemple_de_chaque_recrue(nom):
+    dossier = RACINE / "skills" / nom
+    exemple = dossier / "references" / "exemple.md"
+    assert exemple.is_file()
+    assert exemple.stat().st_size <= 4096
+    texte = exemple.read_text(encoding="utf-8")
+    assert texte.startswith("# Cas inventé pour essayer la recrue")
+    assert "Cabinet, clients, assureurs et chiffres sont fictifs." in texte
+    assert "Demande du courtier : «" in texte
+    fiche = (dossier / "SKILL.md").read_text(encoding="utf-8")
+    assert "references/exemple.md" in fiche
+    assert "Pour ton propre cas, colle ton document." in fiche
+    assert "## Essayer sur un exemple" in fiche
+    # aucun mot « agent » (hors « agent général »), aucune adresse mail réelle
+    assert c.RE_AGENT.search(texte) is None
+    for mail in RE_MAIL.findall(texte):
+        assert mail.endswith((".example", ".invalid")), mail
+
+
+def test_configurer_mon_cabinet_n_impose_plus_l_accueil():
+    texte = (RACINE / "skills" / "configurer-mon-cabinet" / "SKILL.md").read_text(encoding="utf-8")
+    assert "tu sautes l'accueil : c'est le parcours de la fiche complète" not in texte
+    assert "Essayer tout de suite, sans rien configurer" in texte
+    assert "Contrôler un document tout de suite" not in texte
+    assert "| Sans document |" in texte
+    assert "`charge-gestion`" in texte
+
+
+def test_paquets_du_depot(tmp_path):
+    sortie = tmp_path / "dist"
+    c.construire(RACINE, sortie, "0.0.1-test")
+    chemin = sortie / "claude-ai" / "equipe-du-courtier.zip"
+    with zipfile.ZipFile(chemin) as z:
+        z.extractall(tmp_path / "ex")
+    racine = tmp_path / "ex" / "equipe-du-courtier"
+    meta, corps = c._separer_frontmatter((racine / "SKILL.md").read_text(encoding="utf-8"))
+    assert meta["argument-hint"] and len(meta["argument-hint"]) <= c.ARGUMENT_HINT_MAX
+    assert "references/configurer-mon-cabinet/fiche-de-poste.md" in corps
+    assert "## Premier usage" in corps and "## Essayer sur un exemple" in corps
+    assert (racine / "SKILL.md").is_file()
+    with zipfile.ZipFile(sortie / "plugin" / "equipe-courtier-0.0.1-test.zip") as z:
+        noms_plugin = set(z.namelist())
+    for nom in RECRUES_AVEC_EXEMPLE:
+        assert f"skills/{nom}/references/exemple.md" in noms_plugin
+        # skill unique : le lien de la fiche est réécrit vers le dossier de la recrue
+        assert (racine / "references" / nom / "exemple.md").is_file()
+        fiche = (racine / "references" / nom / "fiche-de-poste.md").read_text(encoding="utf-8")
+        assert f"references/{nom}/exemple.md" in fiche
+        consigne = (sortie / "consignes-a-coller" / f"{nom}.md").read_text(encoding="utf-8")
+        assert "Cas inventé pour essayer la recrue" in consigne

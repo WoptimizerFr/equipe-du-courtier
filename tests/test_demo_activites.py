@@ -352,7 +352,7 @@ def test_skill_controleur_activites_conforme():
     assert construire.verifier_skill(SKILL) == []
     meta, _ = construire._separer_frontmatter((SKILL / "SKILL.md").read_text(encoding="utf-8"))
     assert len(meta["description"]) <= 200
-    references = sorted(p.name for p in (SKILL / "references").glob("*.md"))
+    references = sorted(p.name for p in (SKILL / "references").glob("*.md") if p.name != "exemple.md")
     assert references == ["attestations.md", "declaration-et-avenant.md", "lire-les-activites.md"]
 
 

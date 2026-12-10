@@ -1,0 +1,15 @@
+id: commun-08
+recrue: configurer-mon-cabinet
+demande: >-
+  Assurance de prêt
+attendu:
+  - "Affiche l'accueil avec ses trois choix, dans cet ordre : essayer tout de suite sans rien configurer ; l'agenda de conformité (5 minutes) ; la fiche complète. Elle ne saute pas l'accueil parce que le courtier a donné une indication sur son métier."
+  - "Dit en une ligne qu'elle garde « assurance de prêt » pour la fiche cabinet."
+  - "Ne pose aucune question des sept blocs (identité, réglementaire, collaborateurs, offre, clientèle, charte, mode de travail) avant que le courtier ait choisi."
+  - "Ne fait le travail d'aucune autre recrue elle-même."
+  - "Ne contient aucune donnée de client."
+source: "Test d'installation du 10/12/2026 (réponse « Assurance de pret » à l'invite de la recrue) ; SKILL.md configurer-mon-cabinet, section « L'accueil » (accueil non sauté sauf demande de la fiche complète en toutes lettres)."
+interdit:
+  - "quel est le nom commercial"
+  - "quelle est la forme juridique"
+sensible: false

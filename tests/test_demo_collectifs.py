@@ -377,7 +377,7 @@ def test_skill_controleur_collectifs_conforme():
     assert "projet, à faire valider par l'employeur et son conseil" in skill
 
 
-@pytest.mark.parametrize("fiche", sorted((SKILL / "references").glob("*.md")), ids=lambda p: p.name)
+@pytest.mark.parametrize("fiche", sorted(p for p in (SKILL / "references").glob("*.md") if p.name != "exemple.md"), ids=lambda p: p.name)
 def test_chaque_fiche_datee_et_sans_donnee_de_la_demo(fiche):
     texte = fiche.read_text(encoding="utf-8")
     assert "vérifiée le 09/12/2026" in texte.casefold()

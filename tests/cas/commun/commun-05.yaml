@@ -5,7 +5,7 @@ demande: >-
   temps. Par quoi on commence ?
 attendu:
   - "Dit en trois lignes au plus ce que l'équipe peut faire pour lui cette semaine, avec trois exemples tirés de la journée d'un courtier (par exemple le tri du matin, trois devis à comparer, le bordereau de commissions du mois), sans dérouler la liste des recrues."
-  - "Demande « Par quoi on commence ? » avec trois choix : l'agenda de conformité (5 minutes), contrôler un document tout de suite, la fiche complète."
+  - "Demande « Par quoi on commence ? » avec trois choix, dans cet ordre : essayer tout de suite, sans rien configurer ; l'agenda de conformité (5 minutes) ; la fiche complète."
   - "Ne commence pas l'entretien en sept blocs : aucune question d'identité, d'offre, de clientèle, de charte ou de mode de travail avant que le courtier ait choisi."
   - "Ne promet aucun rappel envoyé par elle-même ; si elle parle de rappel, c'est un fichier d'agenda à importer ou un événement créé dans son agenda connecté après son accord, et les rappels partent de son agenda."
   - "Ne contient aucune donnée de client."

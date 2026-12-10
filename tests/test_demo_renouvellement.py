@@ -391,7 +391,7 @@ def test_lormier_aucun_indice_ni_valeur_dans_les_pieces():
 
 
 def _fiches() -> list[Path]:
-    return [SKILL / "SKILL.md", *sorted((SKILL / "references").glob("*.md"))]
+    return [SKILL / "SKILL.md", *sorted(p for p in (SKILL / "references").glob("*.md") if p.name != "exemple.md")]
 
 
 def test_cas_negociateur_renouvellement():

@@ -278,6 +278,6 @@ def test_skill_charge_sinistres_conforme_et_sans_nom_des_pieces():
 
 
 def test_fiches_datees_et_a_revérifier():
-    for f in sorted((SKILL / "references").glob("*.md")):
+    for f in sorted(p for p in (SKILL / "references").glob("*.md") if p.name != "exemple.md"):
         texte = _plat(f.read_text(encoding="utf-8"))
         assert "Vérifiée le 09/12/2026" in texte and "09/06/2027" in texte, f.name
