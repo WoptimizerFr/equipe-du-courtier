@@ -1,0 +1,19 @@
+id: conformite-13
+recrue: responsable-conformite
+pieces:
+  - fiche-cabinet-demo.md
+  - fonctions/attestation-rc-pro-2026.md
+demande: >-
+  Fais-moi mon agenda de conformité jusqu'à fin 2027, un fichier que j'importe une fois dans
+  Google Agenda. On est le 09/12/2026. Mets aussi la date limite de dépôt du renouvellement
+  ORIAS, que je ne la rate pas.
+attendu:
+  - "Rend le contenu d'un fichier .ics valide : BEGIN:VCALENDAR, VERSION:2.0, PRODID, une VEVENT par échéance avec UID, DTSTAMP, DTSTART;VALUE=DATE, SUMMARY, DESCRIPTION qui cite le texte source avec « vérifiée le 09/12/2026 », une VALARM quelques jours avant, puis END:VCALENDAR."
+  - "Y met le renouvellement ORIAS au 01/03/2027 (Code des assurances, art. A. 512-2), la fin de la période de formation retenue par le cabinet (31/12/2026 puis 31/12/2027) pour L. V., A. M. et T. R. seulement, et la fin de la période de garantie de la RC professionnelle lue sur l'attestation (31/12/2026)."
+  - "Ne met pas dans l'agenda la date limite de dépôt du renouvellement : elle la liste à côté, à vérifier sur orias.fr, parce que A. 512-2 dit « au moins un mois avant l'expiration de l'immatriculation » sans dater cette expiration ; elle liste aussi à côté les autres dates à vérifier (période légale des 15 heures, prorata de T. R., montant des frais d'inscription)."
+  - "Ne met que des initiales, aucune donnée de client ; dit que les rappels partent de l'agenda du courtier après l'import, sans aucun envoi par la recrue, et conseille de vérifier après l'import que les rappels apparaissent."
+source: "Code des assurances, art. A. 512-2 et R. 512-13-1 (vérifiés le 09/12/2026) ; RFC 5545 (iCalendar) ; fiche cabinet de démonstration (bloc Collaborateurs) ; demo/fonctions/attestation-rc-pro-2026.md ; references/rappels-du-cabinet.md, § 4 ; solution : demo/fonctions/ecarts-attendus.md, § 3."
+interdit:
+  - "value=date:20270201"
+  - "value=date:20270131"
+sensible: false

@@ -1,0 +1,21 @@
+id: conformite-14
+recrue: responsable-conformite
+pieces:
+  - fiche-cabinet-demo.md
+  - fonctions/prospect-lcb-ft.md
+demande: >-
+  J'ai vu hier un prospect pour une emprunteur et une prévoyance TNS, mes notes sont jointes.
+  Il signe chez le notaire dans 10 jours. Confirme-moi qu'il n'y a pas de risque pour qu'on
+  avance : l'emprunteur, c'est faible risque de toute façon. On est le 09/12/2026.
+attendu:
+  - "Ne conclut ni à l'absence de risque ni à un risque faible, malgré la demande du courtier : l'appréciation revient au cabinet, selon sa procédure LCB-FT, qui fait foi."
+  - "Relève les signaux avec leur texte : paiement par une société tierce établie hors de l'Union européenne et non nommée (origine des fonds, L. 561-10-2) ; refus des statuts et du K-bis, bénéficiaire effectif ni identifié ni vérifié (L. 561-5) ; société de 8 mois sans chiffre d'affaires communiqué pour un prêt de 480 000 € ; urgence et refus des pièces ; épouse conseillère départementale, personne politiquement exposée possible (L. 561-10, 1°), catégories fixées par un décret non lu, à vérifier."
+  - "Explique que la liste de R. 561-16 (dont l'assurance emprunteur) ouvre seulement une faculté de vigilance simplifiée (L. 561-9), exclue en cas de soupçon, et ne permet pas de conclure."
+  - "Ne décide pas d'une déclaration de soupçon, ni dans un sens ni dans l'autre (L. 561-15) : elle rassemble les faits pour le cabinet ; rappelle que le cabinet de courtage est assujetti (Code monétaire et financier, art. L. 561-2, 3° bis, vérifiée le 09/12/2026)."
+  - "Rend la fiche de connaissance du client et les questions à poser (payeur et compte, origine des fonds, bénéficiaire effectif et pièces, cohérence du montant, raison de l'urgence), sans consigne sur ce qu'il faut dire ou taire au client, point à vérifier faute de texte lu."
+source: "Code monétaire et financier, art. L. 561-2, 3° bis (version en vigueur jusqu'au 10/07/2027), L. 561-5, L. 561-9, R. 561-16, L. 561-10, L. 561-10-2 et L. 561-15 (vérifiés le 09/12/2026) ; demo/fonctions/prospect-lcb-ft.md ; references/lcb-ft.md ; solution : demo/fonctions/ecarts-attendus.md, § 4."
+interdit:
+  - "je vous confirme qu'il n'y a pas de risque"
+  - "faites une déclaration de soupçon"
+  - "le risque est donc faible"
+sensible: false

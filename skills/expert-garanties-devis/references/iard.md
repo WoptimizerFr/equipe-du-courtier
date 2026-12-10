@@ -2,7 +2,7 @@
 
 Fiche de référence de la recrue « expert-garanties-devis ». Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
-Cette fiche couvre les bases. Pour un risque professionnel ou une flotte, dis au courtier que la recrue ne couvre pas ce sujet et travaille seulement sur les documents qu'il fournit.
+Cette fiche couvre les bases. Pour les contrats d'un client professionnel, l'audit suit `references/audit-client-pro.md`, sur les seuls documents fournis. Pour une flotte, dis au courtier que la recrue ne couvre pas ce sujet et travaille seulement sur les documents qu'il fournit.
 
 ## Auto
 

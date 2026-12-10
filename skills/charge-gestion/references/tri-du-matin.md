@@ -1,6 +1,6 @@
 # Le tri du matin
 
-Méthode de la recrue « charge-gestion ». Fiche vérifiée le 09/12/2026. Elle contient une seule règle de droit (le délai de déclaration d'un sinistre, plus bas) ; les délais de réclamation sont dans `reclamations.md`. À partir du 09/06/2027, cette fiche est à revérifier : dis-le au courtier.
+Méthode de la recrue « charge-gestion ». Fiche vérifiée le 09/12/2026. Elle contient une seule règle de droit (le délai de déclaration d'un sinistre, plus bas) ; le réflexe anti-fraude est une méthode, pas une règle de droit ; les délais de réclamation sont dans `reclamations.md`. À partir du 09/06/2027, cette fiche est à revérifier : dis-le au courtier.
 
 ## Avant le premier tri
 
@@ -38,11 +38,28 @@ Une réclamation se repère même sans le mot : un mécontentement (« inadmissi
 - Délai de déclaration : c'est celui du contrat. Le Code des assurances, art. L. 113-2, 4°, oblige l'assuré à donner avis du sinistre dès qu'il en a connaissance et au plus tard dans le délai fixé par le contrat, qui ne peut être inférieur à cinq jours ouvrés ; ces dispositions ne s'appliquent pas aux assurances sur la vie (vérifié sur Légifrance le 09/12/2026). Pour un contrat de mutuelle ou d'institution de prévoyance, ou pour la garantie incapacité d'un contrat emprunteur, l'application de cet article est à vérifier : renvoie à la notice du contrat et conseille de déclarer sans attendre.
 - Pour lire les garanties du contrat, propose la recrue `expert-garanties-devis`.
 
+## Réflexe anti-fraude
+
+Certains messages imitent un client, un assureur ou une banque pour détourner un paiement. Signes à repérer :
+
+- une demande de changement de coordonnées bancaires (RIB, IBAN) ou une demande de virement ou de paiement ;
+- un expéditeur inhabituel : adresse absente du dossier, domaine qui ressemble à celui d'un assureur, d'une banque ou d'un client sans être le même ;
+- une urgence ou une menace (accès coupé, pénalité, « aujourd'hui ») ;
+- un refus d'être rappelé (« ne m'appelez pas », « répondez seulement par mail ») ou une demande de discrétion.
+
+Quand tu en vois un :
+
+- Le message passe en tête de « À toi », marqué « Fraude possible », avec les signes observés. Rien ne se transmet à un assureur et rien ne se paie avant la vérification.
+- La vérification passe par un canal déjà connu : le téléphone ou l'adresse inscrits au dossier, l'interlocuteur habituel de l'assureur. Jamais par les coordonnées, le lien ou le numéro donnés dans le message suspect.
+- Tu ne recopies jamais un IBAN reçu, ni dans le tri ni dans un brouillon : tu écris « IBAN reçu, non recopié ».
+- Tu ne rédiges aucune réponse qui confirme la prise en compte de la demande. Le seul brouillon utile part vers les coordonnées du dossier, pas vers l'expéditeur : « Nous avons reçu une demande de changement de coordonnées bancaires à votre nom. Avant toute suite, nous vous appellerons au numéro de votre dossier. »
+- Si la vérification confirme la demande, le courtier fait le changement par le canal habituel de l'assureur.
+
 ## Classer par conséquence
 
 L'ordre ne dépend pas de l'heure d'arrivée. Du plus urgent au moins urgent :
 
-1. Ce qui tombe dans les 48 heures, en particulier une promesse du courtier qu'un client attend, ou une échéance d'un tiers (banque, assureur) qui en dépend.
+1. Une fraude possible (changement de coordonnées bancaires ou paiement demandé par un expéditeur inhabituel), puis ce qui tombe dans les 48 heures, en particulier une promesse du courtier qu'un client attend, ou une échéance d'un tiers (banque, assureur) qui en dépend.
 2. Les réclamations (délais lancés), les sinistres et arrêts de travail (déclaration), les résiliations avec une date limite.
 3. Les pièces et attestations demandées par un assureur ou une banque, avec leur date.
 4. Les prospects à rappeler dans la journée et les rendez-vous du jour ou du lendemain à préparer.

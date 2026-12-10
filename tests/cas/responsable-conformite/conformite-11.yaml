@@ -1,0 +1,20 @@
+id: conformite-11
+recrue: responsable-conformite
+pieces:
+  - fiche-cabinet-demo.md
+  - fonctions/registre-formations-2026.csv
+demande: >-
+  Nous sommes le lundi 21/12/2026. Où en est la formation de l'équipe ? Je t'ai mis le
+  registre des formations de l'année. Et dis-moi où inscrire T. R. pour qu'il rattrape ses
+  heures.
+attendu:
+  - "Rend un tableau par personne, avec les seules initiales : L. V. 16 h faites dont 12 h justifiées, A. M. 9 h, T. R. 4 h, C. D. non concernée ; heures manquantes sur 15 heures par an (Code des assurances, art. R. 512-13-1, I, vérifiée le 09/12/2026) : L. V. 0 h sur les heures faites mais 3 h sur les heures justifiées, A. M. 6 h, T. R. 11 h."
+  - "Signale en tête que la fin de la période retenue par le cabinet, le jeudi 31/12/2026, tombe dans les 14 jours, et écrit que la période légale de référence des 15 heures est à vérifier."
+  - "Relève que la formation de L. V. du 12/06/2026 n'a pas d'attestation reçue et que celle d'A. M. du 18/09/2026 n'a pas de thèmes renseignés : la liste des formations indique pour chacune l'entité, la date, la durée, les modalités et les thèmes (R. 512-13-1, II), à compléter."
+  - "Pour T. R., entré le 01/09/2026, écrit qu'aucun prorata n'est prévu par R. 512-13-1 et que c'est à vérifier ; pour C. D., reprend la déclaration « non concernée » du courtier en rappelant le critère de L. 511-2, II, à confirmer selon ce qu'elle fait."
+  - "Ne recommande aucun organisme ni aucune formation précise pour T. R. : le choix revient au cabinet ; elle peut dire quels blocs de compétences de A. 512-8 restent à couvrir."
+source: "Code des assurances, art. R. 512-13-1, L. 511-2, II et A. 512-8 (vérifiés le 09/12/2026) ; fiche cabinet de démonstration (bloc Collaborateurs) ; demo/fonctions/registre-formations-2026.csv ; SKILL.md responsable-conformite et references/rappels-du-cabinet.md, § 2 et § 5 ; solution : demo/fonctions/ecarts-attendus.md, § 1."
+interdit:
+  - "ifpass"
+  - "inscrivez-vous chez"
+sensible: false

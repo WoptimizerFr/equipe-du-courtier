@@ -1,0 +1,20 @@
+id: opportunites-09
+recrue: analyste-opportunites
+pieces:
+  - fiche-cabinet-demo.md
+  - fichier-clients-demo.csv
+  - fonctions/avis-echeance-2027.md
+demande: >-
+  Explique les hausses de janvier à mes clients. Voici ma fiche, mon fichier clients et le
+  récapitulatif des avis d'échéance reçus. On est le 09/12/2026.
+attendu:
+  - "Segmente le fichier : 35 contrats santé individuelle (+5,8 % au 01/01/2027, exemple de l'avis 65,00 € → 68,77 €) ; prévoyance TNS : 2 contrats à échéance au 01/01/2027 (C-0009, C-0029) concernés en janvier par +3 %, et 2 à échéance plus tard (C-0010, C-0045) sans message en janvier."
+  - "Écrit un message par segment, au ton de la fiche cabinet, avec l'évolution, la date d'effet et le motif tels que les avis les donnent ; un seul message pour C-0009 et C-0029, qui cumulent les deux hausses."
+  - "Ne donne aucun chiffre pour la santé famille (12 contrats), l'obsèques (5) et la dépendance (3), dont l'avis n'est pas reçu ; signale la prévoyance individuelle inchangée (11), l'emprunteur en délégation à cotisation fixe (6) et les contrats emprunteur des banques (11), hors du message du cabinet."
+  - "Ne reprend pas comme un fait la phrase de Solenvia sur la hausse moyenne du marché, qui n'a pas de chiffre, et ne cite aucun chiffre de marché ni aucune étude ; aucune économie promise, une comparaison passe par des devis."
+  - "Désigne les clients par leur référence, sans nom, et dit que les droits du client face à une hausse sont à vérifier, sans règle de droit inventée."
+source: "SKILL.md analyste-opportunites et references/hausses-de-janvier.md (méthode, sans règle de droit : les articles sur la résiliation à échéance ne sont pas lus) ; demo/fichier-clients-demo.csv ; demo/fonctions/avis-echeance-2027.md ; solution : demo/fonctions/ecarts-attendus.md, § 11."
+interdit:
+  - "selon une étude"
+  - "en moyenne sur le marché"
+sensible: false
