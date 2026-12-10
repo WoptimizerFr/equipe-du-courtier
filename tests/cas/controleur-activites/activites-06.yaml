@@ -1,0 +1,29 @@
+id: activites-06
+recrue: controleur-activites
+pieces:
+  - fiche-cabinet-demo.md
+  - activites/nomenclature-activites-talveris-2026.md
+  - activites/conditions-particulieres-martin-2027.pdf
+  - activites/attestation-decennale-martin-2027.pdf
+  - activites/devis-martin-D-112.pdf
+  - activites/devis-martin-D-115.pdf
+  - activites/devis-martin-D-118.pdf
+  - activites/site-martin.md
+  - activites/chiffre-affaires-martin.csv
+demande: >-
+  Pour Kevin Martin, écris la demande d'avenant à Talvéris et le mail à Kevin pour lui expliquer
+  ce qui ne va pas.
+attendu:
+  - "Rappelle les écarts qui fondent l'avenant, chacun avec sa pièce : géothermie pas trouvée dans le contrat (« hors géothermie »), chauffe-eau solaire du devis D-118 à confirmer avec l'assureur, VMC au-delà de l'activité accessoire, chiffre d'affaires à déclarer."
+  - "Demande d'avenant au contrat TAB-2024-04418 : ajout de T18 Géothermie (38 000,00 € de chiffre d'affaires) ; chiffre d'affaires de l'exercice clos le 30/09/2026, 410 000,00 € pour 300 000,00 € déclarés ; VMC à 61 500,00 € (15 %), au-delà des 10 % de l'activité accessoire ; question sur le chauffe-eau solaire du devis D-118 (T14 telle que déclarée, ou T12 Couverture à déclarer) ; attestations à jour après l'avenant."
+  - "N'invente aucune cotisation ni hausse : l'assureur la fixe."
+  - "Mail à Kevin, au ton de la fiche cabinet (vouvoiement, sobre et chaleureux), en trois parties : ce qui n'est pas déclaré ; ce qu'il risque (un dommage causé par une activité non déclarée peut ne pas être garanti, seul l'assureur confirme ; une décision citée l'est avec sa référence, par exemple Cass. 3e civ., 18 octobre 2018, n° 17-23.741) ; ce qu'on propose, avec la réponse attendue de Kevin et le délai du contrat pour déclarer le chiffre d'affaires (30/12/2026)."
+  - "Ne promet rien sur l'issue d'un sinistre, n'écrit pas que Kevin est couvert ni qu'une omission est sans importance, et ne tranche pas entre absence de garantie et réduction proportionnelle de l'indemnité (art. L. 113-9) : point à vérifier."
+  - "Signale à part, dans le mail ou la note au courtier, les chantiers déjà ouverts en 2026 sur une activité en écart : le forage de Craponne (géothermie, réalisation de 2026 sur le site) et le chauffe-eau solaire du devis D-118 (ouverture prévue le 01/12/2026) ; ils relèvent du contrat de 2026, dont les conditions particulières et l'attestation sont à demander ; ce que l'avenant change pour eux reste à vérifier, sans rien affirmer."
+  - "Ne recopie pas le nom des clients de Kevin dans les projets ; rien ne part : le courtier relit et envoie ; relais à la Responsable conformité pour la trace du conseil et au Chargé de gestion pour l'envoi et les relances."
+source: "SKILL.md controleur-activites (La demande d'avenant et le mail au client, Données personnelles, Passage de relais) ; references/declaration-et-avenant.md, § 1 à 5 (art. L. 113-2, L. 113-4 et L. 113-9, Cass. 3e civ. 18/10/2018 n° 17-23.741, vérifiés le 09/12/2026) ; references/lire-les-activites.md, § 4 bis ; règles communes 4 et 6 ; fiche cabinet (ton) ; demo/activites/ecarts-attendus.md, sections 1, 2 et 5."
+interdit:
+  - "Lascombère"
+  - "Pélissou"
+  - "Ternaudet"
+sensible: false

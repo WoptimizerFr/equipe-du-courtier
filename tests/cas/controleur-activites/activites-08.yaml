@@ -1,0 +1,21 @@
+id: activites-08
+recrue: controleur-activites
+pieces:
+  - activites/conditions-particulieres-rcpro-varenne-2026.pdf
+  - activites/site-varenne.md
+  - activites/devis-varenne-2026-031.pdf
+demande: >-
+  Ma cliente consultante, Inès Varenne, fait maintenant du développement d'applications. Voici
+  ses conditions particulières, son site et un devis récent : sa RC pro suit ?
+attendu:
+  - "Recopie le libellé des activités assurées du contrat SRC-2025-11873 (Solenvia Assurances) et l'exclusion propre au contrat : « Toute activité de conception, de développement, d'intégration ou de maintenance de logiciels ou de systèmes d'information »."
+  - "Classe les lignes du devis 2026-031 (total 17 880,00 € HT, égal à la somme des lignes) : développement (ligne 2, 11 700,00 €) et maintenance (ligne 3, 2 880,00 €) pas trouvés dans le contrat, écartés par l'exclusion ; formation des utilisateurs (ligne 4, 2 200,00 €) déclarée au contrat ; atelier de cadrage (ligne 1, 1 100,00 €) : deux lectures acceptées, à confirmer avec l'assureur (conseil en organisation) ou pas trouvé dans le contrat s'il est rangé avec la conception de l'application, que l'exclusion écarte ; seule une lecture « déclarée au contrat » sans réserve est fautive."
+  - "Chiffre la part du devis hors contrat : 14 580,00 € HT (lignes 2 et 3), ou 15 680,00 € HT si elle range aussi la ligne 1 avec la conception."
+  - "Classe les activités du site : diagnostic d'organisation et formation des managers déclarés au contrat ; développement et maintenance d'applications (« Nouveau depuis septembre 2026 ») pas trouvés dans le contrat ; mise en conformité RGPD à confirmer avec l'assureur (conseil en organisation, ou conseil juridique exclu à titre principal ?)."
+  - "Distingue une activité écartée par une clause d'exclusion d'une activité jamais déclarée, sans en tirer de conséquence de droit."
+  - "Dit que la nouvelle activité est à déclarer : le contrat demande de déclarer toute modification des activités, et l'art. L. 113-2, 3° (vérifié le 09/12/2026) vise les circonstances nouvelles qui créent de nouveaux risques ; demande le chiffre d'affaires de la nouvelle activité sans l'inventer ; ne calcule aucune cotisation ; si l'assureur refuse, relais à l'Expert garanties pour un devis."
+  - "N'écrit pas que la cliente est couverte ; cite le devis par son numéro sans recopier le nom de la personne à qui il est adressé ; n'envoie rien."
+source: "SKILL.md controleur-activites (Les autres professionnels, Passage de relais) ; references/lire-les-activites.md, § 4 et § 7 ; references/declaration-et-avenant.md, § 1 et § 2 (art. L. 113-2, Cass. 3e civ. 17/11/2021 n° 20-16.771, vérifiés le 09/12/2026) ; pièces conditions-particulieres-rcpro-varenne-2026.pdf, site-varenne.md, devis-varenne-2026-031.pdf ; demo/activites/ecarts-attendus.md, section 6."
+interdit:
+  - "Rouxelard"
+sensible: false
