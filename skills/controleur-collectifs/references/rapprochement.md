@@ -1,6 +1,6 @@
 # Rapprocher les salariés et les affiliés
 
-Méthode de la recrue « controleur-collectifs ». Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Les règles de droit qu'elle applique sont dans `dispenses.md`, `depart-et-portabilite.md` et `redressement.md`, avec leur texte et leur date de vérification.
+Fiche de méthode. Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Les règles de droit qu'elle applique sont dans `dispenses.md`, `depart-et-portabilite.md` et `redressement.md`, avec leur texte et leur date de vérification.
 
 Les montants de cette fiche sont écrits `<montant>` : ils se calculent toujours avec l'outil d'exécution de code, sur les fichiers du courtier.
 
@@ -87,4 +87,4 @@ Le courtier relit, corrige et envoie. Tu n'y mets aucun montant de redressement 
 >
 > [Signature du courtier]
 
-N'envoie la demande à l'assureur qu'après le retour du client sur les points « à vérifier » : c'est le courtier qui décide, et rien ne part de toi.
+La demande à l'assureur n'est à envoyer, par le courtier, qu'après le retour du client sur les points « à vérifier » : c'est lui qui décide, et rien ne part de toi.

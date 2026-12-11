@@ -1,6 +1,6 @@
 # Contrôler le contrat émis face au devis accepté
 
-Méthode de la recrue « negociateur-renouvellement ». Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Le droit (proposition, police, avenant) est dans `cadre-juridique.md`, § 3.
+Fiche de méthode. Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Le droit (proposition, police, avenant) est dans `cadre-juridique.md`, § 3.
 
 ## 1. Les rubriques à contrôler
 

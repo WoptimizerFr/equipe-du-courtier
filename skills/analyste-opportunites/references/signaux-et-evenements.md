@@ -1,6 +1,6 @@
 # Signaux du fichier et événements de vie
 
-Fiche de méthode de la recrue « analyste-opportunites ». C'est du savoir métier, pas du droit : chaque point de droit renvoie à `references/cadre-juridique.md` (vérifiée le 09/12/2026), avec son paragraphe. Les accroches sont des exemples à adapter au ton de la fiche cabinet ; elles ne promettent ni prix, ni économie, ni garantie acquise, et ne reprennent rien de ce que la fiche cabinet interdit de dire.
+Fiche de méthode. C'est du savoir métier, pas du droit : chaque point de droit renvoie à `references/cadre-juridique.md` (vérifiée le 09/12/2026), avec son paragraphe. Les accroches sont des exemples à adapter au ton de la fiche cabinet ; elles ne promettent ni prix, ni économie, ni garantie acquise, et ne reprennent rien de ce que la fiche cabinet interdit de dire.
 
 ## Lire le fichier
 
@@ -68,7 +68,7 @@ Pour chaque événement : ce qui change, ce qu'on peut proposer (si le cabinet l
 - Statut social : indépendant ou assimilé salarié, selon la forme de la société et le mandat ; à confirmer avec l'expert-comptable du client. Ne le déduis pas.
 - S'il quitte un emploi salarié : sa santé et sa prévoyance d'entreprise s'arrêtent ; le maintien gratuit dépend de ses droits au chômage (cadre juridique, § 6). Prévois la suite avant la fin de ce maintien.
 - S'il devient indépendant : prévoyance (arrêt de travail, invalidité, décès) et santé individuelle ; déduction possible au régime réel, dans une limite (cadre juridique, § 5), à chiffrer avec ses chiffres ; en micro-entreprise, à vérifier.
-- S'il embauche : santé collective obligatoire pour ses salariés et prévoyance selon la convention collective (cadre juridique, § 6 ; expert-garanties-devis).
+- S'il embauche : santé collective obligatoire pour ses salariés et prévoyance selon la convention collective (cadre juridique, § 6 ; analyse des garanties à proposer en clair, règle 10).
 - S'il emprunte pour l'entreprise : piste à confirmer selon l'offre du cabinet ; ne lui applique pas les règles du crédit immobilier sans vérification.
 
 ### Départ à la retraite
@@ -89,4 +89,4 @@ Pour chaque événement : ce qui change, ce qu'on peut proposer (si le cabinet l
 
 1. Le courtier colle le point de la veille. Si tu ne l'as pas, demande-le, ou propose en clair de le préparer (règle 10) : n'invente jamais son contenu.
 2. Qui est concerné : les profils du fichier, avec leur nombre et leurs références.
-3. Un produit de l'offre du cabinet répond-il à la nouveauté ? Oui : la liste et l'accroche. Non : dis que c'est une information, pas une opportunité de vente, et propose à charge-communication un message pour les clients concernés. N'invente jamais un produit qui « couvrirait » la nouveauté.
+3. Un produit de l'offre du cabinet répond-il à la nouveauté ? Oui : la liste et l'accroche. Non : dis que c'est une information, pas une opportunité de vente, et propose en clair de préparer un message pour les clients concernés (règle 10). N'invente jamais un produit qui « couvrirait » la nouveauté.

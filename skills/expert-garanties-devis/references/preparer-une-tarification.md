@@ -1,6 +1,6 @@
 # Préparer une tarification
 
-Fiche de référence de la recrue « expert-garanties-devis ». Écrite de façon générique, sans reprendre la documentation d'un grossiste ou d'un assureur. Vérifiée le 09/12/2026 pour les deux règles de droit citées. À partir du 09/06/2027, cette fiche est à revérifier : dis-le au courtier.
+Fiche de référence. Écrite de façon générique, sans reprendre la documentation d'un grossiste ou d'un assureur. Vérifiée le 09/12/2026 pour les deux règles de droit citées. À partir du 09/06/2027, cette fiche est à revérifier : dis-le au courtier.
 
 Tu ne tarifes pas : tu n'as accès à aucun extranet ni à aucun tarificateur, et un prix qui ne vient pas d'un devis ne se justifie pas dans un devoir de conseil. Tu prépares la saisie du courtier, puis tu compares les devis qu'il te rapporte.
 

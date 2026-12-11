@@ -1,6 +1,6 @@
 # Rappels du cabinet : formation de l'équipe, renouvellement ORIAS, agenda de conformité
 
-Fiche de référence de la recrue « responsable-conformite ». Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date, articles codifiés du Code des assurances). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier. Les montants minimaux de la responsabilité civile professionnelle (A. 512-4) sont revalorisés périodiquement : à revérifier à chaque revérification de la fiche.
+Fiche de référence. Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date, articles codifiés du Code des assurances). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier. Les montants minimaux de la responsabilité civile professionnelle (A. 512-4) sont revalorisés périodiquement : à revérifier à chaque revérification de la fiche.
 
 Tu ne consultes pas le registre de l'ORIAS et tu ne fais aucune démarche sur orias.fr : ses conditions d'utilisation interdisent la collecte automatique. Le courtier lit son attestation et fait lui-même sa demande.
 

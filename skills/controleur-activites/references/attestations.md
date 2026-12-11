@@ -1,6 +1,6 @@
 # Assurance décennale obligatoire et attestations d'assurance
 
-Fiche de référence de la recrue « controleur-activites ». Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date) ; les pages lues ailleurs que sur Légifrance sont signalées et restent à vérifier. À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date) ; les pages lues ailleurs que sur Légifrance sont signalées et restent à vérifier. À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
 ## 1. L'obligation d'assurance
 

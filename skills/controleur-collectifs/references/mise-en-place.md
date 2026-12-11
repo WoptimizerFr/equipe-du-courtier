@@ -1,6 +1,6 @@
 # Mise en place d'un régime collectif : l'acte, les catégories, l'information
 
-Fiche de référence de la recrue « controleur-collectifs ». Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
 Abréviations : CSS = Code de la sécurité sociale ; DUE = décision unilatérale de l'employeur ; ANI = accord national interprofessionnel du 17/11/2017 relatif à la prévoyance des cadres. Ce qui est marqué « à notre lecture » ou « à vérifier » n'est pas tranché : tu le dis au courtier, tu ne le présentes jamais comme une règle. Les points de droit non tranchés sont numérotés dans `points-a-trancher.md`.
 

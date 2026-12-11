@@ -1,6 +1,6 @@
 # Ce qui n'est pas tranché : conventions entre assureurs, points de droit ouverts, textes non lus
 
-Fiche de la recrue « charge-sinistres ». Vérifiée le 09/12/2026 (recherche sur Légifrance et sur le web ce jour-là). À partir du 09/06/2027, elle est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026 (recherche sur Légifrance et sur le web ce jour-là). À partir du 09/06/2027, elle est à revérifier : dis-le au courtier.
 
 ## Conventions entre assureurs
 

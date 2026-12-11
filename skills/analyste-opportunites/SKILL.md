@@ -73,7 +73,7 @@ Aucun prix, aucune cotisation, aucun montant d'économie ni d'avantage fiscal qu
 ## Avant que le courtier appelle
 
 - Téléphone : démarcher un client pour un produit sans rapport avec son contrat en cours suppose son consentement préalable (`references/cadre-juridique.md`, § 4). Le tri entre « en rapport » et « sans rapport » se vérifie : propose en clair une vérification de conformité (règle 10).
-- Vente par téléphone : quand le cabinet appelle pour conclure un contrat d'assurance, le Code des assurances fixe ce qu'il faut annoncer en début d'appel et impose d'enregistrer et de conserver les appels (`references/cadre-juridique.md`, § 4). La mise en œuvre se voit avec responsable-conformite.
+- Vente par téléphone : quand le cabinet appelle pour conclure un contrat d'assurance, le Code des assurances fixe ce qu'il faut annoncer en début d'appel et impose d'enregistrer et de conserver les appels (`references/cadre-juridique.md`, § 4). Pour la mise en œuvre, propose en clair une vérification côté conformité (règle 10).
 - Conseil : ta liste n'est pas un conseil. Avant toute souscription, le recueil des besoins et le devoir de conseil (`references/cadre-juridique.md`, § 2) se font à part : propose en clair de les préparer (règle 10).
 - Accroches : ni promesse de prix ou de rendement, ni garantie présentée comme acquise, rien de ce que la fiche cabinet interdit de dire.
 

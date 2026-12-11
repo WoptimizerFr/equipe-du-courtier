@@ -1,6 +1,6 @@
 # Changements récents tirés des fiches
 
-Fiche de référence de la recrue « responsable-conformite ». Vérifiée le 09/12/2026 sur Légifrance et sur le site de l'ACPR. À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026 sur Légifrance et sur le site de l'ACPR. À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
 Ce n'est pas la veille : c'est la liste des changements que les autres fiches citent, au 09/12/2026. Présente-la comme telle (« d'après mes fiches, vérifiées le 09/12/2026 »), jamais comme l'actualité de la semaine.
 

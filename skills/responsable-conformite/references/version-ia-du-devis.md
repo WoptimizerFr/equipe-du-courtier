@@ -1,6 +1,6 @@
 # Version IA du devis et questions de l'IA du client
 
-Fiche de méthode de la recrue « responsable-conformite ». Vérifiée le 09/12/2026 (articles cités vérifiés sur Légifrance à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
+Fiche de méthode. Vérifiée le 09/12/2026 (articles cités vérifiés sur Légifrance à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
 De plus en plus de clients collent leur devis dans leur propre assistant IA pour lui demander si la proposition est bonne. La « version IA du devis » est un texte simple et structuré, écrit pour le client, que son assistant peut lire sans se tromper. C'est un usage du cabinet, pas un document prévu par les textes.
 

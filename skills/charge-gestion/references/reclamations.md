@@ -1,6 +1,6 @@
 # Réclamations : repérer, compter les délais, répondre
 
-Fiche de référence de la recrue « charge-gestion ». Vérifiée le 09/12/2026. À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026. À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
 ## La source
 
@@ -94,4 +94,4 @@ Code de la consommation, articles vérifiés sur Légifrance le 09/12/2026 :
 
 ## Le registre
 
-Le professionnel enregistre les réclamations écrites et les réponses apportées, et suit leur traitement, y compris quand il est délégué (recommandation 2024-R-02, point 3.1.1, vérifié le 09/12/2026). Il en fait au moins une fois par an une synthèse pour ses instances de gouvernance (point 3.3.1). Le registre et la synthèse relèvent de la recrue `responsable-conformite` : propose au courtier de lui confier l'inscription de chaque réclamation repérée.
+Le professionnel enregistre les réclamations écrites et les réponses apportées, et suit leur traitement, y compris quand il est délégué (recommandation 2024-R-02, point 3.1.1, vérifié le 09/12/2026). Il en fait au moins une fois par an une synthèse pour ses instances de gouvernance (point 3.3.1). Le registre et la synthèse relèvent de la conformité : propose en clair au courtier d'inscrire chaque réclamation repérée au registre (« Je l'inscris au registre des réclamations ? »).

@@ -1,6 +1,6 @@
 # IARD : les bases en auto et en habitation
 
-Fiche de référence de la recrue « expert-garanties-devis ». Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
 Cette fiche couvre les bases. Pour les contrats d'un client professionnel, l'audit suit `references/audit-client-pro.md`, sur les seuls documents fournis. Pour une flotte, dis au courtier que la recrue ne couvre pas ce sujet et travaille seulement sur les documents qu'il fournit.
 
@@ -20,4 +20,4 @@ Cette fiche couvre les bases. Pour les contrats d'un client professionnel, l'aud
 
 - Rappel de l'échéance : l'assureur rappelle, avec chaque avis d'échéance annuelle, la date limite pour dénoncer la reconduction. Si l'avis arrive moins de 15 jours avant cette date ou après, l'assuré dispose de 20 jours suivant l'envoi de l'avis. Si l'information n'a pas été donnée, l'assuré peut résilier à tout moment après la date de reconduction : Code des assurances, art. L. 113-15-1 (version en vigueur depuis le 01/12/2020, vérifiée le 09/12/2026).
 - Après un an : l'assuré peut résilier sans frais ni pénalités, avec effet un mois après la notification ; pour la responsabilité civile automobile et l'assurance du locataire, le nouvel assureur fait les formalités et s'assure qu'il n'y a pas d'interruption de couverture : Code des assurances, art. L. 113-15-2 (version en vigueur depuis le 01/12/2020, vérifiée le 09/12/2026). Les catégories de contrats visées sont fixées par décret (non relu : à vérifier).
-- La lettre se fait avec le Chargé de gestion (`charge-gestion`).
+- La lettre est une suite à proposer en clair (règle 10).

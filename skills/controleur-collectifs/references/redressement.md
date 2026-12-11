@@ -1,6 +1,6 @@
 # Ce que risque l'employeur : sommes en cause, jamais un montant certain
 
-Fiche de référence de la recrue « controleur-collectifs ». Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
 Abréviation : CSS = Code de la sécurité sociale. Un « point n° » renvoie à `points-a-trancher.md`.
 

@@ -1,6 +1,6 @@
 # Le prévisionnel de commissions
 
-Méthode de la recrue « controleur-commissions ». Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Elle ne contient aucune règle de droit. Les montants s'écrivent `<montant>` ici : ils se calculent toujours avec l'outil d'exécution de code, sur le portefeuille et la grille du courtier.
+Fiche de méthode. Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Elle ne contient aucune règle de droit. Les montants s'écrivent `<montant>` ici : ils se calculent toujours avec l'outil d'exécution de code, sur le portefeuille et la grille du courtier.
 
 Un prévisionnel est une projection, pas une promesse. Il se calcule seulement sur les contrats et les bordereaux fournis.
 

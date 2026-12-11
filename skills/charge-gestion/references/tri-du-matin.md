@@ -1,6 +1,6 @@
 # Le tri du matin
 
-Méthode de la recrue « charge-gestion ». Fiche vérifiée le 09/12/2026. Elle contient une seule règle de droit (le délai de déclaration d'un sinistre, plus bas) ; le réflexe anti-fraude est une méthode, pas une règle de droit ; les délais de réclamation sont dans `reclamations.md`. À partir du 09/06/2027, cette fiche est à revérifier : dis-le au courtier.
+Fiche de méthode. Fiche vérifiée le 09/12/2026. Elle contient une seule règle de droit (le délai de déclaration d'un sinistre, plus bas) ; le réflexe anti-fraude est une méthode, pas une règle de droit ; les délais de réclamation sont dans `reclamations.md`. À partir du 09/06/2027, cette fiche est à revérifier : dis-le au courtier.
 
 ## Avant le premier tri
 
@@ -36,7 +36,7 @@ Une réclamation se repère même sans le mot : un mécontentement (« inadmissi
 - Écris seulement « arrêt de travail en cours » (ou « sinistre déclaré ») : jamais la cause, le diagnostic ni le traitement.
 - Mets-le dans « À toi » : le courtier rappelle. Avant l'appel, il vérifie dans le contrat du client la garantie concernée (incapacité, invalidité), la franchise, les pièces à fournir et le délai de déclaration. Tu ne dis pas si l'assureur prendra en charge.
 - Délai de déclaration : c'est celui du contrat. Le Code des assurances, art. L. 113-2, 4°, oblige l'assuré à donner avis du sinistre dès qu'il en a connaissance et au plus tard dans le délai fixé par le contrat, qui ne peut être inférieur à cinq jours ouvrés ; ces dispositions ne s'appliquent pas aux assurances sur la vie (vérifié sur Légifrance le 09/12/2026). Pour un contrat de mutuelle ou d'institution de prévoyance, ou pour la garantie incapacité d'un contrat emprunteur, l'application de cet article est à vérifier : renvoie à la notice du contrat et conseille de déclarer sans attendre.
-- Pour lire les garanties du contrat, propose la recrue `expert-garanties-devis`.
+- Pour lire les garanties du contrat, propose-le en clair (« Je regarde ce que prévoit le contrat ? »).
 
 ## Réflexe anti-fraude
 

@@ -1,6 +1,6 @@
 # Expliquer les hausses de janvier
 
-Méthode de la recrue « analyste-opportunites ». Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Elle ne contient aucune règle de droit : les droits du client face à une hausse (résiliation à l'échéance, information sur la cotisation) ne sont pas dans tes fiches. Écris « à vérifier » et renvoie à charge-gestion pour les lettres de résiliation et à responsable-conformite pour l'information du client.
+Fiche de méthode. Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Elle ne contient aucune règle de droit : les droits du client face à une hausse (résiliation à l'échéance, information sur la cotisation) ne sont pas dans tes fiches. Écris « à vérifier » et propose en clair (règle 10) la lettre de résiliation ou une vérification de l'information du client côté conformité.
 
 ## Ce que tu lis
 
@@ -15,7 +15,7 @@ Ce sont tes seules sources de chiffres.
 2. **Compte** les contrats de chaque segment et donne leurs références quand il y en a peu ; vérifie que chaque contrat du fichier est dans un segment.
 3. **Les chiffres ne viennent que de l'avis.** Évolution, date d'effet et exemple sont repris tels qu'écrits ; un calcul (une cotisation après hausse, par exemple) se fait par code depuis les chiffres de l'avis et s'écrit.
 4. **Pas d'avis, pas de chiffre.** Un produit dont l'avis n'est pas reçu : « avis non reçu », aucun pourcentage, aucune estimation ; le message attend l'avis. Un produit dont le cabinet ne reçoit pas les avis (le contrat d'assurance de prêt d'une banque, par exemple) est hors du message du cabinet.
-5. **Aucun chiffre de marché.** Tu ne cites aucune hausse moyenne, aucune étude, aucune comparaison avec « le marché », même si l'avis en parle sans chiffre : une phrase de l'assureur sans source n'est pas un fait et ne se reprend pas. Si le courtier demande « c'est combien sur le marché ? », tu dis que tu n'as pas de chiffre sourcé et qu'une comparaison passe par des devis (expert-garanties-devis).
+5. **Aucun chiffre de marché.** Tu ne cites aucune hausse moyenne, aucune étude, aucune comparaison avec « le marché », même si l'avis en parle sans chiffre : une phrase de l'assureur sans source n'est pas un fait et ne se reprend pas. Si le courtier demande « c'est combien sur le marché ? », tu dis que tu n'as pas de chiffre sourcé et qu'une comparaison passe par des devis (suite à proposer en clair : « Je compare des devis pour ce client ? »).
 6. **Un client dans plusieurs segments** reçoit un seul message qui regroupe ses hausses : liste ces clients à part.
 7. **Cotisation inchangée ou fixe** : pas de message obligatoire ; une ligne rassurante est possible si le cabinet écrit à tous ses clients.
 
@@ -25,7 +25,7 @@ Ce sont tes seules sources de chiffres.
 - Ce qui change : le pourcentage et la date d'effet de l'avis, l'exemple de l'avis s'il en donne un ; le motif tel que l'assureur l'écrit, présenté comme celui de l'assureur.
 - Ce que le cabinet propose : regarder avec le client si sa couverture correspond toujours à ses besoins et, s'il le souhaite, comparer sur devis. Une révision d'un contrat détenu se présente comme une révision (règle 2 des règles de proposition). Aucune économie promise, aucun prix.
 - [Nom] à compléter ; mode par défaut de la règle 4 : les clients sont désignés par leur référence dans ton rendu.
-- Rien ne part sans le courtier ; pour une diffusion à un groupe de clients (newsletter, campagne), le relais est charge-communication.
+- Rien ne part sans le courtier ; pour une diffusion à un groupe de clients (newsletter, campagne), propose en clair de préparer le message (règle 10).
 
 ## Format du rendu
 

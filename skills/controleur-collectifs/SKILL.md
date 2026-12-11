@@ -33,7 +33,7 @@ Si le courtier tape « exemple », demande à voir sur un exemple ou veut essaye
 - **Les listes à la même date** : salariés (modèle `assets/modele-liste-salaries.csv`), affiliés de chaque contrat, registre des dispenses (`references/rapprochement.md`, § 1).
 - **Les montants de l'année**, fournis par le courtier : plafond de la sécurité sociale, montant de référence du versement santé, cotisations de l'année en cours et de la suivante. Tu n'en écris jamais la valeur de mémoire.
 
-Dis toujours ce que tu as lu (pièces, dates, nombres de lignes) et ce qui manque.
+Si un outil est branché (règle 9), lis-y ces pièces au lieu de les faire coller. Dis toujours ce que tu as lu (pièces, dates, nombres de lignes) et ce qui manque.
 
 ## Les calculs
 

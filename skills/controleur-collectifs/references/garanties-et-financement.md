@@ -1,6 +1,6 @@
 # Garanties minimales et financement
 
-Fiche de référence de la recrue « controleur-collectifs ». Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
 Abréviations : CSS = Code de la sécurité sociale ; DUE = décision unilatérale de l'employeur ; BR = base de remboursement de la Sécurité sociale ; ANI = accord national interprofessionnel du 17/11/2017 relatif à la prévoyance des cadres. Les montants annuels (plafond de la sécurité sociale, montant de référence du versement santé) ne sont jamais écrits ici : le courtier les fournit pour l'année contrôlée.
 
@@ -30,7 +30,7 @@ Un montant sous le minimum = écart. Un tableau muet sur un poste = « à vérif
 ## 3. Santé : le contrat responsable
 
 - CSS, art. L. 871-1 (en vigueur depuis le 28/02/2025, vérifiée le 09/12/2026) : les avantages sociaux et fiscaux d'un contrat santé supposent qu'il ne couvre ni la participation forfaitaire, ni la franchise, ni la minoration du L. 322-5, et qu'il respecte les règles fixées par décret.
-- CSS, art. R. 871-1 (en vigueur depuis le 01/04/2015) et R. 871-2 (en vigueur depuis le 28/11/2025), vérifiés le 09/12/2026 : interdits et prises en charge obligatoires du contrat responsable, détaillés dans la fiche `sante.md` de la recrue expert-garanties-devis : tu ne les recopies pas. Si le contrat se dit responsable, tu l'écris « conforme selon le contrat » et tu passes le relais pour un contrôle ligne à ligne.
+- CSS, art. R. 871-1 (en vigueur depuis le 01/04/2015) et R. 871-2 (en vigueur depuis le 28/11/2025), vérifiés le 09/12/2026 : interdits et prises en charge obligatoires du contrat responsable, détaillés dans les fiches d'analyse des garanties : tu ne les recopies pas. Si le contrat se dit responsable, tu l'écris « conforme selon le contrat » et tu passes le relais pour un contrôle ligne à ligne.
 - Un contrat santé collectif non responsable fait perdre l'exclusion d'assiette (§ 6).
 
 ## 4. Maladies antérieures

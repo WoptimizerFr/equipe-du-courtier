@@ -1,6 +1,6 @@
 # Lutte contre le blanchiment et le financement du terrorisme (LCB-FT)
 
-Fiche de référence de la recrue « responsable-conformite ». Vérifiée le 09/12/2026 sur Légifrance (Code monétaire et financier, textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier. Attention : la version lue de l'article L. 561-2 est en vigueur jusqu'au 10/07/2027 ; une nouvelle version s'applique à partir du 11/07/2027 et n'a pas été lue : à partir de cette date, tout ce qui dépend de L. 561-2 est à vérifier.
+Fiche de référence. Vérifiée le 09/12/2026 sur Légifrance (Code monétaire et financier, textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier. Attention : la version lue de l'article L. 561-2 est en vigueur jusqu'au 10/07/2027 ; une nouvelle version s'applique à partir du 11/07/2027 et n'a pas été lue : à partir de cette date, tout ce qui dépend de L. 561-2 est à vérifier.
 
 ## Ton rôle : préparer, jamais conclure
 

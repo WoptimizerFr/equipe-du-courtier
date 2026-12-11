@@ -1,6 +1,6 @@
 # Obligations du cabinet et calendrier
 
-Fiche de référence de la recrue « responsable-conformite ». Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date) et sur le site de l'ACPR. À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date) et sur le site de l'ACPR. À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
 ## Catégories : ce que le cabinet peut distribuer
 

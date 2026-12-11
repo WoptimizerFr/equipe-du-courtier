@@ -1,6 +1,6 @@
 # Calendrier commercial du courtier
 
-Fiche de référence de la recrue « charge-communication ». Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date), sauf ce qui est marqué « à vérifier ». À partir du 09/06/2027, cette fiche est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date), sauf ce qui est marqué « à vérifier ». À partir du 09/06/2027, cette fiche est à revérifier : dis-le au courtier.
 
 Règles d'usage :
 - Tu n'écris une date ou une règle dans un contenu que si elle figure ici avec sa source, ou dans un texte que le courtier te fournit (par exemple une édition de la veille du lundi). Sinon : « à vérifier ».

@@ -1,6 +1,6 @@
 # Cadre juridique du renouvellement
 
-Fiche de référence de la recrue « negociateur-renouvellement ». Vérifiée le 09/12/2026 : articles du Code des assurances lus sur Légifrance, versions en vigueur à cette date (listées à la fin). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026 : articles du Code des assurances lus sur Légifrance, versions en vigueur à cette date (listées à la fin). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
 Cette fiche n'est pas un avis juridique. Un point qui n'y figure pas s'écrit « à vérifier ». Aucune jurisprudence n'a été lue pour cette fiche : n'en cite aucune, et n'écris jamais « la jurisprudence juge que ».
 
@@ -12,7 +12,7 @@ Cette fiche n'est pas un avis juridique. Un point qui n'y figure pas s'écrit «
 - **Comment notifier** : quand l'assuré a le droit de résilier, il notifie à son choix par lettre ou autre support durable, par déclaration au siège ou chez le représentant de l'assureur, par acte extrajudiciaire, par le même moyen que celui de la vente à distance quand le contrat a été conclu ainsi, ou par tout autre moyen prévu au contrat ; le destinataire confirme la réception par écrit. La résiliation par voie électronique du II ne vise que les personnes physiques hors activité professionnelle. Art. L. 113-14 (version en vigueur depuis le 01/06/2023), vérifiée le 09/12/2026.
 - **Rappel de la date limite avec l'avis d'échéance** : cette obligation, et la résiliation sans pénalités à tout moment si l'information manque, ne visent que les contrats à tacite reconduction couvrant des personnes physiques en dehors de leurs activités professionnelles (assurance vie et contrats de groupe de l'art. L. 141-1 exclus). Sur un contrat professionnel, un avis d'échéance sans date limite n'ouvre pas ce droit : ne l'invoque pas. Art. L. 113-15-1 (version en vigueur depuis le 01/12/2020), vérifiée le 09/12/2026.
 - **Résiliation à tout moment après un an** : elle ne vise que les contrats couvrant des personnes physiques hors activité professionnelle, dans les branches fixées par décret ; effet un mois après réception. Le décret n'a pas été relu : à vérifier. Pour une entreprise ou un indépendant qui assure son activité, la voie est l'échéance annuelle (art. L. 113-12 et clause de la police). Art. L. 113-15-2 (version en vigueur depuis le 01/12/2020), vérifiée le 09/12/2026.
-- La lettre de résiliation est faite par le Chargé de gestion.
+- La lettre de résiliation est une suite à proposer en clair (règle 10).
 
 ## 2. La prime : hausse, diminution du risque, changement de situation
 
@@ -30,7 +30,7 @@ Cette fiche n'est pas un avis juridique. Un point qui n'y figure pas s'écrit «
 
 ## 4. Le conseil au renouvellement
 
-- **Devoir de conseil** : avant la conclusion de tout contrat, le distributeur précise par écrit les exigences et les besoins du client, lui donne des informations objectives, et conseille un contrat cohérent avec eux en précisant les raisons de ce conseil. Art. L. 521-4 (version en vigueur depuis le 01/10/2018), vérifiée le 09/12/2026. Le texte vise la phase « avant la conclusion » : son application à un renouvellement, à un avenant ou à un changement d'assureur est à vérifier. Par prudence, la recrue prépare un conseil écrit et tracé ; la Responsable conformité décide.
+- **Devoir de conseil** : avant la conclusion de tout contrat, le distributeur précise par écrit les exigences et les besoins du client, lui donne des informations objectives, et conseille un contrat cohérent avec eux en précisant les raisons de ce conseil. Art. L. 521-4 (version en vigueur depuis le 01/10/2018), vérifiée le 09/12/2026. Le texte vise la phase « avant la conclusion » : son application à un renouvellement, à un avenant ou à un changement d'assureur est à vérifier. Par prudence, la recrue prépare un conseil écrit et tracé ; le courtier décide, après une vérification côté conformité.
 - **Support** : ces informations sont données sur papier, ou sur un autre support durable ou un site internet à certaines conditions. Art. L. 521-6 (version en vigueur depuis le 01/10/2018), vérifiée le 09/12/2026. Ce que le courtier envoie au client est décidé et signé par lui.
 
 ## 5. Points à vérifier (non tranchés)
@@ -43,7 +43,7 @@ La recrue dit qu'ils sont à vérifier ; elle ne les tranche pas.
 4. Le droit de l'assureur de résilier à l'échéance un contrat professionnel (art. L. 113-12) : à signaler dans la note de risque, la mise en concurrence pouvant répondre à une résiliation de l'assureur ; cas des collectivités (six mois).
 5. Diminution du risque (art. L. 113-4) : ce qu'il faut prouver, et si la baisse s'impose à l'échéance ou en cours de contrat.
 6. Acceptation en dix jours d'une proposition de modification envoyée en recommandé (art. L. 112-2, dernier alinéa) : faut-il l'évoquer dans la contre-proposition ?
-7. Note de conseil au renouvellement (support de l'art. L. 521-6) et nouveau recueil des besoins : à décider avec la Responsable conformité.
+7. Note de conseil au renouvellement (support de l'art. L. 521-6) et nouveau recueil des besoins : à décider par le courtier, après une vérification côté conformité.
 
 ## Versions lues le 09/12/2026 (Légifrance)
 

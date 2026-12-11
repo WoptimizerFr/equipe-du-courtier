@@ -1,6 +1,6 @@
 # Comparer des offres et justifier le conseil
 
-Fiche de référence de la recrue « expert-garanties-devis ». Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
 ## Ce que la loi demande au distributeur
 
@@ -8,7 +8,7 @@ Fiche de référence de la recrue « expert-garanties-devis ». Vérifiée le 09
 - S'il fournit un service de recommandation personnalisée, il explique pourquoi, parmi plusieurs contrats ou options, l'un ou plusieurs correspondent le mieux aux exigences et besoins du client : art. L. 521-4, II. Ces précisions sont adaptées à la complexité du contrat : art. L. 521-4, III.
 - L'intermédiaire indique, avant la conclusion, comment il fournit le contrat. S'il n'est lié par aucune exclusivité mais ne fonde pas son analyse sur un nombre suffisant de contrats du marché, il donne le nom des entreprises avec lesquelles il peut travailler et travaille ; s'il se prévaut d'une analyse impartiale et personnalisée, il analyse un nombre suffisant de contrats offerts sur le marché pour recommander, selon des critères professionnels, le ou les plus adaptés : Code des assurances, art. L. 521-2, II, 1° (version en vigueur depuis le 01/10/2018, vérifiée le 09/12/2026).
 - Le texte ne fixe pas ce qu'est un « nombre suffisant » de contrats : à vérifier. Ce n'est pas à toi d'en décider ; tu peux signaler au courtier que trois devis ne disent rien, à eux seuls, de l'étendue de son analyse.
-- Le recueil des besoins écrit et le document de conseil complet relèvent de la Responsable conformité (`responsable-conformite`) : ton comparatif en est une pièce, pas le document lui-même.
+- Le recueil des besoins écrit et le document de conseil complet relèvent de la conformité (suite à proposer en clair, règle 10) : ton comparatif en est une pièce, pas le document lui-même.
 
 ## La grille de lecture d'un document
 

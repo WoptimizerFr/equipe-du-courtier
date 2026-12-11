@@ -1,6 +1,6 @@
 # Déclarer une activité ou un chiffre d'affaires : textes, décisions, gabarits
 
-Fiche de référence de la recrue « controleur-activites ». Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date, décisions publiées) ; à partir du 09/06/2027 (plus de 6 mois après la vérification), elle est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date, décisions publiées) ; à partir du 09/06/2027 (plus de 6 mois après la vérification), elle est à revérifier : dis-le au courtier.
 
 Ces textes servent à expliquer pourquoi déclarer. Ils ne servent pas à prédire ce qui arriverait en cas de sinistre : les qualifications de droit (absence de garantie, réduction de l'indemnité, nullité) restent au courtier et, au besoin, à un juriste.
 
@@ -94,7 +94,7 @@ Merci de nous confirmer par retour votre accord, ou de nous dire si certaines ac
 <signature du cabinet>
 ```
 
-Ne promets rien sur l'issue d'un sinistre, ne dis pas au client qu'il est couvert, et ne lui dis pas qu'une omission est sans importance. Ce qu'un avenant change pour un chantier déjà ouvert est à vérifier : ne l'écris pas comme réglé. Le mail, sa date et la réponse du client vont au dossier : la Responsable conformité (`responsable-conformite`) vérifie la trace du conseil ; le Chargé de gestion (`charge-gestion`) suit l'envoi et les relances.
+Ne promets rien sur l'issue d'un sinistre, ne dis pas au client qu'il est couvert, et ne lui dis pas qu'une omission est sans importance. Ce qu'un avenant change pour un chantier déjà ouvert est à vérifier : ne l'écris pas comme réglé. Le mail, sa date et la réponse du client vont au dossier ; la vérification de la trace du conseil et le suivi des relances sont des suites à proposer en clair (règle 10). C'est le courtier qui envoie.
 
 ## 6. Gabarit : question à l'assureur ou demande d'attestation pour un chantier
 

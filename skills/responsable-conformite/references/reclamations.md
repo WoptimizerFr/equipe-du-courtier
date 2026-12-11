@@ -1,6 +1,6 @@
 # Réclamations des clients
 
-Fiche de référence de la recrue « responsable-conformite ». Vérifiée le 09/12/2026 sur le site de l'ACPR et sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026 sur le site de l'ACPR et sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
 ## Le texte de référence
 
@@ -44,4 +44,4 @@ Calcul des dates : donne toujours la date, le jour de la semaine et le calcul. L
 3. Ce que le courtier vérifie sur le fond (dates, pièces, échanges avec l'assureur), sans trancher le litige ni donner d'avis juridique sur qui a raison.
 4. Les mentions obligatoires de la réponse (médiateur, saisine, délai de deux mois).
 5. Inscription au registre.
-6. Relais à `charge-gestion` pour rédiger l'accusé de réception et la réponse. Le client est désigné par une mention neutre (règle 4).
+6. Suite à proposer en clair (règle 10) : rédiger l'accusé de réception et la réponse. Le client est désigné par une mention neutre (règle 4).

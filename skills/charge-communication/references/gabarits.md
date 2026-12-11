@@ -1,6 +1,6 @@
 # Gabarits des contenus
 
-Fiche de méthode de la recrue « charge-communication ». Pas de règle de droit ici : les règles viennent de `references/regles-de-publication.md`. Les limites de longueur des plateformes changent : quand tu en donnes une, écris « à vérifier sur la plateforme ».
+Fiche de méthode. Pas de règle de droit ici : les règles viennent de `references/regles-de-publication.md`. Les limites de longueur des plateformes changent : quand tu en donnes une, écris « à vérifier sur la plateforme ».
 
 ## Ligne d'identification (à la fin de chaque contenu)
 

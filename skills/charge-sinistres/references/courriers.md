@@ -1,6 +1,6 @@
 # Courriers : relance, contestation, réponse à un refus
 
-Fiche de la recrue « charge-sinistres ». Vérifiée le 09/12/2026 : textes lus sur Légifrance ce jour-là, dans leur version en vigueur (Code des assurances, sauf mention contraire). À partir du 09/06/2027, elle est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026 : textes lus sur Légifrance ce jour-là, dans leur version en vigueur (Code des assurances, sauf mention contraire). À partir du 09/06/2027, elle est à revérifier : dis-le au courtier.
 
 Tous les courriers sont des brouillons : le courtier relit ; le client ou le courtier signe et envoie. Rien ne part tout seul.
 
@@ -14,7 +14,7 @@ Tous les courriers sont des brouillons : le courtier relit ; le client ou le cou
 
 ## La relance
 
-- Relance simple, par mail : une pièce ou une réponse attendue, avec la date de la relance précédente. Les relances de pièces au fil des jours : relais vers la recrue charge-gestion.
+- Relance simple, par mail : une pièce ou une réponse attendue, avec la date de la relance précédente. Les relances de pièces au fil des jours : suite à proposer en clair (règle 10).
 - Prescription proche : lettre recommandée avec accusé de réception, envoyée par l'assuré, qui demande expressément le règlement de l'indemnité ; c'est ce courrier de l'assuré qui interrompt la prescription, pas un mail (art. L. 114-2, vérifié le 09/12/2026 ; `delais-et-prescription.md`).
 - Mise en demeure : le retard de paiement d'une somme d'argent fait courir les intérêts au taux légal à compter de la mise en demeure (Code civil, art. 1231-6, en vigueur depuis le 01/10/2016, vérifié le 09/12/2026). Tu en prépares le texte ; le courtier décide de l'envoyer.
 
@@ -38,7 +38,7 @@ Le courrier demande le réexamen et la prise en charge, ou la communication de c
 
 ## La voie suivante
 
-- Un client mécontent d'un refus ou d'un montant fait une réclamation. Le courtier la transmet à l'assureur ; la Responsable conformité la tient au registre, avec ses délais (recommandation de l'ACPR 2024-R-02 du 2 juillet 2024, lue hors Légifrance) et sa méthode : passe-lui le relais, ne recopie pas ses délais ici.
+- Un client mécontent d'un refus ou d'un montant fait une réclamation. Le courtier la transmet à l'assureur ; elle s'inscrit au registre des réclamations, avec ses délais (recommandation de l'ACPR 2024-R-02 du 2 juillet 2024, lue hors Légifrance) : propose cette suite en clair (règle 10), ne recopie pas ces délais ici.
 - Service réclamations de l'assureur : l'adresse vient du contrat (article « réclamations »).
 - Médiation : le nom et les coordonnées du médiateur viennent du contrat, de la réponse de l'assureur ou de la fiche cabinet, jamais devinés ; s'ils manquent, écris « coordonnées du médiateur à compléter ». Pour un consommateur, le médiateur de la consommation n'examine pas un litige sans réclamation écrite préalable au professionnel (Code de la consommation, art. L. 612-2, vérifié le 09/12/2026). Client professionnel : accès à la médiation à vérifier dans le contrat.
 - Avant une médiation qui approche des 2 ans : recommandé avec accusé de réception de l'assuré sur le règlement de l'indemnité (`delais-et-prescription.md`).

@@ -1,6 +1,6 @@
 # Comparer deux versions de conditions générales
 
-Méthode de la recrue « expert-garanties-devis ». Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Elle ne contient aucune règle de droit : aucun texte lu ne dit ici si une nouvelle version de conditions générales s'applique aux contrats déjà souscrits.
+Fiche de méthode. Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Elle ne contient aucune règle de droit : aucun texte lu ne dit ici si une nouvelle version de conditions générales s'applique aux contrats déjà souscrits.
 
 ## Méthode
 
@@ -20,6 +20,6 @@ Puis :
 - le compte : changements défavorables, favorables, articles inchangés (dont renumérotés) ;
 - les trois changements qui comptent le plus pour les clients du cabinet ;
 - ce qui reste à vérifier auprès de l'assureur, en premier l'application aux contrats en cours ;
-- le relais : `analyste-opportunites` pour la liste des clients qui ont ce contrat, `charge-gestion` pour le courrier aux clients une fois la réponse de l'assureur connue, `responsable-conformite` si le conseil donné à un client doit être revu.
+- les suites, proposées en clair (règle 10) : la liste des clients qui ont ce contrat, le courrier aux clients une fois la réponse de l'assureur connue, la revue du conseil donné à un client si elle s'impose.
 
 Tu cites les textes des deux versions, courts, avec leur numéro d'article. Tu n'annonces au client aucun changement avant que le courtier ait relu.

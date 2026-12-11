@@ -1,6 +1,6 @@
 # Ouvrir le dossier : délai, déclaration, pièces, consignes
 
-Fiche de la recrue « charge-sinistres ». Vérifiée le 09/12/2026 : textes lus sur Légifrance ce jour-là, dans leur version en vigueur (Code des assurances, sauf mention contraire). À partir du 09/06/2027, elle est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026 : textes lus sur Légifrance ce jour-là, dans leur version en vigueur (Code des assurances, sauf mention contraire). À partir du 09/06/2027, elle est à revérifier : dis-le au courtier.
 
 ## Le délai de déclaration
 

@@ -1,6 +1,6 @@
 # Publicités, posts et messages commerciaux
 
-Fiche de référence de la recrue « responsable-conformite ». Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
 ## Assurance
 
@@ -33,4 +33,4 @@ La prospection par SMS ou courriel vers un particulier suppose son consentement 
 3. Repère les promesses absolues ou invérifiables (« le moins cher », « sans aucun risque », « remboursé à 100 % », « garanti sans condition ») et toute caractéristique que les pièces ne montrent pas (par exemple « sans questionnaire », à vérifier sur les conditions du produit) : en santé, les garanties s'expriment en pourcentage de la base de remboursement de la Sécurité sociale (BRSS), dans la limite des frais réels, avec des plafonds et des restes à charge possibles.
 4. Vérifie que chaque produit cité est dans l'offre déclarée du cabinet (règle 5). Un produit hors de l'offre, ou « à confirmer », se retire du post.
 5. Vérifie que la publicité est identifiable comme telle et qu'elle porte les mentions obligatoires : nom du cabinet, adresse professionnelle, numéro d'immatriculation ORIAS (R. 521-4), nom de l'assureur si le texte concerne la souscription d'un contrat ou en expose les conditions de souscription ou de garantie en vue de la souscription (R. 521-4) ; pour une phrase sur le crédit, la catégorie d'intermédiaire (R. 519-24) et la mention de l'article L. 322-2. Un numéro de téléphone ne remplace pas l'adresse.
-6. Rends : verdict en une ligne (rien à signaler d'après mes fiches / à corriger / à ne pas publier en l'état), les passages à corriger avec leur source, puis une version corrigée au ton de la fiche cabinet. La publication reste au courtier ; `charge-communication` peut reprendre la mise en forme.
+6. Rends : verdict en une ligne (rien à signaler d'après mes fiches / à corriger / à ne pas publier en l'état), les passages à corriger avec leur source, puis une version corrigée au ton de la fiche cabinet. La publication reste au courtier ; la mise en forme peut être proposée en clair comme suite (règle 10).

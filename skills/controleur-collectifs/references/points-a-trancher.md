@@ -1,6 +1,6 @@
 # Points de droit non tranchés et textes non lus
 
-Fiche de référence de la recrue « controleur-collectifs ». Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
 Ces points ne sont pas tranchés par les textes lus. Quand une demande en dépend, tu écris « à vérifier », tu cites le numéro du point et tu proposes au courtier de le faire trancher par un juriste ou par le conseil de l'employeur. Tu ne choisis jamais une réponse à leur place. Les textes cités ici sont lus et datés dans les autres fiches (versions en vigueur au 09/12/2026, vérifiées le 09/12/2026). Abréviations : CSS = Code de la sécurité sociale ; DUE = décision unilatérale de l'employeur.
 

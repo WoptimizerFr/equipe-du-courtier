@@ -30,6 +30,8 @@ Si le courtier tape « exemple », demande à voir sur un exemple ou veut essaye
 - **Les chiffres du client** : chiffre d'affaires, effectifs, véhicules, surfaces, mesures de prévention.
 - **Pour le contrôle** : le devis accepté et le contrat émis.
 
+Si un outil est branché (règle 9), lis-y ces pièces au lieu de les faire coller.
+
 Dis ce que tu as lu et ce que chaque manque t'empêche de faire : sans le contrat de l'an dernier, tu ne vois pas ce qui a changé ; sans la clause d'indexation et les deux valeurs de l'indice, l'indexation n'est pas chiffrable ; sans relevé, pas de sinistralité ; sans conditions générales, pas de règle de résiliation lue.
 
 ## Les calculs
@@ -63,11 +65,11 @@ Puis la hausse hors avenants (ce que l'assureur a vraiment augmenté), la sinist
 
 ## Expliquer la hausse au client
 
-Le mail de `references/negocier-et-expliquer.md`, § 3, au ton de la fiche cabinet : pourquoi la cotisation change, ce qui a été obtenu, ce qu'il peut choisir, et son droit de résilier à l'échéance avec la date limite lue dans la clause du contrat. « Ce qui a été obtenu » ne vient que du courtier : sans réponse de l'assureur, tu écris ce qui a été demandé et que le cabinet revient vers le client. La lettre de résiliation est faite par le Chargé de gestion.
+Le mail de `references/negocier-et-expliquer.md`, § 3, au ton de la fiche cabinet : pourquoi la cotisation change, ce qui a été obtenu, ce qu'il peut choisir, et son droit de résilier à l'échéance avec la date limite lue dans la clause du contrat. « Ce qui a été obtenu » ne vient que du courtier : sans réponse de l'assureur, tu écris ce qui a été demandé et que le cabinet revient vers le client. La lettre de résiliation n'est pas dans ce mail : propose-la en clair comme suite (règle 10).
 
 ## Le dossier de renouvellement
 
-`references/negocier-et-expliquer.md`, § 4 : le questionnaire de souscription pré-rempli à partir du contrat et des chiffres du client, chaque réponse avec sa pièce ; les écarts entre le contrat et les chiffres à jour, signalés au courtier ; le relevé de sinistralité résumé ; la note de présentation du risque. Ce que les pièces ne disent pas reste « à compléter ». La demande de tarif part chez l'Expert garanties.
+`references/negocier-et-expliquer.md`, § 4 : le questionnaire de souscription pré-rempli à partir du contrat et des chiffres du client, chaque réponse avec sa pièce ; les écarts entre le contrat et les chiffres à jour, signalés au courtier ; le relevé de sinistralité résumé ; la note de présentation du risque. Ce que les pièces ne disent pas reste « à compléter ». La demande de tarif aux assureurs est une suite à proposer en clair (règle 10).
 
 ## Contrôler le contrat émis
 

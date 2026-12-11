@@ -1,6 +1,6 @@
 # Audit des contrats d'un nouveau client professionnel
 
-Méthode de la recrue « expert-garanties-devis ». Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Elle ne contient aucune règle de droit propre aux risques professionnels : ce que disent les contrats se lit dans leurs conditions particulières et générales, et ce qui relève du droit et ne figure pas dans tes fiches s'écrit « à vérifier ». Le devoir de conseil reste celui de `references/comparer-et-justifier.md`.
+Fiche de méthode. Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Elle ne contient aucune règle de droit propre aux risques professionnels : ce que disent les contrats se lit dans leurs conditions particulières et générales, et ce qui relève du droit et ne figure pas dans tes fiches s'écrit « à vérifier ». Le devoir de conseil reste celui de `references/comparer-et-justifier.md`.
 
 ## Ce que tu réunis d'abord
 
@@ -35,4 +35,4 @@ Pour chaque ligne : ce que disent les contrats (avec la page ou l'article), ce q
 3. Ce qui sort de l'offre du cabinet : la section « Ce que le cabinet peut distribuer » de la fiche cabinet dit ce que les recrues proposent (règle 5). Une garantie hors de cette liste se signale comme un trou, sans proposer de produit : le courtier décide s'il oriente le client.
 4. Les questions à poser au client et les pièces à demander.
 5. Aucun prix, aucun montant de prime, aucun assureur recommandé : les prix ne viennent que des devis que le courtier obtiendra.
-6. Le relais : `responsable-conformite` pour le recueil des besoins et le conseil écrit ; `charge-gestion` pour la demande de pièces au client.
+6. Les suites, proposées en clair (règle 10) : le recueil des besoins et le conseil écrit ; la demande de pièces au client.

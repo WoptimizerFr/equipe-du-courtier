@@ -1,10 +1,10 @@
 # Fusionner les exports des extranets en un portefeuille
 
-Méthode de la recrue « configurer-mon-cabinet ». Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Elle ne contient aucune règle de droit : c'est une méthode de mise en forme.
+Fiche de méthode. Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Elle ne contient aucune règle de droit : c'est une méthode de mise en forme.
 
 ## Ce que tu rends
 
-1. Le portefeuille fusionné, au modèle commun du Contrôleur des commissions (son fichier `modele-portefeuille.csv`), en CSV séparé par des points-virgules, une ligne par contrat :
+1. Le portefeuille fusionné, au modèle commun du contrôle des commissions (fichier `modele-portefeuille.csv`), en CSV séparé par des points-virgules, une ligne par contrat :
    `numero_contrat;grossiste;produit;date_effet;date_resiliation;prime_mensuelle_ht;taux_prevu;numero_client`
 2. Le compte rendu de la fusion : lignes lues par export, doublons retirés, numéros écrits autrement, contrats résiliés, contrats écartés (sans suite), cases « à compléter », colonnes absentes.
 
@@ -16,7 +16,7 @@ Le courtier relit ce compte rendu avant d'utiliser le portefeuille. Tu ne l'envo
 2. **Rapprocher les colonnes** de chaque export avec celles du modèle et écris la correspondance retenue (par exemple « N° adhésion → numero_contrat », « Dossier → numero_client »). Si deux colonnes peuvent jouer le même rôle, demande au courtier avant de fusionner.
 3. **Colonne grossiste** : le nom du grossiste ou de l'assureur dont vient l'export, écrit comme dans les autres fichiers du cabinet. Le libellé de produit d'un grossiste qui place plusieurs assureurs porte souvent l'assureur entre parenthèses : garde dans `produit` le nom de produit que le cabinet emploie.
 4. **Numéros de contrat.**
-   - Pour repérer les doublons, compare les numéros sous la même forme normalisée que le Contrôleur des commissions : majuscules ; sans espaces, tirets, barres obliques, points ni tirets bas ; sans zéros en tête d'un bloc de chiffres.
+   - Pour repérer les doublons, compare les numéros sous la même forme normalisée que pour le contrôle des commissions : majuscules ; sans espaces, tirets, barres obliques, points ni tirets bas ; sans zéros en tête d'un bloc de chiffres.
    - Dans le portefeuille, écris le numéro en majuscules, sans espace ni tiret, en gardant les zéros qui font partie du numéro (« SLV 0012853 » devient « SLV0012853 »). Un zéro ajouté devant un numéro entièrement numérique, qu'on ne trouve que sur une ligne en double, est retiré.
    - Signale combien de numéros étaient écrits autrement, avec leur forme d'origine.
 5. **Doublons** : deux lignes du même export qui ont le même numéro normalisé décrivent le même contrat : une seule ligne dans le portefeuille. Si elles se contredisent (prime, date, statut différents), garde les deux valeurs dans le compte rendu et écris « à confirmer » dans la case. Ne fusionne jamais deux numéros qui ne sont égaux qu'à peu près (un chiffre de différence, deux chiffres inversés) : montre-les à part, à confirmer.
@@ -33,4 +33,4 @@ Les exports d'extranets contiennent souvent les noms des assurés. Tu ne les rec
 ## Ce que tu ne fais pas
 
 - Tu n'inventes ni date, ni prime, ni taux, ni numéro manquant.
-- Tu ne conclus pas sur les commissions : le rapprochement avec les bordereaux revient au Contrôleur des commissions, à qui tu passes le portefeuille.
+- Tu ne conclus pas sur les commissions : le rapprochement avec les bordereaux est une autre étape, que tu proposes en clair (« Je rapproche ce portefeuille de ton bordereau ? »).

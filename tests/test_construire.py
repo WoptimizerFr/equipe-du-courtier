@@ -3,6 +3,7 @@ dans des dossiers temporaires. Les faux secrets sont assemblés à l'exécution
 pour que ni ce fichier ni construire.py ne se signalent eux-mêmes."""
 
 import json
+import re
 import subprocess
 import sys
 import zipfile
@@ -510,3 +511,64 @@ def test_essai_sur_exemple_ordre_de_fin(nom):
     assert ("la suite de la règle 10 s'il y en a une (une au plus), puis, en toute dernière ligne : "
             "« Pour ton propre cas, colle ton document. »") in texte
     assert "Termine par une seule ligne" not in texte
+
+
+# --- Règle 10 tenue dans toutes les fiches (lot B) -----------------------------
+
+ENTETE_RENVOIS = "Tu proposes ces suites en clair (règle 10)"
+VARIANTES_NOMS = ("Chargée de gestion", "Chargée de communication", "Chargée de sinistres", "Expert garanties",
+                  "Contrôleur des activités", "Contrôleur des collectifs", "Configurer mon cabinet")
+
+
+def _lignes_hors_renvois(chemin: Path):
+    """Lignes d'une fiche hors frontmatter, hors listes internes de renvois (de la ligne
+    « Tu proposes ces suites en clair (règle 10) » au titre suivant) et hors tableau de l'accueil."""
+    lignes = chemin.read_text(encoding="utf-8").split("\n")
+    accueil = chemin.parent.name == "configurer-mon-cabinet" and chemin.name == "SKILL.md"
+    frontmatter = renvois = False
+    for i, ligne in enumerate(lignes, 1):
+        if i == 1 and ligne == "---":
+            frontmatter = True
+            continue
+        if frontmatter:
+            frontmatter = ligne != "---"
+            continue
+        if ligne.startswith(ENTETE_RENVOIS):
+            renvois = True
+            continue
+        if renvois and ligne.startswith("#"):
+            renvois = False
+        if renvois or (accueil and ligne.startswith("| ")):
+            continue
+        if chemin.name == "exemple.md" and ligne.startswith("# Cas inventé pour essayer la recrue"):
+            continue
+        yield i, ligne
+
+
+def test_aucun_nom_de_recrue_hors_des_listes_de_renvois():
+    noms = [_nom_affiche(n) for n in RECRUES_AVEC_EXEMPLE] + list(VARIANTES_NOMS)
+    motif = re.compile("|".join([r"(?<![\w/-])" + re.escape(s) + r"(?![\w-])" for s in RECRUES]
+                                + [re.escape(n) for n in noms]))
+    trouves = []
+    for nom in RECRUES:
+        dossier = RACINE / "skills" / nom
+        for chemin in [dossier / "SKILL.md", *sorted((dossier / "references").glob("*.md"))]:
+            for i, ligne in _lignes_hors_renvois(chemin):
+                if motif.search(ligne):
+                    trouves.append(f"{chemin.relative_to(RACINE)}:{i}: {motif.findall(ligne)}")
+    assert trouves == []
+
+
+def test_le_test_des_noms_attrape_un_renvoi(tmp_path):
+    fiche = tmp_path / "x" / "SKILL.md"
+    fiche.parent.mkdir()
+    fiche.write_text("---\nname: x\n---\n\nVoir charge-gestion.\n\n" + ENTETE_RENVOIS + ".\n\n- charge-gestion : ok\n\n## Suite\n",
+                     encoding="utf-8")
+    assert [i for i, l in _lignes_hors_renvois(fiche) if "charge-gestion" in l] == [5]
+
+
+def test_regle_9_dans_les_fiches_aucun_envoi_par_la_recrue():
+    activites = (RACINE / "skills" / "controleur-activites" / "SKILL.md").read_text(encoding="utf-8")
+    assert "l'envoi des courriers" not in activites
+    rapprochement = (RACINE / "skills" / "controleur-collectifs" / "references" / "rapprochement.md").read_text(encoding="utf-8")
+    assert "N'envoie la demande" not in rapprochement

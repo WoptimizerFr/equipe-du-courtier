@@ -1,6 +1,6 @@
 # Lire les activités d'un client professionnel et classer les écarts
 
-Méthode de la recrue « controleur-activites ». Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Elle ne contient pas de règle de droit, hors un rappel daté de l'art. A. 243-3 au § 4 bis : les textes et les décisions sont dans `references/attestations.md` et `references/declaration-et-avenant.md`, avec leur date de vérification.
+Fiche de méthode. Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Elle ne contient pas de règle de droit, hors un rappel daté de l'art. A. 243-3 au § 4 bis : les textes et les décisions sont dans `references/attestations.md` et `references/declaration-et-avenant.md`, avec leur date de vérification.
 
 Les montants de cette fiche sont écrits `<montant>` : ils se calculent toujours sur les pièces du courtier.
 

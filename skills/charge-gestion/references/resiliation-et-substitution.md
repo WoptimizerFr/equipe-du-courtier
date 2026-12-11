@@ -1,6 +1,6 @@
 # Résiliation et substitution d'assurance emprunteur
 
-Fiche de référence de la recrue « charge-gestion ». Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
+Fiche de référence. Vérifiée le 09/12/2026 sur Légifrance (textes en vigueur à cette date). À partir du 09/06/2027 (plus de 6 mois après la vérification), cette fiche est à revérifier : dis-le au courtier.
 
 Les surnoms « Hamon », « Chatel » et « Lemoine » sont des noms d'usage : cite toujours l'article. Les articles cités ici ne nomment pas la loi qui les a créés, sauf indication contraire.
 

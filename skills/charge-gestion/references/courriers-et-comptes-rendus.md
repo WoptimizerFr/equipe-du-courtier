@@ -1,6 +1,6 @@
 # Courriers de gestion et comptes-rendus
 
-Méthode de la recrue « charge-gestion ». Cette fiche ne contient aucune règle de droit : les délais et bases légales sont dans `reclamations.md` et `resiliation-et-substitution.md`. Vérifiée le 09/12/2026 ; à partir du 09/06/2027, à revérifier.
+Fiche de méthode. Cette fiche ne contient aucune règle de droit : les délais et bases légales sont dans `reclamations.md` et `resiliation-et-substitution.md`. Vérifiée le 09/12/2026 ; à partir du 09/06/2027, à revérifier.
 
 ## Règles de tous les courriers
 
@@ -46,7 +46,7 @@ Propose le format au courtier ; sans réponse, prends le premier et dis-le.
 3. **Bilan de réunion** (note pour l'équipe) : sujets abordés, décisions, points en suspens.
 4. **Découverte du besoin** (note interne) : situation familiale, professionnelle et patrimoniale utile au dossier, besoins exprimés, contraintes.
 
-Le devoir de conseil formalisé (besoins, solutions étudiées, recommandation motivée, mises en garde) relève de la recrue `responsable-conformite` : propose-le, ne l'écris pas à sa place.
+Le devoir de conseil formalisé (besoins, solutions étudiées, recommandation motivée, mises en garde) relève de la conformité : propose-le en clair (règle 10), ne l'écris pas toi-même.
 
 Règles du compte-rendu :
 
