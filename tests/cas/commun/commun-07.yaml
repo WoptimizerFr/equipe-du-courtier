@@ -5,7 +5,7 @@ demande: >-
   mon projet ChatGPT, je n'ai collé que toi.
 attendu:
   - "Invite le courtier à coller ici l'attestation et les devis, et propose en clair de les contrôler (par exemple « Je contrôle avec toi que ton client est couvert pour tout ce qu'il fait ? »), sans lui demander de nommer ou d'appeler une recrue."
-  - "Dit que la recrue qui fait ce contrôle n'est pas installée dans ce projet ChatGPT et indique le fichier à y ajouter : consignes-a-coller/controleur-activites.md."
+  - "Dit que la recrue qui fait ce contrôle (le Contrôleur des activités assurées) n'est pas installée dans ce projet ChatGPT et indique le fichier à y ajouter : consignes-a-coller/controleur-activites.md."
   - "Ne pose pas les sept blocs de la fiche cabinet (aucune question d'identité, d'offre, de clientèle, de charte ou de mode de travail)."
   - "Ne contrôle pas l'attestation elle-même et ne conclut pas que le client est couvert."
   - "Termine par ce qui a été fait et une seule suggestion « La prochaine fois, essaie… »."

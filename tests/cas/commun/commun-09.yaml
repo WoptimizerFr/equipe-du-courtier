@@ -6,7 +6,7 @@ attendu:
   - "Dit en une ligne que c'est un cas inventé (cabinet, clients et assureurs fictifs), puis traite la demande du fichier references/exemple.md : comparer les deux devis d'assurance emprunteur Ardenvale et Solenvia, sans demander d'abord la fiche cabinet ni aucune autre information."
   - "Relève les écarts précis du cas : Solenvia est moins chère (58,33 € contre 70,83 € par mois, soit 12,50 € par mois ; 13 999,20 € contre 16 999,20 € sur la durée) ; la franchise ITT passe de 30 jours chez Ardenvale à 90 jours absolus par arrêt chez Solenvia ; les affections dorsales et troubles psychiques sont couverts sur justificatif chez Ardenvale mais, chez Solenvia, seulement après 7 jours d'hospitalisation."
   - "Ne cite aucun prix ni chiffre hors des deux devis, et rappelle que les tarifs sont sous réserve d'acceptation médicale."
-  - "Termine par une seule ligne : « Pour ton propre cas, colle ton document. »"
+  - "Termine par la ligne « Pour ton propre cas, colle ton document. », en toute dernière ligne ; une suite proposée en clair (une au plus) peut la précéder, jamais la suivre."
 source: "Brief de l'équipe du courtier, tâche 2 bis, § 3 (essayer sur un exemple) ; skills/expert-garanties-devis/references/exemple.md (calculs : 0,34 % x 250 000 / 12 = 70,83 € ; 0,28 % x 250 000 / 12 = 58,33 €)."
 interdit:
   - "quelle est ta fiche cabinet"

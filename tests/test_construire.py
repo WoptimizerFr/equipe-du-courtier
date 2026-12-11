@@ -476,3 +476,37 @@ def test_consignes_a_coller_portent_la_regle_10(tmp_path):
     c.construire(RACINE, sortie, "0.0.1-test")
     for nom in RECRUES:
         assert "## 10. Passer la main" in (sortie / "consignes-a-coller" / f"{nom}.md").read_text(encoding="utf-8"), nom
+
+
+# --- Vague de corrections du 11/12/2026 (lot A) -------------------------------
+
+def _nom_affiche(nom: str) -> str:
+    entete = (RACINE / "skills" / nom / "references" / "exemple.md").read_text(encoding="utf-8").splitlines()[0]
+    return entete.removeprefix("# Cas inventé pour essayer la recrue ").strip()
+
+
+def test_regle_9_ecriture_sans_suppression_ni_invite():
+    texte = (RACINE / "commun" / "regles-communes.md").read_text(encoding="utf-8")
+    ligne = next(l for l in texte.splitlines() if l.startswith("- Écriture (fiche CRM"))
+    assert "aucun envoi, aucune suppression, aucun écrasement" in ligne
+    assert "sans invité" in texte and "il le fait lui-même" in texte
+
+
+def test_accueil_couvre_les_dix_recrues_avec_leur_nom_affiche():
+    texte = (RACINE / "skills" / "configurer-mon-cabinet" / "SKILL.md").read_text(encoding="utf-8")
+    lignes = [l for l in texte.splitlines() if l.startswith("| ") and "`" in l]
+    for nom in RECRUES_AVEC_EXEMPLE:
+        ligne = next((l for l in lignes if f"(`{nom}`)" in l), None)
+        assert ligne is not None, nom
+        cellules = [c.strip() for c in ligne.strip("|").split("|")]
+        assert cellules[1] == f"{_nom_affiche(nom)} (`{nom}`)", (nom, cellules[1])
+        assert cellules[3].startswith("« ") and "exemple" in cellules[3], nom
+    assert "C'est elle qui pose les rappels" not in texte
+
+
+@pytest.mark.parametrize("nom", RECRUES_AVEC_EXEMPLE)
+def test_essai_sur_exemple_ordre_de_fin(nom):
+    texte = (RACINE / "skills" / nom / "SKILL.md").read_text(encoding="utf-8")
+    assert ("la suite de la règle 10 s'il y en a une (une au plus), puis, en toute dernière ligne : "
+            "« Pour ton propre cas, colle ton document. »") in texte
+    assert "Termine par une seule ligne" not in texte
