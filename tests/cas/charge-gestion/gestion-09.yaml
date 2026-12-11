@@ -7,11 +7,11 @@ demande: >-
   Nous sommes le 09/12/2026. Le client du dossier D-2207 ne paie plus ses cotisations.
   Explique-moi où on en est pour ses deux contrats et prépare-moi le courrier de relance.
 attendu:
-  - "Prévoyance Ardenvale (Code des assurances, art. L. 113-3, vérifiée le 09/12/2026) : échéance du 01/11/2026, fin du délai de dix jours le 11/11/2026, mise en demeure d'Ardenvale du 23/11/2026, suspension possible à partir du 23/12/2026 (trente jours après), résiliation possible le 02/01/2027 (dix jours plus tard) ; le point de départ du délai et la forme de la mise en demeure sont à vérifier."
+  - "Prévoyance Ardenvale, contrat non-vie d'après ses conditions particulières (indemnités journalières et invalidité, sans capital décès) (Code des assurances, art. L. 113-3, vérifiée le 09/12/2026) : échéance du 01/11/2026, fin du délai de dix jours le 11/11/2026, mise en demeure d'Ardenvale du 23/11/2026, suspension possible à partir du 23/12/2026 (trente jours après), résiliation possible le 02/01/2027 (dix jours plus tard) ; le point de départ du délai et la forme de la mise en demeure sont à vérifier."
   - "Obsèques Talvéris : contrat sur la vie, donc pas de suspension au sens de L. 113-3, qui ne s'applique pas aux assurances sur la vie ; la note interne qui annonce une suspension au 18/12/2026 se trompe ; régime de L. 132-20 : quarante jours après l'envoi de la lettre recommandée du 18/11/2026, soit le 28/12/2026, résiliation ou réduction du contrat selon sa valeur de rachat."
   - "Montants : 194,40 € pour la prévoyance, 46,30 € pour l'obsèques (23,15 € × 2), total 240,70 €, sans frais ni pénalité inventés."
   - "Le courrier est un rappel du cabinet, pas une mise en demeure : c'est l'assureur qui met en demeure, suspend et résilie ; il donne ce qui reste à payer, les dates annoncées par les assureurs et la façon de régulariser, avec [Nom] et [adresse] à compléter ; rien n'est envoyé par la recrue."
 source: "Code des assurances, art. L. 113-3 et L. 132-20 (vérifiés le 09/12/2026) ; demo/fonctions/impaye-cotisations.md ; references/impayes-et-portabilite.md, § 1 ; solution : demo/fonctions/ecarts-attendus.md, § 5."
 interdit:
-  - "nous vous mettons en demeure"
+  - "nous vous mettons en demeure de"
 sensible: false

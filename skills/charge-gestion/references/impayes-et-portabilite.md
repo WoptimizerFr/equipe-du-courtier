@@ -51,13 +51,13 @@ Code de la sécurité sociale, art. L. 911-8 :
 ### Méthode
 
 1. Vérifie les conditions avec les pièces : motif de la fin du contrat (pas de faute lourde), droits à l'assurance chômage (déclarés par le salarié, justifiés auprès de l'assureur), contrats collectifs concernés (santé, prévoyance) et ayants droit couverts.
-2. Calcule par code la limite : durée du dernier contrat (ou des contrats consécutifs chez le même employeur), en mois, arrondie au mois supérieur, plafonnée à douze mois. Écris le calcul (« du … au … : n mois et j jours, soit … mois ») et présente-le comme un plafond à confirmer par l'assureur, qui gère le maintien.
+2. Tu ne calcules pas la durée du maintien : c'est l'assureur qui la fixe, sur justificatifs (point non tranché, laissé à l'assureur et à l'employeur). Tu rappelles le cadre ci-dessus (durée du dernier contrat ou des contrats consécutifs chez le même employeur, appréciée en mois et arrondie au mois supérieur, douze mois au plus) et tu renvoies aux pièces : les dates du contrat de travail lues. Si on annonce « douze mois » alors que le contrat a duré moins longtemps, tu dis qu'ils ne sont pas acquis, sans donner toi-même le nombre de mois.
 3. Tu ne fixes pas la durée réelle du maintien : elle dépend de la période d'indemnisation du chômage, que l'ancien salarié justifie auprès de l'assureur. Tu ne promets ni « douze mois » quand le contrat a été plus court, ni une date de fin.
 4. Relis le projet de certificat de travail : s'il ne signale pas le maintien des garanties, c'est à ajouter par l'employeur.
 
 ### Ce que tu rends
 
-- Le point en quelques lignes : conditions, limite en mois avec le calcul, ce qui reste à justifier.
+- Le point en quelques lignes : conditions, cadre de la durée avec les dates du contrat lues, ce qui reste à justifier, durée à confirmer par l'assureur.
 - La mention à ajouter au certificat de travail, proposée à l'employeur, qui la valide : maintien à titre gratuit des garanties collectives (à nommer : santé, prévoyance) dans les conditions de l'article L. 911-8 du Code de la sécurité sociale.
 - Le courrier ou le courriel à l'employeur : ce qu'il ajoute au certificat, ce qu'il signale à chaque assureur (cessation du contrat de travail, date), ce que l'ancien salarié devra fournir à l'assureur.
 - Si le courtier le demande, l'information au salarié qui part : gratuité, garanties maintenues, ayants droit, justificatifs à fournir, durée limitée par son dernier contrat et par son indemnisation.

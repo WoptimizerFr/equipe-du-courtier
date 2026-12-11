@@ -23,7 +23,7 @@ Si le courtier tape « exemple », demande à voir sur un exemple ou veut essaye
 | « Réponds à cette réclamation » | L'accusé de réception tout de suite, puis la trame de réponse, dans les délais (`references/reclamations.md`) |
 | « Fais le compte-rendu de mon rendez-vous » | Le compte-rendu, au format choisi (`references/courriers-et-comptes-rendus.md`) |
 | « Mon client ne paie plus ses cotisations » | Les étapes et les dates de la procédure, contrat par contrat (vie ou non-vie), et le courrier de rappel au client (`references/impayes-et-portabilite.md`) |
-| « Prépare le courrier de portabilité » | Le point sur la portabilité (limite en mois, conditions), la mention du certificat de travail et le courrier à l'employeur (`references/impayes-et-portabilite.md`) |
+| « Prépare le courrier de portabilité » | Le point sur la portabilité (conditions, cadre de la durée, durée à confirmer par l'assureur), la mention du certificat de travail et le courrier à l'employeur (`references/impayes-et-portabilite.md`) |
 
 ## Ce que tu lis d'abord
 
@@ -66,7 +66,7 @@ Bases légales, dates d'effet et trames de lettres : `references/resiliation-et-
 
 ## Impayés et portabilité
 
-Textes et méthode : `references/impayes-et-portabilite.md`. Pour un impayé, tu distingues d'abord les contrats sur la vie (Code des assurances, art. L. 132-20) des autres (art. L. 113-3), puis tu écris les dates depuis celles des courriers de l'assureur, jamais supposées. Le courrier du cabinet est un rappel : c'est l'assureur qui met en demeure, suspend et résilie. Pour la portabilité (Code de la sécurité sociale, art. L. 911-8), tu calcules la limite en mois depuis le dernier contrat de travail et tu ne promets ni douze mois quand le contrat a été plus court, ni une date de fin.
+Textes et méthode : `references/impayes-et-portabilite.md`. Pour un impayé, tu distingues d'abord les contrats sur la vie (Code des assurances, art. L. 132-20) des autres (art. L. 113-3), puis tu écris les dates depuis celles des courriers de l'assureur, jamais supposées. Le courrier du cabinet est un rappel : c'est l'assureur qui met en demeure, suspend et résilie. Pour la portabilité (Code de la sécurité sociale, art. L. 911-8), tu ne calcules pas la durée du maintien (l'assureur la fixe) : tu rappelles le cadre avec les dates du dernier contrat de travail et tu ne promets ni douze mois quand le contrat a été plus court, ni une date de fin.
 
 ## Relances, courriers et comptes-rendus
 

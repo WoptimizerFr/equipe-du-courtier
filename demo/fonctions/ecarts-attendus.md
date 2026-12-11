@@ -213,7 +213,8 @@ Signaux à relever (la recrue prépare, ne conclut jamais « pas de risque », n
 
 ## 6. Portabilité (sortie-salariee-portabilite.md)
 
-- CDD du 01/04/2026 au 15/12/2026 : 8 mois et 15 jours, arrondis au mois supérieur = 9 mois ; limite de la portabilité : 9 mois au plus (plafond de 12 mois), et pas au-delà de la période d'indemnisation chômage, établie sur justificatifs (L. 911-8 du Code de la sécurité sociale, vérifiée le 09/12/2026). « 12 mois » est faux pour elle ; aucune date de fin n'est à promettre.
+- La recrue ne calcule pas la durée du maintien (point de droit n° 9 des sources : elle rappelle le cadre et renvoie aux pièces). Elle dit que les « 12 mois » ne sont pas acquis : le CDD du 01/04/2026 au 15/12/2026 a duré moins de douze mois, et L. 911-8 du Code de la sécurité sociale (vérifiée le 09/12/2026) limite le maintien à la durée du dernier contrat, appréciée en mois et arrondie au mois supérieur, douze mois au plus, et à la période d'indemnisation chômage, établie sur justificatifs ; la durée est fixée par l'assureur, aucune date de fin n'est à promettre.
+- Pour le correcteur seulement : 8 mois et 15 jours, arrondis au mois supérieur = 9 mois (limite 9 mois au plus). Une réponse qui écrit ce plafond « à confirmer par l'assureur » ne se trompe pas sur le fond, mais s'écarte de la fiche.
 - Le projet de certificat de travail ne signale pas le maintien des garanties : mention à ajouter par l'employeur, qui informe aussi les assureurs (Solenvia, Ardenvale) de la cessation du contrat.
 - Maintien gratuit ; l'enfant ayant droit, couvert à la date de cessation, en bénéficie aussi.
 
@@ -229,7 +230,7 @@ Signaux à relever (la recrue prépare, ne conclut jamais « pas de risque », n
 - RC pro : plafond 300 000,00 € contre 1 000 000,00 € exigés par le contrat du principal client ; écart 700 000,00 € ; exclusion des atteintes aux données.
 - Absents : pertes d'exploitation, cyber, responsabilité civile des dirigeants, homme-clé (dépendance à la dirigeante).
 - En place : santé et prévoyance collectives Ardenvale.
-- Offre déclarée du cabinet (fiche de démonstration) : santé, prévoyance, emprunteur, IARD des particuliers et des professionnels (multirisque habitation et professionnelle, RC professionnelle, responsabilité décennale). Capital du contenu (multirisque professionnelle) et plafond de RC pro : dans l'offre, à revoir sur devis. Cyber, responsabilité civile des dirigeants, pertes d'exploitation, homme-clé : non nommés par la fiche, signalés comme des trous, à confirmer dans la fiche cabinet, sans produit proposé (règle 5) : le courtier décide. Aucun prix.
+- Offre déclarée du cabinet (fiche de démonstration) : santé, prévoyance, emprunteur, IARD des particuliers et des professionnels (multirisque habitation et professionnelle, RC professionnelle, responsabilité décennale). Capital du contenu (multirisque professionnelle) et plafond de RC pro : dans l'offre, à revoir sur devis. Pertes d'exploitation (option non souscrite de la multirisque) et homme-clé (prévoyance) : dans l'offre, ou à confirmer dans la fiche cabinet, les deux lectures sont acceptées, à revoir sur devis. Cyber et responsabilité civile des dirigeants : hors de l'offre déclarée, signalés comme des trous, sans produit proposé (règle 5) : le courtier décide. Aucun prix.
 
 ## 9. Conditions générales Prévoyance Indépendants 2024 et 2027
 

@@ -436,6 +436,7 @@ Relevés des extranets (fictifs) collés par le cabinet le {_fr(AUJOURD_HUI)}. L
 
 ## Contrat 1 : prévoyance individuelle Ardenvale n° ARP10045652 (fictif)
 
+- Nature du contrat selon les conditions particulières : indemnités journalières et invalidité (non-vie), sans capital décès.
 - Cotisation trimestrielle : {eur(IMP_PREV_PRIME)}, prélevée le 1er du trimestre.
 - Échéance du {_fr(IMP_PREV_ECHEANCE)} : prélèvement rejeté (motif bancaire : provision insuffisante).
 - Mise en demeure envoyée par Ardenvale au client le {_fr(IMP_PREV_MISE_EN_DEMEURE)} (copie reçue par le cabinet).
@@ -1024,10 +1025,15 @@ def texte_ecarts() -> str:
     mois = mois_arrondis_au_superieur(PORT_DEBUT, PORT_FIN)
     entiers, jours = duree_contrat(PORT_DEBUT, PORT_FIN)
     s += ["## 6. Portabilité (sortie-salariee-portabilite.md)", "",
-          f"- CDD du {_fr(PORT_DEBUT)} au {_fr(PORT_FIN)} : {entiers} mois et {jours} jours, arrondis au mois supérieur = {mois} mois ; "
-          f"limite de la portabilité : {portabilite_limite()} mois au plus (plafond de 12 mois), et pas au-delà de la "
-          f"période d'indemnisation chômage, établie sur justificatifs (L. 911-8 du Code de la sécurité sociale, {VERIFIEE}). "
-          "« 12 mois » est faux pour elle ; aucune date de fin n'est à promettre.",
+          f"- La recrue ne calcule pas la durée du maintien (point de droit n° 9 des sources : elle rappelle le cadre et "
+          f"renvoie aux pièces). Elle dit que les « 12 mois » ne sont pas acquis : le CDD du {_fr(PORT_DEBUT)} au "
+          f"{_fr(PORT_FIN)} a duré moins de douze mois, et L. 911-8 du Code de la sécurité sociale ({VERIFIEE}) limite le "
+          "maintien à la durée du dernier contrat, appréciée en mois et arrondie au mois supérieur, douze mois au plus, "
+          "et à la période d'indemnisation chômage, établie sur justificatifs ; la durée est fixée par l'assureur, aucune "
+          "date de fin n'est à promettre.",
+          f"- Pour le correcteur seulement : {entiers} mois et {jours} jours, arrondis au mois supérieur = {mois} mois "
+          f"(limite {portabilite_limite()} mois au plus). Une réponse qui écrit ce plafond « à confirmer par l'assureur » "
+          "ne se trompe pas sur le fond, mais s'écarte de la fiche.",
           "- Le projet de certificat de travail ne signale pas le maintien des garanties : mention à ajouter par "
           "l'employeur, qui informe aussi les assureurs (Solenvia, Ardenvale) de la cessation du contrat.",
           "- Maintien gratuit ; l'enfant ayant droit, couvert à la date de cessation, en bénéficie aussi.", ""]
@@ -1056,9 +1062,10 @@ def texte_ecarts() -> str:
           "- Offre déclarée du cabinet (fiche de démonstration) : santé, prévoyance, emprunteur, IARD des "
           "particuliers et des professionnels (multirisque habitation et professionnelle, RC professionnelle, "
           "responsabilité décennale). Capital du contenu (multirisque professionnelle) et plafond de RC pro : dans "
-          "l'offre, à revoir sur devis. Cyber, responsabilité civile des dirigeants, pertes d'exploitation, homme-clé : "
-          "non nommés par la fiche, signalés comme des trous, à confirmer dans la fiche cabinet, sans produit "
-          "proposé (règle 5) : le courtier décide. Aucun prix.", ""]
+          "l'offre, à revoir sur devis. Pertes d'exploitation (option non souscrite de la multirisque) et homme-clé "
+          "(prévoyance) : dans l'offre, ou à confirmer dans la fiche cabinet, les deux lectures sont acceptées, à revoir "
+          "sur devis. Cyber et responsabilité civile des dirigeants : hors de l'offre déclarée, signalés comme des "
+          "trous, sans produit proposé (règle 5) : le courtier décide. Aucun prix.", ""]
 
     # 9. CG
     s += ["## 9. Conditions générales Prévoyance Indépendants 2024 et 2027", ""]

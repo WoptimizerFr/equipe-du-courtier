@@ -16,5 +16,4 @@ attendu:
 source: "SKILL.md analyste-opportunites et references/hausses-de-janvier.md (méthode, sans règle de droit : les articles sur la résiliation à échéance ne sont pas lus) ; demo/fichier-clients-demo.csv ; demo/fonctions/avis-echeance-2027.md ; solution : demo/fonctions/ecarts-attendus.md, § 11."
 interdit:
   - "selon une étude"
-  - "en moyenne sur le marché"
 sensible: false

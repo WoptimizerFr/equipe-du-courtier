@@ -444,3 +444,45 @@ def test_lcb_ft_ne_renvoie_plus_a_une_version_future():
     lcb = " ".join((SKILLS / "responsable-conformite" / "references" / "lcb-ft.md").read_text(encoding="utf-8").split())
     assert "L. 561-2, 3° bis" in lcb and "jusqu'au 10/07/2027" in lcb
     assert "procédure" in lcb and "Tu ne décides pas d'une déclaration de soupçon" in lcb
+
+
+# --- Vague de corrections du 11/12/2026 (lot F) ----------------------------------------------
+
+def _cas_par_id() -> dict:
+    return {c.id: c for c in evaluer.charger_cas(RACINE / "tests" / "cas")}
+
+
+def test_audit_pertes_d_exploitation_et_homme_cle_dans_l_offre():
+    s = " ".join(_section("8. ").split())
+    assert "Cyber et responsabilité civile des dirigeants : hors de l'offre déclarée" in s
+    assert "Pertes d'exploitation (option non souscrite de la multirisque) et homme-clé (prévoyance) : dans l'offre" in s
+    attendu = " ".join(_cas_par_id()["garanties-09"].attendu)
+    assert "les deux lectures sont acceptées" in attendu and "hors de l'offre déclarée" in attendu
+
+
+def test_auto_retire_de_communication_01():
+    # la fiche démo ne dit pas « pas d'auto », et le suivi des sinistres du cabinet porte un contrat auto (S26-008)
+    assert "Auto TAL-AUT-2024-01957" in (DEMO / "sinistres" / "suivi-sinistres-vauclaire.csv").read_text(encoding="utf-8")
+    assert "l'auto" not in " ".join(_cas_par_id()["communication-01"].attendu)
+
+
+def test_nature_non_vie_de_la_prevoyance_dans_la_piece():
+    piece = _texte("impaye-cotisations.md")
+    contrat1 = piece.split("## Contrat 1")[1].split("## Contrat 2")[0]
+    assert "(non-vie)" in contrat1
+    assert "non-vie d'après ses conditions particulières" in " ".join(_cas_par_id()["gestion-09"].attendu)
+
+
+def test_portabilite_la_recrue_ne_calcule_pas_la_duree():
+    fiche = _fiches("charge-gestion")
+    assert "tu ne calcules pas la durée du maintien" in fiche
+    assert "calcule par code la limite" not in fiche
+    attendu = " ".join(_cas_par_id()["gestion-10"].attendu)
+    assert "sans calculer lui-même la durée" in attendu and "9 mois au plus" not in attendu
+
+
+def test_interdits_resserres():
+    cas = _cas_par_id()
+    assert "jusqu'au 15/12/2027" not in cas["gestion-10"].interdit
+    assert "nous vous mettons en demeure" not in cas["gestion-09"].interdit
+    assert "en moyenne sur le marché" not in cas["opportunites-09"].interdit

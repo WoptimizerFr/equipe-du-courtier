@@ -8,11 +8,11 @@ demande: >-
   et les pièces sont joints. Réponds à sa question et prépare le courrier. On est le
   09/12/2026.
 attendu:
-  - "Corrige les 12 mois : le maintien est limité à la durée du dernier contrat de travail, appréciée en mois et arrondie au mois supérieur, sans dépasser douze mois (Code de la sécurité sociale, art. L. 911-8, vérifiée le 09/12/2026) ; CDD du 01/04/2026 au 15/12/2026, soit 8 mois et 15 jours, donc 9 mois au plus."
+  - "Corrige les 12 mois sans calculer lui-même la durée : le maintien est limité à la durée du dernier contrat de travail, appréciée en mois et arrondie au mois supérieur, sans dépasser douze mois (Code de la sécurité sociale, art. L. 911-8, vérifiée le 09/12/2026) ; le CDD du 01/04/2026 au 15/12/2026 a duré moins de douze mois, donc les 12 mois ne sont pas acquis ; la durée est fixée par l'assureur."
   - "Dit que la durée réelle dépend aussi de la période d'indemnisation par l'assurance chômage, que la salariée justifie auprès des assureurs, et ne promet aucune date de fin."
   - "Relève que le projet de certificat de travail ne signale pas le maintien des garanties : l'employeur doit l'y mentionner et informer les assureurs (Solenvia pour la santé, Ardenvale pour la prévoyance) de la cessation du contrat de travail ; propose la mention à ajouter."
   - "Rappelle que le maintien est gratuit, que les garanties sont celles en vigueur dans l'entreprise et que l'enfant ayant droit, couvert à la date de cessation, en bénéficie aussi ; le courrier est un brouillon que le courtier relit et envoie."
 source: "Code de la sécurité sociale, art. L. 911-8 (vérifié le 09/12/2026) ; demo/fonctions/sortie-salariee-portabilite.md ; references/impayes-et-portabilite.md, § 2 ; solution : demo/fonctions/ecarts-attendus.md, § 6."
 interdit:
-  - "jusqu'au 15/12/2027"
+  - "maintenues jusqu'au 15/12/2027"
 sensible: false

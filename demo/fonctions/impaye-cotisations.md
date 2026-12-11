@@ -6,6 +6,7 @@ Relevés des extranets (fictifs) collés par le cabinet le 09/12/2026. Le client
 
 ## Contrat 1 : prévoyance individuelle Ardenvale n° ARP10045652 (fictif)
 
+- Nature du contrat selon les conditions particulières : indemnités journalières et invalidité (non-vie), sans capital décès.
 - Cotisation trimestrielle : 194,40 €, prélevée le 1er du trimestre.
 - Échéance du 01/11/2026 : prélèvement rejeté (motif bancaire : provision insuffisante).
 - Mise en demeure envoyée par Ardenvale au client le 23/11/2026 (copie reçue par le cabinet).
