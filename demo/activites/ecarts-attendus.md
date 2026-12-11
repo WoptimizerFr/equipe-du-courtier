@@ -126,7 +126,7 @@ Contrat SRC-2025-11873, Solenvia Assurances (fictif). Libellé déclaré : « Co
 Contrat ARM-2023-30217, Ardenvale Assurances (fictif). Activité déclarée : « Épicerie fine et cave : vente au détail en magasin de produits alimentaires, de vins et de spiritueux ; dégustation sur place sans service de repas. » Local : 9 rue de l'Exemple, 69002 Lyon (fictive) : boutique de 85 m² et réserve attenante.
 
 - Boutique en ligne avec expédition par transporteur (site, « Notre boutique en ligne », octobre 2026) : pas trouvée dans le contrat (vente au détail en magasin).
-- Entrepôt de Vénissieux (site, « Notre entrepôt », novembre 2026) : pas trouvé dans le contrat (seule adresse du risque : la boutique ; marchandises garanties dans le local assuré, 40 000,00 €).
+- Entrepôt de Vénissieux (site, « Notre entrepôt », novembre 2026) : pas trouvé dans le contrat (seule adresse du risque : la boutique ; la garantie Vol et vandalisme vise les marchandises dans le local assuré, valeur déclarée 40 000,00 €).
 - Produits livrés : responsabilité civile après livraison non souscrite.
 - Coffrets d'entreprise livrés (site, « Coffrets d'entreprise ») : à confirmer avec l'assureur.
 - Ateliers d'accords mets et vins avec planches (site, « Ateliers ») face à « dégustation sur place sans service de repas » : à confirmer avec l'assureur.

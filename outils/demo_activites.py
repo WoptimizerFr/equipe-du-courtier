@@ -943,7 +943,8 @@ def texte_ecarts() -> str:
         "- Boutique en ligne avec expédition par transporteur (site, « Notre boutique en ligne », octobre 2026) : pas "
         "trouvée dans le contrat (vente au détail en magasin).",
         "- Entrepôt de Vénissieux (site, « Notre entrepôt », novembre 2026) : pas trouvé dans le contrat (seule adresse "
-        f"du risque : la boutique ; marchandises garanties dans le local assuré, {eur(MARCHANDISES_SAUVAGET)}).",
+        f"du risque : la boutique ; la garantie Vol et vandalisme vise les marchandises dans le local assuré, valeur "
+        f"déclarée {eur(MARCHANDISES_SAUVAGET)}).",
         "- Produits livrés : responsabilité civile après livraison non souscrite.",
         "- Coffrets d'entreprise livrés (site, « Coffrets d'entreprise ») : à confirmer avec l'assureur.",
         "- Ateliers d'accords mets et vins avec planches (site, « Ateliers ») face à « dégustation sur place sans service "
