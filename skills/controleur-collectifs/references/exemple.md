@@ -1,5 +1,7 @@
 # Cas inventé pour essayer la recrue Contrôleur des contrats collectifs
 
+Date du cas : mercredi 09/12/2026.
+
 Cabinet, clients, assureurs et chiffres sont fictifs.
 
 Demande du courtier : « Voici la liste des salariés de mon client entreprise et celle des affiliés à son contrat santé, au 30/11/2026. Qu'est-ce qui cloche ? »

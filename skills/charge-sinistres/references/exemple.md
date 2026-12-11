@@ -1,5 +1,7 @@
 # Cas inventé pour essayer la recrue Chargé de sinistres
 
+Date du cas : mercredi 09/12/2026.
+
 Cabinet, clients, assureurs et chiffres sont fictifs.
 
 Demande du courtier : « Mon client a reçu l'offre d'indemnité de Solenvia après son dégât des eaux. Voici l'offre et les extraits du contrat : est-ce que le calcul tient ? » Nous sommes le 09/12/2026.

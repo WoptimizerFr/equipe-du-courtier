@@ -1,5 +1,7 @@
 # Cas inventé pour essayer la recrue Analyste opportunités
 
+Date du cas : mercredi 09/12/2026.
+
 Cabinet, clients, assureurs et chiffres sont fictifs.
 
 Demande du courtier : « Voici un extrait de mon fichier clients, sans les noms. Qui je rappelle cette semaine, et pour quoi ? Nous sommes le 09/12/2026. »

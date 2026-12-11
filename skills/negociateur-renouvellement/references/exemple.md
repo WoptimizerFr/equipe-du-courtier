@@ -1,5 +1,7 @@
 # Cas inventé pour essayer la recrue Négociateur de renouvellement
 
+Date du cas : mercredi 09/12/2026.
+
 Cabinet, clients, assureurs et chiffres sont fictifs.
 
 Demande du courtier : « Talvéris augmente de 18 % le contrat de ma cliente boulangère. Voici l'avis d'échéance et ses chiffres : prépare la négociation. »

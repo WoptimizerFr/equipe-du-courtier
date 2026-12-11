@@ -8,7 +8,7 @@ Le cabinet : Cabinet Vauclaire Courtage (fictif), Lyon, courtier en assurance sa
 
 ## L'avis, publié il y a 5 jours (1 étoile)
 
-« Un dépassement d'honoraires de 380 € est resté à ma charge après une hospitalisation et la mutuelle proposée par ce cabinet ne l'a pas remboursé. On m'avait dit que tout serait remboursé. Quand j'ai appelé, on m'a dit de voir avec la mutuelle. Je n'ai eu aucune aide pour contester. À fuir. »
+« Un dépassement d'honoraires de 380 € est resté à ma charge et la mutuelle proposée par ce cabinet ne l'a pas remboursé. On m'avait dit que tout serait remboursé. Quand j'ai appelé, on m'a dit de voir avec la mutuelle. Je n'ai eu aucune aide pour contester. À fuir. »
 
 ## Ce que le courtier sait
 

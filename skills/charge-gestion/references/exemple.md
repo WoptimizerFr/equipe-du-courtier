@@ -1,5 +1,7 @@
 # Cas inventé pour essayer la recrue Chargé de gestion
 
+Date du cas : mercredi 09/12/2026.
+
 Cabinet, clients, assureurs et chiffres sont fictifs.
 
 Demande du courtier : « Fais mon tri du matin. Nous sommes le mercredi 09/12/2026, il est 7 h 45. »

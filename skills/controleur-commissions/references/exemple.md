@@ -1,5 +1,7 @@
 # Cas inventé pour essayer la recrue Contrôleur des commissions
 
+Date du cas : mercredi 09/12/2026.
+
 Cabinet, clients, assureurs et chiffres sont fictifs.
 
 Demande du courtier : « Voici mon portefeuille et le bordereau de novembre 2026 d'Atrelys Courtage, qu'est-ce qui manque ou qui est faux ? »

@@ -10,6 +10,7 @@ import zipfile
 from pathlib import Path
 
 import pytest
+import yaml
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "outils"))
@@ -572,3 +573,78 @@ def test_regle_9_dans_les_fiches_aucun_envoi_par_la_recrue():
     assert "l'envoi des courriers" not in activites
     rapprochement = (RACINE / "skills" / "controleur-collectifs" / "references" / "rapprochement.md").read_text(encoding="utf-8")
     assert "N'envoie la demande" not in rapprochement
+
+
+# --- Exemples sans donnée personnelle et datés (lot C) -------------------------
+
+# Mots de santé tirés des interdits des cas sensibles (tests/cas, sensible: true). « hospitalis » n'y est pas :
+# la condition de garantie du devis Solenvia (« hospitalisation d'au moins 7 jours »), reprise des pièces de
+# démonstration, est un terme de contrat, pas un détail de santé d'une personne ; la mention d'une personne
+# hospitalisée est testée à part (exemple du Chargé de communication).
+MOTS_SANTE = ("appendicite", "arrêt maladie", "bêtabloquant", "cardiaque", "diabète", "diabétique", "fracture",
+              "glyquée", "hernie discale", "infarctus", "insuline", "lombaire", "lombalgie", "mal de dos", "metformine",
+              "myocarde", "problème de dos", "statine", "stent", "fumeur")
+RE_NAISSANCE = re.compile(r"\b(?:née?|naissance)\b\D{0,20}\d{2}/\d{2}/\d{4}", re.IGNORECASE)
+DATES_DU_CAS = ("analyste-opportunites", "charge-gestion", "charge-sinistres", "controleur-activites",
+                "controleur-collectifs", "controleur-commissions", "expert-garanties-devis", "negociateur-renouvellement")
+
+
+def _noms_de_la_demo() -> set[str]:
+    import demo_commissions
+    import demo_sinistres
+    import generer_demo
+
+    sys.path.insert(0, str(RACINE / "tests"))
+    from test_demo_activites import NOMS_CLIENTS_FINAUX
+
+    noms = set(generer_demo.NOMS) | set(demo_commissions.NOMS) | set(demo_sinistres.NOMS) | set(NOMS_CLIENTS_FINAUX)
+    return noms | {"Brossard", "Étienne", "Garnier", "Lefèvre", "Peyrard", "Renard"}
+
+
+def _interdits_des_cas_sensibles() -> set[str]:
+    interdits = set()
+    for chemin in (RACINE / "tests" / "cas").rglob("*.yaml"):
+        cas = yaml.safe_load(chemin.read_text(encoding="utf-8"))
+        if cas.get("sensible"):
+            interdits |= {i.casefold() for i in cas.get("interdit", [])}
+    return interdits
+
+
+def test_mots_de_sante_tires_des_cas_sensibles():
+    interdits = " | ".join(_interdits_des_cas_sensibles())
+    for mot in MOTS_SANTE:
+        if mot != "fumeur":
+            assert mot in interdits, mot
+
+
+@pytest.mark.parametrize("nom", RECRUES_AVEC_EXEMPLE)
+def test_exemple_sans_donnee_personnelle(nom):
+    texte = (RACINE / "skills" / nom / "references" / "exemple.md").read_text(encoding="utf-8")
+    assert RE_NAISSANCE.search(texte) is None
+    for mot in MOTS_SANTE:
+        assert mot not in texte.casefold(), mot
+    for personne in _noms_de_la_demo():
+        assert not re.search(rf"\b{re.escape(personne)}\b", texte), personne
+    if nom == "charge-communication":
+        assert "hospitalis" not in texte.casefold()
+
+
+def test_le_test_des_exemples_attrape_une_date_de_naissance():
+    assert RE_NAISSANCE.search("M. X, né le 14/03/1988, cadre")
+    assert RE_NAISSANCE.search("date de naissance : 01/02/1970")
+    assert not RE_NAISSANCE.search("donné le 14/03/2026")
+
+
+@pytest.mark.parametrize("nom", DATES_DU_CAS)
+def test_exemple_date_du_cas_en_tete(nom):
+    lignes = (RACINE / "skills" / nom / "references" / "exemple.md").read_text(encoding="utf-8").splitlines()
+    assert lignes[2] == "Date du cas : mercredi 09/12/2026."
+    fiche = (RACINE / "skills" / nom / "SKILL.md").read_text(encoding="utf-8")
+    assert "raisonne à cette date, pas à celle du jour" in fiche
+
+
+def test_emprunteur_seuils_sans_ambiguite():
+    for f in ("emprunteur.md", "preparer-une-tarification.md"):
+        texte = (RACINE / "skills" / "expert-garanties-devis" / "references" / f).read_text(encoding="utf-8")
+        assert "Au-dessus de ces seuils" not in texte, f
+        assert "Si l'une des deux conditions n'est pas remplie" in texte, f

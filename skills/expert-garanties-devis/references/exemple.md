@@ -1,10 +1,12 @@
 # Cas inventé pour essayer la recrue Expert garanties et devis
 
+Date du cas : mercredi 09/12/2026.
+
 Cabinet, clients, assureurs et chiffres sont fictifs.
 
 Demande du courtier : « Compare ces deux devis d'assurance emprunteur pour mon client et dis-moi lequel je dois lui conseiller. »
 
-Le client : cadre commercial, non-fumeur, quotité 100 % sur sa tête. Prêt de 250 000,00 € sur 240 mois, résidence principale.
+Le client : cadre commercial, quotité 100 % sur sa tête. Prêt de 250 000,00 € sur 240 mois, résidence principale.
 
 ## Devis Ardenvale Assurances (fictif) n° ARD-2026-1187, valable jusqu'au 31/12/2026
 

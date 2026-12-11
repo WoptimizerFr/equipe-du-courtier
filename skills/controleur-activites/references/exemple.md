@@ -1,5 +1,7 @@
 # Cas inventé pour essayer la recrue Contrôleur des activités assurées
 
+Date du cas : mercredi 09/12/2026.
+
 Cabinet, clients, assureurs et chiffres sont fictifs.
 
 Demande du courtier : « Voici le contrat et le site de ma cliente, une épicerie fine. Elle est couverte pour tout ce qu'elle fait ? »

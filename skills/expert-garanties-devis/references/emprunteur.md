@@ -53,7 +53,7 @@ Les définitions qui comptent (taux d'invalidité, franchise, âge limite, exclu
 - Code des assurances, art. L. 113-2-1 (version en vigueur depuis le 01/06/2022, vérifiée le 09/12/2026) : pour l'assurance d'un crédit immobilier au sens du 1° de l'art. L. 313-1 du Code de la consommation (habitation ou usage mixte professionnel et d'habitation, ou terrain pour les construire ; hors de ce champ, par exemple un prêt professionnel : à vérifier), l'assureur ne peut demander aucune information sur l'état de santé ni aucun examen médical lorsque les deux conditions suivantes sont réunies :
   1. la part assurée sur l'encours cumulé des contrats de crédit ne dépasse pas 200 000 € par assuré ;
   2. le prêt se termine avant le soixantième anniversaire de l'assuré.
-  Au-dessus de ces seuils, l'assureur peut demander un questionnaire de santé ; la loi ne l'y oblige pas. Écris « peut être demandé », jamais « obligatoire ».
+  Si l'une des deux conditions n'est pas remplie (part assurée au-delà de 200 000 € par assuré, ou prêt qui ne se termine pas avant le 60e anniversaire), l'assureur peut demander un questionnaire de santé ; la loi ne l'y oblige pas. Écris « peut être demandé », jamais « obligatoire ».
 - Calcul : part assurée = encours cumulé de ses crédits concernés × quotité sur sa tête. Exemples : 240 000 € assurés à 100 % sur une tête dépassent le plafond ; 300 000 € assurés à 50 % sur chacun de deux emprunteurs font 150 000 € par tête. Les deux conditions sont cumulatives.
 - Le questionnaire se remplit par le client, directement auprès de l'assureur. Tu ne demandes jamais toi-même un détail médical (règles communes, règle 4).
 
