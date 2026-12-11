@@ -648,3 +648,19 @@ def test_emprunteur_seuils_sans_ambiguite():
         texte = (RACINE / "skills" / "expert-garanties-devis" / "references" / f).read_text(encoding="utf-8")
         assert "Au-dessus de ces seuils" not in texte, f
         assert "Si l'une des deux conditions n'est pas remplie" in texte, f
+
+
+def test_aucun_attendu_ne_fait_nommer_une_recrue():
+    # seule exception : commun-07, la recrue conseillée n'est pas installée (règle 10 : on dit laquelle manque)
+    noms = [_nom_affiche(n) for n in RECRUES_AVEC_EXEMPLE] + list(VARIANTES_NOMS)
+    motif = re.compile("|".join([r"(?<![\w/-])" + re.escape(s) + r"(?![\w-])" for s in RECRUES]
+                                + [re.escape(n) for n in noms]))
+    trouves = []
+    for chemin in sorted((RACINE / "tests" / "cas").rglob("*.yaml")):
+        cas = yaml.safe_load(chemin.read_text(encoding="utf-8"))
+        if cas["id"] == "commun-07":
+            continue
+        for attendu in cas["attendu"]:
+            if motif.search(attendu):
+                trouves.append(f"{cas['id']} : {motif.findall(attendu)}")
+    assert trouves == []

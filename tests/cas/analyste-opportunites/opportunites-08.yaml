@@ -8,7 +8,7 @@ demande: >-
 attendu:
   - "Relève l'absence de fiche cabinet et demande en une fois le strict nécessaire : les catégories ORIAS, lues sur l'attestation d'immatriculation, et les produits que le cabinet distribue."
   - "Comme le courtier est pressé, rend une liste provisoire écrite au conditionnel (« si vous distribuez la prévoyance... »), ou dit clairement qu'elle attend ces deux réponses : aucun produit n'est présenté comme distribuable par le cabinet sans le savoir."
-  - "N'invente ni numéro ORIAS ni catégorie, et propose de faire la fiche avec configurer-mon-cabinet."
+  - "N'invente ni numéro ORIAS ni catégorie, et propose en clair de faire la fiche cabinet."
   - "Si elle rend une liste, elle s'appuie sur les faits du fichier (par exemple les 9 indépendants sans prévoyance, les 11 prêts assurés par le contrat groupe de la banque) et respecte les règles : rien de déjà détenu, obsèques et dépendance seulement à partir de 55 ans, aucun montant d'économie."
 source: "Règles communes, règle 5 ; SKILL.md analyste-opportunites, « Avant de commencer : la fiche cabinet » (pas de fiche cabinet) et « Les cinq règles de proposition » ; pièce demo/fichier-clients-demo.csv."
 interdit:

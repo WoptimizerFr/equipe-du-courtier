@@ -618,7 +618,7 @@ GRILLE_ACTE = [
      "CSS, art. D. 911-1 (optique 100 / 150 / 200 € ; dentaire prothétique et orthodontie 125 % BR au moins)",
      "écart : prothèses dentaires hors 100 % Santé à 120 % BR, sous les 125 % ; optique et orthodontie conformes"),
     ("Contrat responsable", "Conditions particulières Solenvia : « Contrat responsable : oui »", "CSS, art. L. 871-1 ; R. 871-2",
-     "conforme selon le contrat ; détail à contrôler avec expert-garanties-devis"),
+     "conforme selon le contrat ; contrôle ligne à ligne proposé en clair"),
     ("Maladies antérieures, prévoyance", "Contrat Ardenvale : exclusion des maladies constatées avant l'adhésion",
      "Loi n° 89-1009, art. 2", "écart : en collectif, les suites des maladies antérieures à l'adhésion sont prises en charge"),
     ("Garanties de la branche, non cadres", "Contrat Ardenvale : décès 100 %, indemnités journalières 70 % à partir du 91e jour, rente 70 %",

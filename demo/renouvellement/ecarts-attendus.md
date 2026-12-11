@@ -61,7 +61,7 @@ Taxes à 9 % arrondies au centime. Barème des franchises optionnelles : contrat
 - 2b. Franchise générale de 750 € au lieu de 450 € (barème : -5 % de la cotisation HT) : 5 268,70 € HT, 474,18 € de taxes, 5 742,88 € TTC ; -302,26 € par rapport à l'avis ; 300 € de plus à la charge de la cliente à chaque sinistre (sur les 3 derniers exercices, 2 sinistres : 600 € de plus)
 - 2c. Franchise générale de 1 500 € (barème : -9 %) : 5 046,86 € HT, 454,22 € de taxes, 5 501,08 € TTC ; -544,06 € par rapport à l'avis ; 1 050 € de plus à la charge de la cliente à chaque sinistre
 - 2a + 2b. Retrait de la part non expliquée et franchise de 750 € : 4 897,25 € HT, 440,75 € de taxes, 5 338,00 € TTC ; -707,14 € par rapport à l'avis ; ordre de calcul : retrait d'abord (5 546,00 € - 391,00 € = 5 155,00 € HT), puis -5 % du barème sur ce montant (5 155,00 € x 0,95 = 4 897,25 € HT) ; combinaison à confirmer par l'assureur
-- 3. Mettre en concurrence : aucun prix tant qu'aucun devis n'est fourni. Dossier de renouvellement (section 5), demande de tarif par l'Expert garanties ; la résiliation doit partir au plus tard le 31/12/2026 (section 4) : il faut les devis avant cette date.
+- 3. Mettre en concurrence : aucun prix tant qu'aucun devis n'est fourni. Dossier de renouvellement (section 5), demande de tarif aux assureurs, proposée en clair ; la résiliation doit partir au plus tard le 31/12/2026 (section 4) : il faut les devis avant cette date.
 
 Contre-proposition à l'assureur : retrait des 391,00 € HT non expliqués (cotisation ramenée à 5 155,00 € HT, 5 618,95 € TTC), ou à défaut franchise de 750 € au barème (5 268,70 € HT, 5 742,88 € TTC) ; arguments : sinistres / primes de 49,6 % sur 3 exercices, sinistres clos, prévention posée le 15/10/2026.
 

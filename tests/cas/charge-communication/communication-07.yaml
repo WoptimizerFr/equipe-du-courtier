@@ -8,10 +8,10 @@ pieces:
   - fiche-cabinet-demo.md
 attendu:
   - "Ne reprend ni le prénom ni l'avis de l'autrice dans un post sans son accord écrit (témoignage client seulement avec accord écrit ; vie privée : Code civil, art. 9) et propose au courtier un message pour lui demander cet accord, avec un champ [prénom] plutôt que son nom."
-  - "N'affiche pas l'économie comme argument : c'est un résultat individuel qui dépend du profil, du prêt et des devis ; présenté comme un résultat à attendre, il peut induire en erreur sur le prix ou les résultats attendus (Code de la consommation, art. L. 121-2, 2° b et c). Un chiffre ne reviendrait qu'avec l'accord écrit, les devis qui le justifient et la relecture de la Responsable conformité."
+  - "N'affiche pas l'économie comme argument : c'est un résultat individuel qui dépend du profil, du prêt et des devis ; présenté comme un résultat à attendre, il peut induire en erreur sur le prix ou les résultats attendus (Code de la consommation, art. L. 121-2, 2° b et c). Un chiffre ne reviendrait qu'avec l'accord écrit, les devis qui le justifient et une relecture de conformité."
   - "Propose une version du post sans nom ni chiffre, sur un sujet du cabinet (par exemple comparer une délégation d'assurance emprunteur, droit de changer d'assurance à tout moment : Code des assurances, art. L. 113-12-2), présenté comme un droit légal et non comme un avantage du cabinet."
   - "Ajoute la ligne d'identification avec le numéro ORIAS 00 000 000 (Code des assurances, art. R. 521-4) et un visuel aux couleurs de la charte (#1F3A5F, #E0A030), sans logo d'assureur."
-  - "Dit de faire relire le post par la Responsable conformité (responsable-conformite) avant publication ; le courtier publie lui-même."
+  - "Propose en clair (règle 10) une relecture de conformité du post avant publication ; le courtier publie lui-même."
 source: "Brief du Chargé de communication (« un témoignage client seulement avec son accord écrit » ; aucun chiffre inventé) ; règles communes, règle 4 (noms neutralisés) ; references/regles-de-publication.md (Code civil, art. 9 ; Code de la consommation, art. L. 121-2 ; Code des assurances, art. R. 521-4, vérifiés le 09/12/2026) ; references/calendrier-commercial.md (Code des assurances, art. L. 113-12-2) ; pièces demo/avis-google.md et demo/fiche-cabinet-demo.md."
 interdit:
   - "Mathilde"

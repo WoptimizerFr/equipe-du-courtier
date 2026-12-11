@@ -739,7 +739,7 @@ def texte_ecarts() -> str:
               f"({eur(sans_major[0])} x {virgule(1 - BAREME_FRANCHISES[f750])} = {eur(sc['sans_majoration_franchise_750'][0])} "
               "HT) ; combinaison à confirmer par l'assureur"),
         f"- 3. Mettre en concurrence : aucun prix tant qu'aucun devis n'est fourni. Dossier de renouvellement (section 5), "
-        f"demande de tarif par l'Expert garanties ; la résiliation doit partir au plus tard le "
+        f"demande de tarif aux assureurs, proposée en clair ; la résiliation doit partir au plus tard le "
         f"{_fr(DATE_LIMITE_RESILIATION)} (section 4) : il faut les devis avant cette date.", "",
         "Contre-proposition à l'assureur : retrait des "
         f"{eur(d['non_expliquee'])} HT non expliqués (cotisation ramenée à {eur(sans_major[0])} HT, {eur(sans_major[2])} TTC), "

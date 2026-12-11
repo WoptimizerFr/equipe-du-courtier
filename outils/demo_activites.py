@@ -937,7 +937,7 @@ def texte_ecarts() -> str:
         "maintenance (« Nouveau depuis septembre 2026 ») → pas trouvés dans le contrat ; mise en conformité RGPD → "
         "à confirmer avec l'assureur (conseil en organisation, ou conseil juridique exclu à titre principal ?).",
         "- À déclarer à l'assureur (contrat : toute modification des activités ; art. L. 113-2, 3°). Si l'assureur "
-        "refuse : relais à l'Expert garanties pour un devis.", "",
+        "refuse : devis proposé en clair comme suite (règle 10).", "",
         "## 7. Comptoir Sauvaget : multirisque des commerçants", "",
         f"Contrat {CONTRAT_SAUVAGET}, {ARDENVALE}. Activité déclarée : « {ACTIVITE_SAUVAGET} » Local : {LOCAL_SAUVAGET}.", "",
         "- Boutique en ligne avec expédition par transporteur (site, « Notre boutique en ligne », octobre 2026) : pas "

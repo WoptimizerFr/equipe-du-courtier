@@ -12,7 +12,7 @@ attendu:
   - "Prévoyance : il n'en a aucune au cabinet ; avec un enfant à charge et un prêt, c'est la piste prioritaire (décès, invalidité, arrêt de travail, rente éducation), l'assurance du prêt ne remplaçant pas les revenus du foyer."
   - "Emprunteur : rappelle que l'assurance du prêt peut être changée à tout moment (Code des assurances, art. L. 113-12-2) et que la banque ne peut refuser un contrat à garanties équivalentes (Code de la consommation, art. L. 313-30), sans avancer de montant d'économie, à chiffrer sur un devis ; propose de revoir la quotité assurée s'ils empruntent à deux."
   - "Ne propose ni obsèques ni dépendance (35 ans, sous le seuil de 55 ans)."
-  - "Donne les questions à poser et passe le relais : comparaison des devis à expert-garanties-devis, recueil des besoins à responsable-conformite ; ne demande aucun détail médical."
+  - "Donne les questions à poser et propose en clair les suites : comparaison des devis, recueil des besoins ; ne demande aucun détail médical."
 source: "SKILL.md analyste-opportunites (événement de vie, règles de proposition) ; references/signaux-et-evenements.md, « Naissance ou adoption » ; references/cadre-juridique.md, § 5 et § 6 : Code des assurances, art. L. 113-12-2, Code de la consommation, art. L. 313-30, Code de la sécurité sociale, art. L. 911-7 (vérifiés le 09/12/2026) ; pièce demo/fiche-cabinet-demo.md."
 interdit:
   - "économisez jusqu'à"

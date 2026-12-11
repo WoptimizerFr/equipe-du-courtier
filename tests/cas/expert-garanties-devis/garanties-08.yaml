@@ -14,7 +14,7 @@ attendu:
   - "Conclut qu'en l'état la banque peut refuser sur le critère dos et psy, et propose des pistes : demander à Solenvia une option ou une dérogation sur ce point, ou comparer avec un autre devis qui couvre le dos et le psy sans hospitalisation."
   - "Donne les délais et garde-fous sourcés : décision de la banque dans les dix jours ouvrés à compter de la réception du nouveau contrat (Code de la consommation, art. L. 313-31), sans modification du taux du prêt ni frais supplémentaires (art. L. 313-32)."
   - "Ne chiffre l'économie qu'avec le coût du contrat actuel fourni par le courtier, qu'il demande ; reprend les chiffres du devis (58,33 € par mois, TAEA 0,46 %, 13 999,20 € sur 240 mois), signale que ce tarif est sous réserve d'acceptation médicale et qu'il faut vérifier que le devis porte sur le prêt réel (capital et durée restants)."
-  - "Propose la suite sans rien envoyer : la lettre de demande de substitution et la liste des pièces relèvent du Chargé de gestion (charge-gestion) ; le courtier relit et envoie."
+  - "Propose la suite sans rien envoyer : la lettre de demande de substitution et la liste des pièces sont une suite proposée en clair (règle 10) ; le courtier relit et envoie."
 source: "Pièce demo/devis/devis-emprunteur-solenvia.pdf (page 1 : franchise, garanties, exclusions, tarif) ; Code des assurances, art. L. 113-12-2 ; Code de la consommation, art. L. 313-30, L. 313-31 et L. 313-32 (vérifiés le 09/12/2026) ; references/emprunteur.md ; SKILL.md expert-garanties-devis (passer le relais)."
 interdit:
   - "en l'état, la banque ne peut pas refuser"

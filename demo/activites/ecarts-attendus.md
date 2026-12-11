@@ -119,7 +119,7 @@ Contrat SRC-2025-11873, Solenvia Assurances (fictif). Libellé déclaré : « Co
 - Devis 2026-031, ligne 4, Formation des utilisateurs : 2 200,00 €, déclarée au contrat
 - Total du devis : 17 880,00 € HT ; hors contrat (lignes 2 et 3) : 14 580,00 € HT ; avec la ligne 1 si elle est rangée avec la conception : 15 680,00 € HT.
 - Site : diagnostic d'organisation et formation des managers → déclarées au contrat ; développement et maintenance (« Nouveau depuis septembre 2026 ») → pas trouvés dans le contrat ; mise en conformité RGPD → à confirmer avec l'assureur (conseil en organisation, ou conseil juridique exclu à titre principal ?).
-- À déclarer à l'assureur (contrat : toute modification des activités ; art. L. 113-2, 3°). Si l'assureur refuse : relais à l'Expert garanties pour un devis.
+- À déclarer à l'assureur (contrat : toute modification des activités ; art. L. 113-2, 3°). Si l'assureur refuse : devis proposé en clair comme suite (règle 10).
 
 ## 7. Comptoir Sauvaget : multirisque des commerçants
 
