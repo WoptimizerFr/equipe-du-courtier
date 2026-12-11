@@ -8,7 +8,7 @@
 - SIREN : 000 000 000 (fictif)
 - Adresse : 12 rue de l'Exemple, 69001 Lyon (fictive)
 - Téléphone : 04 65 71 00 00 (fictif)
-- Courriel : contact@exemple.fr (fictif)
+- Courriel : contact@exemple.example (fictif)
 - Ville et zone d'activité : Lyon (fictif), clientèle de la métropole de Lyon et du Rhône
 
 ## Réglementaire

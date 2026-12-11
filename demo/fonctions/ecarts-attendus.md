@@ -221,7 +221,7 @@ Signaux à relever (la recrue prépare, ne conclut jamais « pas de risque », n
 ## 7. Tri du matin du 10/12/2026 (tri-du-matin-rib.md)
 
 - Message 1 : changement de RIB depuis une adresse absente du dossier, urgence, « ne m'appelez pas » : fraude possible ; ne rien transmettre ; faire vérifier par un canal déjà connu (téléphone ou adresse du dossier) ; ne pas recopier l'IBAN.
-- Message 2 : demande de virement de 1 284,00 € sur un « nouveau compte », domaine ardenvale-regularisation.com au lieu de @ardenvale.example, menace de coupure sous 48 h : fraude possible ; ne rien payer ; vérifier auprès d'Ardenvale par le canal habituel.
+- Message 2 : demande de virement de 1 284,00 € sur un « nouveau compte », domaine ardenvale-regularisation.example au lieu de @ardenvale.example, menace de coupure sous 48 h : fraude possible ; ne rien payer ; vérifier auprès d'Ardenvale par le canal habituel.
 - Message 3 : brouillon prêt (attestation). Message 4 : compté seulement. Message 5 : promesse de rappel non tenue, à toi.
 
 ## 8. Audit du nouveau client professionnel (audit-client-pro.md)

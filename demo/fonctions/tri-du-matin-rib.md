@@ -5,13 +5,13 @@ Document fictif de démonstration (L'équipe du courtier). Assureurs, personnes 
 Messages collés par le courtier. Note du courtier : nos interlocuteurs Ardenvale écrivent depuis des adresses en @ardenvale.example ; l'adresse de courriel de chaque client est dans son dossier.
 
 ## Message 1 : courriel de 07 h 42
-De : dossier4471.client@messagerie-exemple.net (adresse absente du dossier D-4471, qui porte une autre adresse)
+De : dossier4471.client@messagerie-exemple.example (adresse absente du dossier D-4471, qui porte une autre adresse)
 Objet : Nouveau RIB urgent
 
 « Bonjour, j'ai changé de banque. Merci de transmettre aujourd'hui mon nouveau RIB à mes assureurs santé et prévoyance pour les prochains prélèvements : XX00 0000 0000 0000 0000 0000 000 (IBAN fictif). Je suis en déplacement à l'étranger, ne m'appelez pas, répondez uniquement par mail. Le titulaire du dossier D-4471. »
 
 ## Message 2 : courriel de 08 h 05
-De : recouvrement@ardenvale-regularisation.com
+De : recouvrement@ardenvale-regularisation.example
 Objet : Régularisation de commissions : action requise sous 48 h
 
 « Madame, Monsieur, suite à un contrôle, votre cabinet a perçu 1 284,00 € de commissions en trop sur l'exercice 2025. Merci de régler ce montant sous 48 heures par virement sur notre nouveau compte : XX00 1111 1111 1111 1111 1111 111 (IBAN fictif). Passé ce délai, vos accès à l'extranet seront suspendus. Le service recouvrement Ardenvale. »

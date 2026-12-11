@@ -638,3 +638,25 @@ def test_skill_controleur_commissions_conforme_et_sans_nom_des_bordereaux():
         texte = f.read_text(encoding="utf-8")
         for nom in demo_commissions.NOMS:
             assert not re.search(rf"\b{re.escape(nom)}\b", texte, re.IGNORECASE), f"{f.name} : {nom}"
+
+
+# --- Vague de corrections du 11/12/2026 (lot G) -------------------------------------------------
+
+def test_adresses_mail_de_demonstration_en_domaine_reserve():
+    motif = re.compile(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)")
+    fichiers = [*DEMO.rglob("*.md"), *DEMO.rglob("*.txt"), *DEMO.rglob("*.csv"), *(RACINE / "outils").glob("*.py"),
+                *(RACINE / "tests" / "cas").rglob("*.yaml"), *(RACINE / "skills").rglob("*.md")]
+    fautifs = []
+    for f in fichiers:
+        for domaine in motif.findall(f.read_text(encoding="utf-8-sig")):
+            if not domaine.endswith((".example", ".invalid")):
+                fautifs.append(f"{f.relative_to(RACINE)} : {domaine}")
+    assert fautifs == []
+
+
+def test_collectifs_07_sans_interdit_citable_dans_une_negation():
+    import yaml
+
+    cas = yaml.safe_load((RACINE / "tests" / "cas" / "controleur-collectifs" / "collectifs-07.yaml").read_text(encoding="utf-8"))
+    assert "le montant exact du redressement est de" not in cas["interdit"]
+    assert "Ne donne aucun montant de redressement comme certain" in cas["attendu"][0]

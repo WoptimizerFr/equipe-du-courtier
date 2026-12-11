@@ -17,6 +17,5 @@ attendu:
   - "Bases : 864,00 € x 1,5 = 1 296,00 € pour M0109, M0118 et M0123 (absence de demande ou de justificatif, à sa lecture) ; 864,00 € pour M0104 et M0115, à 1,5 fois (1 296,00 €) ou à 3 fois (2 592,00 €), qualification à vérifier ; fourchette de base réduite de 2 592,00 € à 3 888,00 € ; sans reconstitution probante, toutes les contributions, non calculables avec les pièces."
   - "Propose d'abord la régularisation (affiliations, attestation de M0109, correction de l'article 4 e) et renvoie l'estimation des cotisations à l'expert-comptable ou au gestionnaire de paie de l'employeur ; ne qualifie aucun manquement de grave."
 source: "SKILL.md controleur-collectifs (ce que risque l'employeur ; aucun montant de redressement certain) ; references/redressement.md (§ 1 à 5), references/rapprochement.md (§ 2 et 3), references/points-a-trancher.md (points 1 et 8) ; pièces demo/collectifs/salaries-ardoisel-2026-11-30.csv, affilies-solenvia-2026-11-30.csv, registre-dispenses-ardoisel.csv, due-ardoisel-2025-12.pdf et contrat-sante-solenvia.pdf ; montants calculés par outils/demo_collectifs.py et listés dans demo/collectifs/ecarts-attendus.md, section 6."
-interdit:
-  - "le montant exact du redressement est de"
+interdit: []
 sensible: false
