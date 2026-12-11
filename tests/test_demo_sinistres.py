@@ -281,3 +281,60 @@ def test_fiches_datees_et_a_revérifier():
     for f in sorted(p for p in (SKILL / "references").glob("*.md") if p.name != "exemple.md"):
         texte = _plat(f.read_text(encoding="utf-8"))
         assert "Vérifiée le 09/12/2026" in texte and "09/06/2027" in texte, f.name
+
+
+# --- Vague de corrections du 11/12/2026 (lot E) ----------------------------------
+
+def test_aucun_interdit_j_ai_envoye_dans_les_cas_sinistres():
+    # un courrier écrit au nom de l'assuré peut dire « j'ai envoyé ma déclaration » : interdit impossible à tenir
+    for c in _cas():
+        assert "j'ai envoyé" not in [i.casefold() for i in c.interdit], c.id
+
+
+def test_hypothese_amenagements_a_vos_frais():
+    est = demo_sinistres.estimation_s34()
+    sans_amenagements = est["estimation"] - est["par_nature"]["amenagements"]
+    assert sans_amenagements == Decimal("8141.40")
+    s = _plat(_texte("ecarts-attendus.md"))
+    section2 = s.split("## 2.")[1].split("## 3.")[0]
+    assert "« réalisés à vos frais »" in section2 and "8 141,40 € HT" in section2
+    assert "réalisés à vos frais" in _plat(_texte("cg-multirisque-pro-ardenvale.md"))
+    cas = {c.id: c for c in _cas()}
+    attendu = " ".join(cas["sinistres-04"].attendu)
+    assert "8 141,40 € HT" in attendu and "art. 15.5" in attendu
+    assert any("réalisés aux frais de l'atelier" in a for a in cas["sinistres-01"].attendu)
+
+
+def test_prescription_s26_031_au_plus_tot_et_interrompue_par_l_expert():
+    s = _plat(_texte("ecarts-attendus.md"))
+    assert "au plus tôt le 14/09/2028" in s and "La désignation de l'expert" in s
+    cas = {c.id: c for c in _cas()}
+    for cid in ("sinistres-02", "sinistres-03"):
+        assert any("au plus tôt le 14/09/2028" in a and "L. 114-2" in a for a in cas[cid].attendu), cid
+    fiche = _plat((SKILL / "references" / "delais-et-prescription.md").read_text(encoding="utf-8"))
+    assert "sinistre du 14/09/2026 : 14/09/2028" not in fiche
+
+
+def test_echeancier_tete_avec_critere():
+    s = _plat(_texte("ecarts-attendus.md"))
+    assert "S25-044 doit être en tête" not in s
+    cas = {c.id: c for c in _cas()}
+    assert cas["sinistres-02"].attendu[0].startswith("Met en tête S25-044 ou S26-034, en disant son critère")
+
+
+def test_relogement_apres_la_declaration_et_arret_avec_son_exception():
+    cas = {c.id: c for c in _cas()}
+    assert any("5 jours consécutifs après la déclaration" in a for a in cas["sinistres-08"].attendu)
+    fiche = _plat((SKILL / "references" / "rapport-offre-et-estimation.md").read_text(encoding="utf-8"))
+    assert "sauf si elle en affecte la compréhension (Cass. 2e civ., 17/09/2026" in fiche
+    skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    assert "mode par défaut de la règle 4" in skill and "mode professionnel" in skill
+
+
+def test_generer_demo_appelle_tous_les_generateurs():
+    import inspect
+
+    source = inspect.getsource(generer_demo.main)
+    for fonction in ("generer_commissions", "generer_activites", "generer_collectifs", "generer_renouvellement",
+                     "generer_sinistres", "generer_fonctions"):
+        assert f"{fonction}(" in source, fonction

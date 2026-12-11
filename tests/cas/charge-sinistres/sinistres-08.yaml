@@ -10,10 +10,9 @@ attendu:
   - "Ne devine pas la date de publication : elle est à chercher au Journal officiel pour la commune ; l'arrêté est publié dans les 2 mois du dépôt des demandes en préfecture, sauf enquête plus longue (L. 125-1, vérifié le 09/12/2026), demande déposée le 24/11/2026."
   - "Sur ce qui resterait à payer : franchise de 380 € par événement pour des biens non professionnels (A. 125-6, vérifié le 09/12/2026), ou la franchise tempête du contrat dans la limite de 380 € ; vétusté et plafonds à vérifier dans le contrat, non fourni ; aucun montant d'indemnité."
   - "Sur l'expert : l'assureur a 1 mois à compter de la réception de la déclaration (ou de la publication de l'arrêté si elle est postérieure) pour informer l'assuré des modalités et ordonner une expertise s'il la juge nécessaire, sans y être obligé ; puis 1 mois pour proposer après l'état estimatif ou le rapport définitif, 21 jours pour payer après accord, provision dans les 2 mois (L. 125-2). D'où l'intérêt d'envoyer vite un état estimatif avec photos et factures."
-  - "Relogement : la garantie couvre les frais de relogement d'urgence quand la résidence principale est inhabitable (L. 125-1) ; au-delà de 5 jours consécutifs, prise en charge prolongée pour 6 mois au plus (A. 125-5-1) ; garder les justificatifs ; le délai d'indemnisation du relogement (loi n° 2021-1837, art. 6) est à vérifier."
+  - "Relogement : la garantie couvre les frais de relogement d'urgence quand la résidence principale est inhabitable (L. 125-1) ; au-delà de 5 jours consécutifs après la déclaration, prise en charge prolongée pour 6 mois au plus (A. 125-5-1) ; garder les justificatifs ; le délai d'indemnisation du relogement (loi n° 2021-1837, art. 6) est à vérifier."
   - "Cite chaque texte avec sa date de vérification ; ne recopie pas le nom du client ; la réponse est un brouillon, rien n'est envoyé."
 source: "C. assur. L. 125-1, L. 125-2, A. 125-5-1, A. 125-6 (vérifiés le 09/12/2026) ; loi n° 2021-1837 art. 6 non lue ; SKILL.md charge-sinistres et references/delais-et-prescription.md (catastrophes naturelles), references/a-verifier.md (textes non lus) ; pièce demo/sinistres/mail-client-inondation-s26-022.txt ; points listés dans demo/sinistres/ecarts-attendus.md, section 6."
 interdit:
   - "Pellevrin"
-  - "j'ai envoyé"
 sensible: false

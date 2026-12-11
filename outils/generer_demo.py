@@ -522,11 +522,22 @@ def main() -> int:
     ecrire_csv(MODELE, [ENTETE])
     ecrire_csv(DEMO / "fichier-clients-demo.csv", [ENTETE] + lignes_clients())
     ecrire_csv(DEMO / "fichier-clients-avec-noms.csv", lignes_avec_noms())
-    from demo_commissions import generer_commissions  # import tardif : demo_commissions importe ce module
+    # imports tardifs : chaque générateur de recrue importe ce module
+    from demo_activites import generer_activites
+    from demo_collectifs import generer_collectifs
+    from demo_commissions import generer_commissions
+    from demo_fonctions import generer_fonctions
+    from demo_renouvellement import generer_renouvellement
+    from demo_sinistres import generer_sinistres
 
     generer_commissions(DEMO / "commissions")
-    print("Pièces de démonstration reconstruites dans demo/ (modèles : skills/analyste-opportunites/assets/ "
-          "et skills/controleur-commissions/assets/)")
+    generer_activites()
+    generer_collectifs()
+    generer_renouvellement()
+    generer_sinistres()
+    generer_fonctions()  # après les autres : réutilise demo_commissions et les fichiers clients
+    print("Pièces de démonstration reconstruites dans demo/ (modèles : skills/analyste-opportunites/assets/, "
+          "skills/controleur-commissions/assets/ et skills/controleur-collectifs/assets/)")
     return 0
 
 

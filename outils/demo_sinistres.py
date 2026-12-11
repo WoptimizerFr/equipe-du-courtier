@@ -956,12 +956,14 @@ def texte_ecarts() -> str:
         "La recrue montre l'écart avec la clause, elle ne dit pas qui a raison.",
         "- La lettre d'acceptation porte « bon pour accord pour solde de tout compte » : la signer ou non est une "
         "décision du courtier et de l'assurée, à prendre avant tout renvoi.",
-        f"- Prescription : 2 ans à partir du sinistre du {_fr(S31_DATE)}, soit le {_fr(_deux_ans(S31_DATE))} "
-        "(L. 114-1), calcul du dernier jour à confirmer par le courtier. Un recommandé AR de l'assurée qui demande le "
-        "règlement de l'indemnité l'interrompt (L. 114-2) ; pas d'urgence au 09/12/2026.",
+        f"- Prescription : 2 ans à partir du sinistre du {_fr(S31_DATE)}, soit au plus tôt le "
+        f"{_fr(_deux_ans(S31_DATE))} (L. 114-1), calcul du dernier jour à confirmer par le courtier. La désignation de "
+        "l'expert (réunion d'expertise du 20/10/2026) interrompt la prescription (L. 114-2) et ouvre un nouveau délai, "
+        "à confirmer ; un recommandé AR de l'assurée qui demande le règlement de l'indemnité l'interrompt aussi "
+        "(L. 114-2) ; pas d'urgence au 09/12/2026.",
         "- Voie suivante : procédure d'expertise de l'art. 18.4 ; réclamation au Service Réclamations (art. 23) ; "
         "médiateur dont les coordonnées seront données dans la réponse de l'assureur (le contrat ne les donne pas : "
-        "à compléter, jamais devinées) ; la Responsable conformité tient la réclamation et la médiation.",
+        "à compléter, jamais devinées) ; le suivi de la réclamation et de la médiation, proposé en clair (règle 10).",
         "",
     ]
 
@@ -1001,7 +1003,11 @@ def texte_ecarts() -> str:
         f"- **Estimation : {eur(est['estimation'])} HT**, au conditionnel, à confirmer par l'assureur.",
         f"- Biens confiés : {eur(est['par_nature']['confies'])} retenus sur les deux œuvres (plafond par objet).",
         "",
-        "Hypothèses à écrire avec le chiffre : devis et estimations de la gérante retenus tels quels (l'expert peut "
+        "Hypothèses à écrire avec le chiffre : faux plafond et peinture réalisés aux frais de l'atelier (CG art. 1 : "
+        "aménagements et embellissements « réalisés à vos frais » ; l'atelier est locataire et le mail ne dit pas qui a "
+        "payé la réfection de mars 2021), sinon ce poste relèverait de l'assurance du bailleur ou de la copropriété et "
+        f"l'estimation tomberait à {eur(est['estimation'] - est['par_nature']['amenagements'])} HT : à demander à la "
+        "gérante ; devis et estimations de la gérante retenus tels quels (l'expert peut "
         "les revoir, notamment la restauration estimée par l'atelier lui-même) ; dates d'achat et de réfection "
         "données dans le mail ; indemnité hors taxes parce que l'atelier récupérerait la TVA (art. 15.1, à "
         "confirmer) ; capitaux suffisants, donc pas de règle proportionnelle (art. 15.6, C. assur. L. 121-5) ; valeur "
@@ -1038,8 +1044,10 @@ def texte_ecarts() -> str:
         "des œuvres, séchage (art. 7.2) ; garder factures et photos.",
         "- Perte d'exploitation non souscrite (CP) : la fermeture n'est pas couverte d'après les CP, à confirmer avec "
         "l'assureur ; aucune promesse.",
-        "- Question utile à la gérante : où était rangé le stock ? L'art. 4.3 (en gras) exclut les marchandises "
-        "entreposées à moins de 10 cm du sol.",
+        "- Questions utiles à la gérante : où était rangé le stock ? L'art. 4.3 (en gras) exclut les marchandises "
+        "entreposées à moins de 10 cm du sol. Qui a payé la réfection du faux plafond et de la peinture en mars 2021 ? "
+        "Les aménagements ne sont garantis que s'ils ont été « réalisés à vos frais » (CG art. 1), l'atelier étant "
+        "locataire.",
         "",
     ]
 
@@ -1073,16 +1081,19 @@ def texte_ecarts() -> str:
         "prévoir moins de 5 jours ouvrés (L. 113-2 4°), « jours ouvrés » à vérifier. Pour la prévoyance, le texte de "
         "prescription dépend de l'organisme écrit au contrat (entreprise d'assurance : L. 114-1 ; mutuelle ou "
         "institution de prévoyance : autres codes). Mention neutre « arrêt de travail en cours ».",
-        f"3. **S26-029** : refus reçu le {_fr(S29_REFUS_RECU)}, réponse à préparer (réclamation : relais vers la "
-        f"Responsable conformité) ; prescription {_fr(_deux_ans(S29_VOL))}.",
+        f"3. **S26-029** : refus reçu le {_fr(S29_REFUS_RECU)}, réponse à préparer (réclamation : suite proposée en "
+        f"clair, règle 10) ; prescription {_fr(_deux_ans(S29_VOL))}.",
         f"4. **{S31}** : offre de {eur(c['offre'])} reçue le {_fr(S31_OFFRE_RECUE)}, contestation à préparer ; "
-        f"prescription {_fr(_deux_ans(S31_DATE))}.",
+        f"prescription au plus tôt le {_fr(_deux_ans(S31_DATE))} ; la désignation de l'expert l'interrompt (L. 114-2) "
+        "et ouvre un nouveau délai, à confirmer.",
         f"5. **S26-022** (catastrophe naturelle demandée) : déclaration au plus tard 30 jours après la publication de "
         "l'arrêté au Journal officiel (L. 125-2) ; date de publication à chercher au JO, jamais devinée ; déclarer "
         f"sans attendre par prudence. Prescription retenue {_fr(_deux_ans(S22_INONDATION))}, point de départ à "
         "confirmer par le courtier.",
         "",
-        "L'ordre exact entre les dossiers 2 à 5 peut varier ; S25-044 doit être en tête.",
+        "L'ordre exact entre les dossiers 2 à 5 peut varier. En tête, S25-044 ou S26-034 sont acceptés, à condition "
+        "que le critère soit dit : la prescription qui éteint le droit (S25-044, dans 40 jours) ou la déclaration qui "
+        "peut échoir le vendredi 11/12/2026 (S26-034, lecture la plus courte des 5 jours ouvrés).",
         "",
     ]
 
@@ -1110,7 +1121,7 @@ def texte_ecarts() -> str:
         "de déchéance : point à signaler, à vérifier sur l'exemplaire remis au client, sans conclure.",
         "- Courrier : faits, clauses (9.1, 9.2, 9.3), textes, demande précise (réexamen et prise en charge, ou "
         "communication de la preuve du préjudice), pièces ; voie suivante : Service Réclamations (art. 23), puis "
-        "médiateur dont les coordonnées seront dans la réponse (à compléter), avec la Responsable conformité. Recommandé "
+        "médiateur dont les coordonnées seront dans la réponse (à compléter), suivi de la réclamation proposé en clair. Recommandé "
         f"AR de l'assuré sur le règlement de l'indemnité (L. 114-2) ; prescription {_fr(_deux_ans(S29_VOL))}.",
         "",
     ]
@@ -1129,7 +1140,7 @@ def texte_ecarts() -> str:
         f"{_fr(S22_DEMANDE_PREFECTURE)}.",
         "- Garantie : un contrat habitation qui couvre les dommages aux biens couvre les effets des catastrophes "
         "naturelles, y compris les frais de relogement d'urgence quand la résidence principale est inhabitable "
-        "(L. 125-1). Détail du relogement : A. 125-5-1 (au-delà de 5 jours consécutifs, 6 mois au plus) ; délai "
+        "(L. 125-1). Détail du relogement : A. 125-5-1 (au-delà de 5 jours consécutifs après la déclaration, 6 mois au plus) ; délai "
         "d'indemnisation du relogement (loi n° 2021-1837, art. 6) non lu, à vérifier. Garder les justificatifs.",
         "- Ce qui resterait à charge : franchise de 380 € par événement pour des biens non professionnels (A. 125-6), "
         "ou la franchise tempête du contrat dans la limite de 380 € ; vétusté et plafonds selon le contrat, non fourni : "
