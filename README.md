@@ -1,0 +1,102 @@
+# L'équipe du courtier
+
+Dix recrues IA pour les courtiers en assurance français, et une hôtesse d'accueil. Elles préparent le travail du cabinet : conformité, devis, commissions, sinistres, renouvellements, courriers. Vous parlez normalement à votre assistant IA, la bonne recrue prend la main. Elles préparent, vous décidez et vous signez.
+
+Gratuit, open source (licence MIT), sans compte à créer.
+
+> **Version pilote.** Le dépôt est privé pendant l'essai avec cinq cabinets pilotes, à partir du 5 janvier 2027. Lancement public prévu le 19 janvier 2027.
+
+## Ce que ça change dans une journée
+
+- Vous collez trois devis emprunteur : vous obtenez le comparatif, page par page, et le devoir de conseil à relire.
+- Vous collez vos mails du matin : la recrue trie les réclamations et leurs délais, repère la demande de changement de RIB suspecte, prépare les réponses.
+- Vous collez un bordereau de commissions et votre portefeuille : elle chiffre ce que l'assureur ne vous a pas payé et prépare la réclamation.
+- Vous demandez « est-ce conforme ? » sur un post, une DER ou un mail de démarchage : la réponse cite l'article et sa date de vérification.
+
+Rien ne part tout seul : au mieux un brouillon, que vous relisez et envoyez.
+
+## Les recrues
+
+Vous n'avez jamais à choisir une recrue ni à connaître son nom. Dites ce que vous voulez faire : la bonne recrue répond, et vous propose la suite en clair (« Je te prépare le mail de relance aux assureurs ? »).
+
+| Recrue | Ce que vous lui dites |
+|---|---|
+| Accueil (`configurer-mon-cabinet`) | « Par quoi on commence ? », « Qu'est-ce que tu sais faire ? » |
+| Responsable conformité | « Est-ce conforme ? » : DER, devoir de conseil, réclamation, démarchage, publication, ACPR, LCB-FT, formation, renouvellement ORIAS |
+| Expert garanties et devis | « Compare ces devis », « Explique ce contrat à mon client », « Qu'est-ce qui change dans ces nouvelles CG ? » |
+| Chargé de gestion | « Trie mes mails du matin », relances, résiliations, Lemoine, impayés, comptes-rendus |
+| Chargé des sinistres | « Suis ce sinistre » : pièces, échéancier, rapport d'expert lu face au contrat, contestation |
+| Contrôleur des commissions | « Vérifie ce bordereau » : commissions non payées, mauvais taux, payées après résiliation |
+| Contrôleur des activités | « Ce client pro est-il assuré pour ce qu'il fait ? » : activités réelles face aux activités déclarées |
+| Contrôleur des collectifs | « Contrôle ce contrat collectif » : acte, catégories, dispenses, salariés non affiliés, portabilité |
+| Négociateur renouvellement | « Prépare l'échéance de ce client pro » : hausse décomposée, trois scénarios, contre-proposition |
+| Analyste opportunités | « Qui je rappelle cette semaine ? » à partir de votre fichier clients |
+| Chargé de communication | Posts du mois, newsletter, réponse à un avis Google, fiche LinkedIn du cabinet |
+
+## Le premier jour
+
+Pas de questionnaire. L'accueil propose trois portes d'entrée :
+
+1. **Essayer tout de suite**, sans rien configurer : collez un document du jour, ou tapez « exemple » pour jouer un cas fictif.
+2. **Mon agenda de conformité, en 5 minutes** : attestation ORIAS sous les yeux, formation de l'équipe, puis les rappels de l'année dans votre agenda.
+3. **La fiche cabinet complète**, une seule fois : catégories ORIAS, assureurs, clientèle, charte. Les recrues s'en servent ensuite à chaque demande.
+
+## Installer
+
+Les paquets prêts à installer seront publiés avec la version 0.1.0, au lancement.
+
+| Assistant | Comment | Où en est-on |
+|---|---|---|
+| Claude (claude.ai, applications) | Personnaliser → Plugins → ajouter le fichier `plugin/equipe-courtier-<version>.zip`. Toute l'équipe s'installe d'un coup, en une dizaine de secondes. | Testé le 11/12/2026 |
+| Claude, recrue par recrue | Personnaliser → Skills → ajouter un fichier de `claude-ai/` | Testé |
+| ChatGPT, Le Chat | Créer un projet, y joindre les fichiers de `consignes-a-coller/` des recrues voulues, écrire « Suis les fichiers joints » dans ses instructions | En essai. OpenAI n'accepte pas pour l'instant les plugins composés uniquement d'instructions. |
+
+L'exécution de code doit être activée dans Claude pour lire les PDF et produire les fichiers (agenda `.ics`, tableaux).
+
+## Le règlement intérieur
+
+Toute l'équipe le respecte, même quand vous insistez (texte complet : [`commun/regles-communes.md`](commun/regles-communes.md)).
+
+- **Elles préparent, vous décidez.** Le conseil et la signature restent les vôtres.
+- **Rien ne part tout seul.** Aucun mail envoyé, aucun appel, aucune signature.
+- **Le droit est sourcé et daté.** Chaque règle citée porte son article et sa date de vérification. Sans source, la recrue écrit « à vérifier ».
+- **Vos outils, avec votre accord.** Si votre messagerie, votre agenda ou votre CRM sont branchés à votre assistant, elles y lisent ; elles n'y écrivent qu'après votre « oui ».
+- **Vos clients restent chez vous.** Aucune donnée de client dans les fichiers de l'équipe. Avec une offre grand public, la recrue travaille sur des données neutralisées.
+- **Chacun son métier.** Elles ne proposent que ce que vos catégories ORIAS autorisent, et aucun prix qui ne vienne d'un devis.
+
+## La veille du lundi
+
+Chaque lundi, les publications de l'ACPR et les textes parus sur Légifrance qui touchent le courtage, résumés en quelques lignes avec leurs liens. Chaque édition est rédigée automatiquement, proposée en demande de modification, et relue par un humain avant envoi (`.github/workflows/veille.yml`, `outils/veille/`). Inscriptions ouvertes au lancement.
+
+## Gratuit ou MonCourtier ?
+
+L'équipe du courtier est gratuite et le restera. Elle ne connaît pas vos dossiers : vous les lui donnez à chaque demande, et elle n'a aucune mémoire d'une conversation à l'autre. [MonCourtier](https://moncourtier.ai), le CRM qui soutient le projet, fait le même travail directement sur vos clients et vos contrats.
+
+## Pour contribuer
+
+```
+skills/<recrue>/SKILL.md        la fiche de poste de chaque recrue
+skills/<recrue>/references/     les fiches métier et leurs sources datées
+commun/                         règles communes et mention légale, ajoutées à chaque recrue
+demo/                           cabinet et clients fictifs, pour essayer et tester
+outils/construire.py            fabrique les paquets Claude, ChatGPT et Le Chat
+outils/evaluer.py               joue les cas d'évaluation sur les modèles (appels facturés)
+outils/veille/                  la veille du lundi
+tests/                          contrôles automatiques
+```
+
+```bash
+python -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m pytest -q
+.venv/bin/python outils/construire.py --version 0.0.1 --sortie dist
+```
+
+Trois règles pour toute contribution :
+
+- **Aucune donnée réelle.** Ni client, ni cabinet, ni nom de personne réelle. La démo n'utilise que des noms inventés et des adresses en `.example`.
+- **Toute règle de droit a sa source.** Article, lien officiel et date de vérification dans le fichier `sources-*.md` de la recrue.
+- **On ne dit jamais « agent ».** Ce sont des recrues.
+
+## Licence
+
+MIT, voir [`LICENSE`](LICENSE). L'équipe est un outil d'aide au travail du courtier : elle ne fournit pas de conseil juridique et ne remplace ni un juriste, ni un responsable conformité, ni le texte officiel. Le courtier reste seul responsable de ses conseils et de ses documents ([`commun/mention-legale.md`](commun/mention-legale.md)).
