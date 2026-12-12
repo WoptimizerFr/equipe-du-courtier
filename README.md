@@ -1,8 +1,17 @@
+<p align="center"><img src="docs/images/banniere.svg" alt="L'équipe du courtier : dix recrues IA illustrées en photo de groupe" width="100%"></p>
+
+<p align="center">
+<img alt="Licence MIT" src="https://img.shields.io/badge/licence-MIT-4767ff">
+<img alt="Version pilote" src="https://img.shields.io/badge/version-pilote-d8ff74">
+<img alt="Claude : testé" src="https://img.shields.io/badge/Claude-test%C3%A9-111a2e">
+<img alt="ChatGPT et Le Chat : en essai" src="https://img.shields.io/badge/ChatGPT%20%26%20Le%20Chat-en%20essai-b6bdd0">
+</p>
+
 # L'équipe du courtier
 
 Dix recrues IA pour les courtiers en assurance français, et une hôtesse d'accueil. Elles préparent le travail du cabinet : conformité, devis, commissions, sinistres, renouvellements, courriers. Vous parlez normalement à votre assistant IA, la bonne recrue prend la main. Elles préparent, vous décidez et vous signez.
 
-Gratuit, open source (licence MIT), sans compte à créer.
+Gratuit, open source (licence MIT), sans compte à créer. Pour l'essayer, installez l'équipe et tapez « exemple ».
 
 > **Version pilote.** Le dépôt est privé pendant l'essai avec cinq cabinets pilotes, à partir du 5 janvier 2027. Lancement public prévu le 19 janvier 2027.
 
