@@ -1,0 +1,45 @@
+# Publication d'une version : pousser une étiquette vX.Y.Z (ou vX.Y.Z-pilote, publiée en pré-version)
+# construit les paquets et les attache à la version GitHub, avec la section du CHANGELOG qui la décrit.
+name: Publier une version
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Installer
+        run: python -m pip install --quiet -r requirements.txt
+
+      - name: Contrôler
+        run: python -m pytest -q
+
+      - name: Construire et publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETIQUETTE: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="${ETIQUETTE#v}"
+          python outils/construire.py --version "$version" --sortie dist
+          (cd dist && zip -qr "equipe-courtier-$version-claude-recrue-par-recrue.zip" claude-ai \
+                   && zip -qr "equipe-courtier-$version-consignes-chatgpt-le-chat.zip" consignes-a-coller)
+          python outils/notes_de_version.py "$version" > "$RUNNER_TEMP/notes.md"
+          options=()
+          case "$version" in *-*) options+=(--prerelease) ;; esac
+          gh release create "$ETIQUETTE" --title "L'équipe du courtier $version" \
+            --notes-file "$RUNNER_TEMP/notes.md" "${options[@]}" \
+            dist/plugin/*.zip dist/*-claude-recrue-par-recrue.zip dist/*-consignes-chatgpt-le-chat.zip

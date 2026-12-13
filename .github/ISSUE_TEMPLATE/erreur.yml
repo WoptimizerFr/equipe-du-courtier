@@ -1,0 +1,80 @@
+name: Une recrue s'est trompée
+description: Une réponse fausse, incomplète, une règle mal citée, un courrier à corriger.
+title: "[Erreur] "
+labels: ["erreur", "à trier"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Ce ticket est public : tout le monde peut le lire.**
+        N'y mettez **aucune donnée de client** : ni nom, ni adresse, ni numéro de contrat, ni état de santé. Remplacez-les par « Client A », « contrat n° X ». Un ticket qui en contient est supprimé.
+  - type: dropdown
+    id: recrue
+    attributes:
+      label: Quelle recrue ?
+      options:
+        - Accueil (configurer-mon-cabinet)
+        - Responsable conformité
+        - Expert garanties et devis
+        - Chargé de gestion
+        - Chargé des sinistres
+        - Contrôleur des commissions
+        - Contrôleur des activités
+        - Contrôleur des collectifs
+        - Négociateur renouvellement
+        - Analyste opportunités
+        - Chargé de communication
+        - Je ne sais pas
+    validations:
+      required: true
+  - type: dropdown
+    id: assistant
+    attributes:
+      label: Dans quel assistant ?
+      options:
+        - Claude (offre gratuite)
+        - Claude (offre payante)
+        - ChatGPT
+        - Le Chat (Mistral)
+        - Gemini
+        - Autre
+    validations:
+      required: true
+  - type: textarea
+    id: demande
+    attributes:
+      label: Ce que vous avez demandé
+      description: Votre message, et le type de document joint (devis, bordereau, mail…), sans son contenu nominatif.
+    validations:
+      required: true
+  - type: textarea
+    id: reponse
+    attributes:
+      label: Ce que la recrue a répondu
+      description: Le passage qui pose problème suffit.
+    validations:
+      required: true
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Ce que vous attendiez
+      description: Si c'est une règle de droit, l'article ou le texte qui la fixe nous aide beaucoup.
+    validations:
+      required: true
+  - type: dropdown
+    id: gravite
+    attributes:
+      label: Si vous aviez utilisé la réponse telle quelle
+      options:
+        - Rien de grave, c'est à améliorer
+        - J'aurais dû la corriger avant de l'envoyer
+        - J'aurais envoyé une erreur à un client ou à un assureur
+    validations:
+      required: true
+  - type: checkboxes
+    id: donnees
+    attributes:
+      label: Données personnelles
+      options:
+        - label: Je n'ai mis dans ce ticket aucune donnée permettant de reconnaître un client.
+          required: true

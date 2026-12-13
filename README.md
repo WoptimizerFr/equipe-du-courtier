@@ -81,6 +81,16 @@ Chaque lundi, les publications de l'ACPR et les textes parus sur Légifrance qui
 
 L'équipe du courtier est gratuite et le restera. Elle ne connaît pas vos dossiers : vous les lui donnez à chaque demande, et elle n'a aucune mémoire d'une conversation à l'autre. [MonCourtier](https://moncourtier.ai), le CRM qui soutient le projet, fait le même travail directement sur vos clients et vos contrats.
 
+## Signaler un problème
+
+Une recrue s'est trompée, ou il vous manque une tâche ? Dites-le-nous :
+
+- **avec un compte GitHub** : [ouvrir un ticket](https://github.com/WoptimizerFr/equipe-du-courtier/issues/new/choose) ;
+- **sans compte** : le formulaire de [la page de l'équipe](https://moncourtier.ai/equipe-du-courtier/#signaler) ;
+- **pour échanger avec d'autres courtiers** : [le forum](https://github.com/WoptimizerFr/equipe-du-courtier/discussions).
+
+Les tickets sont publics : **n'y mettez aucune donnée de client.** Les retours sont triés chaque lundi ; ce qui change est dans le [journal des versions](CHANGELOG.md).
+
 ## Pour contribuer
 
 ```
@@ -100,7 +110,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python outils/construire.py --version 0.0.1 --sortie dist
 ```
 
-Trois règles pour toute contribution :
+Trois règles pour toute contribution (détail dans [`CONTRIBUTING.md`](CONTRIBUTING.md)) :
 
 - **Aucune donnée réelle.** Ni client, ni cabinet, ni nom de personne réelle. La démo n'utilise que des noms inventés et des adresses en `.example`.
 - **Toute règle de droit a sa source.** Article, lien officiel et date de vérification dans le fichier `sources-*.md` de la recrue.

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Pas de compte GitHub ? Signalez-le depuis la page de l'équipe
+    url: https://moncourtier.ai/equipe-du-courtier/#signaler
+    about: Le même formulaire, sans compte à créer.
+  - name: Une question, un échange avec d'autres courtiers
+    url: https://github.com/WoptimizerFr/equipe-du-courtier/discussions
+    about: Le forum de l'équipe.

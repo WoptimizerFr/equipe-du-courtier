@@ -1,0 +1,30 @@
+name: Une idée
+description: Une tâche du cabinet que l'équipe pourrait préparer, une recrue à améliorer.
+title: "[Idée] "
+labels: ["idée", "à trier"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Ce ticket est public.** N'y mettez aucune donnée de client.
+  - type: textarea
+    id: tache
+    attributes:
+      label: La tâche à préparer
+      description: Ce que vous faites aujourd'hui à la main, et combien de temps ça vous prend.
+    validations:
+      required: true
+  - type: textarea
+    id: resultat
+    attributes:
+      label: Ce que la recrue devrait vous rendre
+      description: Un tableau, un courrier, une liste de contrôles, un agenda…
+    validations:
+      required: true
+  - type: checkboxes
+    id: donnees
+    attributes:
+      label: Données personnelles
+      options:
+        - label: Je n'ai mis dans ce ticket aucune donnée permettant de reconnaître un client.
+          required: true
