@@ -1,5 +1,7 @@
 # Publication d'une version : pousser une étiquette vX.Y.Z (ou vX.Y.Z-pilote, publiée en pré-version)
-# construit les paquets et les attache à la version GitHub, avec la section du CHANGELOG qui la décrit.
+# construit les paquets et les attache à la version GitHub, avec la section du CHANGELOG qui la décrit,
+# puis réécrit la branche « versions » : l'équipe construite que lit la marketplace Claude.
+# Les courtiers qui l'ont ajoutée reçoivent la version sans rien faire ; rien d'autre n'y arrive.
 name: Publier une version
 
 on:
@@ -34,7 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           version="${ETIQUETTE#v}"
-          python outils/construire.py --version "$version" --sortie dist
+          python outils/construire.py --version "$version" --sortie dist --date "$(git log -1 --format=%cs)"
           (cd dist && zip -qr "equipe-courtier-$version-claude-recrue-par-recrue.zip" claude-ai \
                    && zip -qr "equipe-courtier-$version-consignes-chatgpt-le-chat.zip" consignes-a-coller)
           python outils/notes_de_version.py "$version" > "$RUNNER_TEMP/notes.md"
@@ -43,3 +45,25 @@ jobs:
           gh release create "$ETIQUETTE" --title "L'équipe du courtier $version" \
             --notes-file "$RUNNER_TEMP/notes.md" "${options[@]}" \
             dist/plugin/*.zip dist/*-claude-recrue-par-recrue.zip dist/*-consignes-chatgpt-le-chat.zip
+
+      - name: Publier sur la branche versions (marketplace Claude)
+        env:
+          ETIQUETTE: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cible="$RUNNER_TEMP/versions"
+          if git ls-remote --exit-code --heads origin versions > /dev/null; then
+            git fetch --quiet --depth 1 origin versions
+            git worktree add --quiet --detach "$cible" FETCH_HEAD
+          else
+            git worktree add --quiet --detach "$cible"
+            git -C "$cible" switch --quiet --orphan versions-nouvelle
+          fi
+          cd "$cible"
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -R "$GITHUB_WORKSPACE/dist/marketplace/." .
+          git add -A
+          git commit --quiet -m "Version ${ETIQUETTE#v}"
+          git push --quiet origin HEAD:versions

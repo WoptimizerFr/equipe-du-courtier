@@ -33,4 +33,7 @@ Rien n'entre sans relecture. Les demandes qui touchent au droit sont relues cont
 
 1. Ajoutez la section de la version dans `CHANGELOG.md`, en termes de courtier : ce qui change pour lui.
 2. Poussez l'étiquette : `git tag v0.1.0 && git push origin v0.1.0`. Une étiquette avec un tiret (`v0.1.0-pilote`) publie une pré-version.
-3. GitHub construit les paquets et les attache à la version. Annoncez-la dans la veille du lundi : les courtiers doivent réimporter l'équipe.
+3. GitHub construit les paquets, les attache à la version, puis réécrit la branche `versions` avec l'équipe construite. C'est elle que lit la marketplace Claude : les courtiers qui l'ont ajoutée reçoivent la version sans rien faire. Ne modifiez jamais cette branche à la main, et ne posez une étiquette que sur une version relue : elle part chez eux dans l'heure.
+4. Annoncez la version dans la veille du lundi : les courtiers qui ont importé un fichier (Claude sans marketplace, ChatGPT, Le Chat) doivent le remplacer.
+
+Les propositions de modification se font sur la branche `construction`, jamais sur `versions`.

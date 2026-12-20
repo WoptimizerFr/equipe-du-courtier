@@ -2,6 +2,11 @@
 
 Ce qui change pour le courtier, version par version. Après chaque version, réimportez l'équipe dans votre assistant : il ne la met pas à jour de lui-même.
 
+## [0.0.3-pilote] - 2026-12-20
+
+- Mise à jour automatique dans Claude, en essai : ajoutez la marketplace `WoptimizerFr/equipe-du-courtier` au lieu d'importer le fichier, et chaque nouvelle version arrive seule. Les autres installations se remplacent toujours à la main.
+- Rappel de version : chaque recrue connaît sa version et sa date. Au-delà de 30 jours, elle propose une fois par conversation de vérifier s'il en existe une plus récente.
+
 ## [0.0.2-pilote] - 2026-12-13
 
 Première pré-version, pour l'essai avec les cabinets pilotes.

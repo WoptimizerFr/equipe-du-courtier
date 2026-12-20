@@ -124,6 +124,7 @@ def test_sorties_produites(tmp_path):
         sortie / "plugin" / "equipe-courtier-0.1.0.zip",
         sortie / "consignes-a-coller" / "responsable-conformite.md",
         sortie / "consignes-a-coller" / "assistant-devis.md",
+        sortie / "marketplace",
     }
     assert set(ecrits) == attendus
     assert all(p.exists() for p in attendus)
@@ -219,10 +220,12 @@ def test_veille_embarquee_quatre_dernieres(tmp_path):
 def test_veille_ignoree_sans_responsable_conformite(tmp_path):
     source = faire_depot(tmp_path, skills=("assistant-devis",), veilles=("2026-01-05.md",))
     ecrits = c.construire(source, tmp_path / "dist", "0.1.0")
-    assert len(ecrits) == 4
+    assert len(ecrits) == 5
     for chemin in ecrits:
         if chemin.suffix == ".zip":
             assert not [n for n in noms_zip(chemin) if "veille" in n]
+        elif chemin.is_dir():
+            assert not list(chemin.rglob("*veille*"))
 
 
 def test_plugin_porte_la_version(tmp_path):

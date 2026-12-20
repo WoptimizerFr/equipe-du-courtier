@@ -6,16 +6,22 @@ Sorties (dans le dossier de sortie) :
   claude-ai/<skill>.zip              un ZIP par skill
   plugin/equipe-courtier-<version>.zip   l'archive du plugin Claude Code
   consignes-a-coller/<skill>.md      la version texte de chaque recrue
+  marketplace/                       le plugin décompressé, poussé sur la branche « versions »
+                                     que lit la marketplace Claude (mise à jour automatique)
+
+Chaque paquet porte references/version.md (numéro, date, page des versions), lu par la
+règle 11 du règlement commun pour proposer une mise à jour.
 
 Les copies (commun/*.md, dernières éditions de veille/) se font uniquement dans
 les paquets produits, jamais dans l'arbre source.
 
-Usage : python outils/construire.py --version <x.y.z> [--sortie dist]
+Usage : python outils/construire.py --version <x.y.z> [--sortie dist] [--date AAAA-MM-JJ]
 """
 
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import re
 import shutil
@@ -29,6 +35,10 @@ NOM_PLUGIN = "equipe-du-courtier"
 NOM_SKILL_UNIQUE = "equipe-du-courtier"
 SKILL_VEILLE = "responsable-conformite"
 NB_EDITIONS_VEILLE = 4
+DEPOT = "WoptimizerFr/equipe-du-courtier"
+PAGE_VERSIONS = f"https://github.com/{DEPOT}/releases"
+BRANCHE_VERSIONS = "versions"
+FICHIER_VERSION = "version.md"
 
 NOM_MAX = 64
 DESCRIPTION_MAX = 200  # limite claude.ai (la spécification Agent Skills admet 1024)
@@ -293,6 +303,54 @@ def _consigne_a_coller(fichiers: dict[str, bytes], commun: dict[str, bytes]) -> 
     return "\n\n".join(parties) + "\n"
 
 
+def _version_md(version: str, date: dt.date, automatique: bool) -> bytes:
+    """Fichier lu par la règle 11 du règlement commun."""
+    if automatique:
+        maj = "automatique : installée par la marketplace de Claude, l'équipe se met à jour seule."
+    else:
+        maj = ("manuelle : pour une nouvelle version, retélécharger le fichier sur la page des versions "
+               "et remplacer l'ancien dans l'assistant.")
+    return (
+        "# Version de l'équipe\n\n"
+        f"- Version : {version}\n"
+        f"- Publiée le : {date:%d/%m/%Y}\n"
+        f"- Mise à jour : {maj}\n"
+        f"- Page des versions : {PAGE_VERSIONS}\n"
+    ).encode("utf-8")
+
+
+def _marketplace(plugin: dict[str, bytes], manifeste: bytes, version_auto: bytes) -> dict[str, bytes]:
+    """Le plugin décompressé, avec son catalogue, pour la branche que lit la marketplace."""
+    fichiers = {
+        nom: (version_auto if nom.endswith(f"/references/{FICHIER_VERSION}") else contenu)
+        for nom, contenu in plugin.items()
+    }
+    description = json.loads(manifeste)["description"]
+    catalogue = {
+        "name": "equipe-courtier",
+        "description": description,
+        "owner": {"name": "Laurent Scornet"},
+        "plugins": [{"name": NOM_PLUGIN, "source": "./", "description": description}],
+    }
+    fichiers[".claude-plugin/marketplace.json"] = (json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    fichiers["README.md"] = (
+        "# L'équipe du courtier : versions publiées\n\n"
+        "Cette branche contient seulement l'équipe construite, telle qu'elle s'installe. "
+        "Elle est réécrite à chaque version.\n\n"
+        f"Les sources, la documentation et les contributions sont sur la branche `construction` : https://github.com/{DEPOT}\n"
+    ).encode("utf-8")
+    return fichiers
+
+
+def _ecrire_dossier(dossier: Path, fichiers: dict[str, bytes]) -> Path:
+    shutil.rmtree(dossier, ignore_errors=True)
+    for nom, contenu in fichiers.items():
+        chemin = dossier / nom
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        chemin.write_bytes(contenu)
+    return dossier
+
+
 def _manifeste_plugin(source: Path, version: str) -> bytes:
     chemin = source / ".claude-plugin" / "plugin.json"
     if not chemin.is_file():
@@ -304,9 +362,10 @@ def _manifeste_plugin(source: Path, version: str) -> bytes:
 
 # --- Construction -----------------------------------------------------------
 
-def construire(source: Path, sortie: Path, version: str) -> list[Path]:
-    """Écrit tous les paquets et renvoie la liste des fichiers produits."""
+def construire(source: Path, sortie: Path, version: str, date: dt.date | None = None) -> list[Path]:
+    """Écrit tous les paquets et renvoie la liste des fichiers produits (dossier marketplace compris)."""
     source, sortie = Path(source), Path(sortie)
+    date = date or dt.date.today()
     skills = _lister_skills(source)
 
     erreurs = [f"{d.name} : {e}" for d in skills for e in verifier_skill(d)]
@@ -317,10 +376,11 @@ def construire(source: Path, sortie: Path, version: str) -> list[Path]:
         raise ErreurConstruction("Secrets suspects dans les sources :\n" + "\n".join(suspects))
 
     commun = _fichiers_commun(source)
+    commun[FICHIER_VERSION] = _version_md(version, date, automatique=False)
     veille = _editions_veille(source)
     contenus = {d.name: _fichiers_skill(d, commun, veille) for d in skills}
 
-    for sous_dossier in ("claude-ai", "plugin", "consignes-a-coller"):
+    for sous_dossier in ("claude-ai", "plugin", "consignes-a-coller", "marketplace"):
         shutil.rmtree(sortie / sous_dossier, ignore_errors=True)
 
     ecrits: list[Path] = []
@@ -330,7 +390,8 @@ def construire(source: Path, sortie: Path, version: str) -> list[Path]:
         {f"{NOM_SKILL_UNIQUE}/{rel}": c for rel, c in _pour_claude_ai(unique).items()},
     ))
 
-    plugin = {".claude-plugin/plugin.json": _manifeste_plugin(source, version)}
+    manifeste = _manifeste_plugin(source, version)
+    plugin = {".claude-plugin/plugin.json": manifeste}
     licence = source / "LICENSE"
     if licence.is_file():
         plugin["LICENSE"] = licence.read_bytes()
@@ -345,6 +406,8 @@ def construire(source: Path, sortie: Path, version: str) -> list[Path]:
         ecrits.append(consigne)
 
     ecrits.append(_ecrire_zip(sortie / "plugin" / f"equipe-courtier-{version}.zip", plugin))
+    version_auto = _version_md(version, date, automatique=True)
+    ecrits.append(_ecrire_dossier(sortie / "marketplace", _marketplace(plugin, manifeste, version_auto)))
 
     suspects = chercher_secrets(sortie)
     if suspects:
@@ -358,9 +421,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--version", required=True, help="numéro de version, par exemple 0.1.0")
     parser.add_argument("--sortie", default="dist", type=Path, help="dossier de sortie (dist par défaut)")
     parser.add_argument("--source", default=racine, type=Path, help="racine des sources (le dépôt par défaut)")
+    parser.add_argument("--date", type=dt.date.fromisoformat, default=None,
+                        help="date de publication AAAA-MM-JJ (aujourd'hui par défaut)")
     args = parser.parse_args(argv)
     try:
-        for chemin in construire(args.source, args.sortie, args.version):
+        for chemin in construire(args.source, args.sortie, args.version, args.date):
             print(chemin)
     except ErreurConstruction as e:
         print(f"Construction refusée.\n{e}", file=sys.stderr)
