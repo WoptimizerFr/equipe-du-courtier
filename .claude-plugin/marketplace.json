@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "equipe-du-courtier",
-      "source": { "source": "github", "repo": "WoptimizerFr/equipe-du-courtier", "ref": "versions" },
+      "source": { "source": "url", "url": "https://github.com/WoptimizerFr/equipe-du-courtier.git", "ref": "versions" },
       "description": "L'équipe du courtier : des recrues IA open source pour les courtiers en assurance français."
     }
   ]

@@ -92,7 +92,8 @@ def test_marketplace_du_depot_pointe_vers_la_branche_versions():
     place = json.loads((RACINE / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
     (plugin,) = place["plugins"]
     assert plugin["name"] == c.NOM_PLUGIN
-    assert plugin["source"] == {"source": "github", "repo": c.DEPOT, "ref": c.BRANCHE_VERSIONS}
+    # « url » en HTTPS : une source « github » est clonée en SSH et échoue chez qui n'a pas de clé (essai du 20/12)
+    assert plugin["source"] == {"source": "url", "url": f"https://github.com/{c.DEPOT}.git", "ref": c.BRANCHE_VERSIONS}
 
 
 def test_regle_11_rappel_de_version():
