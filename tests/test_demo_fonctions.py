@@ -247,7 +247,8 @@ def test_exemple_ics_de_la_fiche_se_lit():
     assert len(blocs) == 1
     evenements = _lire_ics(blocs[0])
     dates = {ev["props"]["DTSTART;VALUE=DATE"][0] for ev in evenements}
-    assert "20270301" in dates and not any(d.startswith("202702") or d == "20270131" for d in dates)
+    # Date limite de dépôt prudente (A. 512-2, un mois avant l'expiration de fin février) et renouvellement effectif.
+    assert {"20270128", "20270301"} <= dates and not any(d.startswith("202702") or d == "20270131" for d in dates)
 
 
 def test_agenda_attendu_se_lit_et_ne_contient_que_des_dates_sourcees():
@@ -257,14 +258,14 @@ def test_agenda_attendu_se_lit_et_ne_contient_que_des_dates_sourcees():
     par_date: dict[str, list[str]] = {}
     for ev in evenements:
         par_date.setdefault(ev["props"]["DTSTART;VALUE=DATE"][0], []).append(ev["props"]["SUMMARY"][0])
-    assert sorted(par_date) == ["20261231", "20270301", "20271231"]
+    assert sorted(par_date) == ["20261231", "20270128", "20270301", "20271231"]
     resumes = " ".join(s for v in par_date.values() for s in v)
     for ini in ("L. V.", "A. M.", "T. R."):
         assert resumes.count(ini) == 2, ini  # 2026 et 2027
     assert "C. D." not in resumes  # déclarée non concernée
     assert len(par_date["20270301"]) == 1
     s = _section("3. ")
-    assert "à vérifier sur orias.fr" in s.split("```")[-1]
+    assert "arrêté du 26/11/2026" in s.split("```")[-1]  # frais 2027 à lire sur le texte
 
 
 # --- 4 à 9 : dates et montants recalculés ---------------------------------------------------

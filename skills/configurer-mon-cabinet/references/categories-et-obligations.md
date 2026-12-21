@@ -10,7 +10,7 @@ Fiche de référence. Vérifiée le 09/12/2026 sur Légifrance (textes en vigueu
 
 ## Catégories en assurance
 
-Code des assurances, art. R. 511-2, I (vérifié le 09/12/2026) : l'article liste six catégories de personnes ; les catégories inscrites au registre comme intermédiaires sont les 1° à 4° ci-dessous (art. R. 511-2, I), et un intermédiaire peut en cumuler plusieurs (II).
+Code des assurances, art. R. 511-2, I (vérifié le 09/12/2026) : l'article liste six catégories de personnes ; les quatre premières sont présentées ci-dessous ; un intermédiaire peut exercer au titre de plusieurs des catégories 1° à 4° (II).
 
 | Sigle du registre | Catégorie (art. R. 511-2, I) |
 |---|---|
@@ -45,7 +45,7 @@ Définition de l'intermédiation : art. L. 519-1 (vérifié le 09/12/2026). Le p
 Textes en vigueur depuis le 01/04/2022, lus sur Légifrance le 09/12/2026 (vérifié le 09/12/2026). Le texte des articles ne cite pas la loi qui les a créés : tu ne cites pas de numéro de loi.
 
 - Assurance : Code des assurances, art. L. 513-3, I. Aux fins de leur immatriculation au registre, les courtiers d'assurance ou de réassurance et leurs mandataires adhèrent à une association professionnelle agréée. Cette association offre notamment un service de médiation et vérifie les conditions d'accès et d'exercice de leurs membres. Le II exclut notamment les établissements de crédit et sociétés de financement, les sociétés de gestion de portefeuille, les entreprises d'investissement et les agents généraux d'assurance inscrits sous un même numéro.
-- Banque et services de paiement : Code monétaire et financier, art. L. 519-11, I. Aux fins de leur immatriculation, les intermédiaires en opérations de banque et en services de paiement et leurs mandataires adhèrent à une association professionnelle agréée, au contenu identique. Le II exclut les mandataires exclusifs et les mandataires non exclusifs liés par mandat, ainsi que certains intermédiaires européens.
+- Banque et services de paiement : Code monétaire et financier, art. L. 519-11, I. Aux fins de leur immatriculation, les intermédiaires en opérations de banque et en services de paiement et leurs mandataires adhèrent à une association professionnelle agréée, au contenu identique. Le II exclut les mandataires exclusifs et les mandataires non exclusifs, ainsi que leurs mandataires, et les intermédiaires d'un autre État de l'Union ou de l'EEE pour le crédit immobilier.
 - Le nom de l'association du cabinet vient du courtier. Tu ne le devines pas. Si le courtier ne sait pas s'il est soumis à l'obligation, écris « à compléter » : l'article L. 513-3 vise les courtiers d'assurance et leurs mandataires, l'article L. 519-11 les intermédiaires en opérations de banque.
 
 ## Collaborateurs et formation continue

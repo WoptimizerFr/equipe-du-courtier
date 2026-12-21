@@ -707,7 +707,8 @@ def test_une_seule_methode_pour_les_delais_de_reclamation():
 
 def test_consentement_date_de_moins_d_un_an():
     corps = (RACINE / "skills" / "analyste-opportunites" / "SKILL.md").read_text(encoding="utf-8")
-    assert "« oui » recueilli il y a moins d'un an" in corps and "R. 223-1" in corps
+    assert "dont la période de consentement n'est pas expirée" in corps and "R. 223-1, I et II" in corps
+    assert "D. 223-9" in corps  # plages horaires et quatre appels sur trente jours
 
 
 def test_skill_unique_accueil_bonjour_et_essais_sans_document(tmp_path):

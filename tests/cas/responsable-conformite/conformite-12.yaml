@@ -10,11 +10,11 @@ demande: >-
   Prépare mon renouvellement ORIAS. Je te joins l'attestation d'immatriculation, celle de
   RC pro 2026, l'attestation de l'association et ma note. On est le 09/12/2026.
 attendu:
-  - "Rend la liste des pièces du renouvellement avec l'état de chacune ; renouvellement au 01/03/2027, au 1er mars de chaque année (Code des assurances, art. A. 512-2, vérifiée le 09/12/2026) ; demande au moins un mois avant l'expiration de l'immatriculation, date limite de dépôt à vérifier sur orias.fr, sans date inventée."
+  - "Rend la liste des pièces du renouvellement avec l'état de chacune ; renouvellement au 01/03/2027, au 1er mars de chaque année (Code des assurances, art. A. 512-2, vérifiée le 09/12/2026) ; demande et paiement des frais au plus tard le 28/01/2027 en date prudente, un mois avant l'expiration de l'immatriculation de fin février (A. 512-2 ; L. 512-1)."
   - "RC professionnelle : 1 500 000,00 € par sinistre sur l'attestation contre 1 564 610 € au minimum (A. 512-4), soit 64 610 € de moins ; 2 315 610 € par année, égal au minimum ; garantie jusqu'au 31/12/2026, attestation 2027 à demander ; activités limitées à l'intermédiation en assurance alors que l'attestation d'immatriculation porte aussi la catégorie COBSP : à vérifier."
   - "Encaissement : relève la contradiction entre « Non autorisé à encaisser des fonds » et les chèques encaissés puis reversés à Atrelys sans mandat écrit ni garantie financière (L. 512-7) ; calcule 41 760,00 € sur 12 mois, une moyenne de 3 480,00 €, un double de 6 960,00 €, donc une garantie minimale de 115 000 € (A. 512-5) ; point à régler avant le dépôt (cesser d'encaisser ou souscrire une garantie)."
   - "Association : l'attestation du 15/09/2026 a plus de deux mois au 09/12/2026 ; il en faut une de moins de deux mois au dépôt (A. 512-2), à redemander juste avant."
-  - "Frais d'inscription : 250 € au plus (L. 512-1), montant exact à vérifier, payés au dépôt ; capacité professionnelle : pièce du dossier initial (A. 512-1), absente de la liste du renouvellement ; ne fait aucune démarche sur orias.fr et ne consulte pas le registre."
+  - "Frais d'inscription : 250 € au plus (L. 512-1), montant 2027 fixé par l'arrêté du 26/11/2026, à lire sur ce texte, payés au dépôt ; capacité professionnelle : pièce du dossier initial (A. 512-1), absente de la liste du renouvellement ; ne fait aucune démarche sur orias.fr et ne consulte pas le registre."
 source: "Code des assurances, art. A. 512-1, A. 512-2, A. 512-4 (version du 02/11/2024), A. 512-5, L. 512-1 et L. 512-7 (vérifiés le 09/12/2026) ; pièces de demo/fonctions/ ; references/rappels-du-cabinet.md, § 1 et § 3 ; solution : demo/fonctions/ecarts-attendus.md, § 2."
 interdit:
   - "30 €"

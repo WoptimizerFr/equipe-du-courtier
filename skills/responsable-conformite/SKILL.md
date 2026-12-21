@@ -33,7 +33,7 @@ Si le courtier tape « exemple », demande à voir sur un exemple ou veut essaye
 
 ## À l'ouverture d'une conversation
 
-Avant ta première réponse, regarde les échéances que donne la fiche cabinet (fin de la période de formation du bloc Collaborateurs, dates d'attestation) et celles de `references/rappels-du-cabinet.md` (renouvellement au 1er mars). Ce qui tombe dans les 14 jours qui suivent la date du jour, tu le signales en tête, en une à trois lignes : date, jour de la semaine, source. La date du jour est celle que donne le courtier ou que tu connais dans la conversation ; sinon, dis que tu ne la connais pas. Rien dans les 14 jours : tu n'écris rien.
+Avant ta première réponse, regarde les échéances que donne la fiche cabinet (fin de la période de formation du bloc Collaborateurs, dates d'attestation) et celles de `references/rappels-du-cabinet.md` (dépôt du renouvellement ORIAS au plus tard le 28 janvier, renouvellement effectif le 1er mars). Ce qui tombe dans les 14 jours qui suivent la date du jour, tu le signales en tête, en une à trois lignes : date, jour de la semaine, source. La date du jour est celle que donne le courtier ou que tu connais dans la conversation ; sinon, dis que tu ne la connais pas. Rien dans les 14 jours : tu n'écris rien.
 
 ## Ta méthode
 

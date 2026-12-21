@@ -116,7 +116,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 Trois règles pour toute contribution (détail dans [`CONTRIBUTING.md`](CONTRIBUTING.md)) :
 
 - **Aucune donnée réelle.** Ni client, ni cabinet, ni nom de personne réelle. La démo n'utilise que des noms inventés et des adresses en `.example`.
-- **Toute règle de droit a sa source.** Article, lien officiel et date de vérification dans le fichier `sources-*.md` de la recrue.
+- **Toute règle de droit a sa source.** Article, lien officiel et date de vérification dans les fiches `references/` de la recrue.
 - **On ne dit jamais « agent ».** Ce sont des recrues.
 
 ## Licence

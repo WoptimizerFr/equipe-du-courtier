@@ -25,13 +25,13 @@ Minimum : 15 heures par an et par personne concernée (Code des assurances, art.
 
 ## 2. Renouvellement ORIAS (attestation-orias.md, attestation-rc-pro-2026.md, attestation-association-2026.md, note-renouvellement-orias.md)
 
-- Renouvellement au 01/03/2027 (Code des assurances, art. A. 512-2, vérifiée le 09/12/2026) ; demande au moins un mois avant l'expiration de l'immatriculation, date d'expiration non écrite : à vérifier sur orias.fr. Pièces : RC pro, garantie financière le cas échéant, frais, attestation d'adhésion de moins de deux mois (A. 512-2).
+- Renouvellement au 01/03/2027 (Code des assurances, art. A. 512-2, vérifiée le 09/12/2026) ; demande et paiement des frais au moins un mois avant l'expiration de l'immatriculation de fin février, soit au plus tard le 28/01/2027 en date prudente (A. 512-2 ; L. 512-1). Pièces : RC pro, garantie financière le cas échéant, frais, attestation d'adhésion de moins de deux mois (A. 512-2).
 - RC pro : 1 500 000,00 € par sinistre sur l'attestation, contre 1 564 610,00 € au minimum (A. 512-4, version du 02/11/2024, vérifiée le 09/12/2026, montants à revérifier) : manque 64 610,00 €. Par année : 2 315 610,00 €, égal au minimum de 2 315 610,00 €.
 - RC pro : période de garantie jusqu'au 31/12/2026 ; l'attestation 2027 est à demander. L'attestation ne mentionne que l'intermédiation en assurance, pas l'activité COBSP : à vérifier.
 - Association : attestation du 15/09/2026 ; elle a déjà plus de deux mois au 09/12/2026 (deux mois après le 15/09/2026 : le 15/11/2026) : en demander une nouvelle juste avant le dépôt (document de moins de deux mois, A. 512-2).
 - Encaissement : l'attestation porte « Non autorisé à encaisser des fonds » alors que le cabinet encaisse des chèques de clients pour Atrelys, sans mandat écrit ni garantie financière : incohérence à régler (cesser d'encaisser, ou souscrire une garantie financière, L. 512-7 ; l'exception de L. 512-7 vise un mandat écrit d'une entreprise d'assurance, Atrelys est un grossiste : à vérifier).
 - Encaissements des 12 mois : total 41 760,00 € ; moyenne mensuelle 41 760,00 € / 12 = 3 480,00 € ; double : 6 960,00 € ; garantie financière minimale : le plus élevé de 115 000,00 € et du double, soit 115 000,00 € (A. 512-5, vérifiée le 09/12/2026). Les 12 mois à retenir sont ceux qui précèdent le mois de souscription : à recalculer à la souscription.
-- Frais d'inscription : 250,00 € au plus (L. 512-1) ; montant exact à vérifier ; sans paiement, radiation si non régularisé dans les trente jours suivant l'information de l'ORIAS.
+- Frais d'inscription : 250,00 € au plus (L. 512-1) ; montant 2027 fixé par l'arrêté du 26/11/2026 (JO du 08/12/2026), à lire sur ce texte ; sans paiement, radiation si non régularisé dans les trente jours suivant l'information de l'ORIAS.
 - Capacité professionnelle : pièce du dossier initial (A. 512-1), absente de la liste du renouvellement (A. 512-2) ; justificatifs de 2014 archivés.
 - Formation : absente de la liste du renouvellement (A. 512-2) ; la liste des formations doit pouvoir être produite à tout moment (R. 512-13-1, II) : voir § 1.
 
@@ -104,23 +104,38 @@ DESCRIPTION:Attestation RC pro 2027 à demander à Talvéris dans 7 jours
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:20270301-renouvellement-orias@equipe-courtier.invalid
+UID:20270128-depot-renouvellement-orias@equipe-courtier.invalid
 DTSTAMP:20261209T000000Z
-DTSTART;VALUE=DATE:20270301
-SUMMARY:Renouvellement de l'immatriculation ORIAS
-DESCRIPTION:Renouvellement au 1er mars de chaque année (Code des assurance
- s\, art. A. 512-2\, vérifiée le 09/12/2026). Demande au moins un mois av
- ant l'expiration de l'immatriculation : date de dépôt à vérifier sur o
- rias.fr.
+DTSTART;VALUE=DATE:20270128
+SUMMARY:Dépôt du renouvellement ORIAS et paiement des frais
+DESCRIPTION:Demande au moins un mois avant l'expiration de l'immatriculatio
+ n de fin février (Code des assurances\, art. A. 512-2 \; frais payés au
+  dépôt\, art. L. 512-1\, vérifiée le 09/12/2026). Date prudente.
 BEGIN:VALARM
 ACTION:DISPLAY
-TRIGGER:-P45D
-DESCRIPTION:Renouvellement de l'immatriculation ORIAS dans 45 jours
+TRIGGER:-P21D
+DESCRIPTION:Dépôt du renouvellement ORIAS et paiement des frais dans 21 j
+ ours
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P7D
-DESCRIPTION:Renouvellement de l'immatriculation ORIAS dans 7 jours
+DESCRIPTION:Dépôt du renouvellement ORIAS et paiement des frais dans 7 jo
+ urs
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270301-renouvellement-orias@equipe-courtier.invalid
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270301
+SUMMARY:Renouvellement ORIAS effectif
+DESCRIPTION:Renouvellement au 1er mars de chaque année (Code des assurance
+ s\, art. A. 512-2\, vérifiée le 09/12/2026). Vérifier l'attestation 202
+ 7.
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P7D
+DESCRIPTION:Renouvellement ORIAS effectif dans 7 jours
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -185,11 +200,10 @@ END:VCALENDAR
 
 Signalé à côté de l'agenda, sans date inventée :
 
-- Date limite de dépôt de la demande de renouvellement : au moins un mois avant l'expiration de l'immatriculation (A. 512-2), date d'expiration non écrite dans le texte : à vérifier sur orias.fr.
 - Période de référence des 15 heures (année civile ou autre) : à vérifier ; l'agenda suit le choix du cabinet (année civile).
 - Heures dues par T. R., entré le 01/09/2026 : prorata non écrit dans R. 512-13-1 : à vérifier.
 - Échéance de l'attestation RC pro 2027 et d'une éventuelle garantie financière : R. 512-14, II et R. 512-15, II mêlent 1er mars et 1er janvier ; lire la date sur l'attestation reçue.
-- Montant exact des frais d'inscription : 250 € au plus (L. 512-1), montant en vigueur à vérifier.
+- Montant des frais d'inscription 2027 : 250 € au plus (L. 512-1), fixé par l'arrêté du 26/11/2026 (JO du 08/12/2026), à lire sur ce texte ou sur l'avis de l'ORIAS.
 - Questionnaire annuel de l'ACPR : date non lue, à vérifier.
 
 ## 4. LCB-FT (prospect-lcb-ft.md)
