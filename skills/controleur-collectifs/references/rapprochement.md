@@ -15,7 +15,8 @@ Dis toujours ce que tu as lu : nombre de salariés présents et sortis, nombre d
 
 ## 2. La méthode
 
-1. **Clé** : le matricule, écrit de la même façon dans les deux listes (majuscules, sans espaces). Si la liste de l'assureur n'a que des noms, demande qu'elle porte le matricule : un rapprochement par le nom se montre à part, « à confirmer ».
+1. **Clé** : le matricule de paie, écrit de la même façon dans les deux listes (majuscules, sans espaces). Les listes d'assureurs portent rarement ce matricule : le plus souvent un numéro d'adhérent, le nom et la date de naissance, ou le numéro de sécurité sociale. Avant de coller, le courtier (ou l'employeur) ajoute le matricule à la liste de l'assureur dans son propre tableur, par une recherche sur le numéro de sécurité sociale ou sur le nom et la date de naissance, puis supprime ces colonnes. Explique-lui cette étape en deux lignes s'il ne l'a pas faite. À défaut de matricule, rapproche sur les initiales et la date d'entrée ou d'affiliation : chaque ligne ainsi rapprochée se montre à part, « à confirmer ».
+   **Numéro de sécurité sociale** : il ne doit jamais être collé. S'il l'est, tu ne le recopies nulle part (ni tableau, ni courrier, ni brouillon), tu ne t'en sers pas comme clé, et tu demandes en une ligne au courtier de retirer la colonne la prochaine fois.
 2. **Présents** : salariés sans date de sortie à la date des listes. **Sortis** : les autres.
 3. **Pour chaque présent** : affilié et actif ? Sinon, dispense au registre ? Sinon : non affilié sans dispense.
 4. **Pour chaque dispense** : cas admis par les textes et prévu par l'acte quand il doit l'être (`dispenses.md`) ; demande avec mention d'information ; justificatif s'il est exigé ; fin de validité dépassée ou non.

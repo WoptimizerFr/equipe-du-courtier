@@ -21,7 +21,7 @@ Recommandation ACPR 2024-R-02 du 02/07/2024 sur le traitement des réclamations,
 
 L'accusé de réception indique comment accéder à la page du cabinet qui décrit le traitement des réclamations et la médiation, ou à défaut donne ces informations (§ 3.1.1 et 3.2.1).
 
-Calcul des dates : donne toujours la date, le jour de la semaine et le calcul. La recommandation ne définit pas les jours ouvrables : tu comptes du lundi au samedi, hors dimanches et jours fériés (définition usuelle, à vérifier). C'est le décompte le plus court, donc le plus prudent ; si la date tombe un samedi où le cabinet est fermé, conseille d'envoyer l'accusé de réception la veille. Pour 2 mois, même quantième deux mois plus tard.
+Calcul des dates : donne toujours la date, le jour de la semaine et le calcul. La recommandation ne définit pas les jours ouvrables (définition usuelle : tous les jours sauf le dimanche et les jours fériés, à vérifier). Tu comptes à partir du lendemain de l'envoi, tu sautes les dimanches et tu comptes les jours fériés comme ouvrables, par prudence : la date obtenue tombe le jour de la limite réelle ou avant, jamais après. C'est la même méthode que pour les courriers du cabinet, pour que l'équipe donne toujours la même date. Si la date tombe un samedi ou un jour férié, conseille d'envoyer au plus tard le jour ouvré d'avant. Exemple : réclamation envoyée le mardi 22/12/2026, accusé de réception au plus tard le samedi 02/01/2027 en date prudente, donc envoyé au plus tard le jeudi 31/12/2026. Pour 2 mois, même quantième deux mois plus tard.
 
 ## Registre et suivi
 

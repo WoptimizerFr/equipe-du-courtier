@@ -21,6 +21,7 @@ import generer_demo  # noqa: E402
 DEMO = RACINE / "demo"
 MODELE = RACINE / "skills" / "analyste-opportunites" / "assets" / "modele-fichier-clients.csv"
 ENTETE = "reference_interne;age;situation_familiale;statut_professionnel;contrat;date_souscription;date_echeance"
+ENTETE_MODELE = ENTETE + ";consentement_telephone;opposition_prospection"
 
 DEVIS_EMPRUNTEUR = {
     "devis-emprunteur-solenvia.pdf": ["Solenvia Assurances", "Quotité", "TAEA", "Exclusions", "Délai de franchise", "sous réserve d'acceptation médicale", "€"],
@@ -95,7 +96,7 @@ def test_modele_clients_entete_seule_avec_bom():
     chemin = MODELE
     brut = chemin.read_bytes()
     assert brut.startswith(b"\xef\xbb\xbf")
-    assert brut.decode("utf-8-sig").strip() == ENTETE
+    assert brut.decode("utf-8-sig").strip() == ENTETE_MODELE
 
 
 def test_fichier_clients_demo():
@@ -192,7 +193,7 @@ def test_fichiers_csv_egaux_a_la_sortie_du_generateur(tmp_path):
 
     generer_demo.ecrire_csv(tmp_path / "a.csv", [generer_demo.ENTETE] + generer_demo.lignes_clients())
     generer_demo.ecrire_csv(tmp_path / "b.csv", generer_demo.lignes_avec_noms())
-    generer_demo.ecrire_csv(tmp_path / "c.csv", [generer_demo.ENTETE])
+    generer_demo.ecrire_csv(tmp_path / "c.csv", [generer_demo.ENTETE + generer_demo.COLONNES_CONSENTEMENT])
     assert (tmp_path / "a.csv").read_bytes() == (DEMO / "fichier-clients-demo.csv").read_bytes()
     assert (tmp_path / "b.csv").read_bytes() == (DEMO / "fichier-clients-avec-noms.csv").read_bytes()
     assert (tmp_path / "c.csv").read_bytes() == MODELE.read_bytes()

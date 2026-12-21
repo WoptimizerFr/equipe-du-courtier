@@ -459,7 +459,8 @@ def test_regle_commune_10():
 def test_aucune_fiche_ne_fait_nommer_une_recrue(nom):
     texte = (RACINE / "skills" / nom / "SKILL.md").read_text(encoding="utf-8")
     for interdit in ("tu donnes la recrue et sa phrase", "tu le renvoies vers responsable-conformite",
-                     "avec la recrue `configurer-mon-cabinet`", "tu donnes la phrase pour la Responsable conformité"):
+                     "avec la recrue `configurer-mon-cabinet`", "tu donnes la phrase pour la Responsable conformité",
+                     "quelle recrue appeler", "à quelle recrue passer le relais", "recrue à appeler"):
         assert interdit not in texte, (nom, interdit)
 
 
@@ -667,3 +668,38 @@ def test_aucun_attendu_ne_fait_nommer_une_recrue():
             if motif.search(attendu):
                 trouves.append(f"{cas['id']} : {motif.findall(attendu)}")
     assert trouves == []
+
+
+# --- Chaque recrue lit le règlement commun (audit final, 21/12) -------------
+
+@pytest.mark.parametrize("nom", RECRUES)
+def test_chaque_recrue_pointe_vers_les_fichiers_communs(nom):
+    texte = (RACINE / "skills" / nom / "SKILL.md").read_text(encoding="utf-8")
+    _, corps = c._separer_frontmatter(texte)
+    debut = corps[:1500]
+    assert "Avant ta première réponse, lis les règles communes" in debut, nom
+    assert "`references/regles-communes.md`" in debut, nom
+    assert "`references/mention-legale.md`" in debut, nom
+
+
+def test_accueil_se_declenche_sur_bonjour_et_exemple():
+    meta, corps = c._separer_frontmatter((RACINE / "skills" / "configurer-mon-cabinet" / "SKILL.md").read_text(encoding="utf-8"))
+    assert "« Bonjour »" in meta["description"] and "« exemple »" in meta["description"]
+    assert "Si le courtier tape seulement « exemple » sans dire sur quoi" in corps
+
+
+def test_analyste_canal_permis_et_consentement():
+    corps = (RACINE / "skills" / "analyste-opportunites" / "SKILL.md").read_text(encoding="utf-8")
+    assert "consentement_telephone" in corps and "opposition_prospection" in corps
+    assert "tu ne proposes jamais d'appeler à froid" in corps
+    rendu = (RACINE / "skills" / "analyste-opportunites" / "references" / "signaux-et-evenements.md").read_text(encoding="utf-8")
+    assert "| Canal permis |" in rendu
+
+
+def test_une_seule_methode_pour_les_delais_de_reclamation():
+    conformite = (RACINE / "skills" / "responsable-conformite" / "references" / "reclamations.md").read_text(encoding="utf-8")
+    gestion = (RACINE / "skills" / "charge-gestion" / "references" / "reclamations.md").read_text(encoding="utf-8")
+    phrase = "tu comptes les jours fériés comme ouvrables, par prudence"
+    assert phrase in conformite
+    assert "Les jours fériés, tu les comptes comme ouvrables, par prudence" in gestion
+    assert "C'est le décompte le plus court, donc le plus prudent" not in conformite

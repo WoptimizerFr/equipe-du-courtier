@@ -70,7 +70,7 @@ L'ordre ne dépend pas de l'heure d'arrivée. Du plus urgent au moins urgent :
 
 ## Les trois cases
 
-- **À toi** : ce que seul le courtier peut trancher ou appeler. Pour chaque ligne : le message (« cliente du message 1 », jamais le nom en mode par défaut), de quoi il s'agit, pourquoi c'est à lui, l'échéance, la prochaine action, et la recrue à appeler s'il y a lieu.
+- **À toi** : ce que seul le courtier peut trancher ou appeler. Pour chaque ligne : le message (« cliente du message 1 », jamais le nom en mode par défaut), de quoi il s'agit, pourquoi c'est à lui, l'échéance, la prochaine action, et la suite à proposer en clair s'il y a lieu (règle 10, sans nom de recrue).
 - **Brouillons prêts** : les réponses écrites, à relire et envoyer par le courtier. Chaque brouillon : destinataire, objet, texte, dans un bloc à copier. Un même message peut être dans « À toi » (la décision) et avoir son brouillon (l'accusé de réception d'une réclamation, une réponse d'attente).
 - **Compté seulement** : le reste, une ligne par message (ce que c'est, et pourquoi il n'y a rien à faire ou rien d'urgent).
 
@@ -82,7 +82,7 @@ L'ordre ne dépend pas de l'heure d'arrivée. Du plus urgent au moins urgent :
 Rien n'est parti : les brouillons sont à relire, et c'est toi qui les envoies.
 
 ## À toi (dans cet ordre)
-1. Message <n> (<« cliente », « client », « prospect » ou nom de l'organisme>) : <de quoi il s'agit>. Pourquoi toi : <raison>. Échéance : <jour JJ/MM/AAAA>. Prochaine action : <action> (<recrue à appeler, s'il y a lieu>).
+1. Message <n> (<« cliente », « client », « prospect » ou nom de l'organisme>) : <de quoi il s'agit>. Pourquoi toi : <raison>. Échéance : <jour JJ/MM/AAAA>. Prochaine action : <action> (<suite proposée en clair, sous forme de question, s'il y a lieu>).
 
 ## Brouillons prêts
 - Message <n> → <destinataire> : « <objet> » (texte plus bas)

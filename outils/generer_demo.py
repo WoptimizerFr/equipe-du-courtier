@@ -33,6 +33,7 @@ MODELE = RACINE / "skills" / "analyste-opportunites" / "assets" / "modele-fichie
 AUJOURD_HUI = date(2026, 12, 9)
 DATE_PDF = datetime(2026, 12, 9, 0, 0, 0)  # dates fixes : sorties déterministes  # date de référence des échéances du fichier clients
 
+COLONNES_CONSENTEMENT = ["consentement_telephone", "opposition_prospection"]  # dans le modèle seulement
 ENTETE = [
     "reference_interne", "age", "situation_familiale", "statut_professionnel",
     "contrat", "date_souscription", "date_echeance",
@@ -519,7 +520,7 @@ def generer_pdf_texte(dossier: Path) -> None:
 def main() -> int:
     generer_pdf_texte(DEMO / "devis")
     generer_scanne(DEMO / "devis" / "devis-scanne.pdf")
-    ecrire_csv(MODELE, [ENTETE])
+    ecrire_csv(MODELE, [ENTETE + COLONNES_CONSENTEMENT])
     ecrire_csv(DEMO / "fichier-clients-demo.csv", [ENTETE] + lignes_clients())
     ecrire_csv(DEMO / "fichier-clients-avec-noms.csv", lignes_avec_noms())
     # imports tardifs : chaque générateur de recrue importe ce module

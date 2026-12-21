@@ -15,7 +15,7 @@ Abréviations : CSS = Code de la sécurité sociale ; DUE = décision unilatéra
 
 | N° | Cas | Garanties | Doit figurer dans l'acte ? | Justificatif | Date de fin | Texte (vérifié le 09/12/2026) |
 |---|---|---|---|---|---|---|
-| 1 | Salarié présent avant la mise en place par DUE, qui refuse de cotiser | décès, santé, incapacité, invalidité | Oui pour R. 242-1-6, 1° ; le droit de refus de la loi vaut en tout cas | demande écrite | aucune | R. 242-1-6, 1° ; loi n° 89-1009 du 31/12/1989, art. 11 (en vigueur depuis le 10/08/1994) |
+| 1 | Salarié présent avant la mise en place par DUE, qui refuse de cotiser | décès, santé, incapacité, invalidité | Oui pour R. 242-1-6, 1° ; le droit de refus de la loi ne dépend pas de l'acte, sauf si la branche impose la couverture (voir plus bas) | demande écrite | aucune | R. 242-1-6, 1° ; loi n° 89-1009 du 31/12/1989, art. 11 (en vigueur depuis le 10/08/1994) |
 | 2 | CDD, mission ou apprenti d'au moins douze mois, avec couverture individuelle pour le même type de garanties | toutes | Oui | justificatif écrit de la couverture individuelle | fin du contrat (à notre lecture) | R. 242-1-6, 2°, a |
 | 3 | CDD, mission ou apprenti de moins de douze mois, même sans autre couverture | toutes | Oui | demande écrite | fin du contrat (à notre lecture) | R. 242-1-6, 2°, b |
 | 4 | Temps partiel ou apprenti dont la cotisation atteindrait au moins 10 % du salaire brut | toutes | Oui | demande écrite et calcul | tant que la condition dure (à notre lecture) | R. 242-1-6, 2°, c |
