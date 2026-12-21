@@ -22,13 +22,13 @@ En tête : ce qui est en retard ou proche d'une échéance qui fait perdre un dr
 | Sinistre, hors assurance vie | délai du contrat, jamais moins de 5 jours ouvrés après la connaissance | art. L. 113-2, 4° (en vigueur depuis le 01/04/2018) |
 | Vol | délai du contrat, jamais moins de 2 jours ouvrés | art. L. 113-2, 4° |
 | Aggravation du risque en cours de contrat | 15 jours après la connaissance, par lettre recommandée ou envoi recommandé électronique | art. L. 113-2, 3° |
-| Catastrophe naturelle | dès la connaissance du sinistre et au plus tard 30 jours après la publication de l'arrêté au Journal officiel | art. L. 125-2 (en vigueur depuis le 28/05/2026) |
+| Catastrophe naturelle | dès la connaissance du sinistre et au plus tard 30 jours après la publication de l'arrêté au Journal officiel | art. L. 125-2 (en vigueur depuis le 13/12/2026, vérifiée le 21/12/2026) |
 
 ## Catastrophes naturelles
 
-- Garantie : les contrats incendie ou dommages aux biens situés en France, et dommages aux corps de véhicules terrestres à moteur, couvrent les effets des catastrophes naturelles, y compris les frais de relogement d'urgence quand la résidence principale est inhabitable ; les pertes d'exploitation aussi, si l'assuré est couvert contre elles (art. L. 125-1, en vigueur depuis le 01/01/2024, vérifié le 09/12/2026).
+- Garantie : les contrats incendie ou dommages aux biens situés en France, et dommages aux corps de véhicules terrestres à moteur, couvrent les effets des catastrophes naturelles, y compris les frais de relogement d'urgence quand la résidence principale est inhabitable ; les pertes d'exploitation aussi, si l'assuré est couvert contre elles (art. L. 125-1, en vigueur depuis le 13/12/2026, vérifié le 21/12/2026).
 - L'arrêté interministériel est publié au Journal officiel dans les 2 mois du dépôt des demandes en préfecture, sauf enquête plus longue (art. L. 125-1). Tu ne devines jamais la date de publication : tu la demandes, ou tu écris qu'elle est à chercher au Journal officiel pour la commune concernée.
-- Délais de l'assureur, sauf stipulations plus favorables (art. L. 125-2, vérifié le 09/12/2026) :
+- Délais de l'assureur, sauf stipulations plus favorables (art. L. 125-2, version en vigueur depuis le 13/12/2026, vérifiée le 21/12/2026 : délais inchangés) :
   - 1 mois à compter de la réception de la déclaration, ou de la publication de l'arrêté si elle est postérieure, pour informer l'assuré des modalités de mise en jeu des garanties et ordonner une expertise s'il la juge nécessaire : il n'est pas tenu d'en ordonner une ;
   - 1 mois pour proposer une indemnisation ou une réparation en nature, à compter de la réception de l'état estimatif de l'assuré (sans expertise) ou du rapport d'expertise définitif ;
   - après accord de l'assuré : 21 jours pour verser l'indemnité, ou 1 mois pour missionner l'entreprise de réparation ; à défaut, sauf cas fortuit ou force majeure, intérêt au taux légal ;

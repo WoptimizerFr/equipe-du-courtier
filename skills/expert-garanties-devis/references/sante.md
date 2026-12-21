@@ -25,7 +25,7 @@ Fiche de référence. Vérifiée le 09/12/2026 sur Légifrance (textes en vigueu
 
 ## Résilier une complémentaire santé individuelle
 
-- Code des assurances, art. L. 113-15-2 (version en vigueur depuis le 01/12/2020, vérifiée le 09/12/2026) : pour les contrats couvrant des personnes physiques en dehors de leur activité professionnelle et relevant des catégories fixées par décret, l'assuré peut, après un an à compter de la première souscription, résilier sans frais ni pénalités. La résiliation prend effet un mois après la notification à l'assureur. Pour un contrat santé, le nouvel organisme fait les formalités pour le compte de l'assuré et veille à l'absence d'interruption de couverture. Ce droit n'est pas ouvert à l'adhérent quand le lien avec son employeur rend l'adhésion obligatoire.
+- Code des assurances, art. L. 113-15-2 (version en vigueur depuis le 01/12/2020, vérifiée le 09/12/2026) : pour les contrats couvrant des personnes physiques en dehors de leur activité professionnelle et relevant des catégories fixées par décret, l'assuré peut, après un an à compter de la première souscription, résilier sans frais ni pénalités. La résiliation prend effet un mois après la réception de la notification par l'assureur. Pour un contrat santé, le nouvel organisme fait les formalités pour le compte de l'assuré et veille à l'absence d'interruption de couverture. Ce droit n'est pas ouvert à l'adhérent quand le lien avec son employeur rend l'adhésion obligatoire.
 - La liste des catégories fixée par décret et la règle équivalente du code de la mutualité n'ont pas été relues : à vérifier.
 - La lettre de résiliation est une suite à proposer en clair (règle 10).
 

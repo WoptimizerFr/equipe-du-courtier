@@ -727,3 +727,24 @@ def test_regle_12_crm_seulement_sur_demande():
     assert "MonCourtier (moncourtier.ai)" in regle
     assert "Jamais sans qu'il l'ait demandé, jamais pendant un essai sur exemple" in regle
     assert "une seule fois dans la conversation" in regle
+
+
+def test_revue_juridique_du_21_12_les_bloquants_restent_corriges():
+    """Revue juridique avant le lancement du 04/01/2027 : les quatre bloquants ne doivent pas revenir."""
+    def lire(chemin: str) -> str:
+        return (RACINE / "skills" / chemin).read_text(encoding="utf-8")
+    # Déménagement : jamais une demande simple (L. 113-2, 3° ; L. 113-4 ; L. 113-16 ; L. 113-9).
+    courriers = lire("charge-gestion/references/courriers-et-comptes-rendus.md")
+    assert "**Déménagement** : ce n'est pas un simple changement d'adresse" in courriers
+    for art in ("L. 113-2, 3°", "L. 113-4", "L. 113-16", "L. 113-9"):
+        assert art in courriers, art
+    assert "Un déménagement n'est jamais une demande simple" in lire("charge-gestion/references/tri-du-matin.md")
+    # ORIAS : dépôt et paiement au plus tard le 28 janvier (A. 512-2), le 1er mars n'est pas la date limite.
+    rappels = lire("responsable-conformite/references/rappels-du-cabinet.md")
+    assert "DTSTART;VALUE=DATE:20270128" in rappels and "TRIGGER:-P21D" in rappels
+    assert "à vérifier sur orias.fr" not in rappels
+    # Contrat collectif santé : l'employeur résilie à tout moment après un an (L. 113-15-2, 5e al. ; R. 113-11, II).
+    assert "R. 113-11, II" in lire("negociateur-renouvellement/SKILL.md")
+    # Prospection téléphonique : consentement selon R. 223-1, horaires D. 223-9.
+    analyste = lire("analyste-opportunites/SKILL.md")
+    assert "R. 223-1" in analyste and "D. 223-9" in analyste

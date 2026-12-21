@@ -49,6 +49,14 @@ Code des assurances, art. L. 113-15-1 (vérifié le 09/12/2026), pour les contra
 - Institution de prévoyance : article équivalent à vérifier.
 - Ce qu'il te faut : la date d'échéance, la date limite écrite sur l'avis et la date d'envoi de l'avis. Sans elles, tu ne dis pas que la voie est ouverte : « à vérifier sur l'avis d'échéance ».
 
+## Autres voies de résiliation
+
+Vérifiées sur Légifrance le 21/12/2026.
+
+- Résiliation annuelle (art. L. 113-12, version en vigueur depuis le 28/05/2026) : après un an, l'assuré résilie à l'échéance par une notification de l'art. L. 113-14 envoyée au moins deux mois avant la date d'échéance ; le délai court de la date du cachet de la poste ou de l'expédition. C'est la voie des contrats professionnels (multirisque, RC professionnelle), non couverts par les art. L. 113-15-1 et L. 113-15-2. Ne s'applique pas à l'assurance vie.
+- Changement de situation (art. L. 113-16) : changement de domicile, de situation ou de régime matrimonial, de profession, retraite ou cessation définitive d'activité. Résiliation possible par chacune des parties quand le contrat garantit des risques liés à l'ancienne situation qui ne se retrouvent pas dans la nouvelle, dans les trois mois de l'événement ; effet un mois après la réception de la notification ; remboursement de la prime non courue, sans indemnité. Ne s'applique pas à l'assurance vie.
+- Vente ou cession du véhicule (art. L. 121-11) : le contrat est suspendu de plein droit, pour ce véhicule, le lendemain à zéro heure ; chacune des parties peut résilier avec un préavis de dix jours ; sans remise en vigueur ni résiliation, il est résilié de plein droit six mois après la vente. L'assuré informe l'assureur de la date de la vente (lettre, support durable ou moyen de l'art. L. 113-14).
+
 ## Assurance emprunteur : substitution (règle dite « Lemoine »)
 
 Textes vérifiés sur Légifrance le 09/12/2026 : Code des assurances, art. L. 113-12-2 ; Code de la consommation, art. L. 313-10, L. 313-30, L. 313-31 et L. 313-32. La loi n° 2022-270 du 28 février 2022 pour un accès plus juste, plus simple et plus transparent au marché de l'assurance emprunteur a modifié le premier alinéa de l'article L. 113-12-2 (titre et modification lus sur Légifrance) ; les versions citées sont en vigueur depuis le 01/06/2022.
