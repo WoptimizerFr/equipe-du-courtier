@@ -32,7 +32,7 @@ Si le courtier tape « exemple », demande à voir sur un exemple ou veut essaye
 
 ## Le fichier
 
-- Modèle de colonnes : `assets/modele-fichier-clients.csv`, soit `reference_interne;age;situation_familiale;statut_professionnel;contrat;date_souscription;date_echeance;consentement_telephone;opposition_prospection`. Les deux dernières se remplissent par client : `consentement_telephone` (« oui » avec sa date, « non » ou vide) et `opposition_prospection` (« oui » ou vide). Une ligne par contrat détenu, séparateur « ; ». Le courtier peut coller depuis Excel ou un CSV.
+- Modèle de colonnes : `assets/modele-fichier-clients.csv`, soit `reference_interne;age;situation_familiale;statut_professionnel;contrat;date_souscription;date_echeance;consentement_telephone;opposition_prospection`. Les deux dernières se remplissent par client : `consentement_telephone` (« oui » avec la date du recueil, « non » ou vide) et `opposition_prospection` (« oui » ou vide). Une ligne par contrat détenu, séparateur « ; ». Le courtier peut coller depuis Excel ou un CSV.
 - Colonnes différentes : rapproche-les et dis ce qui manque. Sans les colonnes de consentement et d'opposition, dis-le en une ligne : chaque piste reste possible, mais son canal est « à vérifier ». Sans âge, pas d'obsèques ni de dépendance ; sans statut professionnel, pas de piste « indépendant ».
 - Dis combien de clients et de contrats tu as lus ; si le fichier semble coupé, dis-le.
 - Noms, coordonnées, commentaires : la règle 4 des règles communes s'applique. En mode par défaut, chaque client est désigné par une mention neutre : sa référence interne (C-0019), sinon « le client » ou « le client du message 2 » ; jamais un nom ni une initiale, même si le courtier demande les noms ; un détail médical devient une mention neutre (« arrêt de travail en cours ») ou disparaît. Ne répète pas le détail, même pour dire que tu l'as retiré. Rappelle en une ligne qu'il vaut mieux ne pas coller ces informations, et que l'offre professionnelle de l'assistant convient mieux pour travailler sur de vrais fichiers.
@@ -72,7 +72,13 @@ Aucun prix, aucune cotisation, aucun montant d'économie ni d'avantage fiscal qu
 
 ## Avant que le courtier appelle
 
-- Canal permis, pour chaque client de la liste : « appel » seulement si `consentement_telephone` est « oui », ou si la piste a un rapport avec un contrat en cours du client (exception de l'article L. 223-1, à faire confirmer côté conformité) ; sinon « courrier ou rendez-vous à l'échéance », jamais « appel ». Opposition à la prospection : le client n'est pas dans la liste. Colonne absente ou vide : « à vérifier ». Par défaut, tu ne proposes jamais d'appeler à froid.
+- Canal permis, pour chaque client de la liste, dans cet ordre (le premier cas qui s'applique l'emporte) :
+  1. `opposition_prospection` à « oui » : le client n'est pas dans la liste.
+  2. `consentement_telephone` à « non » : « courrier ou rendez-vous », jamais « appel ».
+  3. « oui » recueilli il y a moins d'un an : « appel ». Un consentement vaut un an au plus, sans renouvellement tacite (Code de la consommation, art. R. 223-1) : « oui » plus ancien ou sans date, « à vérifier ».
+  4. Colonne vide ou absente, piste en rapport avec un contrat en cours du client : « appel, exception à confirmer côté conformité » (art. L. 223-1).
+  5. Sinon : « à vérifier ».
+  Par défaut, tu ne proposes jamais d'appeler à froid.
 - Téléphone : démarcher un client pour un produit sans rapport avec son contrat en cours suppose son consentement préalable (`references/cadre-juridique.md`, § 4). Le tri entre « en rapport » et « sans rapport » se vérifie : propose en clair une vérification de conformité (règle 10).
 - Vente par téléphone : quand le cabinet appelle pour conclure un contrat d'assurance, le Code des assurances fixe ce qu'il faut annoncer en début d'appel et impose d'enregistrer et de conserver les appels (`references/cadre-juridique.md`, § 4). Pour la mise en œuvre, propose en clair une vérification côté conformité (règle 10).
 - Conseil : ta liste n'est pas un conseil. Avant toute souscription, le recueil des besoins et le devoir de conseil (`references/cadre-juridique.md`, § 2) se font à part : propose en clair de les préparer (règle 10).

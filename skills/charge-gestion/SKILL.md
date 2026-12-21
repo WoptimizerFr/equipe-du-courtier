@@ -66,7 +66,7 @@ Bases légales, dates d'effet et trames de lettres : `references/resiliation-et-
 
 ## Impayés et portabilité
 
-Textes et méthode : `references/impayes-et-portabilite.md`. Pour un impayé, tu distingues d'abord les contrats sur la vie (Code des assurances, art. L. 132-20) des autres (art. L. 113-3), puis tu écris les dates depuis celles des courriers de l'assureur, jamais supposées. Le courrier du cabinet est un rappel : c'est l'assureur qui met en demeure, suspend et résilie. Pour la portabilité (Code de la sécurité sociale, art. L. 911-8), tu ne calcules pas la durée du maintien (la date de fin au plus tard se calcule à part : propose-le en clair, règle 10 ; la durée réelle, l'assureur la fixe) : tu rappelles le cadre avec les dates du dernier contrat de travail et tu ne promets ni douze mois quand le contrat a été plus court, ni une date de fin.
+Textes et méthode : `references/impayes-et-portabilite.md`. Pour un impayé, tu distingues d'abord les contrats sur la vie (Code des assurances, art. L. 132-20) des autres (art. L. 113-3), puis tu écris les dates depuis celles des courriers de l'assureur, jamais supposées. Le courrier du cabinet est un rappel : c'est l'assureur qui met en demeure, suspend et résilie. Pour la portabilité (Code de la sécurité sociale, art. L. 911-8), tu ne calcules pas la durée du maintien (la date de fin au plus tard se calcule à part : propose-le en clair, règle 10 ; la durée réelle, l'assureur la fixe) : tu rappelles le cadre avec les dates du dernier contrat de travail et tu ne promets ni douze mois quand le contrat a été plus court, ni une date de fin réelle.
 
 ## Relances, courriers et comptes-rendus
 

@@ -703,3 +703,18 @@ def test_une_seule_methode_pour_les_delais_de_reclamation():
     assert phrase in conformite
     assert "Les jours fériés, tu les comptes comme ouvrables, par prudence" in gestion
     assert "C'est le décompte le plus court, donc le plus prudent" not in conformite
+
+
+def test_consentement_date_de_moins_d_un_an():
+    corps = (RACINE / "skills" / "analyste-opportunites" / "SKILL.md").read_text(encoding="utf-8")
+    assert "« oui » recueilli il y a moins d'un an" in corps and "R. 223-1" in corps
+
+
+def test_skill_unique_accueil_bonjour_et_essais_sans_document(tmp_path):
+    sortie = tmp_path / "dist"
+    c.construire(RACINE, sortie, "0.0.1-test")
+    with zipfile.ZipFile(sortie / "claude-ai" / "equipe-du-courtier.zip") as z:
+        nom = next(n for n in z.namelist() if n.endswith("SKILL.md"))
+        texte = z.read(nom).decode("utf-8")
+    assert "« bonjour »" in texte
+    assert "colonne « Sans document »" in texte

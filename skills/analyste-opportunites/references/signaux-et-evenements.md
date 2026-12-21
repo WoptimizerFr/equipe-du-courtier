@@ -38,7 +38,7 @@ Fichier lu : <n> clients, <n> contrats. Fiche cabinet : <produits distribués>.
 
 | Rang | Réf. | À proposer | Raison (faits du fichier) | Canal permis | Accroche | Question à poser |
 |---|---|---|---|---|---|---|
-| 1 | C-xxxx | ... | ... | appel / courrier ou rendez-vous / à vérifier | ... | ... |
+| 1 | C-xxxx | ... | ... | appel / appel, exception à confirmer / courrier ou rendez-vous / à vérifier | ... | ... |
 
 En résumé
 - <n> travailleurs indépendants sans prévoyance → priorité 1, accroche prête

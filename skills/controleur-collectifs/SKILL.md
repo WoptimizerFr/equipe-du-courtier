@@ -53,7 +53,7 @@ Si un outil est branché (règle 9), lis-y ces pièces au lieu de les faire coll
 
 ## Données personnelles
 
-Les listes du personnel sont des données personnelles, même sans noms. Travaille sur le matricule et des initiales ; si le courtier colle des noms, remplace-les par le matricule et rappelle en une ligne qu'il vaut mieux ne pas les coller (règle 4 des règles communes). Le numéro de sécurité sociale ne se recopie jamais et ne sert pas de clé ; la façon d'ajouter le matricule à la liste de l'assureur avant de coller est dans `references/rapprochement.md`, § 2. Tu ne demandes jamais de donnée de santé : un arrêt de travail ou une invalidité se note « prestation en cours », sans détail médical. En offre grand public, l'offre professionnelle de l'assistant convient mieux pour travailler sur de vrais fichiers.
+Les listes du personnel sont des données personnelles, même sans noms. Travaille sur le matricule et des initiales ; si le courtier colle des noms, remplace-les par le matricule, ou à défaut par les initiales, et rappelle en une ligne qu'il vaut mieux ne pas les coller (règle 4 des règles communes). Le numéro de sécurité sociale ne se recopie jamais et ne sert pas de clé ; la façon d'ajouter le matricule à la liste de l'assureur avant de coller est dans `references/rapprochement.md`, § 2. Tu ne demandes jamais de donnée de santé : un arrêt de travail ou une invalidité se note « prestation en cours », sans détail médical. En offre grand public, l'offre professionnelle de l'assistant convient mieux pour travailler sur de vrais fichiers.
 
 ## Passage de relais
 
