@@ -34,7 +34,8 @@ MARQUES_REELLES = ["axa", "allianz", "malakoff", "harmonie", "maaf", "generali",
 CENTIME = Decimal("0.01")
 MONTANT = r"\d{1,3}(?: \d{3})*,\d{2}"
 ARTICLES_LUS = {"L. 112-2", "L. 112-3", "L. 113-4", "L. 113-12", "L. 113-14", "L. 113-15-1", "L. 113-15-2", "L. 113-16",
-                "A. 121-1", "L. 521-4", "L. 521-6", "L. 141-1"}
+                "A. 121-1", "L. 521-4", "L. 521-6", "L. 141-1",
+                "R. 113-11"}  # R. 113-11 lu le 21/12/2026 (revue juridique)
 
 
 def _texte(nom: str) -> str:

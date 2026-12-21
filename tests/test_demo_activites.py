@@ -388,8 +388,8 @@ def test_points_non_lus_restent_a_verifier():
     # Point à trancher n° 6 : le modèle d'attestation face au sous-traitant n'est pas donné pour acquis.
     assert "document de la même forme" not in attestations
     assert "Savoir si ce modèle s'impose à l'attestation d'un sous-traitant n'est pas tranché" in attestations
-    # L. 243-1-1 au plus près du résumé des sources ; date d'application de l'arrêté tirée d'un extrait de recherche.
-    assert "techniquement" not in attestations and "devenus indivisibles" in attestations
+    # L. 243-1-1 lu en entier le 21/12/2026 (revue juridique) : le texte dit « techniquement indivisibles ».
+    assert "devenus techniquement indivisibles" in attestations
     assert "extrait de recherche Légifrance (vérifié le 09/12/2026)" in attestations
     # Ouverture du chantier et effet d'un avenant sur un chantier déjà ouvert : à vérifier.
     assert "ce qu'un avenant change pour un chantier déjà ouvert : à vérifier" in attestations
