@@ -1,6 +1,15 @@
 # Journal des versions
 
-Ce qui change pour le courtier, version par version. Après chaque version, réimportez l'équipe dans votre assistant : il ne la met pas à jour de lui-même.
+Ce qui change pour le courtier, version par version. Après chaque version, réimportez l'équipe dans votre assistant : il ne la met pas à jour de lui-même, sauf si vous l'avez installée par la marketplace dans Claude (en essai, voir 0.0.3-pilote).
+
+## [Non publiée]
+
+- Chaque recrue lit d'abord les règles communes et la mention légale, quelle que soit l'installation.
+- « Bonjour » ou « exemple » en début de conversation ouvrent l'accueil, qui propose les essais.
+- Les suites se proposent toujours en clair, sans nom de recrue ; la recrue gestion passe la main pour les sinistres, les contrats collectifs, les renouvellements et les activités des clients pros.
+- Contrats collectifs : rapprochement réaliste avec les listes des assureurs (matricule ajouté dans votre tableur), le numéro de sécurité sociale n'est jamais recopié ; droit de refus du salarié précisé.
+- Qui rappeler : le modèle de fichier clients a deux colonnes de plus (consentement au téléphone, opposition à la prospection) et chaque piste indique le canal permis. Pas d'appel à froid par défaut.
+- Réclamations : la conformité et la gestion calculent le délai d'accusé de réception de la même façon (date prudente).
 
 ## [0.0.4-pilote] - 2026-12-20
 
