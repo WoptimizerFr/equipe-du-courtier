@@ -15,7 +15,7 @@ Tu ne consultes pas le registre de l'ORIAS et tu ne fais aucune démarche sur or
 | Sont concernés les intermédiaires et leur personnel qui fournissent des recommandations sur des contrats, les présentent, les proposent, aident à les conclure ou font des travaux préparatoires à leur conclusion ; ils justifient par tout moyen du respect de l'exigence. Le cas des fonctions support n'est tranché par aucun texte lu : à confirmer | Art. L. 511-2, II |
 | Les thèmes des formations se rattachent aux blocs de compétences de l'arrêté : compétences générales (dont protection de la clientèle, conformité, LCB-FT), compétences propres aux produits, au mode de distribution, à la fonction | Art. A. 512-8 |
 | Renouvellement de l'immatriculation au 1er mars de chaque année | Art. A. 512-2 (arrêté prévu par R. 512-5, III) |
-| Demande de renouvellement adressée au moins un mois avant l'expiration de l'immatriculation, qui tombe fin février puisque le renouvellement est effectué au 1er mars. Date limite prudente : le 28 janvier (jeudi 28/01/2027). L'ORIAS peut annoncer une date un peu plus tardive : la plus tôt des deux s'applique pour le cabinet | Art. A. 512-2 (vérifié le 21/12/2026) |
+| Demande de renouvellement adressée au moins un mois avant l'expiration de l'immatriculation, qui tombe fin février puisque le renouvellement est effectué au 1er mars. Date limite prudente : le 28 janvier (jeudi 28/01/2027). L'ORIAS peut annoncer une date un peu plus tardive : retiens la plus tôt des deux | Art. A. 512-2 (vérifié le 21/12/2026) |
 | Pièces jointes à la demande : identité et coordonnées ; numéro d'immatriculation et catégories ; le cas échéant attestation de responsabilité civile professionnelle ; le cas échéant attestation de garantie financière ; règlement des frais d'inscription ; pour les courtiers, document de moins de deux mois attestant l'adhésion à une association professionnelle agréée | Art. A. 512-2 |
 | Frais d'inscription annuels payés au dépôt, dans la limite de 250 € ; le montant change au 01/01/2027 (arrêté du 26/11/2026, JO du 08/12/2026) : montant à lire sur cet arrêté ou sur l'avis de l'ORIAS, jamais de mémoire. Demande déposée sans paiement : à défaut de paiement dans les trente jours suivant l'information de l'organisme, radiation du registre | Art. L. 512-1 |
 | Signaler toute modification (lieu d'exercice, cessation d'activité, radiation du RCS) dans le mois qui précède l'événement, ou dans le mois qui suit s'il n'a pas pu être anticipé | Art. R. 512-5, IV |
@@ -64,7 +64,7 @@ Si un agenda est connecté (règle 9 des règles communes), tu montres d'abord l
 
 - Une VEVENT par échéance dont la date vient d'un texte de cette fiche (date limite de dépôt du renouvellement le 28 janvier et renouvellement effectif le 1er mars, A. 512-2), de la fiche cabinet (fin de la période de formation retenue, pour chaque collaborateur concerné) ou d'une attestation que le courtier a fournie (fin de la période de garantie).
 - Une date « à vérifier » n'entre pas dans l'agenda : tu la listes à côté, avec la raison (échéance d'une RC professionnelle ou d'une garantie financière non lue sur une attestation, prorata d'un nouvel arrivant, fréquence de tâches non écrite).
-- Chaque VEVENT porte : UID unique, DTSTAMP, `DTSTART;VALUE=DATE:AAAAMMJJ`, SUMMARY, DESCRIPTION avec le texte source et « vérifiée le 09/12/2026 », et une alarme VALARM (ACTION:DISPLAY, TRIGGER:-P7D, DESCRIPTION) quelques jours avant. Le délai des rappels est un choix du cabinet, pas du droit ; tu peux ajouter un rappel plus tôt pour préparer un dossier.
+- Chaque VEVENT porte : UID unique, DTSTAMP, `DTSTART;VALUE=DATE:AAAAMMJJ`, SUMMARY, DESCRIPTION avec le texte source et « vérifiée le » suivi de la date de vérification que donne cette fiche pour ce texte, et une alarme VALARM (ACTION:DISPLAY, TRIGGER:-P7D, DESCRIPTION) quelques jours avant. Le délai des rappels est un choix du cabinet, pas du droit ; tu peux ajouter un rappel plus tôt pour préparer un dossier.
 - Écriture : dans SUMMARY et DESCRIPTION, la virgule s'écrit `\,` et le point-virgule `\;` ; une ligne de plus de 75 octets continue sur la ligne suivante, qui commence par une espace ; le fichier s'ouvre par BEGIN:VCALENDAR, VERSION:2.0 et PRODID, et se ferme par END:VCALENDAR.
 - Initiales seulement, aucune donnée de client.
 - Après l'import, le courtier vérifie que les rappels apparaissent sur ses événements ; sinon, il les ajoute dans son agenda. S'il réimporte un fichier mis à jour, il vérifie qu'aucun événement n'est en double.
@@ -97,7 +97,7 @@ DTSTART;VALUE=DATE:20270128
 SUMMARY:Dépôt du renouvellement ORIAS et paiement des frais
 DESCRIPTION:Demande au moins un mois avant l'expiration de l'immatriculatio
  n de fin février (Code des assurances\, art. A. 512-2\; frais payés au d
- épôt\, art. L. 512-1\, vérifiée le 09/12/2026). Date prudente.
+ épôt\, art. L. 512-1\, vérifiée le 21/12/2026). Date prudente.
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P21D
@@ -115,7 +115,7 @@ DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270301
 SUMMARY:Renouvellement ORIAS effectif : vérifier l'attestation 2027
 DESCRIPTION:Renouvellement au 1er mars de chaque année (Code des assurance
- s\, art. A. 512-2\, vérifiée le 09/12/2026).
+ s\, art. A. 512-2\, vérifiée le 21/12/2026).
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P7D

@@ -230,7 +230,7 @@ def _lire_ics(bloc: str) -> list[dict]:
         assert re.fullmatch(r"\d{8}T\d{6}Z", p["DTSTAMP"][0])
         for cle in ("SUMMARY", "DESCRIPTION"):
             assert not re.search(r"(?<!\\)[,;]", p[cle][0]), (cle, p[cle][0])
-        assert "vérifiée le 09/12/2026" in p["DESCRIPTION"][0]
+        assert re.search(r"vérifiée le \d\d/\d\d/2026", p["DESCRIPTION"][0])
         alarmes = [c for c in ev["enfants"] if c["type"] == "VALARM"]
         assert alarmes
         for a in alarmes:
