@@ -633,7 +633,7 @@ def test_workflow_veille():
     assert wf["on"]["schedule"] == [{"cron": "0 5 * * 1"}]
     assert set(wf["on"]["workflow_dispatch"]["inputs"]) == {"du", "au"}
     texte = (RACINE / ".github" / "workflows" / "veille.yml").read_text(encoding="utf-8")
-    assert "--semaine-precedente --a-partir-du 2027-01-11" in texte
+    assert "--semaine-precedente --a-partir-du 2027-01-04" in texte
     assert "vars.VEILLE_RELECTEUR" in texte and "ORIAS" in texte
     assert "c'est l'objet du mail" not in texte and "ne change que le corps du mail" in texte
     # Une semaine déjà proposée est repérée avant la rédaction : aucune dépense Claude à la relance.
@@ -695,7 +695,7 @@ def test_workflow_veille_ticket_pour_les_ecartes_d_une_semaine_sans_edition(tmp_
 
 def test_workflow_publier_veille():
     wf = _workflow("publier-veille.yml")
-    assert wf["on"]["push"]["branches"] == ["main"]
+    assert wf["on"]["push"]["branches"] == ["construction"]
     texte = (RACINE / ".github" / "workflows" / "publier-veille.yml").read_text(encoding="utf-8")
     assert "git diff --diff-filter=A --name-only HEAD^ HEAD" in texte
     assert "vars.VEILLE_LISTE" in texte and "${{ secrets.BREVO_API_KEY }}" in texte

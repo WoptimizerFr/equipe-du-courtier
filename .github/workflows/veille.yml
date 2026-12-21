@@ -60,7 +60,7 @@ jobs:
           if [ -n "$DU" ] || [ -n "$AU" ]; then
             args=(--du "$DU" --au "$AU")
           elif [ "$EVENEMENT" = "schedule" ]; then
-            args=(--semaine-precedente --a-partir-du 2027-01-11)
+            args=(--semaine-precedente --a-partir-du 2027-01-04)
           else
             args=(--semaine-precedente)
           fi

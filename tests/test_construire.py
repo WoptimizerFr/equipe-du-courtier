@@ -718,3 +718,11 @@ def test_skill_unique_accueil_bonjour_et_essais_sans_document(tmp_path):
         texte = z.read(nom).decode("utf-8")
     assert "« bonjour »" in texte
     assert "colonne « Sans document »" in texte
+
+
+def test_regle_12_crm_seulement_sur_demande():
+    texte = (RACINE / "commun" / "regles-communes.md").read_text(encoding="utf-8")
+    regle = texte.split("## 12. Ce que l'équipe ne fait pas")[1]
+    assert "MonCourtier (moncourtier.ai)" in regle
+    assert "Jamais sans qu'il l'ait demandé, jamais pendant un essai sur exemple" in regle
+    assert "une seule fois dans la conversation" in regle

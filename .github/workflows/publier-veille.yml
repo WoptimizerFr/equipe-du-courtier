@@ -1,4 +1,4 @@
-# Envoi de la veille : quand une édition veille/AAAA-MM-JJ.md arrive sur main (fusion de la demande
+# Envoi de la veille : quand une édition veille/AAAA-MM-JJ.md arrive sur construction, la branche principale (fusion de la demande
 # ouverte par veille.yml), elle part par Brevo. Seules les éditions ajoutées partent : une édition
 # corrigée après coup n'est pas renvoyée, et une campagne déjà créée sous le même nom bloque l'envoi.
 #
@@ -14,7 +14,7 @@ name: Envoi de la veille
 
 on:
   push:
-    branches: [main]
+    branches: [construction]
     paths:
       - "veille/**"
 

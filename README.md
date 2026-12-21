@@ -2,7 +2,7 @@
 
 <p align="center">
 <img alt="Licence MIT" src="https://img.shields.io/badge/licence-MIT-4767ff">
-<img alt="Version pilote" src="https://img.shields.io/badge/version-pilote-d8ff74">
+<img alt="Version 0.1" src="https://img.shields.io/badge/version-0.1-d8ff74">
 <img alt="Claude : testé" src="https://img.shields.io/badge/Claude-test%C3%A9-111a2e">
 <img alt="ChatGPT et Le Chat : en essai" src="https://img.shields.io/badge/ChatGPT%20%26%20Le%20Chat-en%20essai-b6bdd0">
 </p>
@@ -13,7 +13,7 @@ Dix recrues IA pour les courtiers en assurance français, et une hôtesse d'accu
 
 Gratuit, open source (licence MIT), sans compte à créer. Pour l'essayer, installez l'équipe et tapez « exemple ».
 
-> **Version pilote.** Le dépôt est privé pendant l'essai avec cinq cabinets pilotes, à partir du 5 janvier 2027. Lancement public prévu le 19 janvier 2027.
+> **Lancement public le 4 janvier 2027.** Version 0.1, en service chez nos premiers cabinets. Une recrue se trompe ? [Dites-le-nous](#signaler-un-problème).
 
 ## Ce que ça change dans une journée
 
@@ -75,11 +75,14 @@ Toute l'équipe le respecte, même quand vous insistez (texte complet : [`commun
 
 ## La veille du lundi
 
-Chaque lundi, les publications de l'ACPR et les textes parus sur Légifrance qui touchent le courtage, résumés en quelques lignes avec leurs liens. Chaque édition est rédigée automatiquement, proposée en demande de modification, et relue par un humain avant envoi (`.github/workflows/veille.yml`, `outils/veille/`). Inscriptions ouvertes au lancement.
+Chaque lundi, les publications de l'ACPR et les textes parus sur Légifrance qui touchent le courtage, résumés en quelques lignes avec leurs liens. Chaque édition est rédigée automatiquement, proposée en demande de modification, et relue par un humain avant envoi (`.github/workflows/veille.yml`, `outils/veille/`). Première édition le lundi 4 janvier 2027 : elle couvre les changements du 1er janvier. Inscription sur [la page de l'équipe](https://moncourtier.ai/equipe-du-courtier/).
 
-## Gratuit ou MonCourtier ?
+## Gratuit, et pour aller plus loin
 
-L'équipe du courtier est gratuite et le restera. Elle ne connaît pas vos dossiers : vous les lui donnez à chaque demande, et elle n'a aucune mémoire d'une conversation à l'autre. [MonCourtier](https://moncourtier.ai), le CRM qui soutient le projet, fait le même travail directement sur vos clients et vos contrats.
+L'équipe du courtier est gratuite et le restera. Elle ne connaît pas vos dossiers : vous les lui donnez à chaque demande, et elle n'a aucune mémoire d'une conversation à l'autre.
+
+- **Un CRM qui garde vos clients, vos contrats et vos échéances** : [MonCourtier](https://moncourtier.ai) fait ce même travail directement sur votre portefeuille. C'est le CRM qui soutient le projet.
+- **De nouveaux clients** : [Olead](https://olead.fr), la place de marché de demandes d'assurance du même éditeur (Woptimizer).
 
 ## Signaler un problème
 

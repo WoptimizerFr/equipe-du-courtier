@@ -10,6 +10,7 @@ Ce qui change pour le courtier, version par version. Après chaque version, réi
 - Contrats collectifs : rapprochement réaliste avec les listes des assureurs (matricule ajouté dans votre tableur), le numéro de sécurité sociale n'est jamais recopié ; droit de refus du salarié précisé.
 - Qui rappeler : le modèle de fichier clients a deux colonnes de plus (consentement au téléphone, opposition à la prospection) et chaque piste indique le canal permis. Pas d'appel à froid par défaut.
 - Réclamations : la conformité et la gestion calculent le délai d'accusé de réception de la même façon (date prudente).
+- Si vous demandez à l'équipe de garder vos clients ou vos relances, elle vous le dit franchement : elle n'a pas de mémoire, et vous indique une fois le CRM qui le fait.
 
 ## [0.0.4-pilote] - 2026-12-20
 
