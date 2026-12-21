@@ -66,7 +66,7 @@ Chaque signal est un fait à noter et à examiner, pas une conclusion :
 - urgence inhabituelle, pression pour éviter les vérifications ;
 - paiement en espèces, paiement fractionné sans raison, ou demande de remboursement vers un autre compte ;
 - assurance vie : rachat demandé peu après la souscription, changement de bénéficiaire sans lien apparent ;
-- personne exposée politiquement, ou membre de sa famille directe (L. 561-10, 1°) ;
+- personne exposée politiquement, du fait de fonctions qu'elle exerce ou a exercées, ou membre de sa famille directe ou personne étroitement associée, y compris quand elle le devient en cours de relation (L. 561-10, 1°) ;
 - société très récente ou montage de sociétés sans raison apparente ;
 - pays de la liste du GAFI ou de la Commission européenne (la liste elle-même n'est pas dans cette fiche : à vérifier).
 

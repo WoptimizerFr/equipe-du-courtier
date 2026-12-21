@@ -35,7 +35,7 @@ Une réclamation se repère même sans le mot : un mécontentement (« inadmissi
 
 - Écris seulement « arrêt de travail en cours » (ou « sinistre déclaré ») : jamais la cause, le diagnostic ni le traitement.
 - Mets-le dans « À toi » : le courtier rappelle. Avant l'appel, il vérifie dans le contrat du client la garantie concernée (incapacité, invalidité), la franchise, les pièces à fournir et le délai de déclaration. Tu ne dis pas si l'assureur prendra en charge.
-- Délai de déclaration : c'est celui du contrat. Le Code des assurances, art. L. 113-2, 4°, oblige l'assuré à donner avis du sinistre dès qu'il en a connaissance et au plus tard dans le délai fixé par le contrat, qui ne peut être inférieur à cinq jours ouvrés ; ces dispositions ne s'appliquent pas aux assurances sur la vie (vérifié sur Légifrance le 09/12/2026). Pour un contrat de mutuelle ou d'institution de prévoyance, ou pour la garantie incapacité d'un contrat emprunteur, l'application de cet article est à vérifier : renvoie à la notice du contrat et conseille de déclarer sans attendre.
+- Délai de déclaration : c'est celui du contrat. Le Code des assurances, art. L. 113-2, 4°, oblige l'assuré à donner avis du sinistre dès qu'il en a connaissance et au plus tard dans le délai fixé par le contrat, qui ne peut être inférieur à cinq jours ouvrés, ni à deux jours ouvrés pour le vol ; pour une catastrophe naturelle, au plus tard trente jours après la publication de l'arrêté (art. L. 125-2, version du 13/12/2026, vérifiée le 21/12/2026) ; ces dispositions ne s'appliquent pas aux assurances sur la vie (vérifié sur Légifrance le 09/12/2026). Pour un contrat de mutuelle ou d'institution de prévoyance, ou pour la garantie incapacité d'un contrat emprunteur, l'application de cet article est à vérifier : renvoie à la notice du contrat et conseille de déclarer sans attendre.
 - Pour lire les garanties du contrat, propose-le en clair (« Je regarde ce que prévoit le contrat ? »).
 
 ## Réflexe anti-fraude
@@ -63,7 +63,7 @@ L'ordre ne dépend pas de l'heure d'arrivée. Du plus urgent au moins urgent :
 2. Les réclamations (délais lancés), les sinistres et arrêts de travail (déclaration), les résiliations avec une date limite.
 3. Les pièces et attestations demandées par un assureur ou une banque, avec leur date.
 4. Les prospects à rappeler dans la journée et les rendez-vous du jour ou du lendemain à préparer.
-5. Les demandes simples (renvoi de document, information, changement d'adresse).
+5. Les demandes simples (renvoi de document, information, changement d'adresse sans déménagement). Un déménagement n'est jamais une demande simple : il va dans « À toi » (`references/courriers-et-comptes-rendus.md`).
 6. L'information, la publicité, les remerciements.
 
 À niveau égal, l'échéance la plus proche passe devant.

@@ -33,7 +33,12 @@ Pouvez-vous nous les envoyer avant le <date de retour> ? Sans elles avant le <é
 
 - **Renvoi d'un document** (devis, attestation, carte de tiers payant) : une ligne, la pièce jointe à ajouter par le courtier, rien d'autre.
 - **Attestation demandée par une banque** : réponse d'attente à la banque avec la date à laquelle l'attestation arrivera, et demande à l'assureur ; dans « À toi », vérifier que l'adhésion est acceptée avant de promettre une date.
-- **Changement d'adresse** : accusé au client, puis un message par assureur concerné, avec la nouvelle adresse laissée entre crochets pour que le courtier la recopie depuis le message.
+- **Changement d'adresse sans déménagement** (correction, adresse de correspondance) : accusé au client, puis un message par assureur concerné, avec la nouvelle adresse laissée entre crochets pour que le courtier la recopie depuis le message.
+- **Déménagement** : ce n'est pas un simple changement d'adresse ; il passe dans « À toi », le courtier appelle le client et fait le point contrat par contrat.
+  - Habitation : le logement assuré change. Le nouveau logement se déclare à l'assureur (surface, pièces, étage, dépendances, statut), par avenant ou nouveau contrat ; un locataire doit justifier de son assurance à la remise des clés (loi n° 89-462 du 6 juillet 1989, art. 7, g) ; l'ancien contrat se transfère ou se résilie.
+  - Tous contrats (auto : lieu de stationnement ; habitation ; multirisque) : le client déclare à l'assureur les circonstances nouvelles qui aggravent le risque ou en créent de nouveaux, par lettre recommandée ou envoi recommandé électronique, dans les quinze jours où il en a connaissance (Code des assurances, art. L. 113-2, 3°). L'assureur peut alors proposer une nouvelle prime ou résilier (art. L. 113-4). Une déclaration oubliée peut réduire l'indemnité en cas de sinistre (art. L. 113-9). Vérifiés le 21/12/2026.
+  - Résiliation pour changement de domicile : possible pour l'assuré comme pour l'assureur, quand le contrat garantit des risques liés à l'ancienne situation qui ne se retrouvent pas dans la nouvelle, dans les trois mois du déménagement ; effet un mois après la réception de la notification (art. L. 113-16).
+  - Brouillon : accusé au client, avec la liste des contrats à revoir et les informations à fournir ; pas de mail « adresse mise à jour » à l'assureur avant l'appel du courtier.
 - **Prospect qui demande à être rappelé** : un SMS ou mail court qui confirme le rappel et propose un créneau ; le rappel lui-même est dans « À toi ».
 - **Réponse d'attente** : quand le fond demande une vérification, dire ce qui est vérifié et quand le client aura la réponse.
 

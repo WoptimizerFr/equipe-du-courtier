@@ -169,6 +169,7 @@ RC_PERIODE = (date(2026, 1, 1), date(2026, 12, 31))
 GF_MINIMUM = Decimal("115000")  # A. 512-5
 FRAIS_PLAFOND = Decimal("250")  # L. 512-1
 DATE_RENOUVELLEMENT = date(2027, 3, 1)  # A. 512-2
+DATE_DEPOT_ORIAS = date(2027, 1, 28)  # A. 512-2 : un mois avant l'expiration de fin février, date prudente
 DATE_ATTESTATION_ASSOCIATION = date(2026, 9, 15)
 
 ENCAISSEMENTS = [  # chèques de cotisation de clients remis ensuite au grossiste Atrelys (sans mandat écrit)
@@ -329,10 +330,13 @@ def echeances_agenda() -> list[Echeance]:
         "L'attestation est une pièce du renouvellement (Code des assurances, art. A. 512-2, "
         f"{VERIFIEE}).", (7,)))
     ev.append(Echeance(
-        DATE_RENOUVELLEMENT, "renouvellement-orias", "Renouvellement de l'immatriculation ORIAS",
+        DATE_DEPOT_ORIAS, "depot-renouvellement-orias", "Dépôt du renouvellement ORIAS et paiement des frais",
+        "Demande au moins un mois avant l'expiration de l'immatriculation de fin février (Code des assurances, "
+        f"art. A. 512-2 ; frais payés au dépôt, art. L. 512-1, {VERIFIEE}). Date prudente.", (21, 7)))
+    ev.append(Echeance(
+        DATE_RENOUVELLEMENT, "renouvellement-orias", "Renouvellement ORIAS effectif",
         "Renouvellement au 1er mars de chaque année (Code des assurances, art. A. 512-2, "
-        f"{VERIFIEE}). Demande au moins un mois avant l'expiration de l'immatriculation : "
-        "date de dépôt à vérifier sur orias.fr.", (45, 7)))
+        f"{VERIFIEE}). Vérifier l'attestation 2027.", (7,)))
     for c in COLLABORATEURS:
         if not c.concerne:
             continue
@@ -345,14 +349,13 @@ def echeances_agenda() -> list[Echeance]:
 
 
 A_COTE_DE_L_AGENDA = [
-    "Date limite de dépôt de la demande de renouvellement : au moins un mois avant l'expiration de "
-    "l'immatriculation (A. 512-2), date d'expiration non écrite dans le texte : à vérifier sur orias.fr.",
     "Période de référence des 15 heures (année civile ou autre) : à vérifier ; l'agenda suit le choix du "
     "cabinet (année civile).",
     "Heures dues par T. R., entré le 01/09/2026 : prorata non écrit dans R. 512-13-1 : à vérifier.",
     "Échéance de l'attestation RC pro 2027 et d'une éventuelle garantie financière : R. 512-14, II et "
     "R. 512-15, II mêlent 1er mars et 1er janvier ; lire la date sur l'attestation reçue.",
-    "Montant exact des frais d'inscription : 250 € au plus (L. 512-1), montant en vigueur à vérifier.",
+    "Montant des frais d'inscription 2027 : 250 € au plus (L. 512-1), fixé par l'arrêté du 26/11/2026 (JO du "
+    "08/12/2026), à lire sur ce texte ou sur l'avis de l'ORIAS.",
     "Questionnaire annuel de l'ACPR : date non lue, à vérifier.",
 ]
 
@@ -950,8 +953,8 @@ def texte_ecarts() -> str:
     s += ["## 2. Renouvellement ORIAS (attestation-orias.md, attestation-rc-pro-2026.md, "
           "attestation-association-2026.md, note-renouvellement-orias.md)", "",
           f"- Renouvellement au {_fr(DATE_RENOUVELLEMENT)} (Code des assurances, art. A. 512-2, {VERIFIEE}) ; demande "
-          "au moins un mois avant l'expiration de l'immatriculation, date d'expiration non écrite : à vérifier sur "
-          "orias.fr. Pièces : RC pro, garantie financière le cas échéant, frais, attestation d'adhésion de moins de "
+          f"et paiement des frais au moins un mois avant l'expiration de l'immatriculation de fin février, soit au plus "
+          f"tard le {_fr(DATE_DEPOT_ORIAS)} en date prudente (A. 512-2 ; L. 512-1). Pièces : RC pro, garantie financière le cas échéant, frais, attestation d'adhésion de moins de "
           "deux mois (A. 512-2).",
           f"- RC pro : {eur(RC_ATTESTATION_SINISTRE)} par sinistre sur l'attestation, contre {eur(RC_MINIMUM_SINISTRE)} "
           f"au minimum (A. 512-4, version du 02/11/2024, {VERIFIEE}, montants à revérifier) : manque "
@@ -972,8 +975,8 @@ def texte_ecarts() -> str:
           f"garantie financière minimale : le plus élevé de {eur(GF_MINIMUM)} et du double, soit "
           f"{eur(garantie_financiere_minimum())} (A. 512-5, {VERIFIEE}). Les 12 mois à retenir sont ceux qui "
           "précèdent le mois de souscription : à recalculer à la souscription.",
-          f"- Frais d'inscription : {eur(FRAIS_PLAFOND)} au plus (L. 512-1) ; montant exact à vérifier ; sans "
-          "paiement, radiation si non régularisé dans les trente jours suivant l'information de l'ORIAS.",
+          f"- Frais d'inscription : {eur(FRAIS_PLAFOND)} au plus (L. 512-1) ; montant 2027 fixé par l'arrêté du "
+          "26/11/2026 (JO du 08/12/2026), à lire sur ce texte ; sans paiement, radiation si non régularisé dans les trente jours suivant l'information de l'ORIAS.",
           "- Capacité professionnelle : pièce du dossier initial (A. 512-1), absente de la liste du renouvellement "
           "(A. 512-2) ; justificatifs de 2014 archivés.",
           "- Formation : absente de la liste du renouvellement (A. 512-2) ; la liste des formations doit pouvoir "

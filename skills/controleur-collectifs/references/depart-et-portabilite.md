@@ -20,7 +20,7 @@ CSS, art. L. 911-8 (en vigueur depuis le 17/06/2013, vérifiée le 09/12/2026) :
 1. Durée du dernier contrat, du premier au dernier jour inclus, en mois entiers et jours restants (avec l'outil d'exécution de code).
 2. Arrondi au mois supérieur s'il reste des jours.
 3. Au plus douze mois.
-4. Fin au plus tard = veille du jour qui tombe ce nombre de mois après le premier jour de portabilité (lendemain de la cessation). Quand la cessation tombe un dernier jour de mois, c'est le dernier jour du mois situé ce nombre de mois après celui de la cessation. Montre le calcul.
+4. Fin au plus tard = veille du jour qui tombe ce nombre de mois après le premier jour de portabilité (lendemain de la cessation : lecture pratique, le texte dit « à compter de la date de cessation » ; date de début exacte à confirmer avec l'organisme). Quand la cessation tombe un dernier jour de mois, c'est le dernier jour du mois situé ce nombre de mois après celui de la cessation. Montre le calcul.
 5. Fin réelle : plus tôt si l'indemnisation chômage s'arrête avant, ce que l'organisme vérifie sur justificatifs.
 
 Exemple de calcul, sans lien avec un dossier : contrat du 10/02 au 25/06 de la même année : 4 mois et 16 jours, arrondis à 5 mois ; portabilité du 26/06 au 25/11 au plus tard.
@@ -30,7 +30,7 @@ Motif de sortie : seule la faute lourde est exclue par le texte. Qui a droit à 
 ## 2. Le maintien de la santé après le départ
 
 Loi n° 89-1009 du 31/12/1989, art. 4 (en vigueur depuis le 01/01/2014, vérifiée le 09/12/2026) : le contrat santé collectif doit prévoir, sans période probatoire ni questionnaire médical, le maintien de la couverture :
-- pour les anciens salariés titulaires d'une rente d'incapacité ou d'invalidité, d'une retraite, ou privés d'emploi avec un revenu de remplacement, sur demande dans les six mois qui suivent la rupture du contrat ou la fin de la portabilité ; l'organisme adresse la proposition au plus tard deux mois après ;
+- pour les anciens salariés titulaires d'une rente d'incapacité ou d'invalidité, d'une retraite, ou privés d'emploi avec un revenu de remplacement, sur demande dans les six mois qui suivent la rupture du contrat ou la fin de la portabilité ; l'organisme adresse la proposition au plus tard deux mois après la cessation du contrat de travail ou la fin de la portabilité ;
 - pour les ayants droit d'un salarié décédé, au moins douze mois, sur demande dans les six mois du décès ; l'employeur informe l'organisme du décès ;
 - garantie au plus tard le lendemain de la demande.
 
@@ -52,7 +52,7 @@ Loi n° 89-1009 du 31/12/1989, art. 7 (en vigueur depuis le 10/08/1994, vérifi�
 
 Mention proposée pour le certificat de travail (à faire valider par l'employeur) :
 
-> [nom du salarié, rempli par l'employeur] bénéficie du maintien à titre gratuit des garanties de frais de santé et de prévoyance en vigueur dans l'entreprise, dans les conditions de l'article L. 911-8 du code de la sécurité sociale, à compter du [lendemain de la cessation], sous réserve de justifier auprès de chaque organisme de son indemnisation par l'assurance chômage.
+> [nom du salarié, rempli par l'employeur] bénéficie du maintien à titre gratuit des garanties de frais de santé et de prévoyance en vigueur dans l'entreprise, dans les conditions de l'article L. 911-8 du code de la sécurité sociale, à compter de la cessation de son contrat de travail le [date de cessation], sous réserve de justifier auprès de chaque organisme de son indemnisation par l'assurance chômage.
 
 Courrier à l'organisme (projet, envoyé par le courtier ou l'employeur) :
 

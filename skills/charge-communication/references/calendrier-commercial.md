@@ -32,7 +32,7 @@ Règles d'usage :
 ## Fin d'année ou fin d'exercice : les TNS
 
 - Les primes des contrats d'assurance groupe dits « Madelin » (art. L. 144-1 du Code des assurances) sont déductibles du bénéfice imposable des TNS, dans des limites fixées par la loi, pour la prévoyance et pour la santé (à condition, pour la santé, que les garanties respectent l'art. L. 871-1 du Code de la sécurité sociale, contrat dit responsable). Code général des impôts, art. 154 bis, I et II, 2° (vérifié le 09/12/2026).
-- Plan d'épargne retraite : versements déductibles dans une limite annuelle. Code général des impôts, art. 163 quatervicies, et art. 154 bis pour les TNS (vérifiés le 09/12/2026). Seulement si le cabinet distribue l'épargne retraite.
+- Plan d'épargne retraite : versements déductibles dans une limite annuelle et sous conditions, dont une condition d'âge (à vérifier sur service-public.fr, fiche F34982, avant toute publication). Code général des impôts, art. 163 quatervicies, et art. 154 bis pour les TNS (vérifiés le 09/12/2026). Seulement si le cabinet distribue l'épargne retraite.
 - La date du 31/12 ne figure dans aucun de ces articles : elle tient au rattachement des versements à l'année ou à l'exercice (à vérifier ; un exercice qui ne se termine pas le 31/12 change la date). Formulation sûre : « avant la clôture de votre exercice, faisons le point sur votre prévoyance ». Le calcul de la déduction relève de l'expert-comptable du client.
 
 ## Printemps : déclaration de revenus

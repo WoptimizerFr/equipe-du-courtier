@@ -32,7 +32,14 @@ Téléphone : Code de la consommation, art. L. 223-1, version en vigueur depuis 
 - Il est interdit de démarcher par téléphone un consommateur qui n'a pas exprimé au préalable son consentement à être prospecté par ce moyen. C'est au professionnel de prouver ce consentement.
 - Exception : la sollicitation qui intervient dans le cadre de l'exécution d'un contrat en cours et qui a un rapport avec l'objet de ce contrat, y compris pour proposer des produits ou services afférents ou complémentaires à cet objet, ou de nature à améliorer ses performances ou sa qualité.
 - Un contrat conclu avec un consommateur à la suite d'un démarchage téléphonique fait en violation de l'article est nul.
-- Ce que le texte ne tranche pas, à vérifier côté conformité : si un autre produit (par exemple une prévoyance pour un client qui n'a qu'une santé au cabinet) est « complémentaire » à l'objet du contrat en cours ; si un travailleur indépendant appelé pour sa protection professionnelle est un « consommateur » au sens du texte.
+- Ce que le texte ne tranche pas, à vérifier côté conformité : si un autre produit (par exemple une prévoyance pour un client qui n'a qu'une santé au cabinet) est « complémentaire » à l'objet du contrat en cours ; si un travailleur indépendant appelé pour sa protection professionnelle est un « consommateur » au sens du texte ; si l'appel d'un courtier relève de « l'exécution d'un contrat en cours » alors que le contrat d'assurance est conclu entre le client et l'assureur, et non avec le cabinet.
+
+Consentement et appels : Code de la consommation, art. R. 223-1, R. 223-2 et D. 223-9, versions en vigueur depuis le 11/08/2026. Vérifiée le 21/12/2026.
+
+- La demande de consentement indique l'identité du professionnel (et du tiers qui agit pour lui) et la nature des biens ou services, la période de consentement (un an au plus à compter du recueil), la possibilité de retirer son consentement à tout moment et l'accès à la preuve. S'il manque une de ces informations, ou sans acte positif clair, le consommateur n'est pas regardé comme ayant consenti. Pas de renouvellement tacite (R. 223-1).
+- Le professionnel conserve la preuve (informations, date et heure du recueil) pendant trois ans à compter du recueil (R. 223-2).
+- Les appels de prospection, y compris ceux de l'exception « contrat en cours », se font du lundi au vendredi hors jours fériés, de 10 h à 13 h et de 14 h à 20 h, et pas plus de quatre appels ou tentatives au même consommateur sur trente jours calendaires (D. 223-9). Hors de ces plages, seulement si le consommateur a accepté une date et un horaire précis et que le cabinet peut en attester (L. 223-1).
+- Le professionnel qui a tiré profit d'appels faits en violation de l'article est présumé responsable, sauf s'il démontre qu'il n'en est pas à l'origine (L. 223-1).
 
 Vente d'un contrat d'assurance par téléphone : Code des assurances, art. L. 112-2-2, version en vigueur depuis le 11/08/2026. Vérifiée le 09/12/2026.
 
@@ -85,6 +92,9 @@ Pour revérifier : chaque article sur Légifrance, à son identifiant.
 | Code monétaire et financier, art. L. 519-1 | 24/12/2021 | LEGIARTI000044563888 |
 | Code monétaire et financier, art. R. 519-4 | 31/10/2019 | LEGIARTI000039324584 |
 | Code de la consommation, art. L. 223-1 | 11/08/2026 | LEGIARTI000051830285 |
+| Code de la consommation, art. R. 223-1 | 11/08/2026 | LEGIARTI000054491464 |
+| Code de la consommation, art. R. 223-2 | 11/08/2026 | LEGIARTI000054491459 |
+| Code de la consommation, art. D. 223-9 | 11/08/2026 | LEGIARTI000054491498 |
 | Code de la consommation, art. L. 313-1 | 01/07/2016 | LEGIARTI000032316060 |
 | Code de la consommation, art. L. 313-30 | 01/06/2022 | LEGIARTI000045271935 |
 | Code des postes et des communications électroniques, art. L. 34-5 | 26/07/2020 | LEGIARTI000042155961 |

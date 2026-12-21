@@ -76,7 +76,7 @@ Si vous souhaitez quitter votre assureur à l'échéance, la demande est à lui 
 <signature du courtier>
 ```
 
-Interdits dans ce mail : une baisse promise, un prix de marché, « garanti », « le moins cher », toute formule que la fiche cabinet interdit. Pour un particulier, d'autres règles de résiliation existent (`cadre-juridique.md`, § 1) : ne les applique pas à un professionnel.
+Interdits dans ce mail : une baisse promise, un prix de marché, « garanti », « le moins cher », toute formule que la fiche cabinet interdit. Pour un particulier, d'autres règles de résiliation existent (`cadre-juridique.md`, § 1) : ne les applique pas à un professionnel, sauf au contrat collectif de frais de santé souscrit par l'employeur (`cadre-juridique.md`, § 1).
 
 ## 4. Le dossier de renouvellement
 

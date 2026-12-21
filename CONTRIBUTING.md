@@ -23,7 +23,7 @@ Rien n'entre sans relecture. Les demandes qui touchent au droit sont relues cont
 ## Les règles du dépôt
 
 - **Aucune donnée réelle.** Ni client, ni cabinet, ni personne réelle, ni marque d'assureur dans les exemples. La démo n'utilise que des noms inventés et des adresses en `.example`.
-- **Toute règle de droit a sa source.** Article, lien officiel (Légifrance, ACPR) et date de vérification, dans le fichier `sources-*.md` de la recrue. Sans source, la recrue écrit « à vérifier ».
+- **Toute règle de droit a sa source.** Article, lien officiel (Légifrance, ACPR) et date de vérification, dans les fiches `references/` de la recrue. Sans source, la recrue écrit « à vérifier ».
 - **Rien ne part tout seul.** Une recrue prépare un brouillon ; elle n'envoie, ne publie et ne signe rien.
 - **Aucun prix qui ne vienne d'un devis.** Une recrue ne donne jamais de tarif de marché.
 - **On ne dit jamais « agent ».** Ce sont des recrues.
