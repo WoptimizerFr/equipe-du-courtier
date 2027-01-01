@@ -765,6 +765,42 @@ def test_regle_13_tache_non_couverte(tmp_path):
         assert "## 13. Une tâche que l'équipe ne couvre pas" in consigne.read_text(encoding="utf-8"), recrue
 
 
+def test_textes_de_fin_2026_dans_les_fiches():
+    """Textes parus entre le 09/12/2026 et le 01/01/2027, relus avant le lancement."""
+    def lire(chemin: str) -> str:
+        return (RACINE / "skills" / chemin).read_text(encoding="utf-8")
+    textes = lire("responsable-conformite/references/textes-recents.md")
+    # Catastrophes naturelles rapprochées : une franchise, quatre conditions, sinistres à partir du 01/01/2027.
+    delais = lire("charge-sinistres/references/delais-et-prescription.md")
+    bloc = delais.split("**Événements rapprochés", 1)[1].split("Compare ces montants", 1)[0]
+    assert all(f"\n  {n}. " in bloc for n in (1, 2, 3, 4)) and "à partir du 01/01/2027" in bloc
+    assert "le même événement météorologique" in bloc  # un seul événement, pas « la même origine »
+    assert "D. 125-5-1, II" in bloc and "D. 125-5-1, II" in textes
+    assert "aléas successifs" not in lire("charge-sinistres/references/a-verifier.md")
+    # ORIAS : 35 €, sans inventer de multiplication par catégorie.
+    rappels = lire("responsable-conformite/references/rappels-du-cabinet.md")
+    assert rappels.count("35 €") == 2 and "tu ne le multiplies pas" in rappels and "35 €" in textes
+    # Contrat responsable : le nouveau forfait se rembourse, la participation forfaitaire jamais.
+    for fiche in ("expert-garanties-devis/references/sante.md",
+                  "controleur-collectifs/references/garanties-et-financement.md"):
+        texte = lire(fiche)
+        assert "forfait de médecine générale" in texte and "forfait journalier ambulatoire" in texte, fiche
+        assert "médecin traitant dans un centre de santé" in texte and "ne promets pas un remboursement intégral" in texte, fiche
+        assert "Ne confonds pas" in texte and "au plus tard le 01/01/2028" in texte, fiche
+        assert "pas un écart" in texte or "n'est pas un écart" in texte, fiche
+    # Don d'organes : interdit dans les questions de l'assureur.
+    for fiche in ("emprunteur.md", "preparer-une-tarification.md"):
+        texte = lire(f"expert-garanties-devis/references/{fiche}")
+        assert "don d'organes, de cellules ou de gamètes" in texte, fiche
+        assert "mutuelle ou" in texte and "institution de prévoyance" in texte, fiche  # Code des assurances seulement
+    # ANI des cadres : lu en entier, aucune fiche ne dit encore le contraire.
+    for fiche in sorted((RACINE / "skills").glob("*/references/*.md")):
+        texte = fiche.read_text(encoding="utf-8")
+        for perime in ("extraits lus", "ANI) n'a pas été lue", "n'a pas pu être lu avec l'outil"):
+            assert perime not in texte, (fiche.name, perime)
+    for article in ("art. 2.1", "art. 2.2", "art. 3"):
+        assert f"**{article}**" in lire("controleur-collectifs/references/garanties-et-financement.md"), article
+
 def test_revue_juridique_du_21_12_les_bloquants_restent_corriges():
     """Revue juridique avant le lancement du 04/01/2027 : les quatre bloquants ne doivent pas revenir."""
     def lire(chemin: str) -> str:

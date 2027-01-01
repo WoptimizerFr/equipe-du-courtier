@@ -13,6 +13,12 @@ Ce qui change pour le courtier, version par version. Après chaque version, réi
 - Si vous demandez à l'équipe de garder vos clients ou vos relances, elle vous le dit franchement : elle n'a pas de mémoire, et vous indique une fois le CRM qui le fait.
 - Commissions : un contrat récent n'est plus compté comme un oubli, un contrat absent est « à vérifier » la première fois et « à réclamer » quand le bordereau suivant ne l'a pas rattrapé. Les frais de dossier se comparent à ceux prévus, le virement au bordereau, et un bordereau adressé à un autre cabinet est écarté. Le modèle de portefeuille a deux colonnes facultatives de plus.
 - Commissions : vous êtes libre de laisser ou de retirer les noms de vos clients dans les bordereaux et le portefeuille à comparer.
+- Textes de fin d'année 2026 relus sur Légifrance le 01/01/2027 :
+  - sinistres : une seule franchise pour des catastrophes naturelles rapprochées, avec ses quatre conditions ;
+  - conformité : frais annuels d'inscription à l'ORIAS, 35 € au lieu de 25 € ;
+  - santé et contrats collectifs : deux nouveaux forfaits à la charge du contrat responsable, dont les dates dépendent de décrets à paraître ;
+  - questionnaires des entreprises d'assurance : plus aucune question sur un don d'organes, de cellules ou de gamètes ;
+  - prévoyance des cadres : l'accord national de 2017 est lu en entier, avec la définition des cadres et des assimilés.
 - Si aucune recrue ne couvre votre demande, l'équipe vous le dit, vous aide quand même et vous indique une fois où proposer la tâche.
 
 ## [0.0.4-pilote] - 2026-12-20

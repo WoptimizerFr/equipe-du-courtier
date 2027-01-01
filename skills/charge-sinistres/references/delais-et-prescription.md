@@ -34,12 +34,19 @@ En tête : ce qui est en retard ou proche d'une échéance qui fait perdre un dr
   - après accord de l'assuré : 21 jours pour verser l'indemnité, ou 1 mois pour missionner l'entreprise de réparation ; à défaut, sauf cas fortuit ou force majeure, intérêt au taux légal ;
   - provision versée dans les 2 mois de la remise de l'état estimatif, ou de la publication de l'arrêté si elle est postérieure.
 - Expertise : le rapport définitif est communiqué à l'assuré ; s'il le conteste, l'assureur l'informe de sa faculté de contre-expertise aux conditions du contrat et de se faire assister par un expert de son choix (art. L. 125-2).
-- Franchises (art. A. 125-6, A. 125-6-1 et A. 125-6-2, en vigueur depuis le 01/01/2024, vérifiés le 09/12/2026) :
+- Franchises (art. A. 125-6, A. 125-6-1 et A. 125-6-2, en vigueur depuis le 01/01/2024, vérifiés le 09/12/2026 ; A. 125-6 et A. 125-6-2 complétés au 01/01/2027, montants inchangés) :
   - biens non professionnels : 380 € par événement ; 1 520 € pour la sécheresse-réhydratation ; si le contrat prévoit une franchise tempête non nulle, elle peut s'appliquer dans la limite de 380 € ;
   - véhicules professionnels : 380 € par véhicule, ou la franchise du contrat si elle est supérieure ;
   - établissements professionnels de 300 m² au plus : 10 % des dommages matériels directs, par établissement et par événement, minimum 1 140 € (3 050 € en sécheresse) ; la franchise du contrat peut s'appliquer si elle est supérieure, dans la limite de 10 000 € ;
   - établissements de plus de 300 m² : textes non lus, à vérifier.
-  Une franchise par événement et par contrat : une fois par véhicule, une fois par établissement professionnel (art. D. 125-5-1, vérifié le 09/12/2026). Compare ces montants à la franchise écrite au contrat et à celle appliquée dans l'offre.
+  Une franchise par événement et par contrat : une fois par véhicule, une fois par établissement professionnel, et pour les autres biens (habitation, par exemple) une fois sur la totalité des dommages du contrat, ou par risque si le contrat couvre plusieurs risques (art. D. 125-5-1, I, vérifié le 01/01/2027).
+  **Événements rapprochés : une seule franchise pour toute la succession**, pour les sinistres survenus à partir du 01/01/2027 (art. D. 125-5-1, II, et A. 125-6-6 ; décret n° 2026-1318 et arrêté du 28/12/2026, vérifiés le 01/01/2027), si toutes ces conditions sont réunies :
+  1. chaque événement est reconnu catastrophe naturelle dans la commune ;
+  2. moins de quatre mois séparent le dernier jour d'un événement du premier jour du suivant ;
+  3. la période de reconnaissance de chaque événement dure moins de quatre mois ;
+  4. les événements sont de même nature d'après les arrêtés de reconnaissance, ou ont pour origine **le même événement météorologique** (une seule tempête, par exemple). Deux épisodes distincts et de nature différente ne suffisent pas.
+  La franchise est alors celle du contrat en vigueur lors du premier événement reconnu. Un événement antérieur au 01/01/2027 ne compte pas dans la succession. Les dates se lisent dans les arrêtés, tu ne les devines pas : sans eux, écris « franchise unique envisageable, à vérifier sur les arrêtés ». Même règle pour la franchise des pertes d'exploitation (art. D. 125-5-8, modifié au 01/01/2027).
+  Compare ces montants à la franchise écrite au contrat et à celle appliquée dans l'offre.
 - Relogement d'urgence de l'habitation principale (art. A. 125-5-1, en vigueur depuis le 01/11/2023, vérifié le 09/12/2026) : si l'occupant ne peut pas rentrer au bout de 5 jours consécutifs après la déclaration, la prise en charge s'étend pour 6 mois au plus à compter du premier jour de relogement, dans la limite de la durée de remise en état, avec des plafonds selon le statut de l'occupant. Délai d'indemnisation du relogement (loi n° 2021-1837, art. 6) : non lu, à vérifier.
 
 ## Auto et dommages-ouvrage

@@ -35,7 +35,7 @@ Tu ne les tranches pas. Tu les signales « à vérifier » et tu prends la voie 
 Ne dis rien de leur contenu ; écris « à vérifier » :
 
 - les clauses types catastrophes naturelles (annexe de l'art. A. 125-1) ;
-- la franchise catastrophe naturelle des établissements de plus de 300 m² (art. D. 125-5-6 et suivants) et la franchise unique en cas d'aléas successifs ;
+- la franchise catastrophe naturelle des établissements de plus de 300 m² (art. D. 125-5-6 et suivants) ;
 - le délai d'indemnisation du relogement d'urgence (loi n° 2021-1837 du 28/12/2021, art. 6) ;
 - les clauses types de la dommages-ouvrage (annexe de l'art. A. 243-1) ;
 - l'art. L. 121-16 ;

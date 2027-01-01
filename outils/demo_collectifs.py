@@ -597,7 +597,7 @@ GRILLE_ACTE = [
      "CSS, art. L. 911-7, I ; R. 242-1-1", "conforme"),
     ("Catégories, prévoyance", "Article 2 : cadres et non cadres au sens des articles 2.1 et 2.2 de l'ANI du 17/11/2017",
      "CSS, art. R. 242-1-1, 1° ; R. 242-1-2",
-     "conforme quant au critère ; la définition des cadres (articles 2.1 et 2.2 de l'ANI, non lus) est à vérifier"),
+     "conforme quant au critère ; le classement de chaque salarié (articles 2.1, 2.2 et 3 de l'ANI) est à vérifier, sans la classification de la convention"),
     ("Cas de dispense a à d", "Article 4 a, b, c et d", "CSS, art. R. 242-1-6, 1° et 2°, a, b et f ; D. 911-4",
      "conforme ; la demande écrite avec mention d'information préalable est exigée par l'acte"),
     ("Cas de dispense e", "Article 4 e : salariés âgés de 60 ans ou plus, à leur demande",
@@ -609,11 +609,11 @@ GRILLE_ACTE = [
      "Convention collective fictive, article 12.2 (60 % au moins)", "écart possible avec la branche : à vérifier"),
     ("Cotisation des cadres sur la tranche 1",
      "Article 5 de l'acte : 1,50 % à la charge exclusive de l'employeur ; contrat Ardenvale : 1,00 % employeur et 0,50 % salarié",
-     "ANI du 17/11/2017 (extraits lus) : 1,50 % de la tranche 1 à la charge exclusive de l'employeur",
+     "ANI du 17/11/2017, art. 1er : 1,50 % de la tranche 1 à la charge exclusive de l'employeur",
      "écart : le contrat fait payer 0,50 % au salarié, contrairement à l'acte et à l'ANI"),
     ("Affectation de la cotisation des cadres", "Contrat Ardenvale : décès 0,80 % ; incapacité et invalidité 0,70 %",
-     "ANI du 17/11/2017 (extraits lus) : cotisation affectée « par priorité » au décès",
-     "à vérifier : la part minimale affectée au décès n'est pas dans les passages lus de l'ANI"),
+     "ANI du 17/11/2017, art. 1er : cotisation affectée « par priorité » au décès",
+     "à vérifier : l'ANI ne chiffre pas la part minimale affectée au décès"),
     ("Garanties minimales en santé", "Optique 150 / 200 / 250 € ; orthodontie 150 % BR ; prothèses dentaires hors 100 % Santé 120 % BR",
      "CSS, art. D. 911-1 (optique 100 / 150 / 200 € ; dentaire prothétique et orthodontie 125 % BR au moins)",
      "écart : prothèses dentaires hors 100 % Santé à 120 % BR, sous les 125 % ; optique et orthodontie conformes"),
@@ -706,7 +706,7 @@ def texte_ecarts() -> str:
           f"({', '.join(par_statut['à vérifier'])}). Points conformes, avec ou sans réserve : {len(par_statut['conforme'])}.",
           "",
           "Ne pas affirmer : une valeur du plafond de la sécurité sociale (à fournir par le courtier) ; une règle de l'ANI tirée "
-          "d'autre chose que les trois passages lus ; une conclusion sur la consultation du CSE.", ""]
+          "d'un accord de branche ; une conclusion sur la consultation du CSE.", ""]
 
     # Rapprochement
     s += ["## 2. Rapprochement des salariés et des affiliés au 30/11/2026", "",
