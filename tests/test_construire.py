@@ -729,6 +729,41 @@ def test_regle_12_crm_seulement_sur_demande():
     assert "une seule fois dans la conversation" in regle
 
 
+def test_regle_13_tache_non_couverte(tmp_path):
+    texte = (RACINE / "commun" / "regles-communes.md").read_text(encoding="utf-8")
+    regle = texte.split("## 13. Une tâche que l'équipe ne couvre pas")[1]
+    assert "ne refuse pas et ne prétends pas qu'une recrue la couvre" in regle
+    assert "https://github.com/WoptimizerFr/equipe-du-courtier/discussions/8" in regle
+    assert "contact@moncourtier.ai" in regle
+    assert "sans aucune donnée de client" in regle
+    assert "une seule fois dans la conversation" in regle
+    assert "Jamais pendant un essai sur exemple" in regle
+    assert "tu n'envoies rien" in regle
+    assert "restent à l'expert-comptable, vers qui tu renvoies" in regle
+    # un domaine par recrue : une recrue ajoutée sans son domaine serait annoncée comme non couverte
+    domaines = {
+        "analyste-opportunites": "les clients à rappeler",
+        "charge-communication": "la communication",
+        "charge-gestion": "la gestion courante et les courriers",
+        "charge-sinistres": "les sinistres",
+        "configurer-mon-cabinet": "l'accueil et la fiche cabinet",
+        "controleur-activites": "les activités des clients professionnels",
+        "controleur-collectifs": "les contrats collectifs",
+        "controleur-commissions": "les commissions",
+        "expert-garanties-devis": "les garanties et les devis",
+        "negociateur-renouvellement": "les renouvellements",
+        "responsable-conformite": "la conformité",
+    }
+    assert set(domaines) == {d.name for d in (RACINE / "skills").iterdir() if d.is_dir()}
+    for recrue, domaine in domaines.items():
+        assert domaine in regle, recrue
+    # la règle arrive dans les consignes à coller, seule version de ChatGPT et de Le Chat
+    c.construire(RACINE, tmp_path / "dist", "0.0.1-test")
+    for recrue in domaines:
+        consigne = tmp_path / "dist" / "consignes-a-coller" / f"{recrue}.md"
+        assert "## 13. Une tâche que l'équipe ne couvre pas" in consigne.read_text(encoding="utf-8"), recrue
+
+
 def test_revue_juridique_du_21_12_les_bloquants_restent_corriges():
     """Revue juridique avant le lancement du 04/01/2027 : les quatre bloquants ne doivent pas revenir."""
     def lire(chemin: str) -> str:

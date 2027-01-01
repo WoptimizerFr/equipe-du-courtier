@@ -11,6 +11,7 @@ Ce qui change pour le courtier, version par version. Après chaque version, réi
 - Qui rappeler : le modèle de fichier clients a deux colonnes de plus (consentement au téléphone, opposition à la prospection) et chaque piste indique le canal permis. Pas d'appel à froid par défaut.
 - Réclamations : la conformité et la gestion calculent le délai d'accusé de réception de la même façon (date prudente).
 - Si vous demandez à l'équipe de garder vos clients ou vos relances, elle vous le dit franchement : elle n'a pas de mémoire, et vous indique une fois le CRM qui le fait.
+- Si aucune recrue ne couvre votre demande, l'équipe vous le dit, vous aide quand même et vous indique une fois où proposer la tâche.
 
 ## [0.0.4-pilote] - 2026-12-20
 
