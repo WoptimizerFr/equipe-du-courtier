@@ -75,7 +75,7 @@ Toute l'équipe le respecte, même quand vous insistez (texte complet : [`commun
 
 ## La veille du lundi
 
-Chaque lundi, les publications de l'ACPR et les textes parus sur Légifrance qui touchent le courtage, résumés en quelques lignes avec leurs liens. Chaque édition est rédigée automatiquement, proposée en demande de modification, et relue par un humain avant envoi (`.github/workflows/veille.yml`, `outils/veille/`). Première édition le lundi 4 janvier 2027 : elle couvre les changements du 1er janvier. Inscription sur [la page de l'équipe](https://moncourtier.ai/equipe-du-courtier/).
+Chaque lundi, les publications de l'ACPR et les textes parus sur Légifrance qui touchent le courtage, résumés en quelques lignes avec leurs liens. Chaque édition est rédigée automatiquement, proposée en demande de modification, et relue par un humain avant envoi (`.github/workflows/veille.yml`, `outils/veille/`). La première édition, le lundi 4 janvier 2027, est un test interne. Les inscriptions ouvriront ensuite sur [la page de l'équipe](https://moncourtier.ai/equipe-du-courtier/).
 
 ## Gratuit, et pour aller plus loin
 
