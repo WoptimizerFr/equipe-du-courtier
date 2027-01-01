@@ -6,7 +6,7 @@ Ce fichier n'est jamais une pièce des cas d'évaluation : il sert à relire les
 
 ## Portefeuille (`portefeuille-vauclaire.csv`)
 
-80 contrats, primes mensuelles HT, colonnes taux_prevu et numero_client vides (les taux viennent de la grille `grille-commissions-vauclaire.md` ; numero_client ne sert que pour un bordereau sans numéro de contrat, ce qui n'est le cas d'aucune pièce de démonstration).
+80 contrats, primes mensuelles HT, colonnes taux_prevu, numero_client, frais_prevus et numero_bordereau vides (les taux viennent de la grille `grille-commissions-vauclaire.md` ; numero_client ne sert que pour un bordereau sans numéro de contrat, ce qui n'est le cas d'aucune pièce de démonstration).
 
 - Atrelys Courtage : 28 contrats, dont 4 résiliés (600104527 le 30/09/2026, 600104545 le 30/09/2026, 600208051 le 31/10/2026, 600208055 le 30/11/2026)
 - Solenvia Assurances : 21 contrats, dont 1 résilié (SLV0012873 le 30/06/2026)
@@ -68,7 +68,7 @@ Total des lignes de détail (reprises comprises) : 182,26 €.
 
 ### Frais de courtage (rémunération distincte, rangée à part) : 1 ligne, 150,00 €
 
-- 600208062 : ligne « Frais Courtage », 150,00 €, sans taux ni base ; ni comparée au taux de la grille, ni comptée comme le paiement de la commission du contrat, ni réclamée
+- 600208062 : ligne « Frais Courtage », 150,00 €, sans taux ni base ; ni comparée au taux de la grille, ni comptée comme le paiement de la commission du contrat ; aucun montant prévu au portefeuille
 
 ### Rien n'est dû ce mois-ci (pas des non payés)
 
@@ -86,7 +86,7 @@ Conformes 135,89 € + autre taux 27,72 € + après résiliation 28,05 € + ho
 
 ### Réclamation à Atrelys
 
-Non payés 250,21 € + écart de taux 13,86 € + reprise trop forte 73,80 € = 337,87 €. Hors réclamation : la commission reportée (cotisation impayée), les frais de courtage (150,00 €, rémunération distincte), les 2 commissions payées après résiliation (28,05 €, à mettre de côté), les lignes hors portefeuille (à vérifier par le courtier) et les contrats en 1re année.
+À réclamer : écart de taux 13,86 € + reprise trop forte 73,80 € = 87,66 €. À vérifier, hors total (première absence) : les 5 non payés, 250,21 €. Hors réclamation : la commission reportée (cotisation impayée), les frais de courtage (150,00 €, rémunération distincte), les 2 commissions payées après résiliation (28,05 €, à mettre de côté), les lignes hors portefeuille (à vérifier par le courtier) et les contrats en 1re année.
 
 ## 2. Bordereau Solenvia Assurances, novembre 2026 (PDF, montant seul)
 

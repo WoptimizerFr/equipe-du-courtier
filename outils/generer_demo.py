@@ -527,11 +527,13 @@ def main() -> int:
     from demo_activites import generer_activites
     from demo_collectifs import generer_collectifs
     from demo_commissions import generer_commissions
+    from demo_commissions_suivi import generer_suivi
     from demo_fonctions import generer_fonctions
     from demo_renouvellement import generer_renouvellement
     from demo_sinistres import generer_sinistres
 
     generer_commissions(DEMO / "commissions")
+    generer_suivi(DEMO / "commissions")
     generer_activites()
     generer_collectifs()
     generer_renouvellement()

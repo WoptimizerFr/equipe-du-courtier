@@ -1,6 +1,6 @@
 # Le prévisionnel de commissions
 
-Fiche de méthode. Fiche vérifiée le 09/12/2026 ; à partir du 09/06/2027, elle est à revérifier : dis-le au courtier. Elle ne contient aucune règle de droit. Les montants s'écrivent `<montant>` ici : ils se calculent toujours avec l'outil d'exécution de code, sur le portefeuille et la grille du courtier.
+Fiche de méthode. Fiche vérifiée le 01/01/2027 ; à partir du 01/07/2027, elle est à revérifier : dis-le au courtier. Elle ne contient aucune règle de droit. Les montants s'écrivent `<montant>` ici : ils se calculent toujours avec l'outil d'exécution de code, sur le portefeuille et la grille du courtier.
 
 Un prévisionnel est une projection, pas une promesse. Il se calcule seulement sur les contrats et les bordereaux fournis.
 
@@ -12,7 +12,7 @@ Commence le rendu par cette liste, remplie :
 - **Contrats retenus** : ceux en vigueur au premier jour de la période. Les contrats résiliés avant sont exclus ; dis combien. Aucun nouveau contrat, sauf si le courtier donne un rythme de souscription.
 - **Taux et modes** : ceux de la grille, produit par produit : taux de première année et des années suivantes, commission linéaire ou précomptée. Produit sans taux connu : tu ne l'inventes pas ; soit tu l'exclus en le disant, soit tu projettes le montant de son dernier bordereau fourni, présenté comme tel.
 - **Primes** : constantes, sans revalorisation, sauf si le courtier donne un taux de revalorisation.
-- **Paiement** : chaque contrat supposé payé selon la grille, sans retard ni report.
+- **Paiement** : chaque contrat supposé payé selon la grille, sans retard ni report. Les mois sont ceux des bordereaux ; si le courtier donne un délai de versement, place la première commission d'un contrat récent au mois que donne ce délai.
 - **Résiliations** : taux tiré de l'historique fourni, sinon les trois scénarios du § 3.
 
 ## 2. La convention de calcul
@@ -38,6 +38,7 @@ Dis-le après les chiffres :
 - les montants à réclamer sur des bordereaux passés (ils relèvent du rapprochement) ;
 - les reprises de précompte à venir sur des contrats résiliés pendant leur première année : liste-les à part, avec leur calcul selon la convention ;
 - les commissions reportées en attente de régularisation ;
+- les précomptes de première année dont le bordereau n'a pas été fourni : le prévisionnel les suppose déjà versés, personne ne l'a contrôlé ;
 - les nouveaux contrats.
 
 ## 5. Format du rendu

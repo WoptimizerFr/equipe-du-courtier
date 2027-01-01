@@ -1,0 +1,11 @@
+﻿Document fictif de démonstration (L'équipe du courtier). Assureurs, personnes et chiffres inventés.
+numero_contrat;grossiste;produit;date_effet;date_resiliation;prime_mensuelle_ht;taux_prevu;numero_client;frais_prevus;numero_bordereau
+SLE0004101;Solenvia Assurances;Emprunteur;01/10/2026;;42,00;;;150,00;
+SLE0004102;Solenvia Assurances;Emprunteur;25/10/2026;;38,50;;;150,00;
+SLE0004103;Solenvia Assurances;Emprunteur;01/11/2026;;61,00;;;200,00;
+SLE0004104;Solenvia Assurances;Emprunteur;15/10/2026;;55,00;;;120,00;
+SLE0004105;Solenvia Assurances;Emprunteur;01/10/2026;;47,50;;;180,00;ADH-77120
+SLE0004106;Solenvia Assurances;Emprunteur;12/10/2026;;29,00;;;;
+SLE0004107;Solenvia Assurances;Emprunteur;01/09/2026;;50,00;;;0,00;
+SLE0004108;Solenvia Assurances;Emprunteur;05/10/2026;;33,00;;;;
+SLE0004109;Solenvia Assurances;Emprunteur;08/10/2026;;40,00;;;;

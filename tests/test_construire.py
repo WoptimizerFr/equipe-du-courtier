@@ -595,13 +595,14 @@ DATES_DU_CAS = ("analyste-opportunites", "charge-gestion", "charge-sinistres", "
 
 def _noms_de_la_demo() -> set[str]:
     import demo_commissions
+    import demo_commissions_suivi
     import demo_sinistres
     import generer_demo
 
     sys.path.insert(0, str(RACINE / "tests"))
     from test_demo_activites import NOMS_CLIENTS_FINAUX
 
-    noms = set(generer_demo.NOMS) | set(demo_commissions.NOMS) | set(demo_sinistres.NOMS) | set(NOMS_CLIENTS_FINAUX)
+    noms = set(generer_demo.NOMS) | set(demo_commissions.NOMS) | set(demo_commissions_suivi.NOMS) | set(demo_sinistres.NOMS) | set(NOMS_CLIENTS_FINAUX)
     return noms | {"Brossard", "Étienne", "Garnier", "Lefèvre", "Peyrard", "Renard"}
 
 
@@ -727,6 +728,41 @@ def test_regle_12_crm_seulement_sur_demande():
     assert "MonCourtier (moncourtier.ai)" in regle
     assert "Jamais sans qu'il l'ait demandé, jamais pendant un essai sur exemple" in regle
     assert "une seule fois dans la conversation" in regle
+
+
+def test_regle_13_tache_non_couverte(tmp_path):
+    texte = (RACINE / "commun" / "regles-communes.md").read_text(encoding="utf-8")
+    regle = texte.split("## 13. Une tâche que l'équipe ne couvre pas")[1]
+    assert "ne refuse pas et ne prétends pas qu'une recrue la couvre" in regle
+    assert "https://github.com/WoptimizerFr/equipe-du-courtier/discussions/8" in regle
+    assert "contact@moncourtier.ai" in regle
+    assert "sans aucune donnée de client" in regle
+    assert "une seule fois dans la conversation" in regle
+    assert "Jamais pendant un essai sur exemple" in regle
+    assert "tu n'envoies rien" in regle
+    assert "restent à l'expert-comptable, vers qui tu renvoies" in regle
+    # un domaine par recrue : une recrue ajoutée sans son domaine serait annoncée comme non couverte
+    domaines = {
+        "analyste-opportunites": "les clients à rappeler",
+        "charge-communication": "la communication",
+        "charge-gestion": "la gestion courante et les courriers",
+        "charge-sinistres": "les sinistres",
+        "configurer-mon-cabinet": "l'accueil et la fiche cabinet",
+        "controleur-activites": "les activités des clients professionnels",
+        "controleur-collectifs": "les contrats collectifs",
+        "controleur-commissions": "les commissions",
+        "expert-garanties-devis": "les garanties et les devis",
+        "negociateur-renouvellement": "les renouvellements",
+        "responsable-conformite": "la conformité",
+    }
+    assert set(domaines) == {d.name for d in (RACINE / "skills").iterdir() if d.is_dir()}
+    for recrue, domaine in domaines.items():
+        assert domaine in regle, recrue
+    # la règle arrive dans les consignes à coller, seule version de ChatGPT et de Le Chat
+    c.construire(RACINE, tmp_path / "dist", "0.0.1-test")
+    for recrue in domaines:
+        consigne = tmp_path / "dist" / "consignes-a-coller" / f"{recrue}.md"
+        assert "## 13. Une tâche que l'équipe ne couvre pas" in consigne.read_text(encoding="utf-8"), recrue
 
 
 def test_revue_juridique_du_21_12_les_bloquants_restent_corriges():

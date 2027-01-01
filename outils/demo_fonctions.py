@@ -824,7 +824,7 @@ def portefeuille_fusionne() -> list[list[str]]:
             date_resiliation = _fr(l.fin) if l.fin else ("à compléter" if l.resilie else "")
             prime = virgule(l.prime) if l.type_prime == "HT" else "à compléter"
             sortie.append([forme_complete([x.ecrit for x in groupe]), grossiste, l.produit, _fr(l.effet),
-                           date_resiliation, prime, "", l.client])
+                           date_resiliation, prime, "", l.client, "", ""])
     return sortie
 
 
