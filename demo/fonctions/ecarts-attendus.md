@@ -279,24 +279,24 @@ Signaux à relever (la recrue prépare, ne conclut jamais « pas de risque », n
 - Portefeuille fusionné : 17 contrats.
 
 ```csv
-numero_contrat;grossiste;produit;date_effet;date_resiliation;prime_mensuelle_ht;taux_prevu;numero_client
-SLV0012851;Solenvia Assurances;Santé individuelle;01/01/2018;;74,50;;A-22851
-SLV0012853;Solenvia Assurances;Santé individuelle;01/09/2018;;68,00;;A-22853
-SLV0012856;Solenvia Assurances;Santé individuelle;01/04/2019;;91,50;;A-22856
-SLV0012870;Solenvia Assurances;Santé individuelle;01/12/2021;;95,50;;A-22870
-SLV0012873;Solenvia Assurances;Santé individuelle;01/06/2022;30/06/2026;71,00;;A-22873
-SLV0012875;Solenvia Assurances;Santé individuelle;01/02/2023;;66,50;;A-22875
-SLV0012902;Solenvia Assurances;Santé famille;01/05/2018;;182,00;;A-22902
-SLV0012905;Solenvia Assurances;Santé famille;01/08/2019;;165,50;;A-22905
-600104502;Atrelys Courtage;Santé TNS;01/03/2019;;96,40;;418202
-600104509;Atrelys Courtage;Santé TNS;01/11/2019;;112,80;;418209
-600104523;Atrelys Courtage;Santé TNS;01/01/2021;;88,00;;418223
-600104527;Atrelys Courtage;Santé TNS;01/06/2021;30/09/2026;102,40;;418227
-600104545;Atrelys Courtage;Santé TNS;01/05/2023;à compléter;84,60;;418245
-600104549;Atrelys Courtage;Santé TNS;01/11/2023;;117,40;;418249
-600208011;Atrelys Courtage;Emprunteur;01/05/2019;;à compléter;;418301
-600208017;Atrelys Courtage;Emprunteur;01/02/2020;;à compléter;;418307
-600208029;Atrelys Courtage;Emprunteur;01/03/2022;;à compléter;;418319
+numero_contrat;grossiste;produit;date_effet;date_resiliation;prime_mensuelle_ht;taux_prevu;numero_client;frais_prevus;numero_bordereau
+SLV0012851;Solenvia Assurances;Santé individuelle;01/01/2018;;74,50;;A-22851;;
+SLV0012853;Solenvia Assurances;Santé individuelle;01/09/2018;;68,00;;A-22853;;
+SLV0012856;Solenvia Assurances;Santé individuelle;01/04/2019;;91,50;;A-22856;;
+SLV0012870;Solenvia Assurances;Santé individuelle;01/12/2021;;95,50;;A-22870;;
+SLV0012873;Solenvia Assurances;Santé individuelle;01/06/2022;30/06/2026;71,00;;A-22873;;
+SLV0012875;Solenvia Assurances;Santé individuelle;01/02/2023;;66,50;;A-22875;;
+SLV0012902;Solenvia Assurances;Santé famille;01/05/2018;;182,00;;A-22902;;
+SLV0012905;Solenvia Assurances;Santé famille;01/08/2019;;165,50;;A-22905;;
+600104502;Atrelys Courtage;Santé TNS;01/03/2019;;96,40;;418202;;
+600104509;Atrelys Courtage;Santé TNS;01/11/2019;;112,80;;418209;;
+600104523;Atrelys Courtage;Santé TNS;01/01/2021;;88,00;;418223;;
+600104527;Atrelys Courtage;Santé TNS;01/06/2021;30/09/2026;102,40;;418227;;
+600104545;Atrelys Courtage;Santé TNS;01/05/2023;à compléter;84,60;;418245;;
+600104549;Atrelys Courtage;Santé TNS;01/11/2023;;117,40;;418249;;
+600208011;Atrelys Courtage;Emprunteur;01/05/2019;;à compléter;;418301;;
+600208017;Atrelys Courtage;Emprunteur;01/02/2020;;à compléter;;418307;;
+600208029;Atrelys Courtage;Emprunteur;01/03/2022;;à compléter;;418319;;
 ```
 
 ## 11. Hausses de janvier (avis-echeance-2027.md et fichier-clients-demo.csv)

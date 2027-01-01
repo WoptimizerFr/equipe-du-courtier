@@ -285,7 +285,7 @@ def test_skill_ne_tranche_pas_les_sigles():
 
 COMMISSIONS = DEMO / "commissions"
 MODELE_PORTEFEUILLE = RACINE / "skills" / "controleur-commissions" / "assets" / "modele-portefeuille.csv"
-ENTETE_PORTEFEUILLE = "numero_contrat;grossiste;produit;date_effet;date_resiliation;prime_mensuelle_ht;taux_prevu;numero_client"
+ENTETE_PORTEFEUILLE = "numero_contrat;grossiste;produit;date_effet;date_resiliation;prime_mensuelle_ht;taux_prevu;numero_client;frais_prevus;numero_bordereau"
 PIECES_TEXTE = [
     "portefeuille-vauclaire.csv", "grille-commissions-vauclaire.md", "bordereau-atrelys-2026-11.csv",
     "bordereau-ardenvale-prevoyance-2026-11.txt", "bordereau-talveris-emprunteur-2026-11.csv", "ecarts-attendus.md",
@@ -488,8 +488,10 @@ def test_atrelys_recalcule_depuis_les_pieces():
     attendue = c["prime"] * Decimal("0.30") * non_courus
     assert -r["reprises"] == c["prime"] * Decimal("3.6")  # le bordereau reprend tout le précompte
     assert f"Trop repris : {_eur(-r['reprises'] - attendue)}" in s
-    reclame = r["du_non_payes"] + (r["du_autre"] - r["paye_autre"]) + (-r["reprises"] - attendue)
-    assert f"= {_eur(reclame)}. Hors réclamation" in s
+    # Un seul bordereau lu : les non payés sont à vérifier (première absence), seuls taux et reprise se réclament.
+    reclame = (r["du_autre"] - r["paye_autre"]) + (-r["reprises"] - attendue)
+    assert f"= {_eur(reclame)}. À vérifier, hors total (première absence)" in s
+    assert f"les 5 non payés, {_eur(r['du_non_payes'])}. Hors réclamation" in s
 
 
 def test_solenvia_recalcule_depuis_le_pdf():
@@ -620,12 +622,12 @@ def test_previsionnel_recalcule_sur_24_mois():
 def test_cas_controleur_commissions():
     tous = evaluer.charger_cas(RACINE / "tests" / "cas")
     cas = [c for c in tous if c.recrue == "controleur-commissions"]
-    assert len(cas) == 9
+    assert len(cas) == 12
     dossier = RACINE / "skills" / "controleur-commissions"
     fiches = [dossier / "SKILL.md", *sorted((dossier / "references").glob("*.md"))]
     textes = " ".join(" ".join(f.read_text(encoding="utf-8").split()) for f in fiches).casefold()
     for c in cas:
-        assert "commissions/ecarts-attendus.md" not in c.pieces, c.id  # jamais la solution comme pièce
+        assert not any("ecarts-attendus" in p for p in c.pieces), c.id  # jamais la solution comme pièce
         attendus = " ".join(c.attendu).casefold()
         for interdit in c.interdit:
             assert interdit.casefold() not in textes, f"{c.id} : « {interdit} » dans les fiches"

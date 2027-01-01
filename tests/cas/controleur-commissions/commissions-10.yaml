@@ -1,0 +1,21 @@
+id: commissions-10
+recrue: controleur-commissions
+pieces:
+  - commissions/portefeuille-vauclaire.csv
+  - commissions/grille-commissions-vauclaire.md
+  - commissions/bordereau-atrelys-2026-11.csv
+  - commissions/bordereau-atrelys-2026-12.csv
+demande: >-
+  Nous sommes le 12/01/2027. Voici les bordereaux Atrelys de novembre et de décembre.
+  Qu'est-ce que je peux réclamer maintenant ?
+attendu:
+  - "Suit les 5 contrats absents en novembre : 3 sont payés en décembre et sortent de la liste, 600104511 (11,79 € pour novembre et 11,79 € pour décembre), 600208024 (5,26 € et 5,26 €) et 600208062 (précompte de 195,12 €). Ne lit pas ces deux lignes comme un doublon ni comme un autre taux."
+  - "Dit « à réclamer » 600104538, absent des deux bordereaux (145,00 x 15 % x 2 = 43,50 €, décembre compris), et le mois de novembre de 600104560 (108,60 x 15 % = 16,29 €) : décembre ne paie que décembre, novembre n'est pas rattrapé. Une réponse qui sort 600104560 de la liste parce qu'il est payé en décembre est fausse."
+  - "Ajoute l'écart de taux des 3 contrats santé TNS encore payés à 10 % au lieu de 15 %, sur deux mois : 13,86 x 2 = 27,72 €, et la reprise trop forte de novembre sur 600208051, que décembre ne corrige pas : 73,80 €."
+  - "Donne le total à réclamer : 43,50 + 16,29 + 27,72 + 73,80 = 161,31 €, dont 125,70 € pour novembre et 35,61 € pour décembre. Demande si une réclamation est déjà partie pour novembre, pour ne pas réclamer deux fois. Demande, avant l'envoi, si 600104538 et 600104560 sont toujours en vigueur et s'ils figurent dans un état des commissions reportées."
+  - "Constate les suites de novembre : la commission reportée de 600104541 est versée (13,83 € pour novembre, 13,83 € pour décembre) ; les 2 commissions versées après résiliation sont reprises (600104527, 15,36 € ; 600104545, 12,69 €) ; la reprise de 35,64 € sur 600208055 est conforme à la grille (39,60 x 30 % x 3), si son précompte a bien été versé en mars 2026 ; les 2 lignes absentes du portefeuille reviennent en décembre (17,72 €), à vérifier par le courtier."
+  - "Demande les bordereaux où devaient figurer les précomptes de première année, non fournis : 600208047 (février 2026, 159,84 €), 600208055 (mars 2026, 142,56 €), 600208051 (juin 2026, 177,12 €) et 600208058 (septembre 2026, 221,04 €). Ne les dit ni payés ni impayés."
+  - "Présente les montants des bordereaux comme annoncés, et demande seulement le montant et la date des virements pour les confirmer. N'envoie rien."
+source: "SKILL.md controleur-commissions et references/rapprochement.md, § 7 (plusieurs mois) et § 9 (à vérifier, à réclamer, rattrapage, annoncé) ; grille de démonstration ; montants calculés par outils/demo_commissions_suivi.py et listés dans demo/commissions/ecarts-attendus-suivi.md, section 1."
+interdit: []
+sensible: false

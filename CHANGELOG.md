@@ -11,6 +11,8 @@ Ce qui change pour le courtier, version par version. Après chaque version, réi
 - Qui rappeler : le modèle de fichier clients a deux colonnes de plus (consentement au téléphone, opposition à la prospection) et chaque piste indique le canal permis. Pas d'appel à froid par défaut.
 - Réclamations : la conformité et la gestion calculent le délai d'accusé de réception de la même façon (date prudente).
 - Si vous demandez à l'équipe de garder vos clients ou vos relances, elle vous le dit franchement : elle n'a pas de mémoire, et vous indique une fois le CRM qui le fait.
+- Commissions : un contrat récent n'est plus compté comme un oubli, un contrat absent est « à vérifier » la première fois et « à réclamer » quand le bordereau suivant ne l'a pas rattrapé. Les frais de dossier se comparent à ceux prévus, le virement au bordereau, et un bordereau adressé à un autre cabinet est écarté. Le modèle de portefeuille a deux colonnes facultatives de plus.
+- Commissions : vous êtes libre de laisser ou de retirer les noms de vos clients dans les bordereaux et le portefeuille à comparer.
 - Si aucune recrue ne couvre votre demande, l'équipe vous le dit, vous aide quand même et vous indique une fois où proposer la tâche.
 
 ## [0.0.4-pilote] - 2026-12-20

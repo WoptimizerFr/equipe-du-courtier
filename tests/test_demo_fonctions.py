@@ -345,7 +345,7 @@ def test_fusion_recalculee():
     assert f"Portefeuille fusionné : {len(uniques)} contrats." in s
     fusion = list(csv.reader(io.StringIO(s.split("```csv\n")[1].split("```")[0]), delimiter=";"))
     assert fusion[0] == ["numero_contrat", "grossiste", "produit", "date_effet", "date_resiliation",
-                         "prime_mensuelle_ht", "taux_prevu", "numero_client"]
+                         "prime_mensuelle_ht", "taux_prevu", "numero_client", "frais_prevus", "numero_bordereau"]
     assert len(fusion) - 1 == len(uniques) == 17
     assert {_norm(l[0]) for l in fusion[1:]} == uniques
     assert all(re.fullmatch(r"[A-Z0-9]+", l[0]) for l in fusion[1:])

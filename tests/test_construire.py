@@ -595,13 +595,14 @@ DATES_DU_CAS = ("analyste-opportunites", "charge-gestion", "charge-sinistres", "
 
 def _noms_de_la_demo() -> set[str]:
     import demo_commissions
+    import demo_commissions_suivi
     import demo_sinistres
     import generer_demo
 
     sys.path.insert(0, str(RACINE / "tests"))
     from test_demo_activites import NOMS_CLIENTS_FINAUX
 
-    noms = set(generer_demo.NOMS) | set(demo_commissions.NOMS) | set(demo_sinistres.NOMS) | set(NOMS_CLIENTS_FINAUX)
+    noms = set(generer_demo.NOMS) | set(demo_commissions.NOMS) | set(demo_commissions_suivi.NOMS) | set(demo_sinistres.NOMS) | set(NOMS_CLIENTS_FINAUX)
     return noms | {"Brossard", "Étienne", "Garnier", "Lefèvre", "Peyrard", "Renard"}
 
 

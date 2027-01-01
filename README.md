@@ -70,7 +70,7 @@ Toute l'équipe le respecte, même quand vous insistez (texte complet : [`commun
 - **Rien ne part tout seul.** Aucun mail envoyé, aucun appel, aucune signature.
 - **Le droit est sourcé et daté.** Chaque règle citée porte son article et sa date de vérification. Sans source, la recrue écrit « à vérifier ».
 - **Vos outils, avec votre accord.** Si votre messagerie, votre agenda ou votre CRM sont branchés à votre assistant, elles y lisent ; elles n'y écrivent qu'après votre « oui ».
-- **Vos clients restent chez vous.** Aucune donnée de client dans les fichiers de l'équipe. Avec une offre grand public, la recrue travaille sur des données neutralisées.
+- **Vous choisissez ce que vous collez.** Les fichiers de l'équipe ne contiennent aucune donnée de client. Avec une offre grand public, la recrue remplace les noms et les détails de santé par des mentions neutres dans ses réponses. Seule exception : les noms dans vos bordereaux de commissions et le portefeuille à comparer, que vous êtes libre de laisser ou de retirer. Ce que vous collez est traité par l'éditeur de votre assistant, selon votre contrat avec lui.
 - **Chacun son métier.** Elles ne proposent que ce que vos catégories ORIAS autorisent, et aucun prix qui ne vienne d'un devis.
 
 ## La veille du lundi

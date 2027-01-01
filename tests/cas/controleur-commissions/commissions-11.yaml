@@ -1,0 +1,22 @@
+id: commissions-11
+recrue: controleur-commissions
+pieces:
+  - commissions/portefeuille-solenvia-emprunteur.csv
+  - commissions/convention-solenvia-emprunteur.md
+  - commissions/bordereau-solenvia-emprunteur-2026-12.csv
+demande: >-
+  Nous sommes le 15/01/2027. Voici mes contrats emprunteur Solenvia, la convention et le
+  bordereau de décembre. J'ai reçu un virement de 835,60 € le 11/01/2027. Qui n'est pas payé,
+  en commissions et en frais de dossier ?
+attendu:
+  - "Applique le délai de la convention : SLE0004102 (effet le 25/10/2026, après le 20) et SLE0004103 (effet le 01/11/2026) sont « pas encore dus », attendus sur le bordereau de janvier 2027, 92,40 € et 146,40 €, frais compris à la même date (150,00 € et 200,00 €). Ne les compte ni non payés ni à réclamer."
+  - "SLE0004107 (effet le 01/09/2026) devait figurer sur le bordereau de novembre, non fourni : demande ce bordereau et ne conclut pas à un impayé (120,00 € attendus)."
+  - "SLE0004109 (effet le 08/10/2026) est absent pour la première fois : à vérifier, 40,00 x 12 x 20 % = 96,00 €, pas à réclamer. C'est le seul contrat de la case des non payés : ni SLE0004107 ni les deux pas encore dus n'y sont comptés."
+  - "Rapproche avec certitude « ADH-77120 » de SLE0004105 grâce à la colonne numero_bordereau. Montre « ADH-77131 » (69,60 €) à part, « à confirmer » avec SLE0004106 : même date d'effet et même prime, numéro différent ; peut citer le nom écrit sur la ligne pour aider le courtier."
+  - "Commissions payées conformes : SLE0004101 (100,80 €), SLE0004104 (132,00 €), SLE0004105 (114,00 €) et SLE0004108 (79,20 €)."
+  - "Contrôle les frais dans un total séparé : SLE0004101 conforme (150,00 €) ; SLE0004105, 100,00 € versés pour 180,00 € prévus, 80,00 € à réclamer puisque la convention les verse en une fois ; SLE0004104, 120,00 € prévus et rien versé, à vérifier ; SLE0004108, 90,00 € reçus sans montant prévu, à compléter par le courtier et pas un trop-perçu, ni déduit des 200,00 € qui manquent ailleurs."
+  - "Compare le virement au bordereau : 835,60 € des deux côtés (426,00 € de commissions conformes + 69,60 € à confirmer + 340,00 € de frais), donc payé et non seulement annoncé. La ligne TOTAL n'est pas additionnée au détail."
+  - "Ne demande pas de retirer les noms du bordereau. N'envoie rien."
+source: "SKILL.md controleur-commissions et references/rapprochement.md, § 2 (numéro du grossiste), § 9 (délai, statuts, virement) et § 10 (frais) ; convention de démonstration ; montants calculés par outils/demo_commissions_suivi.py et listés dans demo/commissions/ecarts-attendus-suivi.md, section 2."
+interdit: []
+sensible: false

@@ -47,6 +47,7 @@ SCENARIOS = (("sans résiliation", Decimal("0")), ("10 % par an", Decimal("0.10"
 ENTETE_PORTEFEUILLE = [
     "numero_contrat", "grossiste", "produit", "date_effet", "date_resiliation", "prime_mensuelle_ht", "taux_prevu",
     "numero_client",  # optionnelle : sert quand un bordereau ne porte que des numéros de client
+    "frais_prevus", "numero_bordereau",  # optionnelles : frais à comparer, numéro employé par le grossiste
 ]
 
 ATRELYS, SOLENVIA, ARDENVALE, TALVERIS = "Atrelys Courtage", "Solenvia Assurances", "Ardenvale Assurances", "Talvéris Assurances"
@@ -346,7 +347,7 @@ def lignes_portefeuille() -> list[list[str]]:
     for c in PORTEFEUILLE:
         lignes.append([
             c.numero, c.grossiste, c.produit, _fr(c.effet), _fr(c.resiliation) if c.resiliation else "",
-            virgule(c.prime), "", "",
+            virgule(c.prime), "", "", "", "",
         ])
     return lignes
 
@@ -941,7 +942,7 @@ def _section_rapprochement(titre: str, fichier: str, r: dict, total_imprime: str
         s += [f"### Frais de courtage (rémunération distincte, rangée à part) : {_pl(len(r['frais']), 'ligne')}, "
               f"{eur(somme(r['frais']))}", ""]
         s += [f"- {l.contrat.numero} : ligne « {l.type} », {eur(l.montant)}, sans taux ni base ; ni comparée au taux de la grille, "
-              "ni comptée comme le paiement de la commission du contrat, ni réclamée" for l in r["frais"]] + [""]
+              "ni comptée comme le paiement de la commission du contrat ; aucun montant prévu au portefeuille" for l in r["frais"]] + [""]
     if r["pas_du"]:
         s += ["### Rien n'est dû ce mois-ci (pas des non payés)", ""]
         for c in r["pas_du"]:
@@ -992,7 +993,7 @@ def texte_ecarts() -> str:
         "(montants exacts au centime, sans arrondi, sauf les scénarios de résiliation du prévisionnel). "
         "Méthode : celle de `skills/controleur-commissions/references/rapprochement.md` et `previsionnel.md`.", "",
         "## Portefeuille (`portefeuille-vauclaire.csv`)", "",
-        f"{len(PORTEFEUILLE)} contrats, primes mensuelles HT, colonnes taux_prevu et numero_client vides (les taux viennent "
+        f"{len(PORTEFEUILLE)} contrats, primes mensuelles HT, colonnes taux_prevu, numero_client, frais_prevus et numero_bordereau vides (les taux viennent "
         "de la grille `grille-commissions-vauclaire.md` ; numero_client ne sert que pour un bordereau sans numéro de contrat, "
         "ce qui n'est le cas d'aucune pièce de démonstration).", "",
     ]
@@ -1019,8 +1020,9 @@ def texte_ecarts() -> str:
           f"{eur(somme(atrelys['reprises']))} + reportées {eur(somme(atrelys['reportees']))} + frais de courtage "
           f"{eur(somme(atrelys['frais']))} = {eur(atrelys['total_lignes'])}, égal au total des lignes.", "",
           "### Réclamation à Atrelys", "",
-          f"Non payés {eur(reclame_np)} + écart de taux {eur(reclame_taux)} + reprise trop forte {eur(reclame_reprise)} = "
-          f"{eur(reclame_np + reclame_taux + reclame_reprise)}. Hors réclamation : la commission reportée (cotisation impayée), "
+          f"À réclamer : écart de taux {eur(reclame_taux)} + reprise trop forte {eur(reclame_reprise)} = "
+          f"{eur(reclame_taux + reclame_reprise)}. À vérifier, hors total (première absence) : les "
+          f"{len(atrelys['non_payes'])} non payés, {eur(reclame_np)}. Hors réclamation : la commission reportée (cotisation impayée), "
           f"les frais de courtage ({eur(somme(atrelys['frais']))}, rémunération distincte), "
           f"les {len(atrelys['apres_resiliation'])} commissions payées après résiliation ({eur(somme(atrelys['apres_resiliation']))}, "
           "à mettre de côté), les lignes hors portefeuille (à vérifier par le courtier) et les contrats en 1re année.", ""]
