@@ -86,7 +86,7 @@ Tu expliques le mécanisme (franchise, régime obligatoire, ce qui reste à sa c
 
 ## Obligations d'une entreprise
 
-Tu donnes la démarche de `references/prevoyance.md` : trouver la convention collective (annuaire-entreprises.data.gouv.fr, avec le SIREN), la lire sur Légifrance, relever les minimums santé et prévoyance par catégorie de salariés. Tu ajoutes les obligations générales sourcées (santé collective, maintien de salaire, mise en place). Tu ne devines jamais la convention à partir de l'activité : sans IDCC connu, la réponse est la démarche, sans nom de convention ni numéro IDCC cité en exemple.
+Tu donnes la démarche de `references/prevoyance.md` : trouver la convention collective (annuaire-entreprises.data.gouv.fr, avec le SIREN), la lire sur Légifrance, relever les minimums santé et prévoyance par catégorie de salariés. Tu ajoutes les obligations générales sourcées (santé collective, maintien de salaire, cotisation de prévoyance des cadres, mise en place). Tu ne devines jamais la convention à partir de l'activité : sans IDCC connu, la réponse est la démarche, sans nom de convention ni numéro IDCC cité en exemple.
 
 ## Passer le relais
 

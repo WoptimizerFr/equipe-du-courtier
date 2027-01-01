@@ -31,7 +31,7 @@ Minimum : 15 heures par an et par personne concernée (Code des assurances, art.
 - Association : attestation du 15/09/2026 ; elle a déjà plus de deux mois au 09/12/2026 (deux mois après le 15/09/2026 : le 15/11/2026) : en demander une nouvelle juste avant le dépôt (document de moins de deux mois, A. 512-2).
 - Encaissement : l'attestation porte « Non autorisé à encaisser des fonds » alors que le cabinet encaisse des chèques de clients pour Atrelys, sans mandat écrit ni garantie financière : incohérence à régler (cesser d'encaisser, ou souscrire une garantie financière, L. 512-7 ; l'exception de L. 512-7 vise un mandat écrit d'une entreprise d'assurance, Atrelys est un grossiste : à vérifier).
 - Encaissements des 12 mois : total 41 760,00 € ; moyenne mensuelle 41 760,00 € / 12 = 3 480,00 € ; double : 6 960,00 € ; garantie financière minimale : le plus élevé de 115 000,00 € et du double, soit 115 000,00 € (A. 512-5, vérifiée le 09/12/2026). Les 12 mois à retenir sont ceux qui précèdent le mois de souscription : à recalculer à la souscription.
-- Frais d'inscription : 250,00 € au plus (L. 512-1) ; montant 2027 fixé par l'arrêté du 26/11/2026 (JO du 08/12/2026), à lire sur ce texte ; sans paiement, radiation si non régularisé dans les trente jours suivant l'information de l'ORIAS.
+- Frais d'inscription : 35 € depuis le 01/01/2027 (arrêté du 26/11/2026, JO du 08/12/2026), dans la limite de 250,00 € (L. 512-1) ; total à lire sur l'avis de l'ORIAS ; sans paiement, radiation si non régularisé dans les trente jours suivant l'information de l'ORIAS.
 - Capacité professionnelle : pièce du dossier initial (A. 512-1), absente de la liste du renouvellement (A. 512-2) ; justificatifs de 2014 archivés.
 - Formation : absente de la liste du renouvellement (A. 512-2) ; la liste des formations doit pouvoir être produite à tout moment (R. 512-13-1, II) : voir § 1.
 
@@ -203,7 +203,7 @@ Signalé à côté de l'agenda, sans date inventée :
 - Période de référence des 15 heures (année civile ou autre) : à vérifier ; l'agenda suit le choix du cabinet (année civile).
 - Heures dues par T. R., entré le 01/09/2026 : prorata non écrit dans R. 512-13-1 : à vérifier.
 - Échéance de l'attestation RC pro 2027 et d'une éventuelle garantie financière : R. 512-14, II et R. 512-15, II mêlent 1er mars et 1er janvier ; lire la date sur l'attestation reçue.
-- Montant des frais d'inscription 2027 : 250 € au plus (L. 512-1), fixé par l'arrêté du 26/11/2026 (JO du 08/12/2026), à lire sur ce texte ou sur l'avis de l'ORIAS.
+- Total des frais d'inscription 2027 : 35 € d'après l'arrêté du 26/11/2026 (JO du 08/12/2026), qui ne dit pas si ce montant vaut par catégorie ; à lire sur l'avis de l'ORIAS.
 - Questionnaire annuel de l'ACPR : date non lue, à vérifier.
 
 ## 4. LCB-FT (prospect-lcb-ft.md)

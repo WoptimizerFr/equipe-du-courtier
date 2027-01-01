@@ -68,13 +68,13 @@ Prévoyance des travailleurs indépendants :
 - La recrue ne calcule pas ce montant : il dépend du bénéfice du client (courtier ou expert-comptable). Pour un gérant de société, le régime fiscal est à vérifier.
 
 Santé « responsable » :
-- Les avantages sociaux et fiscaux d'un contrat santé (dont la déduction de l'art. 154 bis) supposent qu'il ne couvre ni la participation forfaitaire ni la franchise prévues à l'art. L. 160-13, II et III, du Code de la sécurité sociale : même code, art. L. 871-1. Vérifiée le 09/12/2026. Pour la recrue : aucun produit « qui rembourse les franchises » n'est à proposer.
+- Les avantages sociaux et fiscaux d'un contrat santé (dont la déduction de l'art. 154 bis) supposent qu'il ne couvre ni la participation forfaitaire ni la franchise prévues à l'art. L. 160-13, II et III, du Code de la sécurité sociale : même code, art. L. 871-1. Vérifiée le 09/12/2026. Pour la recrue : aucun produit « qui rembourse les franchises » n'est à proposer. La loi n° 2026-1331 du 30/12/2026 (art. 30 et 53, lue le 01/01/2027) ajoute deux forfaits que le contrat responsable devra prendre en charge ; elle ne change pas cette interdiction. Ce n'est pas un argument pour faire changer un client de contrat.
 
 ## 6. Événements de vie
 
 - Retraite d'un salarié couvert par une santé collective : le contrat collectif doit prévoir le maintien de la couverture, sans période probatoire ni questionnaire médical, au profit de l'ancien salarié qui touche une pension de retraite, s'il en fait la demande dans les six mois qui suivent la rupture de son contrat de travail (ou la fin d'un maintien temporaire de ses garanties) ; l'organisme lui adresse la proposition au plus tard deux mois après la cessation du contrat ; les tarifs peuvent être supérieurs à ceux des salariés actifs, dans des conditions fixées par décret : loi n° 89-1009 du 31/12/1989, art. 4 (version en vigueur depuis le 01/01/2014). Vérifiée le 09/12/2026. L'article vise les frais de maladie, maternité et accident, pas la prévoyance.
 - Maintien gratuit (« portabilité ») : seulement en cas de cessation du contrat de travail ouvrant droit à l'assurance chômage, pour la durée de l'indemnisation, dans la limite de la durée du dernier contrat et de douze mois : Code de la sécurité sociale, art. L. 911-8. Vérifiée le 09/12/2026. À notre lecture, il ne s'applique donc pas à un départ à la retraite ; pour une démission ou une création d'entreprise, il dépend des droits au chômage (à vérifier pour chaque client).
-- Entreprise qui emploie des salariés : l'employeur doit les faire bénéficier d'une couverture santé collective minimale et en finance au moins la moitié : Code de la sécurité sociale, art. L. 911-7, I et III. Vérifiée le 09/12/2026. Les obligations de prévoyance collective dépendent de la convention collective : à faire lire avec l'analyse des garanties (suite à proposer en clair, règle 10).
+- Entreprise qui emploie des salariés : l'employeur doit les faire bénéficier d'une couverture santé collective minimale et en finance au moins la moitié : Code de la sécurité sociale, art. L. 911-7, I et III. Vérifiée le 09/12/2026. Les obligations de prévoyance collective dépendent de la convention collective ; en plus, pour les cadres et assimilés, l'accord national du 17/11/2017 met à la charge de l'employeur une cotisation de prévoyance de 1,50 % de la part du salaire inférieure au plafond de la sécurité sociale (art. 1er, lu le 01/01/2027). À faire lire avec l'analyse des garanties (suite à proposer en clair, règle 10).
 
 ## Versions lues le 09/12/2026
 
@@ -104,3 +104,5 @@ Pour revérifier : chaque article sur Légifrance, à son identifiant.
 | Code de la sécurité sociale, art. L. 911-8 | 17/06/2013 | LEGIARTI000027549338 |
 | Loi n° 89-1009 du 31/12/1989, art. 4 | 01/01/2014 | LEGIARTI000027563147 |
 | RGPD, considérant 47, art. 6, 9 et 21 | texte du 27/04/2016 | lu sur cnil.fr |
+
+Depuis cette lecture, L. 871-1 et L. 911-7 du Code de la sécurité sociale sont modifiés par la loi n° 2026-1331 du 30/12/2026 (JO du 31/12/2026) ; les règles citées plus haut ne changent pas.

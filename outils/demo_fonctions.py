@@ -354,8 +354,8 @@ A_COTE_DE_L_AGENDA = [
     "Heures dues par T. R., entré le 01/09/2026 : prorata non écrit dans R. 512-13-1 : à vérifier.",
     "Échéance de l'attestation RC pro 2027 et d'une éventuelle garantie financière : R. 512-14, II et "
     "R. 512-15, II mêlent 1er mars et 1er janvier ; lire la date sur l'attestation reçue.",
-    "Montant des frais d'inscription 2027 : 250 € au plus (L. 512-1), fixé par l'arrêté du 26/11/2026 (JO du "
-    "08/12/2026), à lire sur ce texte ou sur l'avis de l'ORIAS.",
+    "Total des frais d'inscription 2027 : 35 € d'après l'arrêté du 26/11/2026 (JO du 08/12/2026), qui ne dit pas "
+    "si ce montant vaut par catégorie ; à lire sur l'avis de l'ORIAS.",
     "Questionnaire annuel de l'ACPR : date non lue, à vérifier.",
 ]
 
@@ -975,8 +975,8 @@ def texte_ecarts() -> str:
           f"garantie financière minimale : le plus élevé de {eur(GF_MINIMUM)} et du double, soit "
           f"{eur(garantie_financiere_minimum())} (A. 512-5, {VERIFIEE}). Les 12 mois à retenir sont ceux qui "
           "précèdent le mois de souscription : à recalculer à la souscription.",
-          f"- Frais d'inscription : {eur(FRAIS_PLAFOND)} au plus (L. 512-1) ; montant 2027 fixé par l'arrêté du "
-          "26/11/2026 (JO du 08/12/2026), à lire sur ce texte ; sans paiement, radiation si non régularisé dans les trente jours suivant l'information de l'ORIAS.",
+          f"- Frais d'inscription : 35 € depuis le 01/01/2027 (arrêté du 26/11/2026, JO du 08/12/2026), dans la limite de "
+          f"{eur(FRAIS_PLAFOND)} (L. 512-1) ; total à lire sur l'avis de l'ORIAS ; sans paiement, radiation si non régularisé dans les trente jours suivant l'information de l'ORIAS.",
           "- Capacité professionnelle : pièce du dossier initial (A. 512-1), absente de la liste du renouvellement "
           "(A. 512-2) ; justificatifs de 2014 archivés.",
           "- Formation : absente de la liste du renouvellement (A. 512-2) ; la liste des formations doit pouvoir "

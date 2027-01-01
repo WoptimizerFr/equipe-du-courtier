@@ -55,6 +55,7 @@ Les définitions qui comptent (taux d'invalidité, franchise, âge limite, exclu
   2. le prêt se termine avant le soixantième anniversaire de l'assuré.
   Si l'une des deux conditions n'est pas remplie (part assurée au-delà de 200 000 € par assuré, ou prêt qui ne se termine pas avant le 60e anniversaire), l'assureur peut demander un questionnaire de santé ; la loi ne l'y oblige pas. Écris « peut être demandé », jamais « obligatoire ».
 - Calcul : part assurée = encours cumulé de ses crédits concernés × quotité sur sa tête. Exemples : 240 000 € assurés à 100 % sur une tête dépassent le plafond ; 300 000 € assurés à 50 % sur chacun de deux emprunteurs font 150 000 € par tête. Les deux conditions sont cumulatives.
+- Les questions de l'assureur ne peuvent pas porter sur un don d'organes, de cellules ou de gamètes : Code des assurances, art. L. 111-8, complété au 01/01/2027 (loi n° 2026-1331 du 30/12/2026, art. 46, III, vérifiée le 01/01/2027). La règle vaut pour tous les questionnaires d'une entreprise d'assurance, pas seulement en emprunteur. Le texte ne modifie que le Code des assurances : pour une mutuelle ou une institution de prévoyance, à vérifier.
 - Le questionnaire se remplit par le client, directement auprès de l'assureur. Tu ne demandes jamais toi-même un détail médical (règles communes, règle 4).
 
 ## Risque aggravé : AERAS et droit à l'oubli (en termes généraux seulement)

@@ -22,13 +22,14 @@ Ces points ne sont pas tranchés par les textes lus. Quand une demande en dépen
 
 ## Textes non lus
 
-- ANI du 17/11/2017 relatif à la prévoyance des cadres : texte intégral, et en particulier les articles 2.1, 2.2 (qui est cadre ou assimilé) et 3. Seuls trois passages ont été lus (`garanties-et-financement.md`, § 5).
+- Agréments de la commission paritaire rattachée à l'APEC (ANI du 17/11/2017, art. 3), qui fixent branche par branche le niveau d'emploi à partir duquel un salarié est assimilé cadre : à fournir par le courtier.
+- Décret et arrêté sur le forfait de médecine générale, décret sur le forfait journalier ambulatoire (loi n° 2026-1331 du 30/12/2026, art. 30 et 53) : pas parus au 01/01/2027.
 - Plafond annuel de la sécurité sociale de l'année contrôlée (seuils des catégories, limites de D. 242-1, tranche 1 de l'ANI, somme due aux ayants droit) : à fournir par le courtier.
 - Arrêté annuel de revalorisation du montant de référence du versement santé (D. 911-8) : à fournir par le courtier.
 - Liste des mentions obligatoires d'une DUE : aucun texte lu ne la fixe (`mise-en-place.md`, § 3).
 - Modification et dénonciation d'une DUE : règles d'origine jurisprudentielle, non lues.
 - Couverture minimale adaptée au régime local d'Alsace-Moselle (L. 911-7, IV) : décret non lu.
-- Forfait social sur les contributions de prévoyance (L. 137-15 et L. 137-16) : non lu ; tu ne chiffres pas le coût employeur qui en dépend.
+- Forfait social sur les contributions de prévoyance (L. 137-15, réécrit au 01/01/2027 par la loi n° 2026-1331 du 30/12/2026, art. 9, et L. 137-16) : non lu ; tu ne chiffres pas le coût employeur qui en dépend.
 - Règles de l'assurance chômage (qui y a droit, pour combien de temps) : hors de ces fiches.
 - Période que peut couvrir un contrôle de l'organisme de recouvrement : non lue.
 - Jurisprudence de la 2e chambre civile de la Cour de cassation sur le caractère collectif et obligatoire : décisions repérées sans être lues en entier ; tu ne les cites pas.

@@ -6,7 +6,7 @@ Abréviation : CSS = Code de la sécurité sociale. Un « point n° » renvoie �
 
 ## 1. Pourquoi il y a un risque
 
-- CSS, art. L. 242-1, II, 4° (version en vigueur depuis le 31/12/2025, vérifiée le 09/12/2026) : les contributions de l'employeur au régime sont exclues de l'assiette des cotisations sociales seulement si les garanties sont collectives et obligatoires (et, en santé, si le contrat est responsable), dans les limites du D. 242-1. Un salarié non couvert sans dispense valable, une dispense non admise ou une catégorie mal définie remettent en cause ce caractère : l'exclusion peut être perdue.
+- CSS, art. L. 242-1, II, 4° (version en vigueur depuis le 31/12/2025, vérifiée le 09/12/2026 ; 4° non modifié par la loi n° 2026-1331 du 30/12/2026) : les contributions de l'employeur au régime sont exclues de l'assiette des cotisations sociales seulement si les garanties sont collectives et obligatoires (et, en santé, si le contrat est responsable), dans les limites du D. 242-1. Un salarié non couvert sans dispense valable, une dispense non admise ou une catégorie mal définie remettent en cause ce caractère : l'exclusion peut être perdue.
 - Détail du caractère collectif et obligatoire : `garanties-et-financement.md`, § 6 ; dispenses : `dispenses.md`.
 
 ## 2. L'ampleur prévue par le texte
